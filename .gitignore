@@ -10,3 +10,6 @@ __pycache__/
 art/out/
 .env
 *.key
+
+# Regenerable per-item review sheets (tools/art/render_shapes.py); ~18 MB
+docs/art/review/items/

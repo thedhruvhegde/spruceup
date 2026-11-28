@@ -76,7 +76,7 @@ return function(T)
 				local room = F.room()
 				-- rotation 0 faces -Z: front clearance (1.5 studs = 3 grid) at z-3..z-1
 				T.expect(reasonOf(room, F.req("sofa", 10, 0))).toBe("clearance")
-				T.expect((check(room, F.req("sofa", 10, 3)))).toBe(true)
+				T.expect((check(room, F.req("sofa", 24, 3)))).toBe(true) -- clear of the door (x 16..24)
 				T.expect((place(room, F.req("sofa", 10, 20)))).toBe(true)
 				T.expect(reasonOf(room, F.req("crate", 12, 17))).toBe("clearance")
 				T.expect((check(room, F.req("crate", 12, 13)))).toBe(true)

@@ -61,6 +61,56 @@ local function checkFit(f: any, W: number, H: number, d: number, label: string)
 	assert(hasGlass, label .. ": no glass")
 end
 
+-- Is (x, y) inside the part's footprint on the opening plane? Exact for
+-- in-plane rotations and discs; parts turned about the vertical (bay) use
+-- their projected extents.
+local COVER = { frame = true, glass = true, filler = true, mullion = true, lead = true, sill = true }
+local function covers(p: any, x: number, y: number): boolean
+	if p.shape == "disc" then
+		local rx, ry = p.sx / 2, p.sy / 2
+		local dx, dy = (x - p.cx) / rx, (y - p.cy) / ry
+		return dx * dx + dy * dy <= 1
+	end
+	if p.rotZ and p.rotZ % 180 ~= 0 then
+		local a = math.rad(p.rotZ)
+		local dx, dy = x - p.cx, y - p.cy
+		-- undo the clockwise in-plane rotation
+		local lx = dx * math.cos(a) - dy * math.sin(a)
+		local ly = dx * math.sin(a) + dy * math.cos(a)
+		return math.abs(lx) <= p.sx / 2 and math.abs(ly) <= p.sy / 2
+	end
+	local e = Windows.extents(p)
+	return x >= e.x0 and x <= e.x1 and y >= e.y0 and y <= e.y1
+end
+
+local function gaps(f: any, W: number, H: number, d: number, n: number): { string }
+	local spec = Windows.spec(f, { width = W, height = H, wallThickness = d }, wcfg, matCfg)
+	local list = {}
+	for _, p in spec.parts do
+		if COVER[p.role] then
+			table.insert(list, p)
+		end
+	end
+	local out: { string } = {}
+	for j = 0, n - 1 do
+		for i = 0, n - 1 do
+			local x = -W / 2 + W * (i + 0.5) / n
+			local y = H * (j + 0.5) / n
+			local hit = false
+			for _, p in list do
+				if covers(p, x, y) then
+					hit = true
+					break
+				end
+			end
+			if not hit then
+				table.insert(out, string.format("(%.2f, %.2f)", x, y))
+			end
+		end
+	end
+	return out
+end
+
 local function templateOpenings(): { { any } }
 	local out = {}
 	for id, t in Config.templates() do
@@ -151,6 +201,46 @@ return function(T)
 				end
 				checkFit(finish("skylight"), wh[1], wh[2], 0.5, `skylight {wh[1]}x{wh[2]}`)
 			end
+		end)
+
+		T.it("frame, glass and fillers cover the whole opening for every style (no sky gaps)", function()
+			local sizes: { [string]: { number } } = {}
+			for _, entry in templateOpenings() do
+				local o = entry[2]
+				sizes[`{o.width}x{o.height}`] = { o.width * gu, o.height * gu }
+			end
+			for _, wh in { { 1, 1 }, { 1, 6 }, { 8, 1.5 }, { 3, 3 }, { 12, 10 } } do
+				sizes[`x{wh[1]}x{wh[2]}`] = wh
+			end
+			local checked = 0
+			for label, wh in sizes do
+				for _, st in Windows.STYLES do
+					local miss = gaps(finish(st), wh[1], wh[2], 0.5, 28)
+					assert(#miss == 0, `{st} {label}: {#miss} uncovered points, e.g. {miss[1]}`)
+					checked += 1
+				end
+			end
+			print(`    [windows] coverage checked for {checked} style x size cases`)
+		end)
+
+		T.it("round porthole: fillers hug the circle and the glass shows through the middle", function()
+			local W, H = 3, 3
+			local spec =
+				Windows.spec(finish("round"), { width = W, height = H, wallThickness = 0.5 }, wcfg, matCfg)
+			local fillers = 0
+			for _, p in spec.parts do
+				if p.role == "filler" then
+					fillers += 1
+					assert(p.wallColored, "filler not wall coloured")
+					-- no filler covers the middle of the pane
+					assert(not covers(p, 0, H / 2), "filler over the pane centre")
+					assert(not covers(p, W * 0.3, H / 2), "filler deep inside the circle")
+				end
+			end
+			assert(fillers >= 8, "too few corner fillers: " .. fillers)
+			T.expect(#gaps(finish("round"), W, H, 0.5, 60)).toBe(0)
+			-- a wide opening keeps the circle and fills both sides
+			T.expect(#gaps(finish("round"), 6, 2, 0.5, 40)).toBe(0)
 		end)
 
 		T.it("stained glass uses several colours; slim_modern has a thinner frame", function()

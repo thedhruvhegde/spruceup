@@ -5,7 +5,7 @@
     { "id": "classic", "name": "Classic", "cols": 2, "rows": 2 },
     { "id": "grid", "name": "Grid", "paneStuds": 0.9, "maxCols": 5, "maxRows": 5 },
     { "id": "arched", "name": "Arched", "archSegments": 5, "cols": 2 },
-    { "id": "round", "name": "Porthole" },
+    { "id": "round", "name": "Porthole", "fillerSlices": 5 },
     { "id": "bay", "name": "Bay", "depthStuds": 1.2, "depthFraction": 0.3 },
     { "id": "french", "name": "French", "rows": 3 },
     { "id": "stained", "name": "Stained Glass", "cols": 3, "rows": 3 },

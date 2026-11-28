@@ -28,6 +28,8 @@
 	      so it meets every wall exactly at H. The polygon must be star-shaped
 	      around the bounds centre.) Without `dome`, a dome ceiling is flat (wave 1).
 	  halfWall = <grid>          walls are capped at this height (rooftop, gazebo)
+	  tallWalls = { {wall, height} }   walls exempt from halfWall (decorative full-height
+	                             back wall; lets an open-air room host wall canvases)
 	  openAir = true             no ceiling at all; the ceiling height is the sky
 	                             limit for tall items; ceiling items are rejected
 	  glassWalls = "all" | { wallIndex }   glass walls (rendered transparent; no wall items)
@@ -173,6 +175,7 @@ export type Geometry = {
 	dome: Dome?,
 	openAir: boolean,
 	halfWall: number?,
+	tallWalls: { [number]: number }, -- wallIndex -> height exempt from the half-wall cap
 	glassCeiling: boolean,
 	mezzanine: Mezzanine?,
 	platforms: { Platform },
@@ -389,7 +392,8 @@ end
 --- the dome's spring line).
 function Geometry.wallHeightAt(geo: Geometry, wall: Wall, along: number): number
 	local p = Geometry.wallPoint(wall, along)
-	return wallTop(geo.ceilingHeight, geo.slant, geo.vault, geo.dome, geo.halfWall, p.x, p.z)
+	local tall = geo.tallWalls[wall.index]
+	return wallTop(geo.ceilingHeight, geo.slant, geo.vault, geo.dome, tall or geo.halfWall, p.x, p.z)
 end
 
 --- True when the wall's top is not a straight line (vault gable ends, chamfers under vaults).
@@ -667,13 +671,34 @@ function Geometry.build(
 			glassSet[i] = true
 		end
 	end
+	-- tallWalls = { {wall, height} }: walls exempt from the half-wall cap (a
+	-- decorative full-height back wall on an open-air terrace)
+	local tallWalls: { [number]: number } = {}
+	if type(raw.tallWalls) == "table" then
+		for _, tw2 in raw.tallWalls do
+			local wi, h = tw2 and tw2.wall, tw2 and tw2.height
+			if
+				type(wi) ~= "number"
+				or wi < 1
+				or wi > n
+				or type(h) ~= "number"
+				or h <= 0
+				or h > ceilingHeight
+			then
+				return nil, "bad_template"
+			end
+			tallWalls[wi] = h
+		end
+	end
+	local curWall = 0
 	local function topAt(x: number, z: number): number
-		return wallTop(ceilingHeight, slant, vault, dome, halfWall, x, z)
+		return wallTop(ceilingHeight, slant, vault, dome, tallWalls[curWall] or halfWall, x, z)
 	end
 
 	-- 4. walls
 	local walls: { Wall } = {}
 	for i = 1, n do
+		curWall = i
 		local a, b = poly[i], poly[(i % n) + 1]
 		local dir, inward, l = wallFrame(a, b)
 		if l < minWall - EPS then
@@ -738,9 +763,10 @@ function Geometry.build(
 		local height = slot.height
 		local p0 = Geometry.wallPoint(wall, offset)
 		local p1 = Geometry.wallPoint(wall, offset + slot.width)
+		curWall = wi
 		local h0 = topAt(p0.x, p0.z)
 		local h1 = topAt(p1.x, p1.z)
-		if halfWall ~= nil and slot.kind == "door" then
+		if halfWall ~= nil and tallWalls[wi] == nil and slot.kind == "door" then
 			-- a door in a half wall is a gap through the full wall height
 			height = math.min(height, math.min(h0, h1))
 		elseif sill + height > math.min(h0, h1) - margin + EPS then
@@ -1059,6 +1085,7 @@ function Geometry.build(
 		dome = dome,
 		openAir = openAir,
 		halfWall = halfWall,
+		tallWalls = tallWalls,
 		glassCeiling = raw.glassCeiling == true,
 		mezzanine = mezz,
 		platforms = platforms,

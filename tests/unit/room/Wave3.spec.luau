@@ -286,6 +286,134 @@ return function(T)
 		end)
 	end)
 
+	T.describe("Placement doorway keep-clear (snapshot fixes)", function()
+		local fs = (require :: any)("@lune/fs")
+		local ids: { string } = {}
+		for _, f in fs.readDir("data/templates") do
+			if string.sub(f, -5) == ".json" then
+				table.insert(ids, string.sub(f, 1, -6))
+			end
+		end
+		table.sort(ids)
+		local function lampAt(px: number, pz: number): any
+			-- lamp: 1x1 stud = 2x2 grid, centred on (px, pz)
+			return F.req("lamp", math.floor(px - 1 + 0.5), math.floor(pz - 1 + 0.5))
+		end
+		T.it("no floor item may stand in front of any door, on every template", function()
+			local depth = F.limits.doorClearanceStuds / F.limits.gridUnitStuds
+			T.expect(depth).toBe(4)
+			for _, id in ids do
+				local t = F.templates[id]
+				local g = Geometry.build(t, "M", nil, F.limits) :: any
+				local room = F.room(id)
+				local doors = 0
+				for _, w in g.walls do
+					for _, o in w.openings do
+						if o.kind == "door" then
+							doors += 1
+							local mid = Geometry.wallPoint(w, o.offset + o.width / 2)
+							local near = lampAt(mid.x + w.normal.x * 2.5, mid.z + w.normal.z * 2.5)
+							local _, why = Validate.place(room, near, F.catalog, t, F.limits)
+							assert(why == "doorway", `{id}: lamp in the doorway gave {tostring(why)}`)
+							local far = lampAt(mid.x + w.normal.x * 6, mid.z + w.normal.z * 6)
+							local _, why2 = Validate.place(room, far, F.catalog, t, F.limits)
+							assert(why2 ~= "doorway", `{id}: lamp beyond the zone gave doorway`)
+						end
+					end
+				end
+				T.expect(doors).toBe(1)
+			end
+		end)
+		T.it(
+			"rugs, wall items and the mezzanine level are exempt; moving the door is blocked by items",
+			function()
+				local room = F.room()
+				-- square_small door: wall 1, x 16..24
+				T.expect(
+					(Validate.place(room, F.req("rug", 16, 0), F.catalog, F.templates.square_small, F.limits))
+				)
+					.toBe(true)
+				T.expect(
+					select(
+						2,
+						Validate.place(
+							room,
+							F.req("crate", 18, 2),
+							F.catalog,
+							F.templates.square_small,
+							F.limits
+						)
+					)
+				).toBe("doorway")
+				T.expect(
+					(
+						Validate.place(
+							room,
+							F.req("crate", 18, 4),
+							F.catalog,
+							F.templates.square_small,
+							F.limits
+						)
+					)
+				)
+					.toBe(true)
+				place(room, F.req("crate", 4, 0))
+				-- a tweak that moves the door in front of the crate is refused
+				local ok, why = Commands.tweak({ doorOffset = 2 }, deps()).apply(room)
+				T.expect(ok).toBe(false)
+				T.expect(why).toBe("items_blocked")
+				T.expect((Commands.tweak({ doorOffset = 28 }, deps()).apply(room))).toBe(true)
+			end
+		)
+	end)
+
+	T.describe("Rooftop back wall (canvas host)", function()
+		T.it("rooftop_terrace has one full-height back wall that fits a canvas and a mural", function()
+			local g = Geometry.build(F.templates.rooftop_terrace, "M", nil, F.limits) :: any
+			T.expect(g.walls[1].height).toBe(6)
+			T.expect(g.walls[3].height).toBe(24)
+			T.expect(Geometry.wallHeightAt(g, g.walls[3], 10)).toBe(24)
+			local Walls = require("../../../src/shared/Decor/Walls")
+			local Config = require("../../../src/shared/Config")
+			local canvasCfg = Config.get("decor").canvas
+			local dgeo = Walls.fromRoomGeometry(g)
+			local function fits(wi: number, size: number): boolean
+				for _, w in dgeo.walls do
+					if w.index == wi then
+						return (
+							Walls.fitCanvas(w, F.limits.canvasScales, size, F.limits.gridUnitStuds, canvasCfg)
+						) ~= nil
+					end
+				end
+				return false
+			end
+			T.expect(fits(1, 32)).toBe(false) -- half walls are too short for any canvas
+			T.expect(fits(3, 32)).toBe(true)
+			T.expect(fits(3, 64)).toBe(true)
+			-- wall items fit on the back wall above half-wall height, still not on the half walls
+			local room = F.room("rooftop_terrace")
+			local function wall(wi: number, y: number): (boolean, string?)
+				return Validate.place(
+					room,
+					F.req(
+						"frame",
+						0,
+						0,
+						{ surface = "wall", wallIndex = wi, cell = { x = 20, y = y, z = 0 } }
+					),
+					F.catalog,
+					F.templates.rooftop_terrace,
+					F.limits
+				)
+			end
+			T.expect((wall(3, 14))).toBe(true)
+			T.expect(select(2, wall(1, 14))).toBe("out_of_bounds")
+			local bad = table.clone(F.templates.rooftop_terrace) :: any
+			bad.tallWalls = { { wall = 9, height = 10 } }
+			T.expect(select(2, Geometry.build(bad, "M", nil, F.limits))).toBe("bad_template")
+		end)
+	end)
+
 	T.describe("Room.Geometry skylight slots", function()
 		local function geo(id: string, t: any?): any
 			local g, why = Geometry.build(t or F.templates[id], "M", nil, F.limits)

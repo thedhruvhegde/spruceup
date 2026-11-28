@@ -30,6 +30,7 @@ local Cues = require(UI:WaitForChild("Cues")) :: any
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any
 local Format = require(Shared:WaitForChild("UI"):WaitForChild("Format")) :: any
+local Layout = require(Shared:WaitForChild("UI"):WaitForChild("Layout")) :: any
 local Variants = require(Shared:WaitForChild("UI"):WaitForChild("Variants")) :: any
 local Fx = require(UI:WaitForChild("Fx")) :: any
 local Style = require(UI:WaitForChild("Style")) :: any
@@ -88,7 +89,7 @@ local function showVote(list: any, keepChoice: boolean?)
 			Name = "ThemeCard" .. i,
 			Text = "",
 			AutoButtonColor = false,
-			Size = if portrait then UDim2.new(1, 0, 0, 92) else UDim2.new(1 / #list, -8, 0, 150),
+			Size = if portrait then UDim2.new(1, 0, 0, 92) else UDim2.new(1 / #list, -8, 0, 118),
 			LayoutOrder = i,
 			SelectionImageObject = Theme.selectionRing(),
 			Parent = holder,
@@ -263,18 +264,44 @@ end
 local function build()
 	local overlay = Root.layer("Overlay")
 	-- Theme vote
-	local vote = Util.create("Frame", {
+	-- The vote lives in a band between the HUD and the mode buttons and
+	-- scrolls when it is taller (landscape phones): it never covers the HUD.
+	local vote = Util.create("ScrollingFrame", {
 		Name = "ThemeVote",
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, -32, 0, 0),
-		AutomaticSize = Enum.AutomaticSize.Y,
+		BorderSizePixel = 0,
+		Size = UDim2.new(1, -32, 0, 200),
 		Position = UDim2.new(0.5, 0, 1, -96),
-		AnchorPoint = Vector2.new(0.5, 1),
+		AnchorPoint = Vector2.new(0.5, 0),
+		CanvasSize = UDim2.new(),
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		ScrollingDirection = Enum.ScrollingDirection.Y,
+		ScrollBarThickness = 4,
 		Visible = false,
 		Parent = overlay,
 	})
+	vote.ScrollBarImageColor3 = Theme.color("stroke")
 	Util.create("UISizeConstraint", { MaxSize = Vector2.new(900, math.huge), Parent = vote })
-	Util.list(Enum.FillDirection.Vertical, 8).Parent = vote
+	local voteList = Util.list(Enum.FillDirection.Vertical, 8)
+	voteList.Parent = vote
+	local function placeVote()
+		local safeH = overlay.AbsoluteSize.Y
+		if safeH <= 0 then
+			return
+		end
+		local hud = Root.layer("HUD"):FindFirstChild("TopBar")
+		local topReserve = (if hud then (hud :: GuiObject).AbsoluteSize.Y + 16 else 0) + 8
+		local bottomReserve = Theme.tap() + 40
+		local y, h, scrolls =
+			Layout.band(safeH, topReserve, bottomReserve, voteList.AbsoluteContentSize.Y + 4)
+		vote.Position = UDim2.new(0.5, 0, 0, y)
+		vote.Size = UDim2.new(1, -32, 0, h)
+		vote.ScrollBarThickness = if scrolls then 4 else 0
+	end
+	voteList:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(placeVote)
+	overlay:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeVote)
+	vote:GetPropertyChangedSignal("Visible"):Connect(placeVote)
+	refs.placeVote = placeVote
 	local heading = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
 		Text = "Pick the next theme",

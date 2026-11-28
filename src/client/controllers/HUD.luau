@@ -431,7 +431,25 @@ function HUD:addRow(frame: GuiObject, order: number): boolean
 	end
 	frame.LayoutOrder = 2 + order
 	frame.Parent = refs.bar
+	refs.extraRows = refs.extraRows or {}
+	table.insert(refs.extraRows, frame)
+	HUD:fitRows()
 	return true
+end
+
+-- Side-dock (landscape) layouts: rows under the top bar stop short of the
+-- palette panel, which starts right below row 1, so they wrap instead of
+-- hiding under it.
+function HUD:fitRows()
+	if refs.row2 == nil then
+		return
+	end
+	local bp = Root.breakpoint()
+	local width = if bp.paletteDock == "side" then UDim.new(1, -(bp.paletteSize + 16)) else UDim.new(1, 0)
+	refs.row2.Size = UDim2.new(width, UDim.new(0, 0))
+	for _, f in refs.extraRows or {} do
+		f.Size = UDim2.new(width, f.Size.Y)
+	end
 end
 
 function HUD:Start()
@@ -441,6 +459,10 @@ function HUD:Start()
 	Store.Briefing:connect(render)
 	Store.RoleChanged:connect(render)
 
+	HUD:fitRows()
+	Root.BreakpointChanged:connect(function()
+		HUD:fitRows()
+	end)
 	Store.CountsChanged:connect(updateCounts)
 	updateCounts(Store.counts.items, Store.counts.lights)
 	-- Build.CountsChanged: (items, lights) or ({ items, lights })

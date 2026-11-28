@@ -48,6 +48,7 @@
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local CollectionService = game:GetService("CollectionService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local RoomFolder = script.Parent
@@ -277,7 +278,11 @@ local function buildWall(
 					glassify(w)
 				end
 			end
-			if geo.halfWall and not (opening and opening.kind == "door") then
+			if
+				geo.halfWall
+				and not geo.tallWalls[wall.index]
+				and not (opening and opening.kind == "door")
+			then
 				-- cap rail on half walls
 				local cap = newPart(
 					folder,
@@ -685,6 +690,20 @@ function Renderer.buildItemModel(def: any, placed: any?): Model
 	return model
 end
 
+--- Studs between the wall line and the visible wall surface (Decor's finish
+--- panel depth when Decor renders the walls, else 0).
+function Renderer.wallSurfaceOffset(): number
+	if DecorRender() == nil then
+		return 0
+	end
+	local ok, cfg = pcall(Config.get, "decor")
+	local rc = ok and type(cfg) == "table" and cfg.render
+	if type(rc) ~= "table" then
+		return 0
+	end
+	return (tonumber(rc.wallInset) or 0) + (tonumber(rc.wallThickness) or 0)
+end
+
 local function yaw(deg: number): CFrame
 	return CFrame.Angles(0, math.rad(deg), 0)
 end
@@ -714,7 +733,10 @@ function Renderer.placementLocalCFrame(
 		local span = Validate.wallSpanOf(p, def, lim)
 		local pt = Geometry.wallPoint(wall, (span.x0 + span.x1) / 2)
 		local n = Vector3.new(wall.normal.x, 0, wall.normal.z)
-		local pos = Vector3.new(pt.x * u, span.y0 * u, pt.z * u) + n * (def.footprint[2] * s / 2)
+		-- sit on the visible wall surface: Decor's finish panels stand proud of the
+		-- wall line by wallInset + wallThickness (data/decor.json render)
+		local pos = Vector3.new(pt.x * u, span.y0 * u, pt.z * u)
+			+ n * (def.footprint[2] * s / 2 + Renderer.wallSurfaceOffset())
 		return CFrame.lookAt(pos, pos + n)
 	elseif p.surface == "mount" then
 		local parentCF = p.parentUid and Renderer.itemLocalCFrame(room, p.parentUid, geo, defs, u)
@@ -948,6 +970,34 @@ local function buildDecor(model: Model, room: any, geo: any, opts: any): (boolea
 	if type(D.pipes) == "function" then
 		for _, structure in room.pipes or {} do
 			pcall(D.pipes, structure, model)
+		end
+	end
+	-- tag Decor's trims (baseboard / wainscot / crown) with their wall so the
+	-- camera cutaway can fade them with the wall: CollectionService tag
+	-- "SpruceWallTrim" + attribute WallIndex (the panel's DecorWallIndex)
+	local trimFolder = model:FindFirstChild("DecorWalls")
+	if trimFolder and wallsOk and type(panels) == "table" then
+		for _, p in trimFolder:GetDescendants() do
+			if p:IsA("BasePart") and (p.Name == "Baseboard" or p.Name == "Wainscot" or p.Name == "Crown") then
+				local best, bestZ = nil, math.huge
+				for wi, list in panels do
+					for _, panelPart in list do
+						if panelPart.CFrame.LookVector:Dot(p.CFrame.LookVector) > 0.99 then
+							local l = panelPart.CFrame:PointToObjectSpace(p.Position)
+							local sz = panelPart.Size
+							if math.abs(l.X) <= sz.X / 2 + 0.01 and math.abs(l.Y) <= sz.Y / 2 + 0.01 then
+								if math.abs(l.Z) < bestZ then
+									best, bestZ = wi, math.abs(l.Z)
+								end
+							end
+						end
+					end
+				end
+				if best then
+					p:SetAttribute("WallIndex", best)
+					CollectionService:AddTag(p, "SpruceWallTrim")
+				end
+			end
 		end
 	end
 	-- glass walls stay glass whatever finish Decor painted

@@ -96,6 +96,37 @@ function Layout.ringPoints(n: number, radius: number): { { number } }
 	return out
 end
 
+-- Dialog height inside the safe area: grows with content up to
+-- safeH - 2 * margin (never below chrome + one tap row), then scrolls.
+-- Returns (height, scrolls).
+function Layout.modalHeight(
+	safeH: number,
+	contentH: number,
+	chromeH: number,
+	margin: number
+): (number, boolean)
+	local maxH = math.max(chromeH + 48, safeH - margin * 2)
+	local want = chromeH + contentH
+	if want <= maxH then
+		return want, false
+	end
+	return maxH, true
+end
+
+-- A vertical list anchored between a top and a bottom reserve (e.g. the
+-- Intermission vote between the HUD and the mode buttons). Returns the
+-- top y and the height; the list scrolls when its content is taller.
+function Layout.band(
+	safeH: number,
+	topReserve: number,
+	bottomReserve: number,
+	contentH: number
+): (number, number, boolean)
+	local avail = math.max(0, safeH - topReserve - bottomReserve)
+	local h = math.min(contentH, avail)
+	return safeH - bottomReserve - h, h, contentH > avail
+end
+
 -- Ensures a requested pixel size meets the minimum tap target.
 function Layout.tap(size: number, minTap: number): number
 	return math.max(size, minTap)

@@ -30,5 +30,11 @@
     "ceilingHeight": [56, 64],
     "maxWindows": 0,
     "doorMovable": true
-  }
+  },
+  "tallWalls": [
+    {
+      "wall": 3,
+      "height": 24
+    }
+  ]
 }

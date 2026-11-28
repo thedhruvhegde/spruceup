@@ -1971,14 +1971,11 @@ do
 		end
 		local ok, why = Finishes.validateWall2(f, decor.finishes, stamps)
 		assert(ok, name .. ": " .. tostring(why))
-		table.insert(
-			els.walls,
-			{
-				name = name,
-				paint = ok.paint,
-				spec = WallSpec.wall(ok, W, H, { along = 0, bottom = 0, w = W, h = H }, rc, stamps),
-			}
-		)
+		table.insert(els.walls, {
+			name = name,
+			paint = ok.paint,
+			spec = WallSpec.wall(ok, W, H, { along = 0, bottom = 0, w = W, h = H }, rc, stamps),
+		})
 	end
 	for _, p in decor.finishes.wall2.patterns do
 		wallSwatch(p, { pattern = p })
@@ -1995,26 +1992,20 @@ do
 		"stencil (heart)",
 		{ pattern = "plain", stencil = "heart", stencilSpacing = 6, patternColor = "#E07A5F" }
 	)
-	wallSwatch(
-		"split + stripes",
-		{
-			pattern = "stripes",
-			treatment = "split",
-			secondColor = "#F6EFE6",
-			splitHeight = 0.45,
-			patternColor = "#7FA38A",
-		}
-	)
-	wallSwatch(
-		"ombre + polka",
-		{
-			pattern = "polka",
-			treatment = "ombre",
-			paint = "#A3C4DC",
-			secondColor = "#2E3F6E",
-			patternColor = "#FFFFFF",
-		}
-	)
+	wallSwatch("split + stripes", {
+		pattern = "stripes",
+		treatment = "split",
+		secondColor = "#F6EFE6",
+		splitHeight = 0.45,
+		patternColor = "#7FA38A",
+	})
+	wallSwatch("ombre + polka", {
+		pattern = "polka",
+		treatment = "ombre",
+		paint = "#A3C4DC",
+		secondColor = "#2E3F6E",
+		patternColor = "#FFFFFF",
+	})
 
 	-- floors: a 10 x 7 stud room (square_small S polygon clipped by the real Decor floor maths)
 	local fTemplate = templates.square_small
@@ -2041,37 +2032,28 @@ do
 	floorSwatch("stone", { style = "stone", color = "#A89C8C", material = { material = "stone" } })
 	floorSwatch("carpet", { style = "carpet", color = "#7FA38A", material = { material = "fabric" } })
 	floorSwatch("concrete", { style = "concrete", color = "#B8B4AC", material = { material = "stone" } })
-	floorSwatch(
-		"checker + border",
-		{
-			style = "tiles",
-			color = "#F5EFE6",
-			material = { material = "tile" },
-			pattern = "checker",
-			patternColor = "#2E3F6E",
-			border = { color = "#C9A227", width = 0.5, inset = 0.5 },
-		}
-	)
-	floorSwatch(
-		"terrazzo",
-		{
-			style = "stone",
-			color = "#EDE3D6",
-			material = { material = "stone" },
-			pattern = "terrazzo",
-			patternColor = "#D9825B",
-		}
-	)
-	floorSwatch(
-		"chevron",
-		{
-			style = "planks",
-			color = "#C49A6C",
-			material = { material = "wood", wood = "oak" },
-			pattern = "chevron",
-			patternColor = "#8B5E3C",
-		}
-	)
+	floorSwatch("checker + border", {
+		style = "tiles",
+		color = "#F5EFE6",
+		material = { material = "tile" },
+		pattern = "checker",
+		patternColor = "#2E3F6E",
+		border = { color = "#C9A227", width = 0.5, inset = 0.5 },
+	})
+	floorSwatch("terrazzo", {
+		style = "stone",
+		color = "#EDE3D6",
+		material = { material = "stone" },
+		pattern = "terrazzo",
+		patternColor = "#D9825B",
+	})
+	floorSwatch("chevron", {
+		style = "planks",
+		color = "#C49A6C",
+		material = { material = "wood", wood = "oak" },
+		pattern = "chevron",
+		patternColor = "#8B5E3C",
+	})
 
 	-- canvases: one 32 x 32 canvas per palette set, painted with stamps in ONE CanvasBatch
 	local cRoom = State.new(1, "square_small", "M", fTemplate)

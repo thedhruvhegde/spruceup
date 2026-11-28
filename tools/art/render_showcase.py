@@ -214,7 +214,7 @@ ROOMS: dict[str, dict] = {
             ("bird_cage_spring", "f", 7.0, 6.0, 0, 0),
             ("fountain_spring", "f", -6.0, -2.5, 0, 0),
             ("plant_tall_jungle", "f", 10.5, 8.5, 0, 0),
-            ("aquarium_ocean", "f", -9.8, 3.0, 1, 0, dict(glass={"water": "rippled"})),
+            ("aquarium_ocean", "fb", 4.5, 0, 0, 0, dict(glass={"water": "rippled"})),
         ],
     ),
     "playroom": dict(

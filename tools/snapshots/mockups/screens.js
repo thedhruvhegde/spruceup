@@ -191,7 +191,11 @@
     const g = h("div", "grid", { gridTemplateColumns: `repeat(auto-fill, ${cs}px)`, height: px(gridH), overflow: "hidden" });
     D.paletteCards.forEach((c, i) => {
       const card = h("div", "itemcard" + (c.id === "sofa_cozy" ? " picked" : ""), { width: px(cs), height: px(cs + 22) });
-      card.append(h("img", null, null)); card.lastChild.src = "assets/items/" + c.id + ".png";
+      { // thumbnail (Art's render of the same Shapes spec); no tile yet -> the game's initials fallback
+        const img = h("img", null, null); img.src = "assets/items/" + c.id + ".png";
+        img.onerror = () => img.replaceWith(h("div", "t-title c-soft", { position: "absolute", left: 0, right: 0, top: px(cs / 2 - 14), textAlign: "center" }, c.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()));
+        card.append(img);
+      }
       card.append(h("div", "nm", null, c.name));
       if (c.locked) card.append(h("div", "lock emoji", null, T.glyphs.lock));
       g.append(card);

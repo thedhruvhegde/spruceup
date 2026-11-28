@@ -88,15 +88,29 @@ local function wallCount(): number
 	return 4
 end
 
+-- Live palette size (snap points make it vary): height when docked at the
+-- bottom, width when docked at the side.
+local function paletteExtent(bp: any): number
+	local okF, frame = Util.call(registry.Palette, "getFrame")
+	if okF and frame and frame.Visible then
+		local sz = frame.AbsoluteSize
+		local v = if bp.paletteDock == "bottom" then sz.Y else sz.X
+		if v > 0 then
+			return v
+		end
+	end
+	local okP, collapsed = pcall(function()
+		local pal = registry.Palette
+		return pal and pal.isCollapsed and pal:isCollapsed()
+	end)
+	return if okP and collapsed then bp.paletteCollapsedSize else bp.paletteSize
+end
+
 local function screen(): any
 	local bp = Root.breakpoint()
 	local cam = workspace.CurrentCamera
 	local size = if cam then cam.ViewportSize else Vector2.new(360, 640)
-	local okP, collapsedPalette = pcall(function()
-		local p = registry.Palette
-		return p and p.isCollapsed and p:isCollapsed()
-	end)
-	local palette = if okP and collapsedPalette then bp.paletteCollapsedSize else bp.paletteSize
+	local palette = paletteExtent(bp)
 	return {
 		w = size.X,
 		h = size.Y,
@@ -337,6 +351,10 @@ function CameraBar:Start()
 			state.mode = cur
 		end
 		Util.connect(registry.Palette, "CollapsedChanged", refresh)
+		local okF, frame = Util.call(registry.Palette, "getFrame")
+		if okF and frame then
+			frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(refresh)
+		end
 		refresh()
 	end)
 	-- Camera ownership (tour/photo) and auto-collapse are polled cheaply.

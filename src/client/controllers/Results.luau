@@ -267,9 +267,10 @@ local function render()
 		if mine.themeMatch then
 			add(label(body, "Theme Match", "label", "ink", 11))
 			add(label(body, ThemeExplain.summary(mine.themeMatch, glyphs), "body", "ink", 12))
-			local notes = mine.themeMatch.notes
-			if type(notes) == "table" and #notes > 0 then
-				add(label(body, table.concat(notes, " · "), "caption", "inkSoft", 13))
+			-- only what the summary above does not already say (never both ✓ and ✗)
+			local extra = ThemeExplain.extraNotes(mine.themeMatch.notes)
+			if #extra > 0 then
+				add(label(body, table.concat(extra, " "), "caption", "inkSoft", 13))
 			end
 		end
 		local checks = ThemeExplain.craftChecklist(mine.craft)

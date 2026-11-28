@@ -272,8 +272,8 @@ local function block(
 	return p
 end
 
-local function filler(c: Ctx, x0: number, y0: number, x1: number, y1: number)
-	local p = block(c, "filler", x0, y0, x1, y1, 0, c.d, nil)
+local function filler(c: Ctx, x0: number, y0: number, x1: number, y1: number, depth: number?)
+	local p = block(c, "filler", x0, y0, x1, y1, 0, depth or c.d, nil)
 	if p then
 		p.wallColored = true
 	end
@@ -571,55 +571,46 @@ function Windows.spec(finish: any, opening: Opening, cfg: any, matCfg: any): Spe
 		end
 		sill(c)
 	elseif id == "round" then
+		-- Porthole: wall fillers outside the circle (side/top/bottom of the square
+		-- that holds it, plus horizontal slices hugging the curve), one glass disc
+		-- spanning the whole circle, and a ring of 8 chords in front of its edge.
 		local D = math.min(W, H)
 		local cy = H / 2
 		local R = D / 2
-		-- wall fillers around the square that holds the circle
+		local fd = c.fd * 0.9 -- fillers sit just behind the ring
 		if W > D + 1e-4 then
-			filler(c, -W / 2, 0, -R, H)
-			filler(c, R, 0, W / 2, H)
+			filler(c, -W / 2, 0, -R, H, fd)
+			filler(c, R, 0, W / 2, H, fd)
 		end
 		if H > D + 1e-4 then
-			filler(c, -R, 0, R, cy - R)
-			filler(c, -R, cy + R, R, H)
+			filler(c, -R, 0, R, cy - R, fd)
+			filler(c, -R, cy + R, R, H, fd)
 		end
-		local k = R * (1 - math.sqrt(0.5)) -- corner squares that stay outside the circle
-		for _, sx in { -1, 1 } do
-			for _, sy in { -1, 1 } do
-				local x0 = if sx < 0 then -R else R - k
-				local y0 = if sy < 0 then cy - R else cy + R - k
-				filler(c, x0, y0, x0 + k, y0 + k)
+		-- slices: boundaries at R*sin(k*pi/2N) so every slice hugs the curve
+		-- equally; each filler reaches the circle's NARROWER edge in its slice,
+		-- so nothing outside the circle is left open.
+		local N = style.fillerSlices or 5
+		for k = 0, N - 1 do
+			local a, b = R * math.sin(math.pi / 2 * k / N), R * math.sin(math.pi / 2 * (k + 1) / N)
+			local hw = math.sqrt(math.max(0, R * R - b * b))
+			for _, sgn in { 1, -1 } do
+				local y0, y1 = if sgn > 0 then cy + a else cy - b, if sgn > 0 then cy + b else cy - a
+				if hw < 1e-3 then
+					filler(c, -R, y0, R, y1, fd)
+				elseif R - hw > 1e-3 then
+					filler(c, -R, y0, -hw, y1, fd)
+					filler(c, hw, y0, R, y1, fd)
+				end
 			end
 		end
-		-- ring of chords + a glass disc
-		local n = 10
-		local rr = R - f / 2
-		for i = 0, n - 1 do
-			local a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
-			local p0x, p0y = rr * math.cos(a0), rr * math.sin(a0)
-			local p1x, p1y = rr * math.cos(a1), rr * math.sin(a1)
-			add(c, {
-				role = "frame",
-				shape = "block",
-				cx = (p0x + p1x) / 2,
-				cy = cy + (p0y + p1y) / 2,
-				cz = 0,
-				sx = math.sqrt((p1x - p0x) ^ 2 + (p1y - p0y) ^ 2) + f * 0.3,
-				sy = f * 0.9,
-				sz = c.fd,
-				rotZ = -math.deg(math.atan2(p1y - p0y, p1x - p0x)),
-				color = c.frameColor,
-			})
-		end
-		local gd = D - 2 * f
 		add(c, {
 			role = "glass",
 			shape = "disc",
 			cx = 0,
 			cy = cy,
 			cz = 0,
-			sx = gd,
-			sy = gd,
+			sx = D,
+			sy = D,
 			sz = fc.glassDepthStuds,
 			color = c.look.color,
 			glass = c.look.glass,
@@ -628,7 +619,28 @@ function Windows.spec(finish: any, opening: Opening, cfg: any, matCfg: any): Spe
 			enum = c.look.enum,
 			material = "glass",
 		})
-		ix0, ix1, iy0, iy1 = -R + f, R - f, cy - R + f, cy + R - f
+		-- ring: chords whose OUTER edge touches the circle at their midpoints
+		-- (on the axes and diagonals), so they stay inside the opening.
+		local n = 8
+		local t = f
+		local m0 = R - t / 2
+		local L = 2 * m0 * math.tan(math.pi / n) + t * 0.4
+		for i = 0, n - 1 do
+			local a = 2 * math.pi * i / n
+			add(c, {
+				role = "frame",
+				shape = "block",
+				cx = m0 * math.cos(a),
+				cy = cy + m0 * math.sin(a),
+				cz = 0,
+				sx = L,
+				sy = t,
+				sz = c.fd,
+				rotZ = -(math.deg(a) + 90),
+				color = c.frameColor,
+			})
+		end
+		ix0, ix1, iy0, iy1 = -R, R, cy - R, cy + R
 	elseif id == "bay" then
 		local b = math.min(style.depthStuds, W * style.depthFraction)
 		local m = f

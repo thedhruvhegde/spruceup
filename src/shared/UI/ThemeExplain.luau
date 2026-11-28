@@ -83,18 +83,125 @@ local function pips(value: number, max: number): number
 	return math.clamp(math.floor(value / max * 4 + 0.5), 0, 4)
 end
 
--- Finds the first note beginning with "<prefix>:" and returns its detail.
-function ThemeExplain.noteFor(notes: { string }?, prefix: string): string?
+export type Note = { key: string, verdict: string?, marks: number, detail: string?, tag: string? }
+
+local GOOD, BAD = "✓", "✗"
+
+local function trim(s: string): string
+	return (string.gsub(string.gsub(s, "^%s+", ""), "%s+$", ""))
+end
+
+-- Parses one Scoring/ThemeMatch note. Real formats (ThemeMatch.compute):
+--   "<tag> ✓✓" | "<tag> ✗"            required tag hits
+--   "bonus <tag> ✓"                    bonus tag hits
+--   "palette ✓" | "palette ✗ <why>"    "mood ✓" | "mood ✗ <why>"
+--   "variety ✗ <why>"  "duplicates ✗ <why>"  "off-theme <tag> ✗"
+-- The legacy "key: detail" form is still accepted.
+function ThemeExplain.parseNote(n: string): Note?
+	if type(n) ~= "string" then
+		return nil
+	end
+	local s = string.find(n, GOOD, 1, true)
+	local s2 = string.find(n, BAD, 1, true)
+	local first = if s and s2 then math.min(s, s2) else (s or s2)
+	if first == nil then
+		local p, rest = string.match(n, "^%s*([%w_%- ]+)%s*:%s*(.+)$")
+		if p and rest then
+			local key = string.lower(trim(p))
+			return { key = if key == "off-theme" then "offtheme" else key, marks = 0, detail = trim(rest) }
+		end
+		return nil
+	end
+	local head = trim(string.sub(n, 1, first - 1))
+	-- count the glyph run (each glyph is multi-byte UTF-8)
+	local i, marks, verdict = first, 0, nil
+	while true do
+		if string.sub(n, i, i + #GOOD - 1) == GOOD then
+			marks += 1
+			verdict = verdict or "good"
+			i += #GOOD
+		elseif string.sub(n, i, i + #BAD - 1) == BAD then
+			verdict = "bad"
+			i += #BAD
+		else
+			break
+		end
+	end
+	local tail = trim(string.sub(n, i))
+	local detail = if tail ~= "" then tail else nil
+	local lower = string.lower(head)
+	if string.sub(lower, 1, 10) == "off-theme " then
+		return {
+			key = "offtheme",
+			verdict = verdict,
+			marks = marks,
+			detail = detail,
+			tag = trim(string.sub(head, 11)),
+		}
+	elseif string.sub(lower, 1, 6) == "bonus " then
+		return {
+			key = "bonus",
+			verdict = verdict,
+			marks = marks,
+			detail = detail,
+			tag = trim(string.sub(head, 7)),
+		}
+	elseif lower == "palette" or lower == "mood" or lower == "variety" or lower == "duplicates" then
+		return { key = lower, verdict = verdict, marks = marks, detail = detail }
+	end
+	return { key = "tag", verdict = verdict, marks = marks, detail = detail, tag = head }
+end
+
+-- Detail of the first note for `key` ("mood", "palette", "offtheme", ...).
+-- Off-theme notes come one per tag: their tags are joined ("cactus, robot").
+function ThemeExplain.noteFor(notes: { string }?, key: string): string?
 	if not notes then
 		return nil
 	end
+	local k = if key == "off-theme" then "offtheme" else key
+	if k == "offtheme" then
+		local tags = {}
+		for _, n in notes do
+			local p = ThemeExplain.parseNote(n)
+			if p and p.key == "offtheme" then
+				table.insert(tags, p.tag or p.detail or "")
+			end
+		end
+		return if #tags > 0 then table.concat(tags, ", ") else nil
+	end
 	for _, n in notes do
-		local p, rest = string.match(n, "^%s*([%w_ ]+)%s*:%s*(.+)$")
-		if p and string.lower(p) == prefix then
-			return rest
+		local p = ThemeExplain.parseNote(n)
+		if p and p.key == k then
+			return p.detail
 		end
 	end
 	return nil
+end
+
+-- "good" | "bad" | nil: the scorer's own verdict for `key`, when it wrote one.
+function ThemeExplain.verdictFor(notes: { string }?, key: string): string?
+	for _, n in notes or {} do
+		local p = ThemeExplain.parseNote(n)
+		if p and p.key == key then
+			return p.verdict
+		end
+	end
+	return nil
+end
+
+-- Notes the summary line does not already say (variety, duplicates), as
+-- friendly sentences. Results shows these under the summary instead of the
+-- raw note list, so nothing is ever said twice.
+function ThemeExplain.extraNotes(notes: { string }?): { string }
+	local out = {}
+	for _, n in notes or {} do
+		local p = ThemeExplain.parseNote(n)
+		if p and (p.key == "variety" or p.key == "duplicates") and p.detail then
+			local d = p.detail
+			table.insert(out, (string.gsub(d, "^%l", string.upper)) .. ".")
+		end
+	end
+	return out
 end
 
 function ThemeExplain.rows(b: any): { Row }
@@ -157,7 +264,10 @@ function ThemeExplain.summary(b: any, glyphs: Glyphs): string
 		table.insert(parts, t.text)
 	end
 	local function judged(key: string, value: number, max: number)
-		local ok = value >= max * 0.55
+		-- the scorer's written verdict wins over the numeric threshold, so the
+		-- summary can never disagree with the note it shows
+		local v = ThemeExplain.verdictFor(b.notes, key)
+		local ok = if v then v == "good" else value >= max * 0.55
 		local s = `{key} {if ok then glyphs.good else glyphs.bad}`
 		local note = ThemeExplain.noteFor(b.notes, key)
 		if note and not ok then

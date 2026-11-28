@@ -27,6 +27,7 @@
 	DecorTools integration: entering a canvas faces that wall; leaving it restores the previous mode.
 ]]
 
+local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -241,6 +242,8 @@ local function scanCutaway()
 					string.sub(n, 1, 4) == "Wall"
 					or n == "Corner"
 					or d:GetAttribute("DecorWallIndex") ~= nil
+					-- Decor baseboard / wainscot / crown trims, tagged by the Room Renderer
+					or CollectionService:HasTag(d, "SpruceWallTrim")
 				then
 					table.insert(cutParts, { part = d, kind = "wall" })
 				end

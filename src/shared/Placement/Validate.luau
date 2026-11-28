@@ -43,7 +43,7 @@
 
 	Reason codes: unknown_item, unknown_uid, not_owned, item_cap, light_cap,
 	bad_surface, bad_rotation, bad_cell, bad_template, out_of_bounds, overlap, clearance,
-	too_tall, bad_level, bad_wall, opening, no_parent, no_ceiling, glass_wall,
+	too_tall, bad_level, bad_wall, opening, no_parent, no_ceiling, glass_wall, doorway,
 	bad_angle, bad_fine, bad_scale, no_mount_point,
 	mount_incompatible, mount_too_big, mount_occupied, mount_cycle, mount_depth.
 ]]
@@ -65,6 +65,7 @@ export type CatalogLike = { get: (self: any, id: string) -> ItemDef? }
 export type Limits = {
 	gridUnitStuds: number,
 	fineStepsPerGrid: number?,
+	doorClearanceStuds: number?, -- keep-clear depth in front of every door (default 2)
 	fineMax: number?,
 	scaleRange: { number }?,
 	itemCap: number,
@@ -466,8 +467,40 @@ local function checkFloor(
 		if hits3D({ uid = 0, kind = "floor", shape = sh, y0 = level, y1 = top, level = level }, occ) then
 			return false, "overlap"
 		end
+		if level == 0 then
+			for _, zone in Validate.doorZones(geo, limits) do
+				if Grid.shapesOverlap(sh, zone) then
+					return false, "doorway"
+				end
+			end
+		end
 	end
 	return true, nil
+end
+
+--- Keep-clear zones in front of every door opening (ground level): the door's
+--- width along the wall, limits.doorClearanceStuds deep into the room. Non-rug
+--- floor items may not overlap them (reason "doorway").
+function Validate.doorZones(geo: Geo, limits: Limits): { Grid.Shape }
+	local depth = (limits.doorClearanceStuds or 2) / unit(limits)
+	local out: { Grid.Shape } = {}
+	if depth <= 0 then
+		return out
+	end
+	for _, wall in geo.walls do
+		for _, o in wall.openings do
+			if o.kind == "door" then
+				table.insert(
+					out,
+					wallShape(
+						wall,
+						{ x0 = o.offset, x1 = o.offset + o.width, y0 = 0, y1 = o.height, depth = depth }
+					)
+				)
+			end
+		end
+	end
+	return out
 end
 
 local function checkWall(

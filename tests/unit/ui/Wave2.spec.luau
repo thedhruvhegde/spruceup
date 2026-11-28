@@ -75,6 +75,15 @@ return function(T)
 			T.expect(r.x + r.w <= 360 - 60).toBe(true)
 			T.expect(r.y + r.h <= 640 - 217).toBe(true)
 		end)
+		T.it("landscape strip never overlaps the undo/redo column or the side panel", function()
+			local scr = { w = 844, h = 390, dock = "side", paletteSize = 320, top = 72 }
+			local gutter = ui.toolbar.button + ui.toolbar.margin
+			local r = Toolbar.aboveDock(ui.toolbar, scr, 72, gutter, gutter)
+			local columnLeft = 844 - (320 + 16) - 52 -- Palette: floating column x in side dock
+			T.expect(r.x + r.w <= columnLeft).toBe(true)
+			T.expect(r.x >= gutter).toBe(true)
+			T.expect(r.y + r.h <= 390).toBe(true)
+		end)
 		T.it("cycle wraps both ways and recovers from unknown ids", function()
 			local ids = { "orbit", "corner", "top" }
 			T.expect(Toolbar.cycle(ids, "top", 1)).toBe("orbit")

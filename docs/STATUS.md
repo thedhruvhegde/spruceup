@@ -1,40 +1,36 @@
-# Build status (2026-11-28)
+# Build status (2026-11-28, after wave 3)
 
 ## Done and verified in this container
-- About 33.7k lines of Luau in 142 modules: 12 server services, 14 client controllers, 86 pure shared modules.
-- All automated gates pass (CI runs the same ones):
+- About 70228 lines of Luau in 205 modules: 13 server services, 23 client controllers, 134 strictly type-checked pure shared modules.
+- Content: 1,210 items (71% free, 97% free or earnable; premium items are cosmetic variants only), 101 themes, 60 twist cards, 18 room templates, 264 procedural families, 24 fabric prints, 11 window styles, 8 glass types, 101 canvas stamps.
+- All gates pass (CI runs the same ones):
 
 | Gate | Result |
 |---|---|
-| Unit, integration and exploit tests (`lune run tests/run`) | 731 passed, 0 failed, 56 spec files |
-| Strict type check (`tools/typecheck.sh`) | 86 pure modules, 0 errors |
-| Data validator | 286 items, 40 themes, 6 templates |
-| Scoring simulator | 352 checks pass: bombers, colluders and flat voters lose influence; stuffing loses on all 40 themes |
-| Theme linter | a free-items-only room reaches the top quartile on all 40 themes |
-| Exploit suite | 42 client→server remotes, 7,363 attack cases |
-| Rojo place build | OK |
-| StyLua | clean |
-| Room codec | a worst-case room is 11.7 KB (limit 20 KB) |
+| Unit, integration, system, exploit and fuzz tests | 1,431 passed, 0 failed (106 spec files) |
+| Strict type check | 134 pure modules, 0 errors |
+| Data validator and catalog/theme generator sync | OK |
+| Scoring simulator | 840 checks pass |
+| Theme linter (a room built from free items only reaches the top quartile) | 101 themes, 0 warnings |
+| Engine-less system test (all real services on 10 rounds × every variant) | all invariants hold |
+| Rojo place build, StyLua | OK |
+
+## Visual review (Blender renders of real game data; not engine captures)
+- `docs/art/showcase/`: 8 furnished showcase rooms
+- `docs/snapshots/rooms/`: 8 code-built and scored rooms from the in-game camera views
+- `docs/snapshots/screens/`: HTML mockups of the UI. These predate the wave-3 UI layout fixes.
+- `docs/art/review/`: family contact sheets, the A0 mesh sheet, pattern sheets
 
 ## Written but NOT yet run (needs Roblox Studio)
-Every service, controller and renderer that touches Roblox APIs:
-- UI layout and touch/gamepad input
-- cameras and the tour
-- DataStore, MemoryStore and MarketplaceService
-- TextChatService chat policy and TextService filtering
-- procedural furniture visuals
-- string requires inside Roblox (D-009)
+Everything that touches the engine: UI layout and input, cameras, gestures, renderers (windows, patterns, glass, effects, lobby), DataStore, MemoryStore, MarketplaceService, chat policy, text filtering. Expect a first-run fix pass. Start with docs/human-todo.md, "First Studio session".
 
-Expect a first-run bug-fix pass in Studio. Start with `docs/human-todo.md` → "First Studio session".
+## Human tasks
+- Upload the 24 pattern PNGs (`art/textures/patterns/`) and the 15 A0 meshes. Until then, patterns show as a tint and furniture uses procedural parts.
+- Create the Robux products and passes (`data/store.json`).
+- Studio playtests.
 
 ## Known gaps
-- Pipe kit: logic and server are done, but there is no build UI.
-- Photo mode saves the room, not a screenshot.
-- Emotes use a grid, not a wheel.
-- Room codes can't be copied to the clipboard.
-- Tower dome renders as a flat ceiling.
-- Wall items aren't checked against tall floor items in 3D.
-- Duplicate doesn't copy mounted children.
-- Players who leave before Results get no rewards and no scoring-history entry.
-- All furniture is procedural (Parts). The Blender art pipeline (A0–A4) hasn't started.
-- Audio ids are placeholders (silent).
+- Murals are capped at 2 per room because of the save budget.
+- Audio uses placeholders.
+- A few basic-looking models: harp, play tent, sunburst mirror, pot rack.
+- Players who leave before Results get no rewards.

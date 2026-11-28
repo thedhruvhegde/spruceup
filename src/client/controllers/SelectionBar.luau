@@ -572,6 +572,24 @@ end
 
 -- ------------------------------------------------------------------ layout
 
+-- Live palette size (snap points make it vary): height when docked at the
+-- bottom, width when docked at the side.
+local function paletteExtent(bp: any): number
+	local okF, frame = Util.call(registry.Palette, "getFrame")
+	if okF and frame and frame.Visible then
+		local sz = frame.AbsoluteSize
+		local v = if bp.paletteDock == "bottom" then sz.Y else sz.X
+		if v > 0 then
+			return v
+		end
+	end
+	local okP, collapsed = pcall(function()
+		local pal = registry.Palette
+		return pal and pal.isCollapsed and pal:isCollapsed()
+	end)
+	return if okP and collapsed then bp.paletteCollapsedSize else bp.paletteSize
+end
+
 local function layout()
 	if refs.root == nil then
 		return
@@ -579,21 +597,18 @@ local function layout()
 	local bp = Root.breakpoint()
 	local cam = workspace.CurrentCamera
 	local size = if cam then cam.ViewportSize else Vector2.new(360, 640)
-	local okP, collapsed = pcall(function()
-		local p = registry.Palette
-		return p and p.isCollapsed and p:isCollapsed()
-	end)
 	local scr = {
 		w = size.X,
 		h = size.Y,
 		dock = bp.paletteDock,
-		paletteSize = if okP and collapsed then bp.paletteCollapsedSize else bp.paletteSize,
+		paletteSize = paletteExtent(bp),
 		top = Theme.tokens.layout.hudTopHeight + 60,
 	}
 	local tb = Theme.tokens.toolbar
 	local gutter = tb.button + tb.margin
 	local h = Theme.tap() + 28 + 16
-	local rect = Toolbar.aboveDock(tb, scr, h, gutter, if bp.paletteDock == "bottom" then gutter else 0)
+	-- right gutter in both docks: the undo/redo column (Toolbar.aboveDock)
+	local rect = Toolbar.aboveDock(tb, scr, h, gutter, gutter)
 	refs.root.Position = UDim2.fromOffset(rect.x, rect.y)
 	refs.root.Size = UDim2.fromOffset(math.min(rect.w, 560), rect.h)
 	refs.fineHolder.Position = UDim2.fromOffset(rect.x, rect.y - 8)
@@ -786,6 +801,10 @@ function SelectionBar:Start()
 			end
 		end)
 		Util.connect(registry.Palette, "CollapsedChanged", layout)
+		local okF, frame = Util.call(registry.Palette, "getFrame")
+		if okF and frame then
+			frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
+		end
 		-- eyedropper on/off (copy style) shows on the Copy style button
 		Util.connect(build(), "ModeChanged", function(m: any)
 			if type(m) == "table" and refs.buttons.style then

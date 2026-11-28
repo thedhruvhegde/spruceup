@@ -135,3 +135,82 @@ $PY -W ignore art/blender/run_a0.py --unit studs          # 1 unit = 1 stud, if 
 - In the top view of the turntable, the image is flipped vertically: the back is at the bottom.
 - No in-engine import test has been done yet (TA-2 needs Studio).
 - UVs are a normalised box projection meant for tiling detail maps, not an atlas.
+
+---
+
+# Wave 3
+
+## 120 new families (tools/catalog/WAVE3_FAMILIES.md)
+
+All 120 keys are in `Procedural/Families.luau`. Their slots were copied verbatim and `generate.py --check` passes. The builders live in `Procedural/VarietyWall.luau` and `Procedural/VarietyProps.luau`:
+- VarietyWall: lighting, window dressing, wall decor and planters
+- VarietyProps: props, pets, outdoor, kitchen, structure, storage, seating, beds, tables and rugs
+
+**Sheets:** `wave3/families_*.png` (reference size and palette).
+
+**Fixed after looking at the sheets:**
+- tripod lamp legs (stepped segments read as broken)
+- keyboard stand (stepped X)
+- bird bath (read as a stool: it now has a water dish and a beaded lip)
+- fish bowl lid floating
+- bar-cart handle floating
+- wall sword (a caterpillar of discs: now a vertical toy sword on a round plaque)
+- shield crest (a cross is replaced by a chevron and a badge)
+- denser train-track loop
+
+**Fixed by `lint_shapes`:** bounds bugs in pergola, craft cart, wall sword, dish rack, egg basket, toy train, clock, bird bath, scarecrow, fire pit, chimes, wall planter, star projector, teddy, tea set, ducks and food platter.
+
+**Part budgets:** fairy curtain (144 parts), bead curtain (207) and bookshelf_builtin were over budget and are now capped. `tools/art/part_budget.luau` lists the families close to the 110-part cap.
+
+**Still basic:** harp (stepped soundbox), play tent (a stack of discs), mirror sunburst (dotted rays), pot rack.
+
+## Weak wave-2 items, rebuilt
+
+| Item | Change |
+|---|---|
+| hammock | The net is now 23 overlapping depth-wise rolls along a parabola, so the sag is smooth with no stair steps. Spreader bars and ropes added. |
+| rocking horse | Real curved rockers (`arcZ` hoops), a pill body, a raised neck, a round-snouted head, a tufted mane and a handle. |
+| swing chair | A big egg pod: a bowl of stacked rings, a tall rounded back, a hood, a weave band and cushions. |
+| books | Rounded spines, cream page blocks, gold spine labels. |
+| computer | A rounded monitor with a bezel on a neck, a keyboard with key rows, a mouse. |
+| console, arcade | Now reuse the wave-2 `control_console` and `arcade_cabinet` builders, remapped onto their wave-1 slot names. |
+
+## Blown-out glow
+
+`Shapes` marks emissive parts with a face over 1.2 studs² as `softGlow`; the only exception is an explicit `neon` material, such as a tube. When the light is on, the Builder lights soft-glow parts as bright SmoothPlastic: the slot colour mixed 30% toward white, with no Neon. Small bulbs, flames and tubes stay Neon.
+
+This covers paper lanterns, LED panels, lightboxes, globe and moon lamps, and similar. The preview renderer also lowers Neon emission, from 1.5 to 1.2.
+
+Builder sets the attribute `Lit` on emissive parts, so effects and tests can tell lit parts from unlit ones.
+
+## Glass (MaterialChoice.glass)
+
+`data/materials.json` → `glass` is the single source of glass looks; the lead confirmed this, and Decor's `Windows.glass` reads it through `MaterialMap`. There is one look per GlassType: clear, frosted, tinted, stained, rippled, mirror, smoked and rainbow. Each look has enum, transparency, reflectance, color and useTint/saturate.
+- `MaterialMap.resolve` returns `.glass`, `.reflectance` and the look fields. `MaterialMap.glassLook` and `MaterialMap.glassColor` are the shared helpers.
+- `Materials.apply` sets Material, Transparency (an explicit glass look wins, so mirror is opaque), Reflectance and the `Glass` attribute.
+- The Builder colours glass slots with `glassColor`.
+- The previews render glass slots translucent.
+
+## Slot patterns
+
+**Data:** `data/patterns.json` holds 24 prints. They are generated, together with the PNGs in `art/textures/patterns/`, by `tools/art/textures/patterns.py`:
+- 256 px, white print on alpha (tinted by `Texture.Color3`); rainbow is full colour
+- drawn on a torus at 4× and downsampled
+- `assetId` is 0 for every print
+
+**Seamless test:** `patterns.py --check` tiles each PNG 2×2. The seam may not be a stronger or longer edge than any edge inside the tile. A deliberately non-tileable control image must fail, and it does. All 24 prints pass.
+
+**Builder** (`Catalog/Patterns.luau` is pure and tested; Builder applies it):
+- `assetId > 0`: one `Texture` named `SlotPattern` on Top, Front, Back, Left and Right, with StudsPerTile = studsPerTile × scale and Color3 = the print colour.
+- `assetId == 0`: the fallback players see today. The slot colour shifts toward the print colour by `coverage × 0.6`, clamped to 8–35%; rainbow shifts toward a pastel pink. The part also gets `Pattern`, `PatternColor` and `PatternScale` attributes. So a striped white-on-cream sofa looks slightly lighter, and a red plaid sofa slightly redder: a hint, never a broken texture.
+
+**Previews:** `patterns/patterns_sofa.png` and `patterns/patterns_bed.png` show every print on the sofa cushions and the bed blanket and pillows, as they will look once uploaded (`tools/art/render_patterns.py`).
+
+## Showcase (wave 3)
+
+`tools/art/render_showcase.py` renders 8 rooms into `docs/art/showcase/`:
+- The original six. The wizard study and the attic now use a brighter "dusk" mood with stronger item lights.
+- **greenhouse**: French and grid windows, an arched frosted window, a stained-glass window, rippled aquarium glass, floral, leaf and stripe prints, and lots of plants.
+- **playroom**: a porthole and a rainbow stained-glass window, star, polka, chevron and heart prints, and 8+ lights.
+
+Every window is the real `Decor/Windows.spec` output, run under Lune by `tools/art/windows_export.luau` and rebuilt part for part, with treatments and Art's glass looks. Each room uses a different window style.

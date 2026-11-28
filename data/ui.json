@@ -346,6 +346,7 @@
     "windows": { "icon": "🪟", "title": "No windows here", "body": "This room has no window openings. Try another room shape!" }
   },
   "inventory": {
+    "sheet": { "toolbar": 54, "tabs": 50, "gap": 8, "label": 22, "minTile": 56, "maxTile": 96, "minRows": 2, "pad": 16, "maxHalfFraction": 0.5, "tapTarget": 48, "sideTop": 16 },
     "pageSize": 48,
     "gridCard": 96,
     "listRow": 64,

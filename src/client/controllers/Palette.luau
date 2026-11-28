@@ -80,6 +80,7 @@ local Radial = require(SharedUI:WaitForChild("Radial")) :: any
 local Palette = { Priority = 40 }
 local Signal = require(Shared:WaitForChild("Signal")) :: any
 local Perks = require(SharedUI:WaitForChild("Perks")) :: any
+local Sheet = require(SharedUI:WaitForChild("Inventory"):WaitForChild("Sheet")) :: any
 local Style = require(UI:WaitForChild("Style")) :: any
 local EmptyState = require(UI:WaitForChild("EmptyState")) :: any
 Palette.CollapsedChanged = Signal.new()
@@ -544,9 +545,16 @@ local function thumbnail(card: Instance, def: any, size: number, allowViewport: 
 		Parent = card,
 	})
 	Util.corner(Theme.radius("medium")).Parent = tile
+	-- fallback: the category icon (never initials; snapshot bug "BD" / "BS")
+	local catIcon = "✨"
+	for _, c in tokens().palette.categories do
+		if c.id == def.category then
+			catIcon = c.icon
+		end
+	end
 	local initials = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
-		Text = PaletteModel.initials(def.name or def.id),
+		Text = catIcon,
 		Size = UDim2.fromScale(1, 1),
 		Parent = tile,
 	})
@@ -2306,7 +2314,14 @@ local function sheetHeight(snap: string): number
 		local cam = workspace.CurrentCamera
 		local h = if cam then cam.ViewportSize.Y else 640
 		local frac = (tokens().inventory and tokens().inventory.sheetFull) or 0.88
-		return math.max(bp.paletteSize, math.floor(h * frac) - tokens().layout.hudTopHeight)
+		return math.max(sheetHeight("half"), math.floor(h * frac) - tokens().layout.hudTopHeight)
+	end
+	-- half: tall enough for the inventory toolbar, tabs and two full rows of cards
+	local cam = workspace.CurrentCamera
+	local vh = if cam then cam.ViewportSize.Y else 640
+	local inv = tokens().inventory
+	if inv and inv.sheet then
+		return Sheet.halfHeight(vh, bp.paletteSize, headerH + 8, inv.sheet)
 	end
 	return bp.paletteSize
 end
@@ -2323,7 +2338,10 @@ function Palette:layout()
 		refs.floating.Position = UDim2.new(1, -8, 1, -(h + 16))
 	else
 		local w = bp.paletteSize
-		local top = tokens().layout.hudTopHeight + 60
+		-- side panel starts right under the HUD's first row (HUD narrows its
+		-- second row in side-dock layouts so they never overlap)
+		local inv = tokens().inventory
+		local top = tokens().layout.hudTopHeight + (if inv and inv.sheet then inv.sheet.sideTop else 60)
 		local size = if state.collapsed then UDim2.new(0, w, 0, headerH) else UDim2.new(0, w, 1, -(top + 8))
 		Anim.tween(frame, "normal", { Size = size })
 		frame.Position = UDim2.new(1, -8, 1, -8)

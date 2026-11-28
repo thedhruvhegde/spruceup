@@ -136,13 +136,17 @@ function Toolbar.aboveDock(
 ): BarRect
 	local m = cfg.margin
 	local x = reserveLeft + m
-	local w = math.max(cfg.minButton, screen.w - reserveLeft - reserveRight - m * 2)
-	local bottom
+	local w, bottom
 	if screen.dock == "bottom" then
+		-- between the camera bar (left) and the undo/redo column (right), above the sheet
+		w = math.max(cfg.minButton, screen.w - reserveLeft - reserveRight - m * 2)
 		bottom = screen.h - screen.paletteSize - m * 2
 	else
-		w = math.max(cfg.minButton, screen.w - screen.paletteSize - reserveLeft - reserveRight - m * 3)
-		bottom = screen.h - m - reserveRight
+		-- side dock: the undo/redo column stands just left of the side panel,
+		-- so the strip ends before both of them
+		local right = screen.w - screen.paletteSize - m * 2 - reserveRight
+		w = math.max(cfg.minButton, right - x)
+		bottom = screen.h - m
 	end
 	return {
 		x = x,

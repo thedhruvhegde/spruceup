@@ -68,6 +68,7 @@ local Filters = require(InvShared:WaitForChild("Filters")) :: any
 local Sort = require(InvShared:WaitForChild("Sort")) :: any
 local Lists = require(InvShared:WaitForChild("Lists")) :: any
 local Format = require(Shared:WaitForChild("UI"):WaitForChild("Format")) :: any
+local Sheet = require(InvShared:WaitForChild("Sheet")) :: any
 
 local Inventory = { Priority = 39 }
 
@@ -90,6 +91,25 @@ local scheduleLayoutSave: () -> () = function() end -- assigned below Start help
 local hotbar: { [number]: string } = {}
 local recents: { string } = {}
 local picker: any = nil -- { title, filter, onPick }
+local layoutFit: any = nil -- Shared/UI/Inventory/Sheet.fit for the current sheet size
+local cards: { { button: GuiObject, tile: Frame, def: any } } = {} -- rendered cards (thumbnails)
+
+local function tileSize(): number
+	return if layoutFit then layoutFit.tile else cfg().gridCard
+end
+
+local function labelH(): number
+	local sh = cfg().sheet
+	return if sh then sh.label else 30
+end
+
+-- The result count lives in the search placeholder ("Search 1,210 items"),
+-- so no separate row eats into the grid.
+local function setCount(text: string)
+	if refs.search then
+		refs.search.box.PlaceholderText = text
+	end
+end
 
 local function cfg(): any
 	return Theme.tokens.inventory
@@ -408,7 +428,9 @@ local function card(parent: Instance, def: any, order: number)
 		Text = "",
 		AutoButtonColor = false,
 		LayoutOrder = order,
-		Size = if list then UDim2.new(1, 0, 0, c.listRow) else UDim2.fromOffset(c.gridCard, c.gridCard + 30),
+		Size = if list
+			then UDim2.new(1, 0, 0, c.listRow)
+			else UDim2.fromOffset(tileSize(), tileSize() + labelH()),
 		SelectionImageObject = Theme.selectionRing(),
 		Parent = parent,
 	})
@@ -417,16 +439,17 @@ local function card(parent: Instance, def: any, order: number)
 	Style.corner(btn, "medium")
 	Style.stroke(btn, "stroke")
 	Anim.bindPress(btn)
-	local tileSize = if list then c.listRow - 12 else c.gridCard - 12
-	local tile = swatchTile(btn, def, tileSize)
+	local inner = if list then c.listRow - 12 else tileSize() - 12
+	local tile = swatchTile(btn, def, inner)
 	tile.Position = UDim2.fromOffset(6, 6)
+	table.insert(cards, { button = btn, tile = tile, def = def })
 	local name = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
 		Text = def.name or Format.prettyId(def.id),
 		TextTruncate = Enum.TextTruncate.AtEnd,
 		TextXAlignment = if list then Enum.TextXAlignment.Left else Enum.TextXAlignment.Center,
-		Size = if list then UDim2.new(1, -(tileSize + 110), 0, 24) else UDim2.new(1, -8, 0, 24),
-		Position = if list then UDim2.fromOffset(tileSize + 14, 8) else UDim2.new(0, 4, 1, -28),
+		Size = if list then UDim2.new(1, -(inner + 110), 0, 24) else UDim2.new(1, -8, 0, labelH() - 2),
+		Position = if list then UDim2.fromOffset(inner + 14, 8) else UDim2.new(0, 4, 1, -labelH()),
 		Parent = btn,
 	})
 	Theme.text(name, "caption", "ink")
@@ -436,8 +459,8 @@ local function card(parent: Instance, def: any, order: number)
 			Text = `{categoryLabel(def.category)}{if def.collection then " · " .. def.collection else ""}`,
 			TextTruncate = Enum.TextTruncate.AtEnd,
 			TextXAlignment = Enum.TextXAlignment.Left,
-			Size = UDim2.new(1, -(tileSize + 110), 0, 20),
-			Position = UDim2.fromOffset(tileSize + 14, 32),
+			Size = UDim2.new(1, -(inner + 110), 0, 20),
+			Position = UDim2.fromOffset(inner + 14, 32),
 			Parent = btn,
 		})
 		Theme.text(meta, "caption", "inkSoft")
@@ -454,7 +477,7 @@ local function card(parent: Instance, def: any, order: number)
 			BackgroundTransparency = 1,
 			Text = Theme.glyph("heart"),
 			Size = UDim2.fromOffset(20, 20),
-			Position = if list then UDim2.new(1, -40, 0, 4) else UDim2.new(0, 6, 0, tileSize - 18),
+			Position = if list then UDim2.new(1, -40, 0, 4) else UDim2.new(0, 6, 0, inner - 18),
 			ZIndex = 3,
 			Parent = btn,
 		})
@@ -462,6 +485,169 @@ local function card(parent: Instance, def: any, order: number)
 	end
 	infoButton(btn, def.id)
 	wireDrag(btn, def.id)
+end
+
+-- ------------------------------------------------------------------ thumbnails
+
+-- Lazy, pooled 3D thumbnails: only cards inside (or one row beyond) the
+-- results viewport get a ViewportFrame, at most `thumbnailBudget` at once.
+-- Frames are recycled, and one built model per item is cached (LRU) and
+-- cloned. Cards without a thumbnail show their category icon over the
+-- colour stripe, never initials.
+local thumbPool: { ViewportFrame } = {}
+local thumbActive: { [GuiObject]: ViewportFrame } = {}
+local modelCache: { [string]: Model } = {}
+local modelOrder: { string } = {}
+local modelFailed: { [string]: boolean } = {}
+local MODEL_CACHE = 64
+local thumbQueued = false
+
+local function builder(): any
+	local node = Shared:FindFirstChild("Catalog")
+	return node and Util.tryRequire(node:FindFirstChild("Builder"))
+end
+
+local function modelFor(def: any): Model?
+	local m = modelCache[def.id]
+	if m then
+		return m
+	end
+	if modelFailed[def.id] then
+		return nil
+	end
+	local B = builder()
+	if not B then
+		return nil
+	end
+	local ok, built = pcall(B.build, def, nil)
+	if not ok or typeof(built) ~= "Instance" then
+		modelFailed[def.id] = true
+		return nil
+	end
+	modelCache[def.id] = built :: Model
+	table.insert(modelOrder, def.id)
+	if #modelOrder > MODEL_CACHE then
+		local old = table.remove(modelOrder, 1)
+		if old and modelCache[old] then
+			modelCache[old]:Destroy()
+			modelCache[old] = nil
+		end
+	end
+	return built :: Model
+end
+
+local function acquire(): ViewportFrame
+	local vp = table.remove(thumbPool)
+	if vp then
+		return vp
+	end
+	local f = Instance.new("ViewportFrame")
+	f.Name = "Thumb"
+	f.BackgroundTransparency = 1
+	f.Size = UDim2.fromScale(1, 1)
+	f.ZIndex = 2
+	f.Ambient = Color3.fromRGB(205, 200, 192)
+	f.LightColor = Color3.fromRGB(255, 244, 230)
+	f.LightDirection = Vector3.new(-1, -1.5, -0.6)
+	local cam = Instance.new("Camera")
+	cam.FieldOfView = 35
+	cam.Parent = f
+	f.CurrentCamera = cam
+	return f
+end
+
+local function release(btn: GuiObject)
+	local vp = thumbActive[btn]
+	if vp == nil then
+		return
+	end
+	thumbActive[btn] = nil
+	for _, ch in vp:GetChildren() do
+		if not ch:IsA("Camera") then
+			ch:Destroy()
+		end
+	end
+	vp.Parent = nil
+	table.insert(thumbPool, vp)
+end
+
+local function attach(entry: any): boolean
+	local model = modelFor(entry.def)
+	if model == nil then
+		return false
+	end
+	local vp = acquire()
+	local clone = model:Clone()
+	clone.Parent = vp
+	local _, ext = clone:GetBoundingBox()
+	local radius = math.max(ext.X, ext.Y, ext.Z) * 0.5 + 0.25
+	local cam = vp.CurrentCamera :: Camera
+	local dist = radius / math.tan(math.rad(cam.FieldOfView / 2)) * 1.1
+	local centre = Vector3.new(0, ext.Y / 2, 0)
+	local dir = (CFrame.Angles(0, math.rad(35), 0) * CFrame.Angles(math.rad(-20), 0, 0)):VectorToWorldSpace(
+		Vector3.new(0, 0, 1)
+	)
+	cam.CFrame = CFrame.lookAt(centre + dir * dist, centre)
+	vp.Parent = entry.tile
+	-- the category icon hides under a real thumbnail
+	local icon = entry.tile:FindFirstChildOfClass("TextLabel")
+	if icon then
+		icon.Visible = false
+	end
+	thumbActive[entry.button] = vp
+	return true
+end
+
+function Inventory:releaseThumbs()
+	for btn in table.clone(thumbActive) do
+		release(btn)
+	end
+end
+
+function Inventory:updateThumbs()
+	if thumbQueued then
+		return
+	end
+	thumbQueued = true
+	task.defer(function()
+		thumbQueued = false
+		local results = refs.results
+		if results == nil or not results.Visible then
+			return
+		end
+		local p0, sz = results.AbsolutePosition, results.AbsoluteSize
+		local margin = tileSize()
+		local budget = Theme.tokens.palette.thumbnailBudget or 24
+		local visible: { any } = {}
+		for _, e in cards do
+			local b = e.button
+			if b.Parent then
+				local bp, bs = b.AbsolutePosition, b.AbsoluteSize
+				local inside = bp.Y + bs.Y >= p0.Y - margin and bp.Y <= p0.Y + sz.Y + margin
+				if inside then
+					table.insert(visible, e)
+				elseif thumbActive[b] then
+					release(b)
+				end
+			elseif thumbActive[b] then
+				release(b)
+			end
+		end
+		local active = 0
+		for _ in thumbActive do
+			active += 1
+		end
+		for _, e in visible do
+			if active >= budget then
+				break
+			end
+			if thumbActive[e.button] == nil and not modelFailed[e.def.id] then
+				if attach(e) then
+					active += 1
+				end
+			end
+		end
+	end)
 end
 
 -- ------------------------------------------------------------------ results
@@ -495,7 +681,21 @@ local function renderChips()
 		end
 	end
 	local chips = Filters.chips(state.filter)
-	row.Visible = #chips > 0
+	local inCollection = state.source == "collection" and state.collection ~= nil
+	row.Visible = #chips > 0 or inCollection
+	if inCollection then
+		Button.new({
+			text = "‹ All collections",
+			role = "caption",
+			height = 36,
+			layoutOrder = -1,
+			parent = row,
+			onActivated = function()
+				state.collection = nil
+				Inventory:refresh()
+			end,
+		})
+	end
 	for i, chip in chips do
 		local label = chip.label
 		if chip.key == "category" then
@@ -548,13 +748,17 @@ function Inventory:refresh()
 	if refs.results == nil then
 		return
 	end
+	-- recycle thumbnails BEFORE the cards (their parents) are destroyed
+	Inventory:releaseThumbs()
+	cards = {}
 	resultsMaid:clean()
 	renderChips()
 	local scroller = refs.results
 	local grid = refs.grid
 	local listLayout = refs.listLayout
 	local c = cfg()
-	grid.CellSize = UDim2.fromOffset(c.gridCard, c.gridCard + 30)
+	local _ = c
+	grid.CellSize = UDim2.fromOffset(tileSize(), tileSize() + labelH())
 	local useGrid = state.view == "grid"
 	grid.Parent = if useGrid then scroller else nil
 	listLayout.Parent = if useGrid then nil else scroller
@@ -563,7 +767,7 @@ function Inventory:refresh()
 		grid.Parent = nil
 		listLayout.Parent = scroller
 		renderCollections(scroller)
-		refs.count.Text = "Collections"
+		setCount("Search collections")
 		return
 	end
 	local q = querySource()
@@ -572,8 +776,7 @@ function Inventory:refresh()
 	local title = if state.source == "collection" and state.collection
 		then `📚 {state.collection} · {res.total}`
 		else `{res.total} {if res.total == 1 then "item" else "items"}`
-	refs.count.Text = title
-	refs.back.Visible = state.source == "collection" and state.collection ~= nil
+	setCount(if state.text ~= "" then "Search items" else `Search {title}`)
 	if res.total == 0 then
 		grid.Parent = nil
 		listLayout.Parent = scroller
@@ -626,6 +829,7 @@ function Inventory:refresh()
 	for i, e in res.entries do
 		card(scroller, e.def, i)
 	end
+	Inventory:updateThumbs()
 	if res.total > #res.entries then
 		local more = Button.new({
 			text = `Show more ({res.total - #res.entries})`,
@@ -818,6 +1022,60 @@ function Inventory:openFilters()
 			})
 		end,
 		actions = { { text = "Show items" } },
+	})
+end
+
+-- Compact sheets (landscape side panel): lists, sort and view in one menu.
+function Inventory:openMore()
+	Modal.open({
+		title = "⋯ Show",
+		build = function(content: Frame, close: () -> ())
+			local sources = {
+				{ "all", "All", "✨" },
+				{ "favorites", "Favourites", Theme.glyph("heart") },
+				{ "recents", "Recent", "🕘" },
+				{ "collection", "Collections", "📚" },
+			}
+			for i, s in sources do
+				local b = Button.new({
+					text = s[2],
+					icon = s[3],
+					width = UDim.new(1, 0),
+					layoutOrder = i,
+					parent = content,
+					onActivated = function()
+						close()
+						refs.sources:select(s[1])
+					end,
+				})
+				b:setSelected(state.source == s[1])
+			end
+			Button.new({
+				text = `Sort: {Sort.LABELS[state.sort or "name"] or "A–Z"}`,
+				icon = "↕",
+				style = "ghost",
+				width = UDim.new(1, 0),
+				layoutOrder = 10,
+				parent = content,
+				onActivated = function()
+					close()
+					Inventory:openSort()
+				end,
+			})
+			Button.new({
+				text = if state.view == "grid" then "Show as a list" else "Show as a grid",
+				icon = if state.view == "grid" then "☰" else "▦",
+				style = "ghost",
+				width = UDim.new(1, 0),
+				layoutOrder = 11,
+				parent = content,
+				onActivated = function()
+					close()
+					state.view = if state.view == "grid" then "list" else "grid"
+					Inventory:refresh()
+				end,
+			})
+		end,
 	})
 end
 
@@ -1422,6 +1680,7 @@ function Inventory:mount(view: Instance, sheet: GuiObject?)
 		end,
 	})
 	refs.search.instance.Size = UDim2.new(1, -(3 * 52), 1, 0)
+	-- the toolbar always shows three icons (filters + sort + view, or filters + ⋯)
 	local tools = Util.create("Frame", {
 		BackgroundTransparency = 1,
 		Size = UDim2.new(0, 3 * 52, 1, 0),
@@ -1449,6 +1708,16 @@ function Inventory:mount(view: Instance, sheet: GuiObject?)
 			Inventory:openSort()
 		end,
 	})
+	refs.moreIcon = IconButton.new({
+		glyph = "⋯",
+		label = "More: lists, sort and view",
+		layoutOrder = 4,
+		parent = tools,
+		onActivated = function()
+			Inventory:openMore()
+		end,
+	})
+	refs.moreIcon.instance.Visible = false
 	refs.viewBtn = IconButton.new({
 		glyph = "☰",
 		label = "Grid or list",
@@ -1521,36 +1790,6 @@ function Inventory:mount(view: Instance, sheet: GuiObject?)
 	Util.list(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center).Parent =
 		chipsRow
 	refs.chips = chipsRow
-	local head = Util.create("Frame", {
-		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 22),
-		LayoutOrder = 5,
-		Parent = view,
-	})
-	refs.back = Util.create("TextButton", {
-		Text = "‹ All collections",
-		AutoButtonColor = false,
-		BackgroundTransparency = 1,
-		Size = UDim2.new(0.5, 0, 1, 0),
-		TextXAlignment = Enum.TextXAlignment.Left,
-		Visible = false,
-		SelectionImageObject = Theme.selectionRing(),
-		Parent = head,
-	})
-	Theme.text(refs.back, "caption", "accent")
-	refs.back.Activated:Connect(function()
-		state.collection = nil
-		Inventory:refresh()
-	end)
-	refs.count = Util.create("TextLabel", {
-		BackgroundTransparency = 1,
-		Text = "",
-		Size = UDim2.new(0.5, 0, 1, 0),
-		Position = UDim2.fromScale(0.5, 0),
-		TextXAlignment = Enum.TextXAlignment.Right,
-		Parent = head,
-	})
-	Theme.text(refs.count, "caption", "inkSoft")
 	local results = Util.create("ScrollingFrame", {
 		Name = "Results",
 		BackgroundTransparency = 1,
@@ -1573,7 +1812,26 @@ function Inventory:mount(view: Instance, sheet: GuiObject?)
 	})
 	refs.listLayout = Util.list(Enum.FillDirection.Vertical, 6)
 	-- results fill whatever height the folders/chips rows leave
+	-- Sheet.fit keeps two full rows of cards visible: on short sheets the
+	-- source tabs fold into the "⋯" menu (compact) and tiles shrink to fit.
 	local function fit()
+		local sz = if view:IsA("GuiObject") then (view :: GuiObject).AbsoluteSize else Vector2.new(360, 300)
+		if sz.Y <= 0 then
+			return
+		end
+		local extra = 0
+		for _, ch in { folders, chipsRow, refs.pickerBanner } do
+			if ch and ch.Visible then
+				extra += ch.AbsoluteSize.Y + 6
+			end
+		end
+		local sh = cfg().sheet
+		local nextFit = if sh then Sheet.fit(sz.X - 4, sz.Y, sh, extra) else nil
+		local compact = nextFit ~= nil and nextFit.compact
+		refs.sources.instance.Visible = not compact
+		refs.sortIcon.instance.Visible = not compact
+		refs.viewBtn.instance.Visible = not compact
+		refs.moreIcon.instance.Visible = compact
 		local used = 0
 		for _, ch in view:GetChildren() do
 			if ch:IsA("GuiObject") and ch ~= results and ch.Visible then
@@ -1581,7 +1839,17 @@ function Inventory:mount(view: Instance, sheet: GuiObject?)
 			end
 		end
 		results.Size = UDim2.new(1, 0, 1, -used)
+		local changed = layoutFit == nil or nextFit == nil or nextFit.tile ~= layoutFit.tile
+		layoutFit = nextFit
+		if changed then
+			Inventory:refresh()
+		else
+			Inventory:updateThumbs()
+		end
 	end
+	results:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
+		Inventory:updateThumbs()
+	end)
 	folders:GetPropertyChangedSignal("Visible"):Connect(fit)
 	chipsRow:GetPropertyChangedSignal("Visible"):Connect(fit)
 	if view:IsA("GuiObject") then
