@@ -1,0 +1,26 @@
+# Ownership map for the sub-agent team (see docs/tasks.md). Replace agent
+# handles with real GitHub users/teams when humans take over review.
+/src/shared/                 @architect
+/.github/                    @architect
+/docs/decisions.md           @architect
+/docs/architecture.md        @architect
+/src/server/services/Round*  @core-loop
+/src/client/controllers/Tour* @ui-tour
+/src/server/services/Room*   @room-placement
+/src/server/services/Placement* @room-placement
+/src/client/controllers/Build* @room-placement
+/data/items/                 @catalog-materials
+/data/templates/             @room-placement
+/data/themes/                @scoring
+/src/server/services/Scoring* @scoring
+/data/scoring.json           @scoring
+/tools/scoring-simulator/    @scoring
+/src/server/services/Economy* @economy-data
+/src/server/services/Data*   @economy-data
+/data/economy.json           @economy-data
+/src/server/services/Moderation* @qa-security
+/tests/                      @qa-security
+/art/blender/generators/     @modeler
+/art/blender/lib/            @modeler
+/docs/art/                   @art-director
+/art/manifest.json           @technical-artist

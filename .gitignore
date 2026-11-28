@@ -1,0 +1,12 @@
+Packages/
+ServerPackages/
+DevPackages/
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+sourcemap.json
+node_modules/
+__pycache__/
+art/out/
+.env
+*.key

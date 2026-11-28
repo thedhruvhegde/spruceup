@@ -1,0 +1,27 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ok-nick/setup-aftman@v0.4.2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Format
+        run: stylua --check src tests
+      - name: Lint
+        run: |
+          selene generate-roblox-std
+          selene src tests
+      - name: Data (catalog validator + theme linter)
+        run: python3 tools/validate_data.py
+      - name: Unit tests (pure Luau under Lune)
+        run: lune run tests/run
+      # Strict type-check (luau-lsp analyze + Roblox defs) is task A-4; it is
+      # deliberately absent rather than stubbed to pass.

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "weights": { "peer": 0.60, "themeMatch": 0.25, "craft": 0.15 },
+  "peer": {
+    "minDwellSeconds": 3,
+    "spectatorWeight": 0.5,
+    "zBlend": 0.5,
+    "flatVoterWeight": 0.25,
+    "trimMinVotes": 10,
+    "trimFraction": 0.10,
+    "shrinkagePriorK": 3,
+    "trust": { "min": 0.4, "max": 1.2, "initial": 1.0, "emaAlpha": 0.15 },
+    "collusion": {
+      "mutualHighStars": 5,
+      "othersMaxMean": 2.5,
+      "minRoundsForPattern": 3,
+      "patternCorrelation": 0.95,
+      "flaggedWeight": 0.3,
+      "partyMutualWeight": 0.5
+    }
+  },
+  "themeMatch": {
+    "tagCoveragePoints": 50,
+    "palettePoints": 20,
+    "moodPoints": 20,
+    "offThemeMaxPenalty": 10,
+    "perTagItemCap": 3,
+    "diminishing": [1.0, 0.6, 0.35],
+    "minDistinctCategories": 4,
+    "duplicatePenaltyPerExtra": 0.5,
+    "duplicateFreeCopies": 2
+  },
+  "craft": {
+    "checks": {
+      "floorTreated": 10, "wallsTreated": 15, "focalPoint": 15, "lighting": 15,
+      "function": 15, "walkable": 10, "overlapFree": 10, "variety": 10
+    },
+    "leaveMinCompleteness": 0.40,
+    "varietyMinCategories": 5,
+    "walkableMinPathCells": 4
+  },
+  "tieBreak": ["themeMatch", "craft", "submittedAt"],
+  "fairJudge": {
+    "maxMultiplier": 2.0,
+    "components": { "dwell": 0.35, "scaleUse": 0.25, "agreement": 0.25, "clean": 0.15 },
+    "agreementTarget": 0.5,
+    "baseJudgeXp": 10,
+    "baseJudgeCoins": 5
+  }
+}

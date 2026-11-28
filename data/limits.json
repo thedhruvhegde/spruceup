@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "gridUnitStuds": 0.5,
+  "pipeGridUnitStuds": 0.5,
+  "studMeters": 0.28,
+  "itemCap": 150,
+  "lightCap": 12,
+  "shadowLightCap": 4,
+  "undoDepth": 30,
+  "lightBrightness": [0, 5],
+  "lightRange": [2, 30],
+  "ambientTime": [6, 22],
+  "canvasSize": 32,
+  "canvasPaletteSize": 16,
+  "canvasScales": [0.125, 0.25],
+  "maxCanvasesPerRoom": 4,
+  "roomNameMaxLength": 40,
+  "serializedRoomMaxBytes": 20480
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "placementCoins": [120, 90, 70, 50, 40, 30],
+  "participationCoins": 25,
+  "xpPerRound": 40,
+  "xpPlacementBonus": [60, 40, 25],
+  "levelCurve": { "base": 100, "growth": 1.15 },
+  "dailyQuestCount": 3,
+  "weeklyQuestCount": 3,
+  "loginStreak": { "graceDays": 1, "rewards": [10, 15, 20, 25, 30, 40, 75] },
+  "gallerySlots": { "free": 6, "expandedPass": 30 },
+  "practiceRoundRewards": false,
+  "notes": "Robux prices, passes and product ids are human-owned and live in data/store.json once created in Creator Hub."
+}

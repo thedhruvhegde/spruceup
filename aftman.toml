@@ -1,0 +1,8 @@
+# Toolchain pins. stylua/selene/lune versions are the ones verified locally in M0
+# (docs/decisions.md D-007). Rojo/Wally/luau-lsp pins are verified by A-3 before first Studio sync.
+[tools]
+stylua = "JohnnyMorganz/StyLua@2.6.0"
+selene = "Kampfkarren/selene@0.31.0"
+lune = "lune-org/lune@0.11.1"
+rojo = "rojo-rbx/rojo@7.4.4"
+wally = "UpliftGames/wally@0.3.2"

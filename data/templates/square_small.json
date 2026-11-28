@@ -1,0 +1,13 @@
+{
+  "id": "square_small",
+  "name": "Small Square",
+  "sizes": { "S": 0.8, "M": 1.0, "L": 1.25 },
+  "floorPolygon": [[0, 0], [40, 0], [40, 40], [0, 40]],
+  "wallHeight": 24,
+  "ceiling": "flat",
+  "slots": [
+    { "kind": "door", "wallIndex": 1, "offset": 16, "width": 8, "height": 16 },
+    { "kind": "window", "wallIndex": 3, "offset": 14, "width": 12, "height": 8, "sill": 8 }
+  ],
+  "tweakLimits": { "wallLengthDelta": [-8, 8], "ceilingHeight": [20, 32], "maxWindows": 3, "doorMovable": true }
+}

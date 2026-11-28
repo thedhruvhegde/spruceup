@@ -1,0 +1,24 @@
+{
+  "id": "sofa_round_cozy",
+  "name": "Puffy Sofa",
+  "family": "sofa",
+  "category": "seating",
+  "footprint": [6.0, 3.0],
+  "height": 3.0,
+  "surfaces": ["floor"],
+  "rotations": [0, 90, 180, 270],
+  "clearance": [1.5, 0, 0, 0],
+  "colorSlots": ["frame", "cushion", "legs"],
+  "defaultColors": { "frame": "#C98B5A", "cushion": "#E9D3B4", "legs": "#5A3B28" },
+  "materialOptions": { "frame": ["wood", "leather", "fabric"], "cushion": ["fabric", "leather"], "legs": ["wood", "metal"] },
+  "mountPoints": [
+    { "name": "seat_left", "offset": [-1.5, 1.6, 0.2], "accepts": ["pillow", "throw"] },
+    { "name": "seat_right", "offset": [1.5, 1.6, 0.2], "accepts": ["pillow", "throw"] }
+  ],
+  "tags": ["seat", "focal_candidate"],
+  "themeTags": { "cozy": 1.0, "soft": 0.8, "classic": 0.4 },
+  "rarity": "common",
+  "unlock": { "type": "free" },
+  "cost": { "coins": 0 },
+  "asset": { "status": "procedural", "fallback": "sofa_box" }
+}

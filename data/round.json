@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "phases": {
+    "Intermission": 20, "Briefing": 8, "Build": 240, "Lockout": 3,
+    "TourPerRoom": 12, "FinalVoteWindow": 10, "Results": 20
+  },
+  "minBuildersCompetitive": 3,
+  "maxBuilders": 12,
+  "themeChoicesOffered": 3,
+  "lateJoin": "spectate",
+  "leaveKeepsRoomIfCompleteness": 0.40
+}

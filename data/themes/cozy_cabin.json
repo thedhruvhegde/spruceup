@@ -1,0 +1,14 @@
+{
+  "id": "cozy_cabin",
+  "title": "A Cozy Cabin",
+  "blurb": "Snow outside, something warm inside.",
+  "family": "cozy",
+  "requiredTags": { "cozy": 1.0, "candlelight": 0.6, "soft": 0.6 },
+  "bonusTags": { "classic": 0.3 },
+  "offThemeTags": { "neon": -0.6, "scifi": -0.5 },
+  "palette": { "hueRanges": [[10, 45]], "saturation": [0.2, 0.7] },
+  "mood": { "brightness": [0.25, 0.55], "warmth": [0.6, 1.0] },
+  "difficulty": 1,
+  "template": "square_small",
+  "moodBoard": ["sofa_round_cozy", "candle_cluster"]
+}
