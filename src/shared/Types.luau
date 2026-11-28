@@ -136,7 +136,12 @@ export type ThemeDef = {
 	difficulty: number, -- 1..5
 	template: TemplateId,
 	moodBoard: { string }?, -- item ids shown on the briefing card
-	availability: { startsAt: string?, endsAt: string? }?, -- ISO dates for seasonal calendar
+	availability: {
+		startsAt: string?, -- ISO date, one-off window
+		endsAt: string?,
+		recurring: { month: number, dayFrom: number, dayTo: number, monthTo: number? }?, -- yearly window (UTC)
+	}?,
+	twists: { string }?, -- optional twist-card ids suggested for this theme (data/twists.json)
 }
 
 -- ---------------------------------------------------------------- room templates
@@ -192,6 +197,8 @@ export type LightSettings = {
 	color: HexColor,
 	brightness: number, -- clamped by Config.LIGHT_BRIGHTNESS
 	range: number, -- clamped by Config.LIGHT_RANGE
+	anim: ("none" | "flicker" | "pulse" | "chase" | "twinkle")?, -- wave 2; nil = none
+	animSpeed: number?, -- 0.25..4
 }
 
 export type PlacedItem = {
@@ -207,6 +214,11 @@ export type PlacedItem = {
 	materials: { [string]: MaterialChoice },
 	light: LightSettings?,
 	placedAt: number, -- server os.clock() offset in round, for tie-break & anomaly checks
+	-- Wave 2 (progression perk "free_rotate"): free yaw in whole degrees and a
+	-- sub-grid nudge in eighth-grid units (1/16 stud). Both nil on grid-locked items.
+	angle: number?, -- 0..359, overrides rotation*90 when present
+	fine: { number }?, -- {dx, dz} each -3..3 eighth-grid units
+	scale: number?, -- 0.75..1.25 cosmetic scale perk "resize"; footprint scales with it
 }
 
 export type PatternKey = "plain" | "stripes" | "damask" | "geometric" | "floral" | "checker"
@@ -304,6 +316,16 @@ export type RoundPhase =
 	| "Freeplay"
 
 export type RoundMode = "Competitive" | "Practice" | "Freeplay"
+
+-- Wave 2 competitive variants (a Competitive round carries one variant).
+export type RoundVariant =
+	"classic" -- 240 s, one prompt
+	| "speed" -- 90 s sprint
+	| "twist" -- a twist card is dealt mid-build ("add something purple!")
+	| "duo" -- pairs co-build one room
+	| "remix" -- everyone starts from the same pre-furnished room
+	| "secret" -- each builder gets a hidden constraint revealed at the tour
+	| "tournament" -- 3-round series, cumulative standings
 
 export type PhaseInfo = {
 	roundId: RoundId,

@@ -1,14 +1,45 @@
 {
   "version": 1,
-  "placementCoins": [120, 90, 70, 50, 40, 30],
+  "placementCoins": [
+    120,
+    90,
+    70,
+    50,
+    40,
+    30
+  ],
   "participationCoins": 25,
   "xpPerRound": 40,
-  "xpPlacementBonus": [60, 40, 25],
-  "levelCurve": { "base": 100, "growth": 1.15, "maxLevel": 100 },
+  "xpPlacementBonus": [
+    60,
+    40,
+    25
+  ],
+  "levelCurve": {
+    "base": 100,
+    "growth": 1.15,
+    "maxLevel": 100
+  },
   "dailyQuestCount": 3,
   "weeklyQuestCount": 3,
-  "loginStreak": { "graceDays": 1, "rewards": [10, 15, 20, 25, 30, 40, 75] },
-  "gallerySlots": { "free": 6, "expandedPass": 30, "perSlotPack": 5, "max": 60 },
+  "loginStreak": {
+    "graceDays": 1,
+    "rewards": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      75
+    ]
+  },
+  "gallerySlots": {
+    "free": 6,
+    "expandedPass": 30,
+    "perSlotPack": 5,
+    "max": 60
+  },
   "practiceRoundRewards": false,
   "maxRoundCoins": 400,
   "maxRoundXp": 300,
@@ -62,17 +93,119 @@
     "xpPerTier": 200,
     "passKey": "season_pass",
     "tiers": [
-      { "tier": 1, "free": { "coins": 50 }, "paid": { "coins": 100 } },
-      { "tier": 2, "free": { "coins": 50 }, "paid": { "flair": "s1_leaf_plate" } },
-      { "tier": 3, "free": { "coins": 75 }, "paid": { "coins": 150 } },
-      { "tier": 4, "free": { "flair": "s1_sprout_badge" }, "paid": { "coins": 150 } },
-      { "tier": 5, "free": { "coins": 100 }, "paid": { "flair": "s1_golden_frame" } },
-      { "tier": 6, "free": { "coins": 100 }, "paid": { "coins": 200 } },
-      { "tier": 7, "free": { "coins": 125 }, "paid": { "flair": "s1_confetti_reaction" } },
-      { "tier": 8, "free": { "coins": 125 }, "paid": { "coins": 250 } },
-      { "tier": 9, "free": { "coins": 150 }, "paid": { "coins": 250 } },
-      { "tier": 10, "free": { "flair": "s1_spruce_crown" }, "paid": { "flair": "s1_spruce_crown_gilded" } }
+      {
+        "tier": 1,
+        "free": {
+          "coins": 50
+        },
+        "paid": {
+          "coins": 100
+        }
+      },
+      {
+        "tier": 2,
+        "free": {
+          "coins": 50
+        },
+        "paid": {
+          "flair": "s1_leaf_plate"
+        }
+      },
+      {
+        "tier": 3,
+        "free": {
+          "coins": 75
+        },
+        "paid": {
+          "coins": 150
+        }
+      },
+      {
+        "tier": 4,
+        "free": {
+          "flair": "s1_sprout_badge"
+        },
+        "paid": {
+          "coins": 150
+        }
+      },
+      {
+        "tier": 5,
+        "free": {
+          "coins": 100
+        },
+        "paid": {
+          "flair": "s1_golden_frame"
+        }
+      },
+      {
+        "tier": 6,
+        "free": {
+          "coins": 100
+        },
+        "paid": {
+          "coins": 200
+        }
+      },
+      {
+        "tier": 7,
+        "free": {
+          "coins": 125
+        },
+        "paid": {
+          "flair": "s1_confetti_reaction"
+        }
+      },
+      {
+        "tier": 8,
+        "free": {
+          "coins": 125
+        },
+        "paid": {
+          "coins": 250
+        }
+      },
+      {
+        "tier": 9,
+        "free": {
+          "coins": 150
+        },
+        "paid": {
+          "coins": 250
+        }
+      },
+      {
+        "tier": 10,
+        "free": {
+          "flair": "s1_spruce_crown"
+        },
+        "paid": {
+          "flair": "s1_spruce_crown_gilded"
+        }
+      }
     ]
   },
-  "notes": "Robux prices, passes and product ids are human-owned and live in data/store.json once created in Creator Hub."
+  "notes": "Robux prices, passes and product ids are human-owned and live in data/store.json once created in Creator Hub.",
+  "perks": {
+    "free_rotate": {
+      "level": 5,
+      "desc": "Rotate items to any angle and nudge them off-grid."
+    },
+    "resize": {
+      "level": 10,
+      "desc": "Scale decor 75%-125%."
+    },
+    "mural_canvas": {
+      "level": 8,
+      "desc": "Paint 64x64 murals."
+    },
+    "multi_select": {
+      "level": 1,
+      "desc": "Select, move and copy groups of items."
+    },
+    "light_anim": {
+      "level": 3,
+      "desc": "Animated lights: flicker, pulse, chase, twinkle."
+    }
+  }
 }

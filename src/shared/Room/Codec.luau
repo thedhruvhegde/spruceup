@@ -518,7 +518,7 @@ local function decodeRaw(s: string): RoomState
 			local color = rStr(r)
 			local brightness = rNum(r)
 			local range = rNum(r)
-			light = { color = color, brightness = brightness, range = range }
+			light = { color = color, brightness = brightness, range = range } :: Types.LightSettings
 		end
 		local placedAt = rNum(r)
 		items[uid] = {

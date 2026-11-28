@@ -161,6 +161,19 @@ function Economy:ownsItem(player: Player, itemId: string): boolean
 	return ok
 end
 
+-- Progression perks (data/economy.json "perks"): level-gated feature unlocks.
+-- Unknown perk -> false. Profile not loaded -> only level-1 perks.
+function Economy:hasPerk(player: Player, perk: string): boolean
+	local perks = (Config.get("economy") :: any).perks or {}
+	local def = perks[perk]
+	if def == nil then
+		return false
+	end
+	local p = data():getProfile(player)
+	local level = if p then (p.level or 1) else 1
+	return level >= (def.level or 1)
+end
+
 function Economy:addCoins(
 	player: Player,
 	amount: number,
