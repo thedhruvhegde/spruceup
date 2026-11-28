@@ -1,5 +1,5 @@
 --!strict
-local Guard = require("../../src/shared/Guard")
+local Guard = require("../../../src/shared/Guard")
 
 return function(T)
 	local describe, it, expect = T.describe, T.it, T.expect

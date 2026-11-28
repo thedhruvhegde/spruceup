@@ -1,5 +1,5 @@
 --!strict
-local Defs = require("../../src/shared/Remotes/Definitions")
+local Defs = require("../../../src/shared/Remotes/Definitions")
 
 return function(T)
 	T.describe("Remote definitions", function()

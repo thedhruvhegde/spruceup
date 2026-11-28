@@ -6,9 +6,6 @@
       "Shared": {
         "$path": "src/shared"
       },
-      "Packages": {
-        "$path": "Packages"
-      },
       "Data": {
         "$path": "data"
       }
@@ -16,11 +13,6 @@
     "ServerScriptService": {
       "Server": {
         "$path": "src/server"
-      }
-    },
-    "ServerStorage": {
-      "ServerPackages": {
-        "$path": "ServerPackages"
       }
     },
     "StarterPlayer": {

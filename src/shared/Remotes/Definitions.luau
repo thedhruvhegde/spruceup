@@ -375,4 +375,21 @@ local Definitions: { [string]: RemoteDef } = {
 	Notice = { kind = "Event", direction = "ServerToClient", payload = "{ code, args }", notes = "Localizable toast codes." },
 }
 
+-- Domain extension files (each owned by one agent; see docs/CONVENTIONS.md).
+local extensions: { { [string]: any } } = {
+	require("./Ext/Round"),
+	require("./Ext/Build"),
+	require("./Ext/Decor"),
+	require("./Ext/Scoring"),
+	require("./Ext/UI"),
+	require("./Ext/Economy"),
+	require("./Ext/Moderation"),
+}
+for _, ext in extensions do
+	for name, def in ext do
+		assert(Definitions[name] == nil, "duplicate remote " .. name)
+		Definitions[name] = def
+	end
+end
+
 return Definitions

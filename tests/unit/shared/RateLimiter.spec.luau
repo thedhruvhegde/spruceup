@@ -1,5 +1,5 @@
 --!strict
-local RateLimiter = require("../../src/shared/RateLimiter")
+local RateLimiter = require("../../../src/shared/RateLimiter")
 
 return function(T)
 	T.describe("RateLimiter", function()
