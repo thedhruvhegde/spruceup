@@ -20,7 +20,14 @@ export type Gate = {
 
 local NetGate = {}
 
-local function check(self: Gate, playerKey: any, remote: string, payload: any, phase: string, now: number)
+local function check(
+	self: Gate,
+	playerKey: any,
+	remote: string,
+	payload: any,
+	phase: string,
+	now: number
+): (boolean, string?, string?)
 	local def = self.defs[remote]
 	if def == nil then
 		self.anomalies[playerKey] = (self.anomalies[playerKey] or 0) + 1

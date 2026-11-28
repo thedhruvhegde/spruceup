@@ -7,6 +7,7 @@ Read this fully before writing code. These interfaces are binding. If you need s
 - Format: `~/.cargo/bin/stylua <your files>`. Lint: `~/.cargo/bin/selene <your files>`.
 - Place build: `~/.cargo/bin/rojo build default.project.json -o /tmp/x.rbxl` must keep succeeding.
 - Data: `python3 tools/validate_data.py` must keep passing.
+- Types: `./tools/typecheck.sh` (luau-analyze, strict) must pass for every pure module in `src/shared`. Roblox-facing files are not type-checked here, so review them carefully.
 - **Do not `git commit`.** Several agents share one working tree; the lead commits.
 
 ## Module rules
