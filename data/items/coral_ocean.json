@@ -1,0 +1,58 @@
+{
+  "id": "coral_ocean",
+  "name": "Coral Cluster",
+  "family": "coral",
+  "category": "plants",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rock",
+    "branches"
+  ],
+  "defaultColors": {
+    "rock": "#1E3F5A",
+    "branches": "#F2866B"
+  },
+  "materialOptions": {
+    "rock": [
+      "stone"
+    ],
+    "branches": [
+      "plastic",
+      "stone"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "ocean": 1.0,
+    "underwater": 1.0,
+    "plants": 0.4,
+    "beach": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "coral"
+  }
+}

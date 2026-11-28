@@ -1,0 +1,72 @@
+{
+  "id": "console_scifi",
+  "name": "Lab Analyzer",
+  "family": "console",
+  "category": "props",
+  "footprint": [
+    4.0,
+    2.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "panel",
+    "buttons"
+  ],
+  "defaultColors": {
+    "body": "#E6ECF2",
+    "panel": "#5CE1FF",
+    "buttons": "#2EC4E6"
+  },
+  "materialOptions": {
+    "body": [
+      "metal",
+      "plastic"
+    ],
+    "panel": [
+      "neon",
+      "glass"
+    ],
+    "buttons": [
+      "plastic",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate",
+    "screen_large"
+  ],
+  "themeTags": {
+    "scifi": 1.0,
+    "science": 0.8,
+    "tech": 0.8,
+    "chrome": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "console"
+  }
+}

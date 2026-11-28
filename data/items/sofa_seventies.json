@@ -1,0 +1,101 @@
+{
+  "id": "sofa_seventies",
+  "name": "Groovy Corduroy Sofa",
+  "family": "sofa",
+  "category": "seating",
+  "footprint": [
+    7.0,
+    3.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "cushion",
+    "legs"
+  ],
+  "defaultColors": {
+    "frame": "#D9822B",
+    "cushion": "#E8B04B",
+    "legs": "#4E3420"
+  },
+  "materialOptions": {
+    "frame": [
+      "fabric",
+      "leather",
+      "wood"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat_left",
+      "offset": [
+        -1.75,
+        1.59,
+        0.2
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    },
+    {
+      "name": "seat_right",
+      "offset": [
+        1.75,
+        1.59,
+        0.2
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "retro": 1.0,
+    "seventies": 1.0,
+    "soft": 0.8,
+    "vintage": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 200
+  },
+  "cost": {
+    "coins": 200
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "sofa_box"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "notes": "Human-owned ids. productId / gamePassId 0 = not yet created in Creator Hub, so the entry is disabled (never prompted, never granted). Create the product or pass, paste its id here, and set the price in Creator Hub. robuxSuggested is a hint only. Nothing here is random (D-015) and nothing changes scoring (pillar 4).",
+  "products": [
+    {
+      "key": "pack_velvet_lounge",
+      "productId": 0,
+      "kind": "item_pack",
+      "packKey": "velvet_lounge",
+      "title": "Velvet Lounge Pack",
+      "description": "Plush velvet editions of cozy furniture. Same look-and-score as the free versions, just extra soft.",
+      "robuxSuggested": 99
+    },
+    {
+      "key": "gallery_slots_5",
+      "productId": 0,
+      "kind": "gallery_slots",
+      "slots": 5,
+      "title": "+5 Gallery Slots",
+      "description": "Room for five more saved rooms in your personal gallery.",
+      "robuxSuggested": 49
+    },
+    {
+      "key": "templates_tower_attic",
+      "productId": 0,
+      "kind": "template_pack",
+      "templates": ["round_tower", "attic_slanted"],
+      "title": "Tower & Attic Freeplay Rooms",
+      "description": "Unlocks the round tower and slanted attic shells for Freeplay. Competitive rounds always give everyone the same room.",
+      "robuxSuggested": 149
+    }
+  ],
+  "passes": [
+    {
+      "key": "vip",
+      "gamePassId": 0,
+      "title": "VIP",
+      "description": "A monthly exclusive cosmetic set, a VIP name-plate and a gold gallery frame. No voting weight, no score bonus.",
+      "perks": ["vip_nameplate", "vip_gallery_frame", "vip_monthly_set"],
+      "robuxSuggested": 299
+    },
+    {
+      "key": "expanded_gallery",
+      "gamePassId": 0,
+      "title": "Expanded Gallery",
+      "description": "Keeps up to 30 saved rooms instead of 6.",
+      "perks": ["gallery_30"],
+      "robuxSuggested": 149
+    },
+    {
+      "key": "season_pass",
+      "gamePassId": 0,
+      "title": "Season Pass",
+      "description": "Unlocks the paid track of the current season: extra coins and cosmetic flair.",
+      "perks": ["season_paid_track"],
+      "robuxSuggested": 199
+    }
+  ],
+  "vipServer": {
+    "perks": ["owner_picks_theme_pool", "owner_room_name_badge", "freeplay_after_round"],
+    "notes": "Private server perks are convenience/cosmetic only. Scoring, rewards and voting weight are identical to public servers."
+  },
+  "passCacheSeconds": 300
+}

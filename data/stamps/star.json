@@ -1,0 +1,18 @@
+{
+  "id": "star",
+  "name": "Star",
+  "key": {"Y": 5},
+  "rows": [
+    ".....Y.....",
+    "....YYY....",
+    "....YYY....",
+    "YYYYYYYYYYY",
+    ".YYYYYYYYY.",
+    "..YYYYYYY..",
+    "...YYYYY...",
+    "..YYYYYYY..",
+    "..YYY.YYY..",
+    ".YYY...YYY.",
+    ".YY.....YY."
+  ]
+}

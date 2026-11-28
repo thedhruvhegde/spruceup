@@ -1,0 +1,47 @@
+{
+  "id": "penthouse_lounge",
+  "title": "A Penthouse Lounge",
+  "blurb": "Clean lines, city lights and one perfect sofa.",
+  "family": "luxury",
+  "requiredTags": {
+    "modern": 1.0,
+    "luxury": 0.8,
+    "minimal": 0.5
+  },
+  "bonusTags": {
+    "chrome": 0.4,
+    "art": 0.3
+  },
+  "offThemeTags": {
+    "rustic": -0.5,
+    "toys": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        20,
+        45
+      ],
+      [
+        190,
+        220
+      ]
+    ],
+    "saturation": [
+      0.05,
+      0.35
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.55,
+      0.85
+    ],
+    "warmth": [
+      0.4,
+      0.7
+    ]
+  },
+  "difficulty": 2,
+  "template": "l_shape"
+}

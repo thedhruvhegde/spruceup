@@ -1,0 +1,47 @@
+{
+  "id": "toy_workshop",
+  "title": "A Toy Workshop",
+  "blurb": "Wooden trains, tiny hammers and paint everywhere.",
+  "family": "kids",
+  "requiredTags": {
+    "toys": 1.0,
+    "kids": 0.8,
+    "colorful": 0.6
+  },
+  "bonusTags": {
+    "wood": 0.3,
+    "plush": 0.3
+  },
+  "offThemeTags": {
+    "gothic": -0.6,
+    "bones": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        0,
+        60
+      ],
+      [
+        190,
+        240
+      ]
+    ],
+    "saturation": [
+      0.55,
+      1.0
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.6,
+      0.9
+    ],
+    "warmth": [
+      0.5,
+      0.8
+    ]
+  },
+  "difficulty": 1,
+  "template": "square_small"
+}

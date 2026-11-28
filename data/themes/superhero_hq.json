@@ -1,0 +1,51 @@
+{
+  "id": "superhero_hq",
+  "title": "A Superhero HQ",
+  "blurb": "Monitors, capes and a very important red button.",
+  "family": "kids",
+  "requiredTags": {
+    "tech": 1.0,
+    "kids": 0.7,
+    "colorful": 0.6
+  },
+  "bonusTags": {
+    "sports": 0.3,
+    "art": 0.3
+  },
+  "offThemeTags": {
+    "vintage": -0.3,
+    "gothic": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        0,
+        15
+      ],
+      [
+        210,
+        240
+      ],
+      [
+        45,
+        60
+      ]
+    ],
+    "saturation": [
+      0.6,
+      1.0
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.55,
+      0.85
+    ],
+    "warmth": [
+      0.35,
+      0.65
+    ]
+  },
+  "difficulty": 3,
+  "template": "loft_mezzanine"
+}

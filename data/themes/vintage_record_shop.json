@@ -1,0 +1,47 @@
+{
+  "id": "vintage_record_shop",
+  "title": "A Vintage Record Shop",
+  "blurb": "Crates of vinyl and posters older than you.",
+  "family": "retro",
+  "requiredTags": {
+    "music": 1.0,
+    "vintage": 0.8,
+    "retro": 0.5
+  },
+  "bonusTags": {
+    "art": 0.4,
+    "seventies": 0.3
+  },
+  "offThemeTags": {
+    "scifi": -0.4,
+    "kids": -0.3
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        20,
+        45
+      ],
+      [
+        0,
+        15
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.7
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.35,
+      0.65
+    ],
+    "warmth": [
+      0.55,
+      0.9
+    ]
+  },
+  "difficulty": 3,
+  "template": "l_shape"
+}

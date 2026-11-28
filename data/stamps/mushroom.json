@@ -1,0 +1,18 @@
+{
+  "id": "mushroom",
+  "name": "Mushroom",
+  "key": {"R": 3, "W": 2, "T": 14},
+  "rows": [
+    "....RRRR....",
+    "..RRWWRRRR..",
+    ".RRRWWRRWWR.",
+    ".RRRRRRRWWR.",
+    "RRWWRRRRRRRR",
+    "RRWWRRRRWWRR",
+    "RRRRRRRRRRRR",
+    "....TTTT....",
+    "....TTTT....",
+    "...TTTTTT...",
+    "...TTTTTT..."
+  ]
+}

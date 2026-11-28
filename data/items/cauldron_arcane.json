@@ -1,0 +1,63 @@
+{
+  "id": "cauldron_arcane",
+  "name": "Potion Cauldron",
+  "family": "cauldron",
+  "category": "props",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "brew",
+    "legs"
+  ],
+  "defaultColors": {
+    "pot": "#22284A",
+    "brew": "#7FE6FF",
+    "legs": "#22284A"
+  },
+  "materialOptions": {
+    "pot": [
+      "metal"
+    ],
+    "brew": [
+      "neon",
+      "glass"
+    ],
+    "legs": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "arcane": 1.0,
+    "fantasy": 0.5,
+    "spooky": 0.5,
+    "science": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "cauldron"
+  }
+}

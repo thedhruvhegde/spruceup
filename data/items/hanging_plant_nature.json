@@ -1,0 +1,65 @@
+{
+  "id": "hanging_plant_nature",
+  "name": "Mossy Hanging Ivy",
+  "family": "hanging_plant",
+  "category": "plants",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cord",
+    "pot",
+    "leaves"
+  ],
+  "defaultColors": {
+    "cord": "#4A3A24",
+    "pot": "#C9A15A",
+    "leaves": "#5E9B4A"
+  },
+  "materialOptions": {
+    "cord": [
+      "fabric",
+      "metal"
+    ],
+    "pot": [
+      "stone",
+      "plastic",
+      "metal"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "nature": 1.0,
+    "plants": 1.0,
+    "forest": 0.5,
+    "wood": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "hanging_plant"
+  }
+}

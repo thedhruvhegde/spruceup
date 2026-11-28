@@ -1,0 +1,14 @@
+{
+  "id": "l_shape",
+  "name": "Corner Nook",
+  "sizes": { "S": 0.75, "M": 1.0, "L": 1.25 },
+  "floorPolygon": [[0, 0], [48, 0], [48, 24], [24, 24], [24, 48], [0, 48]],
+  "wallHeight": 24,
+  "ceiling": "flat",
+  "slots": [
+    { "kind": "door", "wallIndex": 2, "offset": 8, "width": 8, "height": 16 },
+    { "kind": "window", "wallIndex": 6, "offset": 18, "width": 12, "height": 8, "sill": 8 },
+    { "kind": "window", "wallIndex": 5, "offset": 6, "width": 12, "height": 8, "sill": 8 }
+  ],
+  "tweakLimits": { "wallLengthDelta": [-6, 6], "ceilingHeight": [20, 32], "maxWindows": 4, "doorMovable": true }
+}

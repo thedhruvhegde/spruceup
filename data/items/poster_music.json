@@ -1,0 +1,61 @@
+{
+  "id": "poster_music",
+  "name": "Rockin' Band Poster",
+  "family": "poster",
+  "category": "wall_decor",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "paper",
+    "print",
+    "accent"
+  ],
+  "defaultColors": {
+    "paper": "#F4E8D8",
+    "print": "#B5332E",
+    "accent": "#2A2A2A"
+  },
+  "materialOptions": {
+    "paper": [
+      "plastic"
+    ],
+    "print": [
+      "plastic"
+    ],
+    "accent": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "art": 0.6,
+    "retro": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "poster"
+  }
+}

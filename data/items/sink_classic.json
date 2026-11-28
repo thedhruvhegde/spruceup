@@ -1,0 +1,75 @@
+{
+  "id": "sink_classic",
+  "name": "Pedestal Sink",
+  "family": "sink",
+  "category": "kitchen_bath",
+  "footprint": [
+    2.5,
+    2.0
+  ],
+  "height": 3.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "basin",
+    "stand",
+    "faucet"
+  ],
+  "defaultColors": {
+    "basin": "#F5EDE0",
+    "stand": "#7A2E35",
+    "faucet": "#C9A15A"
+  },
+  "materialOptions": {
+    "basin": [
+      "marble",
+      "stone",
+      "tile",
+      "metal"
+    ],
+    "stand": [
+      "wood",
+      "stone",
+      "metal",
+      "marble"
+    ],
+    "faucet": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "sink",
+    "appliance"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "bath": 0.6,
+    "vintage": 0.5,
+    "kitchen": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "sink"
+  }
+}

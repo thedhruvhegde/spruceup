@@ -1,0 +1,51 @@
+{
+  "id": "candy_playroom",
+  "title": "A Candy Playroom",
+  "blurb": "Sweet colours, squishy cushions, zero vegetables.",
+  "family": "kids",
+  "requiredTags": {
+    "colorful": 1.0,
+    "toys": 0.8,
+    "pastry": 0.5
+  },
+  "bonusTags": {
+    "plush": 0.4,
+    "kids": 0.3
+  },
+  "offThemeTags": {
+    "gothic": -0.5,
+    "industrial": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        300,
+        350
+      ],
+      [
+        170,
+        200
+      ],
+      [
+        40,
+        60
+      ]
+    ],
+    "saturation": [
+      0.4,
+      0.85
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.6,
+      0.95
+    ],
+    "warmth": [
+      0.45,
+      0.8
+    ]
+  },
+  "difficulty": 2,
+  "template": "round_tower"
+}

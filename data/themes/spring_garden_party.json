@@ -1,0 +1,55 @@
+{
+  "id": "spring_garden_party",
+  "title": "A Spring Garden Party",
+  "blurb": "Bunting, blossoms and tiny sandwiches.",
+  "family": "seasonal",
+  "requiredTags": {
+    "spring": 1.0,
+    "floral": 0.8,
+    "garden": 0.6
+  },
+  "bonusTags": {
+    "pastry": 0.3,
+    "colorful": 0.3
+  },
+  "offThemeTags": {
+    "gothic": -0.5,
+    "winter": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        80,
+        140
+      ],
+      [
+        300,
+        350
+      ],
+      [
+        45,
+        60
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.7
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.6,
+      0.9
+    ],
+    "warmth": [
+      0.45,
+      0.75
+    ]
+  },
+  "difficulty": 1,
+  "template": "l_shape",
+  "availability": {
+    "startsAt": "2027-03-01",
+    "endsAt": "2027-05-31"
+  }
+}

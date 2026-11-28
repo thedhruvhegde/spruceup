@@ -1,0 +1,43 @@
+{
+  "id": "seventies_den",
+  "title": "A Seventies Den",
+  "blurb": "Shag rug, lava lamp, orange everything.",
+  "family": "retro",
+  "requiredTags": {
+    "seventies": 1.0,
+    "retro": 0.8,
+    "vintage": 0.5
+  },
+  "bonusTags": {
+    "music": 0.4,
+    "rug": 0.3
+  },
+  "offThemeTags": {
+    "scifi": -0.4,
+    "minimal": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        20,
+        50
+      ]
+    ],
+    "saturation": [
+      0.45,
+      0.85
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.35,
+      0.65
+    ],
+    "warmth": [
+      0.65,
+      1.0
+    ]
+  },
+  "difficulty": 2,
+  "template": "square_small"
+}

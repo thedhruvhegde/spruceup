@@ -1,0 +1,51 @@
+{
+  "id": "holiday_workshop",
+  "title": "A Holiday Workshop",
+  "blurb": "Wrapping paper, cocoa and a very busy elf.",
+  "family": "seasonal",
+  "requiredTags": {
+    "holiday": 1.0,
+    "festive": 0.8,
+    "toys": 0.5
+  },
+  "bonusTags": {
+    "winter": 0.4,
+    "candlelight": 0.3
+  },
+  "offThemeTags": {
+    "beach": -0.5,
+    "spooky": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        350,
+        10
+      ],
+      [
+        110,
+        150
+      ]
+    ],
+    "saturation": [
+      0.5,
+      0.9
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.45,
+      0.75
+    ],
+    "warmth": [
+      0.6,
+      0.95
+    ]
+  },
+  "difficulty": 2,
+  "template": "square_small",
+  "availability": {
+    "startsAt": "2026-12-01",
+    "endsAt": "2027-01-06"
+  }
+}

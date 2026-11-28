@@ -1,0 +1,43 @@
+{
+  "id": "jungle_hut",
+  "title": "A Jungle Hut",
+  "blurb": "Vines in the window and parrots on the shelf.",
+  "family": "nature",
+  "requiredTags": {
+    "plants": 1.0,
+    "nature": 0.8,
+    "rustic": 0.5
+  },
+  "bonusTags": {
+    "wood": 0.4,
+    "floral": 0.3
+  },
+  "offThemeTags": {
+    "chrome": -0.5,
+    "neon": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        80,
+        150
+      ]
+    ],
+    "saturation": [
+      0.4,
+      0.85
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.4,
+      0.7
+    ],
+    "warmth": [
+      0.5,
+      0.8
+    ]
+  },
+  "difficulty": 2,
+  "template": "round_tower"
+}

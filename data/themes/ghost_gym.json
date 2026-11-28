@@ -1,0 +1,47 @@
+{
+  "id": "ghost_gym",
+  "title": "A Gym for Ghosts",
+  "blurb": "No sweat, plenty of spirit.",
+  "family": "weird",
+  "requiredTags": {
+    "sports": 1.0,
+    "spooky": 0.8,
+    "metal": 0.4
+  },
+  "bonusTags": {
+    "bones": 0.3,
+    "music": 0.3
+  },
+  "offThemeTags": {
+    "floral": -0.4,
+    "luxury": -0.3
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        180,
+        220
+      ],
+      [
+        90,
+        130
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.25,
+      0.55
+    ],
+    "warmth": [
+      0.2,
+      0.5
+    ]
+  },
+  "difficulty": 5,
+  "template": "long_rect"
+}

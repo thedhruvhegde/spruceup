@@ -1,0 +1,58 @@
+{
+  "id": "railing_industrial",
+  "name": "Factory Railing",
+  "family": "railing",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "posts",
+    "rail"
+  ],
+  "defaultColors": {
+    "posts": "#2F3236",
+    "rail": "#6B6F73"
+  },
+  "materialOptions": {
+    "posts": [
+      "metal",
+      "wood"
+    ],
+    "rail": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "industrial": 1.0,
+    "metal": 0.6,
+    "pipes": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "railing"
+  }
+}

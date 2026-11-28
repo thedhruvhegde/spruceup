@@ -1,0 +1,73 @@
+{
+  "id": "bathtub_classic_rose",
+  "name": "Clawfoot Tub (Rose Gold)",
+  "family": "bathtub",
+  "category": "kitchen_bath",
+  "footprint": [
+    6.0,
+    3.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "tub",
+    "feet",
+    "water"
+  ],
+  "defaultColors": {
+    "tub": "#FFFFFF",
+    "feet": "#A86A4A",
+    "water": "#FFF0DA"
+  },
+  "materialOptions": {
+    "tub": [
+      "marble",
+      "metal",
+      "stone",
+      "tile"
+    ],
+    "feet": [
+      "metal"
+    ],
+    "water": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "bath",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "bath": 1.0,
+    "classic": 1.0,
+    "vintage": 0.5
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "spa_day"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "bathtub_classic",
+  "asset": {
+    "status": "procedural",
+    "fallback": "bathtub"
+  }
+}

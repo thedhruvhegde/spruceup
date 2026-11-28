@@ -1,0 +1,129 @@
+{
+  "id": "desk_villain",
+  "name": "Evil Mastermind Desk",
+  "family": "desk",
+  "category": "tables",
+  "footprint": [
+    4.5,
+    2.5
+  ],
+  "height": 2.75,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "top",
+    "body",
+    "legs",
+    "handles"
+  ],
+  "defaultColors": {
+    "top": "#2A2A30",
+    "body": "#2A2A30",
+    "legs": "#121216",
+    "handles": "#D7263D"
+  },
+  "materialOptions": {
+    "top": [
+      "wood",
+      "metal",
+      "glass",
+      "plastic"
+    ],
+    "body": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.12,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.12,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "desk"
+  ],
+  "themeTags": {
+    "study": 1.0,
+    "villain": 1.0,
+    "office": 0.5,
+    "luxury": 0.3,
+    "science": 0.3,
+    "tech": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "desk"
+  }
+}

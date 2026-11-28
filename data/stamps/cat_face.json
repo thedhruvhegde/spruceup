@@ -1,0 +1,18 @@
+{
+  "id": "cat_face",
+  "name": "Cat Face",
+  "key": {"O": 4, "K": 1, "W": 2, "P": 12},
+  "rows": [
+    ".O........O.",
+    ".OO......OO.",
+    ".OOO....OOO.",
+    ".OOOOOOOOOO.",
+    "OOOOOOOOOOOO",
+    "OOKKOOOOKKOO",
+    "OOKKOOOOKKOO",
+    "OOOOOPPOOOOO",
+    "OWOOKOOKOOWO",
+    ".OOOOKKOOOO.",
+    "..OOOOOOOO.."
+  ]
+}

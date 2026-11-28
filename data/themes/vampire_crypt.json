@@ -1,0 +1,47 @@
+{
+  "id": "vampire_crypt",
+  "title": "A Vampire's Crypt",
+  "blurb": "Red velvet, cold stone and absolutely no mirrors... mostly.",
+  "family": "spooky",
+  "requiredTags": {
+    "gothic": 1.0,
+    "stone": 0.8,
+    "bones": 0.6
+  },
+  "bonusTags": {
+    "velvet": 0.4,
+    "candlelight": 0.3
+  },
+  "offThemeTags": {
+    "beach": -0.5,
+    "toys": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        340,
+        15
+      ],
+      [
+        270,
+        290
+      ]
+    ],
+    "saturation": [
+      0.4,
+      0.85
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.05,
+      0.3
+    ],
+    "warmth": [
+      0.4,
+      0.8
+    ]
+  },
+  "difficulty": 3,
+  "template": "attic_slanted"
+}

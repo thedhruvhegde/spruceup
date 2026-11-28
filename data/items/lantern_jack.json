@@ -1,0 +1,74 @@
+{
+  "id": "lantern_jack",
+  "name": "Jack-o'-Lantern",
+  "family": "lantern",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "glass",
+    "handle"
+  ],
+  "defaultColors": {
+    "frame": "#2A1F2E",
+    "glass": "#FFA23A",
+    "handle": "#2A1F2E"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "glass": [
+      "glass",
+      "fabric"
+    ],
+    "handle": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "halloween": 1.0,
+    "candlelight": 0.6,
+    "spooky": 0.6,
+    "autumn": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.0,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "lantern"
+  }
+}

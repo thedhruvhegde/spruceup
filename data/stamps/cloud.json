@@ -1,0 +1,14 @@
+{
+  "id": "cloud",
+  "name": "Cloud",
+  "key": {"W": 2, "G": 15},
+  "rows": [
+    "....WWW.......",
+    "..WWWWWW.WWW..",
+    ".WWWWWWWWWWWW.",
+    "WWWWWWWWWWWWWW",
+    "WWWWWWWWWWWWWW",
+    ".WWWWWWWWWWWW.",
+    "..GGGGGGGGGG.."
+  ]
+}

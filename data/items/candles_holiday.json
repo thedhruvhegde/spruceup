@@ -1,0 +1,69 @@
+{
+  "id": "candles_holiday",
+  "name": "Holiday Candles",
+  "family": "candle_cluster",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "wax",
+    "holder"
+  ],
+  "defaultColors": {
+    "wax": "#FFFFFF",
+    "holder": "#2F7D4A"
+  },
+  "materialOptions": {
+    "wax": [
+      "plastic"
+    ],
+    "holder": [
+      "metal",
+      "stone"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "candle",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "candlelight": 1.0,
+    "winter": 1.0,
+    "holiday": 0.6,
+    "festive": 0.5,
+    "cozy": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 200
+  },
+  "cost": {
+    "coins": 200
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "candle_cluster"
+  }
+}

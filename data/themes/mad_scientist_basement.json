@@ -1,0 +1,47 @@
+{
+  "id": "mad_scientist_basement",
+  "title": "A Mad Scientist's Basement",
+  "blurb": "It's alive! (The lab equipment, mostly.)",
+  "family": "spooky",
+  "requiredTags": {
+    "tech": 1.0,
+    "spooky": 0.8,
+    "pipes": 0.6
+  },
+  "bonusTags": {
+    "crystal": 0.3,
+    "industrial": 0.4
+  },
+  "offThemeTags": {
+    "floral": -0.5,
+    "plush": -0.3
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        90,
+        140
+      ],
+      [
+        200,
+        230
+      ]
+    ],
+    "saturation": [
+      0.4,
+      0.85
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.15,
+      0.4
+    ],
+    "warmth": [
+      0.2,
+      0.5
+    ]
+  },
+  "difficulty": 4,
+  "template": "long_rect"
+}

@@ -79,7 +79,10 @@ local placement = {
 	mountPoint = Guard.optional(mountName),
 }
 
-local function with(base: { [string]: Guard.Check }, extra: { [string]: Guard.Check }): { [string]: Guard.Check }
+local function with(
+	base: { [string]: Guard.Check },
+	extra: { [string]: Guard.Check }
+): { [string]: Guard.Check }
 	local t = table.clone(base)
 	for k, v in extra do
 		t[k] = v
@@ -251,7 +254,16 @@ local Definitions: { [string]: RemoteDef } = {
 			op = Guard.enum({ "add", "remove", "set_finish" }),
 			structureId = Guard.optional(uid),
 			segment = Guard.optional(Guard.struct({
-				kind = Guard.enum({ "straight", "elbow", "tee", "cross", "valve", "end_cap", "bracket", "board" }),
+				kind = Guard.enum({
+					"straight",
+					"elbow",
+					"tee",
+					"cross",
+					"valve",
+					"end_cap",
+					"bracket",
+					"board",
+				}),
 				cell = cell,
 				rotation = Guard.tuple({ quarterTurn, quarterTurn, quarterTurn }),
 				length = Guard.optional(Guard.int(1, 16)),
@@ -330,7 +342,10 @@ local Definitions: { [string]: RemoteDef } = {
 		payload = "ReactRequest",
 		phases = { "Tour", "Results" },
 		rate = { capacity = 5, refillPerSecond = 1 },
-		schema = Guard.struct({ token = Guard.token, reaction = Guard.enum({ "heart", "sparkle", "laugh", "wow" }) }),
+		schema = Guard.struct({
+			token = Guard.token,
+			reaction = Guard.enum({ "heart", "sparkle", "laugh", "wow" }),
+		}),
 		notes = "Cosmetic only; never read by Scoring.",
 	},
 	Report = {
@@ -351,7 +366,9 @@ local Definitions: { [string]: RemoteDef } = {
 		direction = "ClientToServer",
 		payload = "{ step }",
 		rate = { capacity = 5, refillPerSecond = 1 },
-		schema = Guard.struct({ step = Guard.enum({ "place", "recolor", "light", "rate", "done", "skipped" }) }),
+		schema = Guard.struct({
+			step = Guard.enum({ "place", "recolor", "light", "rate", "done", "skipped" }),
+		}),
 		notes = "Only affects tutorial-seen flag; grants nothing.",
 	},
 
@@ -372,7 +389,12 @@ local Definitions: { [string]: RemoteDef } = {
 		payload = "RoundResult (flaggedVoters stripped, own VoterReward only)",
 	},
 	WalletChanged = { kind = "Event", direction = "ServerToClient", payload = "{ coins, xp, level }" },
-	Notice = { kind = "Event", direction = "ServerToClient", payload = "{ code, args }", notes = "Localizable toast codes." },
+	Notice = {
+		kind = "Event",
+		direction = "ServerToClient",
+		payload = "{ code, args }",
+		notes = "Localizable toast codes.",
+	},
 }
 
 -- Domain extension files (each owned by one agent; see docs/CONVENTIONS.md).

@@ -24,4 +24,4 @@ stylua --check src tests && selene src tests
 rojo serve
 ```
 
-Status: **M0 scaffold.** Contracts, typed remotes, validation and rate limiting are tested. No gameplay code yet.
+Status: **M0–M5 code complete, untested in Studio.** See `docs/STATUS.md`.

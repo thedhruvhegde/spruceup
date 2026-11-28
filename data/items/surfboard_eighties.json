@@ -1,0 +1,62 @@
+{
+  "id": "surfboard_eighties",
+  "name": "Radical Surfboard",
+  "family": "surfboard",
+  "category": "props",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor",
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "stripe"
+  ],
+  "defaultColors": {
+    "board": "#2BC4B6",
+    "stripe": "#FFDE59"
+  },
+  "materialOptions": {
+    "board": [
+      "plastic",
+      "wood"
+    ],
+    "stripe": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "eighties": 1.0,
+    "retro": 0.8,
+    "colorful": 0.5,
+    "sports": 0.5,
+    "summer": 0.5,
+    "neon": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "surfboard"
+  }
+}

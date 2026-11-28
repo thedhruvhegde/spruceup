@@ -1,0 +1,58 @@
+{
+  "id": "dumbbell_sports",
+  "name": "Gym Dumbbells",
+  "family": "dumbbell",
+  "category": "props",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bar",
+    "plates"
+  ],
+  "defaultColors": {
+    "bar": "#2A2A2A",
+    "plates": "#E8582F"
+  },
+  "materialOptions": {
+    "bar": [
+      "metal"
+    ],
+    "plates": [
+      "metal",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "sports": 1.0,
+    "metal": 0.4,
+    "colorful": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "dumbbell"
+  }
+}

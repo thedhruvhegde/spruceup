@@ -1,0 +1,67 @@
+{
+  "id": "toy_blocks_kids",
+  "name": "Alphabet Blocks",
+  "family": "toy_blocks",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "block_a",
+    "block_b",
+    "block_c"
+  ],
+  "defaultColors": {
+    "block_a": "#F25C54",
+    "block_b": "#FFD166",
+    "block_c": "#3FA7D6"
+  },
+  "materialOptions": {
+    "block_a": [
+      "wood",
+      "plastic"
+    ],
+    "block_b": [
+      "wood",
+      "plastic"
+    ],
+    "block_c": [
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "decor_small"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "toys": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "toy_blocks"
+  }
+}

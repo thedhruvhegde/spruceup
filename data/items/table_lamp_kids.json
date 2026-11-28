@@ -1,0 +1,78 @@
+{
+  "id": "table_lamp_kids",
+  "name": "Star Night-Light",
+  "family": "table_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "base": "#F25C54",
+    "shade": "#FFF4E0",
+    "bulb": "#FFE08A"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood",
+      "glass",
+      "stone",
+      "plastic"
+    ],
+    "shade": [
+      "fabric",
+      "glass"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4,
+    "sleep": 0.4,
+    "space": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE08A",
+    "defaultBrightness": 1.0,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 12
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "table_lamp"
+  }
+}

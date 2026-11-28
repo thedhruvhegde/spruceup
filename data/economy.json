@@ -4,11 +4,75 @@
   "participationCoins": 25,
   "xpPerRound": 40,
   "xpPlacementBonus": [60, 40, 25],
-  "levelCurve": { "base": 100, "growth": 1.15 },
+  "levelCurve": { "base": 100, "growth": 1.15, "maxLevel": 100 },
   "dailyQuestCount": 3,
   "weeklyQuestCount": 3,
   "loginStreak": { "graceDays": 1, "rewards": [10, 15, 20, 25, 30, 40, 75] },
-  "gallerySlots": { "free": 6, "expandedPass": 30 },
+  "gallerySlots": { "free": 6, "expandedPass": 30, "perSlotPack": 5, "max": 60 },
   "practiceRoundRewards": false,
+  "maxRoundCoins": 400,
+  "maxRoundXp": 300,
+  "fairJudge": {
+    "tiersSource": "data/scoring.json fairJudge.tiers (single source of truth)",
+    "patternHistory": 10,
+    "greatMultiplier": 1.5
+  },
+  "profile": {
+    "storeName": "SpruceUpProfiles_v1",
+    "keyPrefix": "u_",
+    "softMaxBytes": 1000000,
+    "hardMaxBytes": 4000000,
+    "autosaveSeconds": 60,
+    "lockStaleSeconds": 600,
+    "lockWaitAttempts": 5,
+    "retryAttempts": 5,
+    "retryBaseSeconds": 1,
+    "retryMaxSeconds": 16,
+    "budgetWaitSeconds": 10,
+    "questFlushSeconds": 2,
+    "maxFavourites": 100,
+    "maxRecents": 30,
+    "maxSwatches": 16,
+    "maxReceipts": 1000,
+    "receiptKeepDays": 120,
+    "maxGrantKeys": 300,
+    "grantKeyKeepDays": 30,
+    "maxLedgerEntries": 50
+  },
+  "gallery": {
+    "shareStoreName": "SpruceUpShareCodes_v1",
+    "likeStoreName": "SpruceUpLikes_v1",
+    "topMapName": "GalleryTop_v1",
+    "codeLength": 7,
+    "codeAlphabet": "ABCDEFGHJKMNPQRSTUVWXYZ23456789",
+    "topSize": 50,
+    "topExpirySeconds": 2592000,
+    "maxEncodedBytes": 20480,
+    "roomNameMax": 40
+  },
+  "leaderboard": {
+    "mapPrefix": "WeeklyBuilders_",
+    "topSize": 25,
+    "expirySeconds": 1209600,
+    "cacheSeconds": 60,
+    "minRoundsForAvg": 3
+  },
+  "seasonPass": {
+    "seasonId": "s1_cozy_start",
+    "xpPerTier": 200,
+    "passKey": "season_pass",
+    "tiers": [
+      { "tier": 1, "free": { "coins": 50 }, "paid": { "coins": 100 } },
+      { "tier": 2, "free": { "coins": 50 }, "paid": { "flair": "s1_leaf_plate" } },
+      { "tier": 3, "free": { "coins": 75 }, "paid": { "coins": 150 } },
+      { "tier": 4, "free": { "flair": "s1_sprout_badge" }, "paid": { "coins": 150 } },
+      { "tier": 5, "free": { "coins": 100 }, "paid": { "flair": "s1_golden_frame" } },
+      { "tier": 6, "free": { "coins": 100 }, "paid": { "coins": 200 } },
+      { "tier": 7, "free": { "coins": 125 }, "paid": { "flair": "s1_confetti_reaction" } },
+      { "tier": 8, "free": { "coins": 125 }, "paid": { "coins": 250 } },
+      { "tier": 9, "free": { "coins": 150 }, "paid": { "coins": 250 } },
+      { "tier": 10, "free": { "flair": "s1_spruce_crown" }, "paid": { "flair": "s1_spruce_crown_gilded" } }
+    ]
+  },
   "notes": "Robux prices, passes and product ids are human-owned and live in data/store.json once created in Creator Hub."
 }

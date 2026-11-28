@@ -1,0 +1,90 @@
+{
+  "id": "throne_fantasy_dragon",
+  "name": "Enchanted Throne (Dragon)",
+  "family": "throne",
+  "category": "seating",
+  "footprint": [
+    3.5,
+    3.0
+  ],
+  "height": 5.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "cushion",
+    "trim"
+  ],
+  "defaultColors": {
+    "frame": "#4A1F2E",
+    "cushion": "#7A2E45",
+    "trim": "#B89B5E"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "stone"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ],
+    "trim": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.92,
+        -0.3
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "gold": 0.6,
+    "arcane": 0.4,
+    "luxury": 0.4,
+    "medieval": 0.4
+  },
+  "rarity": "epic",
+  "unlock": {
+    "type": "gamepass",
+    "passKey": "vip"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "throne_fantasy",
+  "asset": {
+    "status": "procedural",
+    "fallback": "throne"
+  }
+}

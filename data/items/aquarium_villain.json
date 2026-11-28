@@ -1,0 +1,70 @@
+{
+  "id": "aquarium_villain",
+  "name": "Shark Tank",
+  "family": "aquarium",
+  "category": "props",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "water",
+    "fish",
+    "sand"
+  ],
+  "defaultColors": {
+    "frame": "#121216",
+    "water": "#4A4A55",
+    "fish": "#D7263D",
+    "sand": "#9A9AA8"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "water": [
+      "glass"
+    ],
+    "fish": [
+      "plastic"
+    ],
+    "sand": [
+      "stone"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "underwater": 1.0,
+    "villain": 1.0,
+    "ocean": 0.7,
+    "science": 0.3,
+    "tech": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "aquarium"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "globe_space",
+  "name": "Ringed Planet Model",
+  "family": "globe",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "sphere"
+  ],
+  "defaultColors": {
+    "stand": "#12162E",
+    "sphere": "#232B5A"
+  },
+  "materialOptions": {
+    "stand": [
+      "wood",
+      "metal"
+    ],
+    "sphere": [
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "globe": 1.0,
+    "space": 1.0,
+    "scifi": 0.6,
+    "study": 0.5,
+    "glow": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "globe"
+  }
+}

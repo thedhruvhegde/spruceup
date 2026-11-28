@@ -150,7 +150,7 @@ def check_template(p: Path, d: dict) -> None:
             err(p.name, f"slot on nonexistent wall {wi}")
             continue
         a, b = poly[wi - 1], poly[wi % len(poly)]
-        length = abs(b[0] - a[0]) + abs(b[1] - a[1])  # axis-aligned walls in M0
+        length = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5  # works for diagonal walls
         if s["offset"] + s["width"] > length:
             err(p.name, f"slot overruns wall {wi}")
     if set(d.get("sizes", {})) != {"S", "M", "L"}:

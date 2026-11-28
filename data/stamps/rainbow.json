@@ -1,0 +1,16 @@
+{
+  "id": "rainbow",
+  "name": "Rainbow",
+  "key": {"R": 3, "O": 4, "Y": 5, "G": 7, "B": 10},
+  "rows": [
+    "....RRRRRR....",
+    "..RRRRRRRRRR..",
+    ".RROOOOOOOORR.",
+    "RROOYYYYYYOORR",
+    "ROOYYGGGGYYOOR",
+    "ROYYGGBBGGYYOR",
+    "ROYGGB..BGGYOR",
+    "ROYGB....BGYOR",
+    "ROYGB....BGYOR"
+  ]
+}

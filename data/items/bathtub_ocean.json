@@ -1,0 +1,73 @@
+{
+  "id": "bathtub_ocean",
+  "name": "Bubble Bath Tub",
+  "family": "bathtub",
+  "category": "kitchen_bath",
+  "footprint": [
+    6.0,
+    3.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "tub",
+    "feet",
+    "water"
+  ],
+  "defaultColors": {
+    "tub": "#DFF3FA",
+    "feet": "#F2866B",
+    "water": "#7FC8E8"
+  },
+  "materialOptions": {
+    "tub": [
+      "marble",
+      "metal",
+      "stone",
+      "tile"
+    ],
+    "feet": [
+      "metal"
+    ],
+    "water": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "bath",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "bath": 1.0,
+    "ocean": 1.0,
+    "underwater": 0.6,
+    "beach": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 75
+  },
+  "cost": {
+    "coins": 75
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bathtub"
+  }
+}

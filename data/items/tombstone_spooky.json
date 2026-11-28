@@ -1,0 +1,58 @@
+{
+  "id": "tombstone_spooky",
+  "name": "Mossy Tombstone",
+  "family": "tombstone",
+  "category": "props",
+  "footprint": [
+    2.0,
+    1.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stone",
+    "moss"
+  ],
+  "defaultColors": {
+    "stone": "#3A2E3F",
+    "moss": "#8BC34A"
+  },
+  "materialOptions": {
+    "stone": [
+      "stone",
+      "marble"
+    ],
+    "moss": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "spooky": 1.0,
+    "stone": 0.6,
+    "halloween": 0.4,
+    "gothic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "tombstone"
+  }
+}

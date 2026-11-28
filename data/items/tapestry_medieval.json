@@ -1,0 +1,64 @@
+{
+  "id": "tapestry_medieval",
+  "name": "Castle Banner",
+  "family": "tapestry",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "pattern",
+    "rod"
+  ],
+  "defaultColors": {
+    "fabric": "#8A8478",
+    "pattern": "#7A2E35",
+    "rod": "#4A4238"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric"
+    ],
+    "pattern": [
+      "fabric"
+    ],
+    "rod": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "medieval": 1.0,
+    "art": 0.5,
+    "fantasy": 0.4,
+    "stone": 0.4,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "tapestry"
+  }
+}

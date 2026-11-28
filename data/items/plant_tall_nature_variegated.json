@@ -1,0 +1,67 @@
+{
+  "id": "plant_tall_nature_variegated",
+  "name": "Mossy Fiddle-Leaf Fig (Variegated)",
+  "family": "plant_tall",
+  "category": "plants",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "trunk",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#F7D774",
+    "trunk": "#6E8B4E",
+    "leaves": "#F2A7B5"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "plastic",
+      "metal",
+      "tile"
+    ],
+    "trunk": [
+      "wood"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "nature": 1.0,
+    "plants": 1.0,
+    "forest": 0.5,
+    "wood": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "greenhouse"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "plant_tall_nature",
+  "asset": {
+    "status": "procedural",
+    "fallback": "plant_tall"
+  }
+}

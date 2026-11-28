@@ -1,0 +1,47 @@
+{
+  "id": "elven_treehouse",
+  "title": "An Elven Treehouse",
+  "blurb": "Living wood, soft moss and lanterns among the leaves.",
+  "family": "fantasy",
+  "requiredTags": {
+    "nature": 1.0,
+    "plants": 0.8,
+    "wood": 0.6
+  },
+  "bonusTags": {
+    "floral": 0.4,
+    "crystal": 0.3
+  },
+  "offThemeTags": {
+    "industrial": -0.5,
+    "chrome": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        80,
+        150
+      ],
+      [
+        25,
+        45
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.7
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.45,
+      0.75
+    ],
+    "warmth": [
+      0.45,
+      0.75
+    ]
+  },
+  "difficulty": 3,
+  "template": "loft_mezzanine"
+}

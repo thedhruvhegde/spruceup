@@ -6,7 +6,7 @@
 	Net.fire(name, player, payload)                 -- server->client to one
 	Net.fireAll(name, payload)
 	Net.fireList(name, players, payload)
-	Net.setPhaseProvider(fn() -> string)            -- Round service provides the phase
+	Net.setPhaseProvider(fn(player) -> string)      -- per-player phase (Freeplay players are always "Freeplay")
 	Net.onAnomaly(fn(player, remote, reason, detail))  -- Telemetry hook
 
 	Remotes are created from Shared/Remotes/Definitions under ReplicatedStorage.Remotes.
@@ -27,7 +27,7 @@ local folder = Instance.new("Folder")
 folder.Name = "Remotes"
 local remotes: { [string]: Instance } = {}
 local handlers: { [string]: (Player, any) -> any } = {}
-local phaseProvider: () -> string = function()
+local phaseProvider: (Player?) -> string = function(_player: Player?)
 	return "Intermission"
 end
 local anomalyHook: ((Player, string, string, string?) -> ())? = nil
@@ -48,10 +48,19 @@ for name, def in Definitions do
 	r.Name = name
 	r.Parent = folder
 	remotes[name] = r
-	if def.direction == "ClientToServer" then
+	if def.direction == "ServerToClient" then
+		-- Clients must never fire server->client remotes; count it as an anomaly.
+		if def.kind == "Event" then
+			(r :: RemoteEvent).OnServerEvent:Connect(function(player: Player)
+				gate.anomalies[player] = (gate.anomalies[player] or 0) + 1
+				rejected(player, name, "wrong_direction", nil)
+			end)
+		end
+	elseif def.direction == "ClientToServer" then
 		if def.kind == "Function" then
 			(r :: RemoteFunction).OnServerInvoke = function(player: Player, payload: any)
-				local ok, reason, detail = gate:check(player, name, payload, phaseProvider(), os.clock())
+				local ok, reason, detail =
+					gate:check(player, name, payload, phaseProvider(player), os.clock())
 				if not ok then
 					rejected(player, name, reason, detail)
 					return { ok = false, reason = reason }
@@ -69,7 +78,8 @@ for name, def in Definitions do
 			end
 		else
 			(r :: RemoteEvent).OnServerEvent:Connect(function(player: Player, payload: any)
-				local ok, reason, detail = gate:check(player, name, payload, phaseProvider(), os.clock())
+				local ok, reason, detail =
+					gate:check(player, name, payload, phaseProvider(player), os.clock())
 				if not ok then
 					rejected(player, name, reason, detail)
 					return
@@ -92,14 +102,20 @@ Players.PlayerRemoving:Connect(function(player)
 end)
 
 function Net.handle(name: string, fn: (Player, any) -> any)
-	assert(Definitions[name] and Definitions[name].direction == "ClientToServer", "Net.handle: bad remote " .. name)
+	assert(
+		Definitions[name] and Definitions[name].direction == "ClientToServer",
+		"Net.handle: bad remote " .. name
+	)
 	assert(handlers[name] == nil, "Net.handle: duplicate handler " .. name)
 	handlers[name] = fn
 end
 
 local function event(name: string): RemoteEvent
 	local def = Definitions[name]
-	assert(def and def.direction == "ServerToClient" and def.kind == "Event", "Net: bad server->client event " .. name)
+	assert(
+		def and def.direction == "ServerToClient" and def.kind == "Event",
+		"Net: bad server->client event " .. name
+	)
 	return remotes[name] :: RemoteEvent
 end
 
@@ -118,7 +134,7 @@ function Net.fireList(name: string, players: { Player }, payload: any)
 	end
 end
 
-function Net.setPhaseProvider(fn: () -> string)
+function Net.setPhaseProvider(fn: (Player?) -> string)
 	phaseProvider = fn
 end
 

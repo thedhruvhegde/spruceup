@@ -1,0 +1,59 @@
+{
+  "id": "gift_winter",
+  "name": "Holiday Gift Box",
+  "family": "gift",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "box",
+    "ribbon"
+  ],
+  "defaultColors": {
+    "box": "#B8322F",
+    "ribbon": "#2F7D4A"
+  },
+  "materialOptions": {
+    "box": [
+      "plastic",
+      "fabric"
+    ],
+    "ribbon": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "winter": 1.0,
+    "festive": 0.8,
+    "holiday": 0.6,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "gift"
+  }
+}

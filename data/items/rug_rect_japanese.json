@@ -1,0 +1,59 @@
+{
+  "id": "rug_rect_japanese",
+  "name": "Tatami Mat",
+  "family": "rug_rect",
+  "category": "rugs",
+  "footprint": [
+    6.0,
+    3.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#C9A97A",
+    "border": "#B5423B"
+  },
+  "materialOptions": {
+    "field": [
+      "fabric"
+    ],
+    "border": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "japanese": 1.0,
+    "rug": 1.0,
+    "zen": 0.7,
+    "minimal": 0.4,
+    "soft": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 100
+  },
+  "cost": {
+    "coins": 100
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_rect"
+  }
+}

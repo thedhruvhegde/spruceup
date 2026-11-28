@@ -1,0 +1,98 @@
+{
+  "id": "dresser_office",
+  "name": "Filing Cabinet",
+  "family": "dresser",
+  "category": "storage",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 4.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "drawers",
+    "handles"
+  ],
+  "defaultColors": {
+    "body": "#B9C1CA",
+    "drawers": "#F6F7F9",
+    "handles": "#3E6FB0"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "drawers": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        4.5,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "tags": [
+    "storage",
+    "table_surface"
+  ],
+  "themeTags": {
+    "office": 1.0,
+    "metal": 0.5,
+    "study": 0.4,
+    "modern": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 225
+  },
+  "cost": {
+    "coins": 225
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "dresser"
+  }
+}

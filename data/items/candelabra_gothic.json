@@ -1,0 +1,74 @@
+{
+  "id": "candelabra_gothic",
+  "name": "Gothic Candelabra",
+  "family": "candelabra",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "candles",
+    "flames"
+  ],
+  "defaultColors": {
+    "stand": "#B89B5E",
+    "candles": "#D9C9C1",
+    "flames": "#FF9A4A"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "candles": [
+      "plastic"
+    ],
+    "flames": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "candle",
+    "lamp_small",
+    "light"
+  ],
+  "themeTags": {
+    "candlelight": 1.0,
+    "gothic": 1.0,
+    "dark_wood": 0.5,
+    "spooky": 0.5,
+    "gold": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 12,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "candelabra"
+  }
+}

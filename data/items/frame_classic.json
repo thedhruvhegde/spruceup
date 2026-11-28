@@ -1,0 +1,62 @@
+{
+  "id": "frame_classic",
+  "name": "Classic Landscape Painting",
+  "family": "frame",
+  "category": "wall_decor",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "canvas",
+    "paint"
+  ],
+  "defaultColors": {
+    "frame": "#C9A15A",
+    "canvas": "#E8D9C0",
+    "paint": "#7A2E35"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal"
+    ],
+    "canvas": [
+      "fabric"
+    ],
+    "paint": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "art": 0.8,
+    "vintage": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "frame"
+  }
+}

@@ -15,5 +15,15 @@
   "canvasScales": [0.125, 0.25],
   "maxCanvasesPerRoom": 4,
   "roomNameMaxLength": 40,
-  "serializedRoomMaxBytes": 20480
+  "serializedRoomMaxBytes": 20480,
+  "minWallGrid": 8,
+  "openingMarginGrid": 1,
+  "mezzanineHeadroomGrid": 16,
+  "mezzanineThicknessGrid": 1,
+  "maxMountDepth": 3,
+  "maxRoomExtentGrid": 400,
+  "plotSpacingStuds": 260,
+  "plotOriginStuds": [2000, 0, 0],
+  "wallThicknessStuds": 1,
+  "floorThicknessStuds": 1
 }

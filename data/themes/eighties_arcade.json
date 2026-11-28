@@ -1,0 +1,47 @@
+{
+  "id": "eighties_arcade",
+  "title": "An Eighties Arcade",
+  "blurb": "High scores, neon grids and a synth soundtrack.",
+  "family": "retro",
+  "requiredTags": {
+    "eighties": 1.0,
+    "neon": 0.8,
+    "retro": 0.6
+  },
+  "bonusTags": {
+    "music": 0.4,
+    "tech": 0.3
+  },
+  "offThemeTags": {
+    "rustic": -0.5,
+    "floral": -0.3
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        280,
+        330
+      ],
+      [
+        170,
+        200
+      ]
+    ],
+    "saturation": [
+      0.6,
+      1.0
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.2,
+      0.5
+    ],
+    "warmth": [
+      0.25,
+      0.6
+    ]
+  },
+  "difficulty": 3,
+  "template": "long_rect"
+}

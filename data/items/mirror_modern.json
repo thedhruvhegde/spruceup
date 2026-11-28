@@ -1,0 +1,61 @@
+{
+  "id": "mirror_modern",
+  "name": "Sleek Round Mirror",
+  "family": "mirror",
+  "category": "wall_decor",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "glass"
+  ],
+  "defaultColors": {
+    "frame": "#2F6F73",
+    "glass": "#F6F4F0"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "glass": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "mirror",
+    "wall_art"
+  ],
+  "themeTags": {
+    "mirror": 1.0,
+    "modern": 1.0,
+    "bath": 0.5,
+    "minimal": 0.5,
+    "glass": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "mirror"
+  }
+}

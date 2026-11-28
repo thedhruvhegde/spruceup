@@ -1,0 +1,64 @@
+{
+  "id": "platform_japanese",
+  "name": "Tatami Platform",
+  "family": "platform",
+  "category": "structure",
+  "footprint": [
+    6.0,
+    6.0
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "deck",
+    "edge"
+  ],
+  "defaultColors": {
+    "deck": "#C9A97A",
+    "edge": "#3E342C"
+  },
+  "materialOptions": {
+    "deck": [
+      "wood",
+      "stone",
+      "tile",
+      "metal"
+    ],
+    "edge": [
+      "wood",
+      "metal",
+      "stone"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "japanese": 1.0,
+    "zen": 0.7,
+    "minimal": 0.4,
+    "rug": 0.4,
+    "wood": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "platform"
+  }
+}

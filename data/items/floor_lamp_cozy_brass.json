@@ -1,0 +1,81 @@
+{
+  "id": "floor_lamp_cozy_brass",
+  "name": "Cozy Floor Lamp (Brass)",
+  "family": "floor_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "pole",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "base": "#1B1E24",
+    "pole": "#1B1E24",
+    "shade": "#F2E6C7",
+    "bulb": "#FFD58A"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood",
+      "stone"
+    ],
+    "pole": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "fabric",
+      "glass",
+      "metal"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_floor"
+  ],
+  "themeTags": {
+    "cozy": 1.0,
+    "warm": 0.6,
+    "soft": 0.5
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFD58A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "reading_nook"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "floor_lamp_cozy",
+  "asset": {
+    "status": "procedural",
+    "fallback": "floor_lamp"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "trophy_sports",
+  "name": "Champion Trophy",
+  "family": "trophy",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cup",
+    "base"
+  ],
+  "defaultColors": {
+    "cup": "#2F5DA8",
+    "base": "#2A2A2A"
+  },
+  "materialOptions": {
+    "cup": [
+      "metal"
+    ],
+    "base": [
+      "wood",
+      "stone",
+      "marble"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "sports": 1.0,
+    "gold": 0.5,
+    "colorful": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "trophy"
+  }
+}

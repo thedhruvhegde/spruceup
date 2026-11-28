@@ -1,0 +1,90 @@
+{
+  "id": "stove_rustic",
+  "name": "Cast-Iron Stove",
+  "family": "stove",
+  "category": "kitchen_bath",
+  "footprint": [
+    3.0,
+    2.5
+  ],
+  "height": 3.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "top",
+    "knobs"
+  ],
+  "defaultColors": {
+    "body": "#A0703F",
+    "top": "#4A3222",
+    "knobs": "#6E8B4E"
+  },
+  "materialOptions": {
+    "body": [
+      "metal",
+      "plastic"
+    ],
+    "top": [
+      "metal",
+      "glass"
+    ],
+    "knobs": [
+      "metal",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        3.25,
+        0
+      ],
+      "accepts": [
+        "kitchen_item",
+        "food"
+      ],
+      "maxFootprint": [
+        2.5,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "appliance"
+  ],
+  "themeTags": {
+    "kitchen": 1.0,
+    "rustic": 1.0,
+    "wood": 0.7,
+    "metal": 0.5,
+    "cozy": 0.4,
+    "fire": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "stove"
+  }
+}

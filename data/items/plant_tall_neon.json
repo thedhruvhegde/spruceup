@@ -1,0 +1,67 @@
+{
+  "id": "plant_tall_neon",
+  "name": "Bioluminescent Palm",
+  "family": "plant_tall",
+  "category": "plants",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "trunk",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#FF4FD8",
+    "trunk": "#15101F",
+    "leaves": "#2A2140"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "plastic",
+      "metal",
+      "tile"
+    ],
+    "trunk": [
+      "wood"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "neon": 1.0,
+    "plants": 1.0,
+    "glow": 0.6,
+    "nature": 0.5,
+    "scifi": 0.5,
+    "eighties": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "plant_tall"
+  }
+}

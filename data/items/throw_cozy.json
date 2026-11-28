@@ -1,0 +1,57 @@
+{
+  "id": "throw_cozy",
+  "name": "Chunky Knit Throw",
+  "family": "throw",
+  "category": "textiles",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "stripe"
+  ],
+  "defaultColors": {
+    "fabric": "#C98B5A",
+    "stripe": "#F3E6C8"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric"
+    ],
+    "stripe": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "throw"
+  ],
+  "themeTags": {
+    "cozy": 1.0,
+    "soft": 1.0,
+    "warm": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "throw"
+  }
+}

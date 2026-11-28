@@ -1,0 +1,47 @@
+{
+  "id": "spa_retreat",
+  "title": "A Spa Retreat",
+  "blurb": "Warm stone, soft towels and a bubbling bath.",
+  "family": "luxury",
+  "requiredTags": {
+    "bath": 1.0,
+    "zen": 0.8,
+    "plants": 0.5
+  },
+  "bonusTags": {
+    "minimal": 0.4,
+    "stone": 0.3
+  },
+  "offThemeTags": {
+    "neon": -0.5,
+    "sports": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        150,
+        200
+      ],
+      [
+        30,
+        45
+      ]
+    ],
+    "saturation": [
+      0.1,
+      0.45
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.5,
+      0.8
+    ],
+    "warmth": [
+      0.4,
+      0.7
+    ]
+  },
+  "difficulty": 2,
+  "template": "square_small"
+}

@@ -13,15 +13,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Cache luau-analyze
+        id: luau-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/luau-bin
+          key: luau-analyze-0.700
+      - name: Build luau-analyze (strict type checker)
+        if: steps.luau-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/luau-lang/luau.git /tmp/luau
+          cmake -S /tmp/luau -B /tmp/luau/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/luau/build --target Luau.Analyze.CLI -j4
+          mkdir -p ~/luau-bin && cp /tmp/luau/build/luau-analyze ~/luau-bin/
+      - run: echo "$HOME/luau-bin" >> "$GITHUB_PATH"
       - name: Format
-        run: stylua --check src tests
+        run: stylua --check src tests tools
       - name: Lint
         run: |
           selene generate-roblox-std
           selene src tests
-      - name: Data (catalog validator + theme linter)
+      - name: Type check (pure shared modules, strict)
+        run: ./tools/typecheck.sh
+      - name: Data (catalog validator + theme schema)
         run: python3 tools/validate_data.py
-      - name: Unit tests (pure Luau under Lune)
+      - name: Catalog generator is in sync
+        run: python3 tools/catalog/generate.py --check
+      - name: Unit, integration and exploit tests
         run: lune run tests/run
-      # Strict type-check (luau-lsp analyze + Roblox defs) is task A-4; it is
-      # deliberately absent rather than stubbed to pass.
+      - name: Scoring simulator (full)
+        run: lune run tools/scoring-simulator/sim
+      - name: Theme linter (free items reach top quartile)
+        run: lune run tools/theme-linter/lint
+      - name: Place builds
+        run: rojo build default.project.json -o place.rbxl

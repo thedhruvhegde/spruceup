@@ -1,0 +1,88 @@
+{
+  "id": "armchair_classic",
+  "name": "Classic Wingback",
+  "family": "armchair",
+  "category": "seating",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "cushion",
+    "legs"
+  ],
+  "defaultColors": {
+    "frame": "#7A2E35",
+    "cushion": "#E8D9C0",
+    "legs": "#3D2A22"
+  },
+  "materialOptions": {
+    "frame": [
+      "fabric",
+      "leather",
+      "wood"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.5,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "soft": 0.5,
+    "vintage": 0.5,
+    "study": 0.3,
+    "books": 0.2
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "armchair"
+  }
+}

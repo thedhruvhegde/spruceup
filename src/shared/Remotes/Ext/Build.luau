@@ -4,6 +4,15 @@
 local Guard = require("../../Guard")
 local _ = Guard
 
-local defs: { [string]: any } = {}
+local defs: { [string]: any } = {
+	RoomSync = {
+		kind = "Event",
+		direction = "ServerToClient",
+		payload = "{ rev: number, encoded: string, reason: string? } (own room, Room/Codec)",
+		notes = "Authoritative copy of the owner's room after undo/redo, tweaks, decor ops or a rejected "
+			.. "optimistic op. Item ops the client predicted are not echoed. Never sent to other players "
+			.. "(canvases stay private until Results).",
+	},
+}
 
 return defs

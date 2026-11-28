@@ -1,0 +1,47 @@
+{
+  "id": "robot_repair_shop",
+  "title": "A Robot Repair Shop",
+  "blurb": "Spare parts, oil cans and a robot waiting for a hug.",
+  "family": "scifi",
+  "requiredTags": {
+    "tech": 1.0,
+    "metal": 0.8,
+    "pipes": 0.6
+  },
+  "bonusTags": {
+    "industrial": 0.4,
+    "clock": 0.2
+  },
+  "offThemeTags": {
+    "plush": -0.4,
+    "floral": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        190,
+        230
+      ],
+      [
+        20,
+        40
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.45,
+      0.8
+    ],
+    "warmth": [
+      0.25,
+      0.55
+    ]
+  },
+  "difficulty": 3,
+  "template": "l_shape"
+}

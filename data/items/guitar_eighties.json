@@ -1,0 +1,61 @@
+{
+  "id": "guitar_eighties",
+  "name": "Radical Electric Guitar",
+  "family": "guitar",
+  "category": "props",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor",
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "neck"
+  ],
+  "defaultColors": {
+    "body": "#2BC4B6",
+    "neck": "#2A2A4A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "plastic"
+    ],
+    "neck": [
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item"
+  ],
+  "themeTags": {
+    "eighties": 1.0,
+    "music": 1.0,
+    "retro": 0.8,
+    "colorful": 0.5,
+    "neon": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 100
+  },
+  "cost": {
+    "coins": 100
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "guitar"
+  }
+}

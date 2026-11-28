@@ -1,0 +1,75 @@
+{
+  "id": "lantern_beach",
+  "name": "Driftwood Lantern",
+  "family": "lantern",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "glass",
+    "handle"
+  ],
+  "defaultColors": {
+    "frame": "#8A6B4A",
+    "glass": "#FFE3A8",
+    "handle": "#8A6B4A"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "glass": [
+      "glass",
+      "fabric"
+    ],
+    "handle": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "rustic": 0.7,
+    "candlelight": 0.6,
+    "summer": 0.6,
+    "ocean": 0.5,
+    "tropical": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.0,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "lantern"
+  }
+}

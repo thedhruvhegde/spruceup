@@ -1,0 +1,74 @@
+{
+  "id": "candelabra_classic",
+  "name": "Classic Candlestick",
+  "family": "candelabra",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "candles",
+    "flames"
+  ],
+  "defaultColors": {
+    "stand": "#C9A15A",
+    "candles": "#F5EDE0",
+    "flames": "#FFC57A"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "candles": [
+      "plastic"
+    ],
+    "flames": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "candle",
+    "lamp_small",
+    "light"
+  ],
+  "themeTags": {
+    "candlelight": 1.0,
+    "classic": 1.0,
+    "vintage": 0.5,
+    "gold": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 12,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "candelabra"
+  }
+}

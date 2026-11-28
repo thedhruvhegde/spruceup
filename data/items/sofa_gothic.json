@@ -1,0 +1,102 @@
+{
+  "id": "sofa_gothic",
+  "name": "Gothic Fainting Couch",
+  "family": "sofa",
+  "category": "seating",
+  "footprint": [
+    7.0,
+    3.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "cushion",
+    "legs"
+  ],
+  "defaultColors": {
+    "frame": "#4A1F2E",
+    "cushion": "#7A2E45",
+    "legs": "#1C1014"
+  },
+  "materialOptions": {
+    "frame": [
+      "fabric",
+      "leather",
+      "wood"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat_left",
+      "offset": [
+        -1.75,
+        1.59,
+        0.2
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    },
+    {
+      "name": "seat_right",
+      "offset": [
+        1.75,
+        1.59,
+        0.2
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "gothic": 1.0,
+    "velvet": 0.7,
+    "soft": 0.6,
+    "dark_wood": 0.5,
+    "spooky": 0.5,
+    "vintage": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "sofa_box"
+  }
+}

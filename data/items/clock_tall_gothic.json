@@ -1,0 +1,73 @@
+{
+  "id": "clock_tall_gothic",
+  "name": "Midnight Clock",
+  "family": "clock_tall",
+  "category": "props",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "case",
+    "face",
+    "pendulum"
+  ],
+  "defaultColors": {
+    "case": "#4A1F2E",
+    "face": "#D9C9C1",
+    "pendulum": "#B89B5E"
+  },
+  "materialOptions": {
+    "case": [
+      "wood"
+    ],
+    "face": [
+      "plastic",
+      "glass"
+    ],
+    "pendulum": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "clock",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "clock": 1.0,
+    "gothic": 1.0,
+    "dark_wood": 0.8,
+    "vintage": 0.6,
+    "spooky": 0.5,
+    "classic": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "clock_tall"
+  }
+}

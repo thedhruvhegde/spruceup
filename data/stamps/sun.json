@@ -1,0 +1,18 @@
+{
+  "id": "sun",
+  "name": "Sun",
+  "key": {"Y": 5, "O": 4},
+  "rows": [
+    ".....O.....",
+    ".O...O...O.",
+    "..O.YYY.O..",
+    "...YYYYY...",
+    "..YYYYYYY..",
+    "OOYYYYYYYOO",
+    "..YYYYYYY..",
+    "...YYYYY...",
+    "..O.YYY.O..",
+    ".O...O...O.",
+    ".....O....."
+  ]
+}

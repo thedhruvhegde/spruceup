@@ -1,0 +1,79 @@
+{
+  "id": "floor_lamp_modern",
+  "name": "Arc Floor Lamp",
+  "family": "floor_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "pole",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "base": "#2E2E33",
+    "pole": "#2E2E33",
+    "shade": "#F6F4F0",
+    "bulb": "#FFE2B8"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood",
+      "stone"
+    ],
+    "pole": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "fabric",
+      "glass",
+      "metal"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_floor"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "chrome": 0.5,
+    "minimal": 0.5
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE2B8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "floor_lamp"
+  }
+}

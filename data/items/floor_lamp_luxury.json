@@ -1,0 +1,79 @@
+{
+  "id": "floor_lamp_luxury",
+  "name": "Regal Torchiere",
+  "family": "floor_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "pole",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "base": "#1B1E24",
+    "pole": "#1B1E24",
+    "shade": "#F2E6C7",
+    "bulb": "#FFD58A"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood",
+      "stone"
+    ],
+    "pole": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "fabric",
+      "glass",
+      "metal"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_floor"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "gold": 0.8,
+    "velvet": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFD58A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "floor_lamp"
+  }
+}

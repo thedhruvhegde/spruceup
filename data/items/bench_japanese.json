@@ -1,0 +1,81 @@
+{
+  "id": "bench_japanese",
+  "name": "Zen Garden Bench",
+  "family": "bench",
+  "category": "seating",
+  "footprint": [
+    4.5,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "seat",
+    "legs"
+  ],
+  "defaultColors": {
+    "seat": "#C9A97A",
+    "legs": "#3E342C"
+  },
+  "materialOptions": {
+    "seat": [
+      "wood",
+      "stone",
+      "metal"
+    ],
+    "legs": [
+      "wood",
+      "metal",
+      "stone"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.8,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "japanese": 1.0,
+    "zen": 0.7,
+    "wood": 0.6,
+    "minimal": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bench"
+  }
+}

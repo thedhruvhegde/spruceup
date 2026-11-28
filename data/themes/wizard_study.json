@@ -1,0 +1,49 @@
+{
+  "id": "wizard_study",
+  "title": "A Wizard's Study",
+  "blurb": "Dusty tomes, bubbling potions and a crystal ball that hums.",
+  "family": "fantasy",
+  "requiredTags": {
+    "arcane": 1.0,
+    "books": 0.8,
+    "candlelight": 0.6
+  },
+  "bonusTags": {
+    "crystal": 0.4,
+    "globe": 0.3,
+    "study": 0.3
+  },
+  "offThemeTags": {
+    "neon": -0.6,
+    "chrome": -0.4,
+    "modern": -0.3
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        250,
+        290
+      ],
+      [
+        20,
+        45
+      ]
+    ],
+    "saturation": [
+      0.25,
+      0.7
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.2,
+      0.5
+    ],
+    "warmth": [
+      0.55,
+      0.9
+    ]
+  },
+  "difficulty": 2,
+  "template": "square_small"
+}

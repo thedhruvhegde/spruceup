@@ -1,0 +1,78 @@
+{
+  "id": "ceiling_lamp_scifi",
+  "name": "Orbital Ring Light",
+  "family": "ceiling_lamp",
+  "category": "lighting",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "canopy",
+    "cord",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "canopy": "#3B4654",
+    "cord": "#3B4654",
+    "shade": "#E6ECF2",
+    "bulb": "#5CE1FF"
+  },
+  "materialOptions": {
+    "canopy": [
+      "metal"
+    ],
+    "cord": [
+      "metal",
+      "fabric"
+    ],
+    "shade": [
+      "metal",
+      "glass",
+      "fabric"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "scifi": 1.0,
+    "glow": 0.5,
+    "tech": 0.5,
+    "chrome": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#5CE1FF",
+    "defaultBrightness": 1.5,
+    "defaultRange": 18,
+    "castsShadows": true
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "ceiling_lamp"
+  }
+}

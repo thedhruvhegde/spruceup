@@ -1,0 +1,113 @@
+{
+  "id": "table_industrial",
+  "name": "Factory Workbench",
+  "family": "table",
+  "category": "tables",
+  "footprint": [
+    5.0,
+    2.5
+  ],
+  "height": 2.75,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "colorSlots": [
+    "top",
+    "legs"
+  ],
+  "defaultColors": {
+    "top": "#6B6F73",
+    "legs": "#2F3236"
+  },
+  "materialOptions": {
+    "top": [
+      "wood",
+      "stone",
+      "glass",
+      "marble",
+      "metal"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.25,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.25,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface"
+  ],
+  "themeTags": {
+    "industrial": 1.0,
+    "metal": 0.6,
+    "pipes": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 5
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "table"
+  }
+}

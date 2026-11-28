@@ -1,0 +1,47 @@
+{
+  "id": "beach_shack",
+  "title": "A Beach Shack",
+  "blurb": "Sand on the floor, surfboard by the door.",
+  "family": "nature",
+  "requiredTags": {
+    "beach": 1.0,
+    "ocean": 0.8,
+    "rustic": 0.4
+  },
+  "bonusTags": {
+    "plants": 0.3,
+    "sports": 0.3
+  },
+  "offThemeTags": {
+    "gothic": -0.5,
+    "winter": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        170,
+        210
+      ],
+      [
+        35,
+        55
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.75
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.65,
+      0.95
+    ],
+    "warmth": [
+      0.5,
+      0.8
+    ]
+  },
+  "difficulty": 1,
+  "template": "long_rect"
+}

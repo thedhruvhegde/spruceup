@@ -1,0 +1,58 @@
+{
+  "id": "pumpkin_halloween",
+  "name": "Carved Pumpkin",
+  "family": "pumpkin",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pumpkin",
+    "stem"
+  ],
+  "defaultColors": {
+    "pumpkin": "#E8742A",
+    "stem": "#5B8C3A"
+  },
+  "materialOptions": {
+    "pumpkin": [
+      "plastic"
+    ],
+    "stem": [
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "halloween": 1.0,
+    "autumn": 0.6,
+    "spooky": 0.6
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pumpkin"
+  }
+}

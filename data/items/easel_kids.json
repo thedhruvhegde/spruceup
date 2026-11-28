@@ -1,0 +1,63 @@
+{
+  "id": "easel_kids",
+  "name": "Chalkboard Easel",
+  "family": "easel",
+  "category": "props",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "canvas",
+    "paint"
+  ],
+  "defaultColors": {
+    "frame": "#2D5D7B",
+    "canvas": "#FFF4E0",
+    "paint": "#F25C54"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood"
+    ],
+    "canvas": [
+      "fabric"
+    ],
+    "paint": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "art": 1.0,
+    "kids": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 50
+  },
+  "cost": {
+    "coins": 50
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "easel"
+  }
+}

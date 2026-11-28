@@ -1,0 +1,90 @@
+{
+  "id": "armchair_classic_velvet",
+  "name": "Classic Wingback (Velvet)",
+  "family": "armchair",
+  "category": "seating",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "cushion",
+    "legs"
+  ],
+  "defaultColors": {
+    "frame": "#1F5C4B",
+    "cushion": "#2E7D66",
+    "legs": "#1B1E24"
+  },
+  "materialOptions": {
+    "frame": [
+      "fabric",
+      "leather",
+      "wood"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.5,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "soft": 0.5,
+    "vintage": 0.5,
+    "study": 0.3,
+    "books": 0.2
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "velvet_lounge"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "armchair_classic",
+  "asset": {
+    "status": "procedural",
+    "fallback": "armchair"
+  }
+}

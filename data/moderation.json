@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "adminUserIds": [],
+  "defaultRoomName": "Room #{n}",
+  "filter": { "cacheSeconds": 300, "cacheMaxEntries": 512 },
+  "reports": {
+    "serverHideDistinctReporters": 3,
+    "maxReportsPerReporterPerRound": 8,
+    "minReporterTierToCount": 0,
+    "maxPersonalHidesPersisted": 200
+  },
+  "trust": {
+    "baseline": 0.3,
+    "accountAgeFullDays": 60,
+    "accountAgeWeight": 0.5,
+    "cleanHistoryBonus": 0.2,
+    "upheldReportPenalty": 0.25,
+    "fairJudgeFlagPenalty": 0.1,
+    "anomalyFlagPenalty": 0.1,
+    "tierThresholds": [0.35, 0.6, 0.85]
+  },
+  "canvas": {
+    "visiblePhases": ["Results"],
+    "visibleContexts": ["results", "gallery"],
+    "blurBelowTier": 1
+  },
+  "chat": {
+    "blockedPhasesForBuilders": ["Build"],
+    "quickEmotes": ["wave", "cheer", "heart", "thumbs_up", "think", "sparkle"]
+  },
+  "anomaly": {
+    "windowSeconds": 10,
+    "thresholds": {
+      "bad_payload": 5,
+      "rate_limited": 40,
+      "unknown_remote": 3,
+      "wrong_direction": 3,
+      "placement_speed": 45
+    }
+  },
+  "telemetry": { "batchSize": 25, "flushSeconds": 30, "maxBufferedEvents": 500 }
+}

@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "canvas": {
+    "maxPixelsPerOp": 64,
+    "stampMaxSize": 32,
+    "defaultUpFraction": 0.55,
+    "minUpGrid": 2,
+    "fitStepGrid": 2,
+    "palette": [
+      "#1E1E24", "#FFFFFF", "#E5484D", "#F28C28",
+      "#F7D046", "#8BD346", "#2E9E5B", "#2BB3B1",
+      "#5AB4F0", "#3D63DD", "#8E5BD9", "#F07AB8",
+      "#8A5A3B", "#E3C08D", "#8F96A3", "#4A4F5A"
+    ],
+    "paletteNames": [
+      "ink", "white", "red", "orange", "yellow", "lime", "green", "teal",
+      "sky", "blue", "purple", "pink", "brown", "tan", "grey", "slate"
+    ]
+  },
+  "lighting": {
+    "temperatureStops": [
+      { "t": 0.0, "color": "#FF8A2B" },
+      { "t": 0.25, "color": "#FFB46B" },
+      { "t": 0.5, "color": "#FFE4C4" },
+      { "t": 0.75, "color": "#F4F7FF" },
+      { "t": 1.0, "color": "#BFD8FF" }
+    ],
+    "mood": {
+      "lightScale": 25,
+      "daylightWeight": 0.55,
+      "dayWarmNoon": 0.45,
+      "dayWarmEdge": 0.8,
+      "neutralWarmth": 0.5
+    },
+    "spotAngle": 70,
+    "presets": {
+      "cozy": {
+        "timeOfDay": 19,
+        "temperature": 0.15,
+        "brightnessMult": 0.8,
+        "rangeMult": 1.0,
+        "ambient": { "ambient": "#3A2C24", "outdoorAmbient": "#6E5A4A", "brightness": 1.2 }
+      },
+      "bright": {
+        "timeOfDay": 12,
+        "temperature": 0.6,
+        "brightnessMult": 1.4,
+        "rangeMult": 1.2,
+        "ambient": { "ambient": "#7A7A80", "outdoorAmbient": "#9A9AA0", "brightness": 2.6 }
+      },
+      "moody": {
+        "timeOfDay": 20.5,
+        "temperature": 0.8,
+        "brightnessMult": 0.45,
+        "rangeMult": 0.8,
+        "ambient": { "ambient": "#1E2230", "outdoorAmbient": "#2C3246", "brightness": 0.8 }
+      },
+      "neon": {
+        "timeOfDay": 21.5,
+        "colors": ["#FF3FD1", "#3FE0FF", "#8C5CFF", "#4DFF9A"],
+        "brightnessMult": 1.2,
+        "rangeMult": 1.0,
+        "ambient": { "ambient": "#221A33", "outdoorAmbient": "#2A2244", "brightness": 0.9 }
+      },
+      "candlelit": {
+        "timeOfDay": 21,
+        "temperature": 0.0,
+        "brightnessMult": 0.55,
+        "rangeMult": 0.8,
+        "ambient": { "ambient": "#2A1D14", "outdoorAmbient": "#3A2A1E", "brightness": 0.7 }
+      },
+      "custom": {
+        "ambient": { "ambient": "#464650", "outdoorAmbient": "#7F7F88", "brightness": 2.0 }
+      }
+    }
+  },
+  "finishes": {
+    "recentCap": 12,
+    "defaults": {
+      "wall": {
+        "paint": "#EDE6DA",
+        "pattern": "plain",
+        "patternColor": "#D8CCB8",
+        "patternScale": 1,
+        "wainscoting": false,
+        "baseboard": true,
+        "crownMolding": false
+      },
+      "floor": {
+        "style": "planks",
+        "color": "#B98A5E",
+        "material": { "material": "wood", "wood": "oak" }
+      },
+      "ambient": { "timeOfDay": 14, "preset": "custom" }
+    },
+    "floorMaterials": {
+      "planks": ["wood"],
+      "herringbone": ["wood"],
+      "tiles": ["tile", "marble", "stone"],
+      "carpet": ["fabric"],
+      "concrete": ["stone", "plaster"],
+      "stone": ["stone", "marble", "brick"]
+    },
+    "palettes": [
+      { "id": "cozy_cabin", "name": "Cozy Cabin", "colors": ["#7A4E2D", "#B5793E", "#E8C79A", "#9E3B2C", "#4F5D3A", "#F3E6C8"] },
+      { "id": "seaside", "name": "Seaside", "colors": ["#1F4E79", "#3A8DC1", "#9FD3E6", "#F4EBD9", "#E6B89C", "#FFFFFF"] },
+      { "id": "forest", "name": "Forest Floor", "colors": ["#2E4A2B", "#557A3A", "#9BB56A", "#6B4B2E", "#C9B48A", "#E9E1C9"] },
+      { "id": "candy", "name": "Candy Shop", "colors": ["#FF8FC7", "#FFC2E0", "#9EE6FF", "#FFF07A", "#B794F6", "#FFFFFF"] },
+      { "id": "retro", "name": "Retro Lounge", "colors": ["#E07A1F", "#F2B33D", "#5A8F6B", "#8C3B2E", "#3B2F2A", "#EFE2C4"] },
+      { "id": "midnight", "name": "Midnight", "colors": ["#141A2E", "#2B3A67", "#5D5FEF", "#B8C0FF", "#E0B0FF", "#F5F5FA"] },
+      { "id": "wizard", "name": "Wizard's Study", "colors": ["#3B1F4A", "#6B3FA0", "#C9A227", "#2F4F4F", "#8B5A2B", "#E9DDB9"] },
+      { "id": "scandi", "name": "Scandi Calm", "colors": ["#F7F5F0", "#D9D4CA", "#A7B0A2", "#6F7D74", "#C8A27A", "#2F3437"] }
+    ]
+  },
+  "pipes": {
+    "maxSegmentsPerRoom": 48,
+    "maxStructuresPerRoom": 8,
+    "maxLength": 16,
+    "defaultFinish": { "material": "metal" },
+    "defaultColor": "#7C7F86"
+  },
+  "render": {
+    "wallThickness": 0.2,
+    "wallInset": 0.0,
+    "baseboardHeight": 0.5,
+    "baseboardDepth": 0.12,
+    "crownHeight": 0.4,
+    "crownDepth": 0.25,
+    "wainscotHeight": 3.0,
+    "wainscotDepth": 0.08,
+    "floorThickness": 0.2,
+    "plankWidth": 1.0,
+    "plankLength": 5.0,
+    "tileSize": 2.0,
+    "groutWidth": 0.06,
+    "herringboneBlock": [1.0, 0.5],
+    "colorJitter": 0.06,
+    "maxFloorParts": 240,
+    "maxPatternFrames": 120,
+    "patternBaseStuds": 1.5,
+    "pipeDiameter": 0.3,
+    "boardThickness": 0.15,
+    "boardDepth": 0.9,
+    "canvasDepth": 0.04,
+    "blurHint": "Tap to reveal",
+    "trimColor": "#F2EEE6",
+    "wainscotShade": 0.12,
+    "patternPixelsPerStud": 20,
+    "canvasPixelsPerStud": 16,
+    "unanchoredTransparency": 0.35,
+    "floorBandStuds": 1.0
+  }
+}

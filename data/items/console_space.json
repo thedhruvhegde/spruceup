@@ -1,0 +1,72 @@
+{
+  "id": "console_space",
+  "name": "Starship Helm",
+  "family": "console",
+  "category": "props",
+  "footprint": [
+    4.0,
+    2.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "panel",
+    "buttons"
+  ],
+  "defaultColors": {
+    "body": "#232B5A",
+    "panel": "#8FA8FF",
+    "buttons": "#FFD25A"
+  },
+  "materialOptions": {
+    "body": [
+      "metal",
+      "plastic"
+    ],
+    "panel": [
+      "neon",
+      "glass"
+    ],
+    "buttons": [
+      "plastic",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate",
+    "screen_large"
+  ],
+  "themeTags": {
+    "space": 1.0,
+    "tech": 0.8,
+    "scifi": 0.6,
+    "glow": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "console"
+  }
+}

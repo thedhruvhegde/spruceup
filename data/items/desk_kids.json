@@ -1,0 +1,105 @@
+{
+  "id": "desk_kids",
+  "name": "Crayon Desk",
+  "family": "desk",
+  "category": "tables",
+  "footprint": [
+    3.5,
+    2.0
+  ],
+  "height": 2.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "top",
+    "body",
+    "legs",
+    "handles"
+  ],
+  "defaultColors": {
+    "top": "#F25C54",
+    "body": "#F25C54",
+    "legs": "#2D5D7B",
+    "handles": "#3FA7D6"
+  },
+  "materialOptions": {
+    "top": [
+      "wood",
+      "metal",
+      "glass",
+      "plastic"
+    ],
+    "body": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        2.25,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        3.0,
+        1.5
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "desk"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "study": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4,
+    "art": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "desk"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "flower_shop",
+  "title": "A Flower Shop",
+  "blurb": "Buckets of blooms and a bell over the door.",
+  "family": "nature",
+  "requiredTags": {
+    "floral": 1.0,
+    "plants": 0.8,
+    "garden": 0.6
+  },
+  "bonusTags": {
+    "spring": 0.4,
+    "colorful": 0.3
+  },
+  "offThemeTags": {
+    "industrial": -0.5,
+    "bones": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        300,
+        360
+      ],
+      [
+        80,
+        140
+      ],
+      [
+        40,
+        60
+      ]
+    ],
+    "saturation": [
+      0.35,
+      0.8
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.6,
+      0.9
+    ],
+    "warmth": [
+      0.5,
+      0.8
+    ]
+  },
+  "difficulty": 2,
+  "template": "l_shape"
+}

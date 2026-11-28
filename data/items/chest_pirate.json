@@ -1,0 +1,86 @@
+{
+  "id": "chest_pirate",
+  "name": "Treasure Chest",
+  "family": "chest",
+  "category": "storage",
+  "footprint": [
+    3.0,
+    2.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "lid",
+    "bands"
+  ],
+  "defaultColors": {
+    "body": "#7A4E2A",
+    "lid": "#7A4E2A",
+    "bands": "#B8322F"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal"
+    ],
+    "lid": [
+      "wood",
+      "metal",
+      "leather"
+    ],
+    "bands": [
+      "metal"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "lid",
+      "offset": [
+        0,
+        2.0,
+        0
+      ],
+      "accepts": [
+        "decor_small",
+        "candle",
+        "plant_small",
+        "book",
+        "plush"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.5
+      ]
+    }
+  ],
+  "tags": [
+    "storage"
+  ],
+  "themeTags": {
+    "pirate": 1.0,
+    "treasure": 1.0,
+    "gold": 0.5,
+    "ocean": 0.3,
+    "rustic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "chest"
+  }
+}

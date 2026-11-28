@@ -1,0 +1,172 @@
+{
+  "id": "bookshelf_gothic",
+  "name": "Gothic Library Shelf",
+  "family": "bookshelf",
+  "category": "storage",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "shelves",
+    "books"
+  ],
+  "defaultColors": {
+    "frame": "#4A1F2E",
+    "shelves": "#D9C9C1",
+    "books": "#B89B5E"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal"
+    ],
+    "shelves": [
+      "wood",
+      "metal",
+      "glass"
+    ],
+    "books": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf_1",
+      "offset": [
+        0,
+        0.3,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    },
+    {
+      "name": "shelf_2",
+      "offset": [
+        0,
+        2.23,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    },
+    {
+      "name": "shelf_3",
+      "offset": [
+        0,
+        4.15,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    },
+    {
+      "name": "shelf_4",
+      "offset": [
+        0,
+        6.08,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    },
+    {
+      "name": "top",
+      "offset": [
+        0,
+        8.0,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "storage",
+    "shelf",
+    "book"
+  ],
+  "themeTags": {
+    "books": 1.0,
+    "gothic": 1.0,
+    "dark_wood": 0.8,
+    "spooky": 0.5,
+    "study": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bookshelf"
+  }
+}

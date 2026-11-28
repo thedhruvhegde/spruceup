@@ -1,0 +1,54 @@
+{
+  "id": "bones_spooky",
+  "name": "Skull & Crossbones",
+  "family": "bones",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bone"
+  ],
+  "defaultColors": {
+    "bone": "#CFC3D6"
+  },
+  "materialOptions": {
+    "bone": [
+      "plastic",
+      "stone"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "bones": 1.0,
+    "spooky": 1.0,
+    "halloween": 0.4,
+    "gothic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bones"
+  }
+}

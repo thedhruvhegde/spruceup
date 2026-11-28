@@ -1,0 +1,61 @@
+{
+  "id": "stool_industrial",
+  "name": "Factory Bar Stool",
+  "family": "stool",
+  "category": "seating",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "seat",
+    "legs"
+  ],
+  "defaultColors": {
+    "seat": "#6B6F73",
+    "legs": "#2F3236"
+  },
+  "materialOptions": {
+    "seat": [
+      "wood",
+      "leather",
+      "plastic",
+      "metal"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "industrial": 1.0,
+    "metal": 0.6,
+    "chrome": 0.3,
+    "pipes": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "stool"
+  }
+}

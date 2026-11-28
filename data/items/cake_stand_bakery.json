@@ -1,0 +1,66 @@
+{
+  "id": "cake_stand_bakery",
+  "name": "Layer Cake Stand",
+  "family": "cake_stand",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "cake",
+    "frosting"
+  ],
+  "defaultColors": {
+    "stand": "#FFFFFF",
+    "cake": "#F6C9D0",
+    "frosting": "#FFF0DA"
+  },
+  "materialOptions": {
+    "stand": [
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "cake": [
+      "plastic"
+    ],
+    "frosting": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "food",
+    "decor_small"
+  ],
+  "themeTags": {
+    "bakery": 1.0,
+    "pastry": 1.0,
+    "pastel": 0.5,
+    "candy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "cake_stand"
+  }
+}

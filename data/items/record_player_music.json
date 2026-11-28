@@ -1,0 +1,64 @@
+{
+  "id": "record_player_music",
+  "name": "Studio Turntable",
+  "family": "record_player",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "record",
+    "arm"
+  ],
+  "defaultColors": {
+    "base": "#B5332E",
+    "record": "#3A2A22",
+    "arm": "#2A2A2A"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "plastic"
+    ],
+    "record": [
+      "plastic"
+    ],
+    "arm": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item",
+    "decor_small"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "vintage": 0.5,
+    "retro": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "record_player"
+  }
+}

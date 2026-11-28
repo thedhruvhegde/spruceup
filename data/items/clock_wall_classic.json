@@ -1,0 +1,65 @@
+{
+  "id": "clock_wall_classic",
+  "name": "Classic Station Clock",
+  "family": "clock_wall",
+  "category": "wall_decor",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rim",
+    "face",
+    "hands"
+  ],
+  "defaultColors": {
+    "rim": "#C9A15A",
+    "face": "#F5EDE0",
+    "hands": "#3D2A22"
+  },
+  "materialOptions": {
+    "rim": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "face": [
+      "plastic",
+      "glass"
+    ],
+    "hands": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "clock",
+    "wall_art"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "clock": 1.0,
+    "vintage": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "clock_wall"
+  }
+}

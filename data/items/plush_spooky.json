@@ -1,0 +1,68 @@
+{
+  "id": "plush_spooky",
+  "name": "Plush Ghost",
+  "family": "plush",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "belly",
+    "eyes"
+  ],
+  "defaultColors": {
+    "body": "#3A2E3F",
+    "belly": "#CFC3D6",
+    "eyes": "#17131A"
+  },
+  "materialOptions": {
+    "body": [
+      "fabric"
+    ],
+    "belly": [
+      "fabric"
+    ],
+    "eyes": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plush",
+    "toy",
+    "decor_small"
+  ],
+  "themeTags": {
+    "plush": 1.0,
+    "spooky": 1.0,
+    "toys": 0.7,
+    "cute": 0.6,
+    "halloween": 0.6,
+    "soft": 0.5,
+    "kids": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "plush"
+  }
+}

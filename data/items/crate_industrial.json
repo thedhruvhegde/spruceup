@@ -1,0 +1,80 @@
+{
+  "id": "crate_industrial",
+  "name": "Shipping Crate",
+  "family": "crate",
+  "category": "storage",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "box",
+    "slats"
+  ],
+  "defaultColors": {
+    "box": "#6B6F73",
+    "slats": "#2F3236"
+  },
+  "materialOptions": {
+    "box": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "slats": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "lid",
+      "offset": [
+        0,
+        2.0,
+        0
+      ],
+      "accepts": [
+        "decor_small",
+        "candle",
+        "plant_small",
+        "book",
+        "plush"
+      ],
+      "maxFootprint": [
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "tags": [
+    "storage"
+  ],
+  "themeTags": {
+    "industrial": 1.0,
+    "metal": 0.6,
+    "rustic": 0.4,
+    "pipes": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "crate"
+  }
+}

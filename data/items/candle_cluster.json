@@ -3,19 +3,61 @@
   "name": "Candle Cluster",
   "family": "candle",
   "category": "lighting",
-  "footprint": [1.0, 1.0],
+  "footprint": [
+    1.0,
+    1.0
+  ],
   "height": 1.0,
-  "surfaces": ["floor", "mount"],
-  "rotations": [0, 90, 180, 270],
-  "colorSlots": ["wax", "holder"],
-  "defaultColors": { "wax": "#F3E6C8", "holder": "#8A6A3A" },
-  "materialOptions": { "holder": ["metal", "stone"] },
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "wax",
+    "holder"
+  ],
+  "defaultColors": {
+    "wax": "#F3E6C8",
+    "holder": "#8A6A3A"
+  },
+  "materialOptions": {
+    "holder": [
+      "metal",
+      "stone"
+    ]
+  },
   "mountPoints": [],
-  "tags": ["candle", "lamp_small"],
-  "themeTags": { "candlelight": 1.0, "cozy": 0.5, "arcane": 0.3 },
-  "light": { "kind": "point", "defaultColor": "#FFB25A", "defaultBrightness": 1.2, "defaultRange": 10, "castsShadows": false },
+  "tags": [
+    "candle",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "candlelight": 1.0,
+    "cozy": 0.5,
+    "arcane": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
   "rarity": "common",
-  "unlock": { "type": "free" },
-  "cost": { "coins": 0 },
-  "asset": { "status": "procedural", "fallback": "candle_cluster" }
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "candle_cluster"
+  }
 }

@@ -1,0 +1,69 @@
+{
+  "id": "clock_tall_classic",
+  "name": "Grandfather Clock",
+  "family": "clock_tall",
+  "category": "props",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "case",
+    "face",
+    "pendulum"
+  ],
+  "defaultColors": {
+    "case": "#7A2E35",
+    "face": "#F5EDE0",
+    "pendulum": "#C9A15A"
+  },
+  "materialOptions": {
+    "case": [
+      "wood"
+    ],
+    "face": [
+      "plastic",
+      "glass"
+    ],
+    "pendulum": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "clock",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "clock": 1.0,
+    "vintage": 0.6
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "clock_tall"
+  }
+}

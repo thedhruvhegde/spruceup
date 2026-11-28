@@ -1,0 +1,73 @@
+{
+  "id": "chair_modern",
+  "name": "Sleek Dining Chair",
+  "family": "chair",
+  "category": "seating",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "seat",
+    "legs"
+  ],
+  "defaultColors": {
+    "frame": "#E8E4DE",
+    "seat": "#B9B4AC",
+    "legs": "#2E2E33"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "seat": [
+      "fabric",
+      "leather",
+      "wood",
+      "plastic"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "minimal": 0.5,
+    "chrome": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "chair"
+  }
+}

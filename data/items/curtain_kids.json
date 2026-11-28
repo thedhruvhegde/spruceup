@@ -1,0 +1,64 @@
+{
+  "id": "curtain_kids",
+  "name": "Playful Star Curtains",
+  "family": "curtain",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric",
+    "tieback"
+  ],
+  "defaultColors": {
+    "rod": "#2D5D7B",
+    "fabric": "#F25C54",
+    "tieback": "#3FA7D6"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "fabric"
+    ],
+    "tieback": [
+      "fabric",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "colorful": 0.8,
+    "soft": 0.5,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "curtain"
+  }
+}

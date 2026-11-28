@@ -1,0 +1,43 @@
+{
+  "id": "clock_museum",
+  "title": "A Tiny Museum of Clocks",
+  "blurb": "Everything ticks. Nothing agrees on the time.",
+  "family": "weird",
+  "requiredTags": {
+    "clock": 1.0,
+    "art": 0.7,
+    "vintage": 0.5
+  },
+  "bonusTags": {
+    "mirror": 0.3,
+    "globe": 0.3
+  },
+  "offThemeTags": {
+    "toys": -0.4,
+    "neon": -0.3
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        25,
+        55
+      ]
+    ],
+    "saturation": [
+      0.25,
+      0.65
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.4,
+      0.7
+    ],
+    "warmth": [
+      0.5,
+      0.85
+    ]
+  },
+  "difficulty": 4,
+  "template": "attic_slanted"
+}

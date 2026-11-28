@@ -1,0 +1,59 @@
+{
+  "id": "rug_rect_cozy_sage",
+  "name": "Cozy Woven Rug (Sage)",
+  "family": "rug_rect",
+  "category": "rugs",
+  "footprint": [
+    6.0,
+    4.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#6E8B4E",
+    "border": "#C9A15A"
+  },
+  "materialOptions": {
+    "field": [
+      "fabric"
+    ],
+    "border": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "cozy": 1.0,
+    "rug": 1.0,
+    "soft": 0.5,
+    "warm": 0.5
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "reading_nook"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "rug_rect_cozy",
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_rect"
+  }
+}

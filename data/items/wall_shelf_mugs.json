@@ -1,0 +1,81 @@
+{
+  "id": "wall_shelf_mugs",
+  "name": "Henchman Mug Shelf",
+  "family": "wall_shelf",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "brackets"
+  ],
+  "defaultColors": {
+    "board": "#2A2A30",
+    "brackets": "#121216"
+  },
+  "materialOptions": {
+    "board": [
+      "wood",
+      "glass",
+      "metal"
+    ],
+    "brackets": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf",
+      "offset": [
+        0,
+        1.0,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "shelf"
+  ],
+  "themeTags": {
+    "kitchen": 1.0,
+    "villain": 1.0,
+    "office": 0.6,
+    "science": 0.3,
+    "tech": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_shelf"
+  }
+}

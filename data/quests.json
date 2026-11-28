@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "seed": 7331,
+  "dayOffsetSeconds": 0,
+  "events": [
+    "round_played",
+    "round_built",
+    "round_judged",
+    "fair_judge_great",
+    "theme_match_60",
+    "craft_60",
+    "podium",
+    "item_placed",
+    "item_recolored",
+    "light_set",
+    "canvas_painted",
+    "pipe_built",
+    "gallery_saved",
+    "gallery_liked",
+    "gallery_shared"
+  ],
+  "notes": "Quests only ever add rewards. Missing a day or week never removes progress, coins or streak bonus already earned. Events item_placed, item_recolored, light_set, canvas_painted and pipe_built are emitted by Room/Decor via Economy:questEvent.",
+  "daily": [
+    {
+      "id": "play_rounds_2",
+      "title": "Join the fun",
+      "description": "Play 2 rounds",
+      "event": "round_played",
+      "target": 2,
+      "reward": {
+        "coins": 40,
+        "xp": 30
+      }
+    },
+    {
+      "id": "play_rounds_4",
+      "title": "Regular decorator",
+      "description": "Play 4 rounds",
+      "event": "round_played",
+      "target": 4,
+      "reward": {
+        "coins": 70,
+        "xp": 50
+      }
+    },
+    {
+      "id": "build_room_1",
+      "title": "Fresh start",
+      "description": "Finish building a room in a round",
+      "event": "round_built",
+      "target": 1,
+      "reward": {
+        "coins": 30,
+        "xp": 25
+      }
+    },
+    {
+      "id": "build_rooms_3",
+      "title": "Busy hands",
+      "description": "Finish building 3 rooms",
+      "event": "round_built",
+      "target": 3,
+      "reward": {
+        "coins": 60,
+        "xp": 45
+      }
+    },
+    {
+      "id": "judge_round_1",
+      "title": "Kind critic",
+      "description": "Rate the rooms in a round",
+      "event": "round_judged",
+      "target": 1,
+      "reward": {
+        "coins": 30,
+        "xp": 20
+      }
+    },
+    {
+      "id": "judge_rounds_3",
+      "title": "Gallery stroll",
+      "description": "Rate the rooms in 3 rounds",
+      "event": "round_judged",
+      "target": 3,
+      "reward": {
+        "coins": 60,
+        "xp": 40
+      }
+    },
+    {
+      "id": "fair_judge_great_1",
+      "title": "Thoughtful eye",
+      "description": "Earn a Fair Judge bonus of x1.5 or more",
+      "event": "fair_judge_great",
+      "target": 1,
+      "reward": {
+        "coins": 50,
+        "xp": 40
+      }
+    },
+    {
+      "id": "theme_match_60_1",
+      "title": "On theme",
+      "description": "Score 60+ Theme Match in a round",
+      "event": "theme_match_60",
+      "target": 1,
+      "reward": {
+        "coins": 45,
+        "xp": 35
+      }
+    },
+    {
+      "id": "craft_60_1",
+      "title": "Tidy builder",
+      "description": "Score 60+ Craft in a round",
+      "event": "craft_60",
+      "target": 1,
+      "reward": {
+        "coins": 45,
+        "xp": 35
+      }
+    },
+    {
+      "id": "podium_1",
+      "title": "Podium moment",
+      "description": "Finish in the top 3",
+      "event": "podium",
+      "target": 1,
+      "reward": {
+        "coins": 60,
+        "xp": 40
+      }
+    },
+    {
+      "id": "place_items_25",
+      "title": "Furnish it",
+      "description": "Place 25 items",
+      "event": "item_placed",
+      "target": 25,
+      "reward": {
+        "coins": 30,
+        "xp": 25
+      }
+    },
+    {
+      "id": "place_items_60",
+      "title": "Full house",
+      "description": "Place 60 items",
+      "event": "item_placed",
+      "target": 60,
+      "reward": {
+        "coins": 50,
+        "xp": 40
+      }
+    },
+    {
+      "id": "recolor_10",
+      "title": "Splash of colour",
+      "description": "Recolour 10 item parts",
+      "event": "item_recolored",
+      "target": 10,
+      "reward": {
+        "coins": 30,
+        "xp": 20
+      }
+    },
+    {
+      "id": "lights_5",
+      "title": "Set the mood",
+      "description": "Adjust 5 lights",
+      "event": "light_set",
+      "target": 5,
+      "reward": {
+        "coins": 30,
+        "xp": 20
+      }
+    },
+    {
+      "id": "canvas_paint_1",
+      "title": "Wall artist",
+      "description": "Paint on a wall canvas",
+      "event": "canvas_painted",
+      "target": 1,
+      "reward": {
+        "coins": 25,
+        "xp": 20
+      }
+    },
+    {
+      "id": "gallery_save_1",
+      "title": "Keepsake",
+      "description": "Save a room to your gallery",
+      "event": "gallery_saved",
+      "target": 1,
+      "reward": {
+        "coins": 25,
+        "xp": 20
+      }
+    },
+    {
+      "id": "like_rooms_3",
+      "title": "Spread the love",
+      "description": "Like 3 rooms in the gallery",
+      "event": "gallery_liked",
+      "target": 3,
+      "reward": {
+        "coins": 25,
+        "xp": 20
+      }
+    },
+    {
+      "id": "pipe_build_1",
+      "title": "Pipe dreams",
+      "description": "Build with the pipe and shelf kit",
+      "event": "pipe_built",
+      "target": 1,
+      "reward": {
+        "coins": 30,
+        "xp": 25
+      }
+    }
+  ],
+  "weekly": [
+    {
+      "id": "w_play_rounds_15",
+      "title": "Weekly regular",
+      "description": "Play 15 rounds",
+      "event": "round_played",
+      "target": 15,
+      "reward": {
+        "coins": 200,
+        "xp": 150
+      }
+    },
+    {
+      "id": "w_build_rooms_10",
+      "title": "Room after room",
+      "description": "Finish building 10 rooms",
+      "event": "round_built",
+      "target": 10,
+      "reward": {
+        "coins": 200,
+        "xp": 150
+      }
+    },
+    {
+      "id": "w_judge_rounds_10",
+      "title": "Trusted judge",
+      "description": "Rate the rooms in 10 rounds",
+      "event": "round_judged",
+      "target": 10,
+      "reward": {
+        "coins": 180,
+        "xp": 140
+      }
+    },
+    {
+      "id": "w_fair_judge_great_5",
+      "title": "Steady judgement",
+      "description": "Earn a x1.5+ Fair Judge bonus 5 times",
+      "event": "fair_judge_great",
+      "target": 5,
+      "reward": {
+        "coins": 220,
+        "xp": 160
+      }
+    },
+    {
+      "id": "w_theme_match_60_5",
+      "title": "Theme master",
+      "description": "Score 60+ Theme Match 5 times",
+      "event": "theme_match_60",
+      "target": 5,
+      "reward": {
+        "coins": 220,
+        "xp": 160
+      }
+    },
+    {
+      "id": "w_podium_3",
+      "title": "Crowd favourite",
+      "description": "Finish in the top 3 three times",
+      "event": "podium",
+      "target": 3,
+      "reward": {
+        "coins": 250,
+        "xp": 180
+      }
+    },
+    {
+      "id": "w_place_items_300",
+      "title": "Interior marathon",
+      "description": "Place 300 items",
+      "event": "item_placed",
+      "target": 300,
+      "reward": {
+        "coins": 180,
+        "xp": 140
+      }
+    },
+    {
+      "id": "w_gallery_save_3",
+      "title": "Curator",
+      "description": "Save 3 rooms to your gallery",
+      "event": "gallery_saved",
+      "target": 3,
+      "reward": {
+        "coins": 150,
+        "xp": 100
+      }
+    },
+    {
+      "id": "w_share_code_1",
+      "title": "Show it off",
+      "description": "Share a room code",
+      "event": "gallery_shared",
+      "target": 1,
+      "reward": {
+        "coins": 120,
+        "xp": 80
+      }
+    },
+    {
+      "id": "w_lights_25",
+      "title": "Lighting designer",
+      "description": "Adjust 25 lights",
+      "event": "light_set",
+      "target": 25,
+      "reward": {
+        "coins": 150,
+        "xp": 100
+      }
+    }
+  ]
+}

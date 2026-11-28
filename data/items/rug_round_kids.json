@@ -1,0 +1,58 @@
+{
+  "id": "rug_round_kids",
+  "name": "Playful Dot Rug",
+  "family": "rug_round",
+  "category": "rugs",
+  "footprint": [
+    5.0,
+    5.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#F25C54",
+    "border": "#3FA7D6"
+  },
+  "materialOptions": {
+    "field": [
+      "fabric"
+    ],
+    "border": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "rug": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_round"
+  }
+}

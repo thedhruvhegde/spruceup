@@ -1,0 +1,65 @@
+{
+  "id": "curtain_gothic",
+  "name": "Gothic Velvet Drapes",
+  "family": "curtain",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric",
+    "tieback"
+  ],
+  "defaultColors": {
+    "rod": "#1C1014",
+    "fabric": "#4A1F2E",
+    "tieback": "#B89B5E"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "fabric"
+    ],
+    "tieback": [
+      "fabric",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "gothic": 1.0,
+    "velvet": 0.8,
+    "dark_wood": 0.5,
+    "soft": 0.5,
+    "spooky": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "curtain"
+  }
+}

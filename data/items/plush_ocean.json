@@ -1,0 +1,68 @@
+{
+  "id": "plush_ocean",
+  "name": "Plush Octopus",
+  "family": "plush",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "belly",
+    "eyes"
+  ],
+  "defaultColors": {
+    "body": "#2F7FB5",
+    "belly": "#DFF3FA",
+    "eyes": "#1E3F5A"
+  },
+  "materialOptions": {
+    "body": [
+      "fabric"
+    ],
+    "belly": [
+      "fabric"
+    ],
+    "eyes": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plush",
+    "toy",
+    "decor_small"
+  ],
+  "themeTags": {
+    "ocean": 1.0,
+    "plush": 1.0,
+    "toys": 0.7,
+    "cute": 0.6,
+    "underwater": 0.6,
+    "soft": 0.5,
+    "kids": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "plush"
+  }
+}

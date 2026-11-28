@@ -1,0 +1,65 @@
+{
+  "id": "record_player_seventies",
+  "name": "Groovy Record Player",
+  "family": "record_player",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "record",
+    "arm"
+  ],
+  "defaultColors": {
+    "base": "#D9822B",
+    "record": "#4E3420",
+    "arm": "#8E5A2E"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "plastic"
+    ],
+    "record": [
+      "plastic"
+    ],
+    "arm": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item",
+    "decor_small"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "retro": 1.0,
+    "seventies": 1.0,
+    "vintage": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "record_player"
+  }
+}

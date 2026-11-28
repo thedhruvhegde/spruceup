@@ -1,0 +1,75 @@
+{
+  "id": "chair_bakery",
+  "name": "Café Chair",
+  "family": "chair",
+  "category": "seating",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "seat",
+    "legs"
+  ],
+  "defaultColors": {
+    "frame": "#F6C9D0",
+    "seat": "#FFF0DA",
+    "legs": "#6B4A3A"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "seat": [
+      "fabric",
+      "leather",
+      "wood",
+      "plastic"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "bakery": 1.0,
+    "pastry": 0.6,
+    "pastel": 0.5,
+    "candy": 0.3,
+    "kitchen": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "chair"
+  }
+}

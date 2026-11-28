@@ -1,0 +1,60 @@
+{
+  "id": "ball_sports",
+  "name": "Soccer Ball",
+  "family": "ball",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "ball",
+    "stripe"
+  ],
+  "defaultColors": {
+    "ball": "#E8582F",
+    "stripe": "#FFFFFF"
+  },
+  "materialOptions": {
+    "ball": [
+      "plastic",
+      "leather"
+    ],
+    "stripe": [
+      "plastic",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "decor_small"
+  ],
+  "themeTags": {
+    "sports": 1.0,
+    "toys": 0.4,
+    "colorful": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "ball"
+  }
+}

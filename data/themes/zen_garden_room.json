@@ -1,0 +1,47 @@
+{
+  "id": "zen_garden_room",
+  "title": "A Zen Garden Room",
+  "blurb": "Raked sand, one bonsai and a long, slow breath.",
+  "family": "nature",
+  "requiredTags": {
+    "zen": 1.0,
+    "japanese": 0.8,
+    "plants": 0.5
+  },
+  "bonusTags": {
+    "stone": 0.4,
+    "minimal": 0.4
+  },
+  "offThemeTags": {
+    "colorful": -0.5,
+    "neon": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        70,
+        130
+      ],
+      [
+        25,
+        40
+      ]
+    ],
+    "saturation": [
+      0.1,
+      0.45
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.5,
+      0.8
+    ],
+    "warmth": [
+      0.45,
+      0.7
+    ]
+  },
+  "difficulty": 3,
+  "template": "square_small"
+}

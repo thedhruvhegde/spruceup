@@ -1,0 +1,59 @@
+{
+  "id": "pillow_cozy",
+  "name": "Cozy Knit Pillow",
+  "family": "pillow",
+  "category": "textiles",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "trim"
+  ],
+  "defaultColors": {
+    "fabric": "#E9D3B4",
+    "trim": "#B5523B"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric",
+      "leather"
+    ],
+    "trim": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pillow"
+  ],
+  "themeTags": {
+    "cozy": 1.0,
+    "soft": 1.0,
+    "warm": 0.5,
+    "plush": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pillow"
+  }
+}

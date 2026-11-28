@@ -1,0 +1,59 @@
+{
+  "id": "partition_classic",
+  "name": "Folding Screen",
+  "family": "partition",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "panel"
+  ],
+  "defaultColors": {
+    "frame": "#3D2A22",
+    "panel": "#F5EDE0"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal"
+    ],
+    "panel": [
+      "fabric",
+      "glass",
+      "plaster"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "vintage": 0.5
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 225
+  },
+  "cost": {
+    "coins": 225
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "partition"
+  }
+}

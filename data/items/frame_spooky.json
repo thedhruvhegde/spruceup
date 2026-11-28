@@ -1,0 +1,64 @@
+{
+  "id": "frame_spooky",
+  "name": "Skeleton Portrait",
+  "family": "frame",
+  "category": "wall_decor",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "canvas",
+    "paint"
+  ],
+  "defaultColors": {
+    "frame": "#8BC34A",
+    "canvas": "#6B5878",
+    "paint": "#3A2E3F"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal"
+    ],
+    "canvas": [
+      "fabric"
+    ],
+    "paint": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "spooky": 1.0,
+    "art": 0.8,
+    "bones": 0.6,
+    "gothic": 0.4,
+    "halloween": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "frame"
+  }
+}

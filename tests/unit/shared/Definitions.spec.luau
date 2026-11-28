@@ -15,7 +15,8 @@ return function(T)
 		end)
 		T.it("PlaceItem accepts a valid payload and rejects forged fields", function()
 			local s = Defs.PlaceItem.schema :: any
-			local good = { itemId = "sofa_round", surface = "floor", cell = { x = 4, y = 0, z = 6 }, rotation = 1 }
+			local good =
+				{ itemId = "sofa_round", surface = "floor", cell = { x = 4, y = 0, z = 6 }, rotation = 1 }
 			T.expect((s(good, "p"))).toBe(true)
 			local forged = table.clone(good) :: any
 			forged.ownerUserId = 1

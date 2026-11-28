@@ -1,0 +1,79 @@
+{
+  "id": "wall_shelf_modern",
+  "name": "Sleek Floating Shelf",
+  "family": "wall_shelf",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "brackets"
+  ],
+  "defaultColors": {
+    "board": "#E8E4DE",
+    "brackets": "#2E2E33"
+  },
+  "materialOptions": {
+    "board": [
+      "wood",
+      "glass",
+      "metal"
+    ],
+    "brackets": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf",
+      "offset": [
+        0,
+        1.0,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "shelf"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "minimal": 0.5
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 100
+  },
+  "cost": {
+    "coins": 100
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_shelf"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "pipe_column_industrial",
+  "name": "Steam Pipe Run",
+  "family": "pipe_column",
+  "category": "structure",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 10.0,
+  "surfaces": [
+    "floor",
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pipes",
+    "joints",
+    "valve"
+  ],
+  "defaultColors": {
+    "pipes": "#6B6F73",
+    "joints": "#B5652E",
+    "valve": "#B5652E"
+  },
+  "materialOptions": {
+    "pipes": [
+      "metal"
+    ],
+    "joints": [
+      "metal"
+    ],
+    "valve": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "industrial": 1.0,
+    "pipes": 1.0,
+    "metal": 0.6
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pipe_column"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "table_lamp_arcane",
+  "name": "Crystal Orb Lamp",
+  "family": "table_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "base": "#3E4A8C",
+    "shade": "#DDE6FF",
+    "bulb": "#7FE6FF"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood",
+      "glass",
+      "stone",
+      "plastic"
+    ],
+    "shade": [
+      "fabric",
+      "glass"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "arcane": 1.0,
+    "crystal": 0.7,
+    "fantasy": 0.5,
+    "glow": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#7FE6FF",
+    "defaultBrightness": 1.0,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "table_lamp"
+  }
+}

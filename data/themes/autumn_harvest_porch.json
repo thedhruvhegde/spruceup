@@ -1,0 +1,47 @@
+{
+  "id": "autumn_harvest_porch",
+  "title": "An Autumn Harvest Porch",
+  "blurb": "Pumpkins, plaid blankets and cider on the go.",
+  "family": "seasonal",
+  "requiredTags": {
+    "autumn": 1.0,
+    "rustic": 0.7,
+    "cozy": 0.5
+  },
+  "bonusTags": {
+    "plants": 0.3,
+    "kitchen": 0.3
+  },
+  "offThemeTags": {
+    "neon": -0.5,
+    "winter": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        15,
+        45
+      ]
+    ],
+    "saturation": [
+      0.45,
+      0.85
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.4,
+      0.7
+    ],
+    "warmth": [
+      0.65,
+      1.0
+    ]
+  },
+  "difficulty": 2,
+  "template": "long_rect",
+  "availability": {
+    "startsAt": "2026-09-15",
+    "endsAt": "2026-11-30"
+  }
+}

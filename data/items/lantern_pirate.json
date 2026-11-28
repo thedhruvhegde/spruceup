@@ -1,0 +1,74 @@
+{
+  "id": "lantern_pirate",
+  "name": "Ship's Lantern",
+  "family": "lantern",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "glass",
+    "handle"
+  ],
+  "defaultColors": {
+    "frame": "#3A2414",
+    "glass": "#FFB25A",
+    "handle": "#3A2414"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "glass": [
+      "glass",
+      "fabric"
+    ],
+    "handle": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "pirate": 1.0,
+    "candlelight": 0.6,
+    "treasure": 0.5,
+    "ocean": 0.3,
+    "rustic": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.0,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "lantern"
+  }
+}

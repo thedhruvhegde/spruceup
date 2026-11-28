@@ -1,0 +1,66 @@
+{
+  "id": "computer_villain",
+  "name": "Doom Terminal",
+  "family": "computer",
+  "category": "props",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "monitor",
+    "screen",
+    "keyboard"
+  ],
+  "defaultColors": {
+    "monitor": "#2A2A30",
+    "screen": "#FF3B3B",
+    "keyboard": "#121216"
+  },
+  "materialOptions": {
+    "monitor": [
+      "plastic",
+      "metal"
+    ],
+    "screen": [
+      "neon",
+      "glass"
+    ],
+    "keyboard": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "screen",
+    "decor_small"
+  ],
+  "themeTags": {
+    "tech": 1.0,
+    "villain": 1.0,
+    "office": 0.5,
+    "science": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "computer"
+  }
+}

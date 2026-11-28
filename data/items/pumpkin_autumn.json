@@ -1,0 +1,60 @@
+{
+  "id": "pumpkin_autumn",
+  "name": "Harvest Pumpkin Pile",
+  "family": "pumpkin",
+  "category": "props",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pumpkin",
+    "stem"
+  ],
+  "defaultColors": {
+    "pumpkin": "#C4622D",
+    "stem": "#8E3B2A"
+  },
+  "materialOptions": {
+    "pumpkin": [
+      "plastic"
+    ],
+    "stem": [
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "autumn": 1.0,
+    "halloween": 0.6,
+    "cozy": 0.5,
+    "rustic": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 10
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pumpkin"
+  }
+}

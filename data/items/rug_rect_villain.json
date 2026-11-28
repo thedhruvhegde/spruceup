@@ -1,0 +1,60 @@
+{
+  "id": "rug_rect_villain",
+  "name": "Red Carpet Runner",
+  "family": "rug_rect",
+  "category": "rugs",
+  "footprint": [
+    3.0,
+    8.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#2A2A30",
+    "border": "#D7263D"
+  },
+  "materialOptions": {
+    "field": [
+      "fabric"
+    ],
+    "border": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "rug": 1.0,
+    "villain": 1.0,
+    "luxury": 0.4,
+    "science": 0.3,
+    "soft": 0.3,
+    "tech": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 2
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_rect"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "villains_break_room",
+  "title": "A Villain's Break Room",
+  "blurb": "Evil plans can wait. It's coffee time.",
+  "family": "weird",
+  "requiredTags": {
+    "villain": 1.0,
+    "office": 0.8,
+    "kitchen": 0.5
+  },
+  "bonusTags": {
+    "tech": 0.4,
+    "dark_wood": 0.3,
+    "gothic": 0.3
+  },
+  "offThemeTags": {
+    "toys": -0.5,
+    "floral": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        270,
+        300
+      ],
+      [
+        90,
+        130
+      ],
+      [
+        0,
+        15
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.75
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.2,
+      0.5
+    ],
+    "warmth": [
+      0.25,
+      0.6
+    ]
+  },
+  "difficulty": 3,
+  "template": "l_shape"
+}

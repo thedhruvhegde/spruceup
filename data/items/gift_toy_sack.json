@@ -1,0 +1,60 @@
+{
+  "id": "gift_toy_sack",
+  "name": "Sack of Toys",
+  "family": "gift",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "box",
+    "ribbon"
+  ],
+  "defaultColors": {
+    "box": "#B8322F",
+    "ribbon": "#2F7D4A"
+  },
+  "materialOptions": {
+    "box": [
+      "plastic",
+      "fabric"
+    ],
+    "ribbon": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "toys": 1.0,
+    "winter": 1.0,
+    "festive": 0.8,
+    "holiday": 0.8,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "gift"
+  }
+}

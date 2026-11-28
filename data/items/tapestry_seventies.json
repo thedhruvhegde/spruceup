@@ -1,0 +1,66 @@
+{
+  "id": "tapestry_seventies",
+  "name": "Groovy Macramé",
+  "family": "tapestry",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "pattern",
+    "rod"
+  ],
+  "defaultColors": {
+    "fabric": "#D9822B",
+    "pattern": "#8E5A2E",
+    "rod": "#4E3420"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric"
+    ],
+    "pattern": [
+      "fabric"
+    ],
+    "rod": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "retro": 1.0,
+    "seventies": 1.0,
+    "art": 0.5,
+    "nature": 0.3,
+    "soft": 0.3,
+    "vintage": 0.3,
+    "plants": 0.2
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "tapestry"
+  }
+}

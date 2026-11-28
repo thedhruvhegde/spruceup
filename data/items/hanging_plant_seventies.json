@@ -1,0 +1,67 @@
+{
+  "id": "hanging_plant_seventies",
+  "name": "Groovy Macramé Planter",
+  "family": "hanging_plant",
+  "category": "plants",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cord",
+    "pot",
+    "leaves"
+  ],
+  "defaultColors": {
+    "cord": "#4E3420",
+    "pot": "#8E5A2E",
+    "leaves": "#D9822B"
+  },
+  "materialOptions": {
+    "cord": [
+      "fabric",
+      "metal"
+    ],
+    "pot": [
+      "stone",
+      "plastic",
+      "metal"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "plants": 1.0,
+    "retro": 1.0,
+    "seventies": 1.0,
+    "nature": 0.4,
+    "vintage": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 250
+  },
+  "cost": {
+    "coins": 250
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "hanging_plant"
+  }
+}

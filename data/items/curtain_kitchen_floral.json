@@ -1,0 +1,67 @@
+{
+  "id": "curtain_kitchen_floral",
+  "name": "Floral Kitchen Curtains",
+  "family": "curtain",
+  "category": "textiles",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric",
+    "tieback"
+  ],
+  "defaultColors": {
+    "rod": "#6E8B4E",
+    "fabric": "#F2A7B5",
+    "tieback": "#F7D774"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "fabric"
+    ],
+    "tieback": [
+      "fabric",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "floral": 1.0,
+    "spring": 1.0,
+    "kitchen": 0.6,
+    "soft": 0.5,
+    "vintage": 0.5,
+    "garden": 0.4,
+    "pastel": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "curtain"
+  }
+}

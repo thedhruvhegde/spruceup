@@ -1,0 +1,74 @@
+{
+  "id": "wardrobe_luxury",
+  "name": "Regal Mirrored Armoire",
+  "family": "wardrobe",
+  "category": "storage",
+  "footprint": [
+    4.0,
+    2.0
+  ],
+  "height": 7.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "doors",
+    "handles"
+  ],
+  "defaultColors": {
+    "body": "#1F5C4B",
+    "doors": "#F2E6C7",
+    "handles": "#D4A93A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal"
+    ],
+    "doors": [
+      "wood",
+      "glass",
+      "metal"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "storage",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "gold": 0.6,
+    "classic": 0.4,
+    "mirror": 0.4,
+    "velvet": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "wardrobe"
+  }
+}

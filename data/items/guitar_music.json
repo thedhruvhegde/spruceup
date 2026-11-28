@@ -1,0 +1,57 @@
+{
+  "id": "guitar_music",
+  "name": "Acoustic Guitar",
+  "family": "guitar",
+  "category": "props",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor",
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "neck"
+  ],
+  "defaultColors": {
+    "body": "#B5332E",
+    "neck": "#3A2A22"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "plastic"
+    ],
+    "neck": [
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "retro": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "guitar"
+  }
+}

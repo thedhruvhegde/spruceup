@@ -1,0 +1,68 @@
+{
+  "id": "books_arcane",
+  "name": "Spellbook Stack",
+  "family": "books",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cover_a",
+    "cover_b",
+    "cover_c"
+  ],
+  "defaultColors": {
+    "cover_a": "#3E4A8C",
+    "cover_b": "#5FD3C7",
+    "cover_c": "#8FA3D9"
+  },
+  "materialOptions": {
+    "cover_a": [
+      "leather",
+      "fabric"
+    ],
+    "cover_b": [
+      "leather",
+      "fabric"
+    ],
+    "cover_c": [
+      "leather",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "book",
+    "decor_small"
+  ],
+  "themeTags": {
+    "arcane": 1.0,
+    "books": 1.0,
+    "fantasy": 0.5,
+    "study": 0.4,
+    "candlelight": 0.2
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "books"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "rug_round_ocean",
+  "name": "Coral Reef Rug",
+  "family": "rug_round",
+  "category": "rugs",
+  "footprint": [
+    5.0,
+    5.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#2F7FB5",
+    "border": "#F2866B"
+  },
+  "materialOptions": {
+    "field": [
+      "fabric"
+    ],
+    "border": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "ocean": 1.0,
+    "rug": 1.0,
+    "underwater": 0.6,
+    "beach": 0.3,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_round"
+  }
+}

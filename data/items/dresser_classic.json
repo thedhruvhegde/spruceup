@@ -1,0 +1,119 @@
+{
+  "id": "dresser_classic",
+  "name": "Classic Vanity Dresser",
+  "family": "dresser",
+  "category": "storage",
+  "footprint": [
+    4.0,
+    2.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "drawers",
+    "handles"
+  ],
+  "defaultColors": {
+    "body": "#7A2E35",
+    "drawers": "#F5EDE0",
+    "handles": "#C9A15A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "drawers": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.0,
+        3.5,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        1.5
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.0,
+        3.5,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "tags": [
+    "storage",
+    "table_surface"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "vintage": 0.5,
+    "wood": 0.5,
+    "mirror": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "dresser"
+  }
+}

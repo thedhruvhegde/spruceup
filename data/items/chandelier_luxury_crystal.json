@@ -1,0 +1,75 @@
+{
+  "id": "chandelier_luxury_crystal",
+  "name": "Regal Chandelier (Ice)",
+  "family": "chandelier",
+  "category": "lighting",
+  "footprint": [
+    3.5,
+    3.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "candles",
+    "flames"
+  ],
+  "defaultColors": {
+    "frame": "#2F7D4A",
+    "candles": "#FFFFFF",
+    "flames": "#FFD08A"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "candles": [
+      "plastic",
+      "glass"
+    ],
+    "flames": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "gold": 0.6,
+    "crystal": 0.5,
+    "velvet": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.8,
+    "defaultRange": 20,
+    "castsShadows": true
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "midnight_lounge"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "chandelier_luxury",
+  "asset": {
+    "status": "procedural",
+    "fallback": "chandelier"
+  }
+}

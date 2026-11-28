@@ -169,7 +169,8 @@ export type TemplateDef = {
 	wallHeight: number, -- grid units
 	ceiling: CeilingType,
 	slots: { WallSlot },
-	mezzanine: { polygon: { { number } }, height: number }?,
+	mezzanine: { polygon: { { number } }, height: number, stairs: { any }? }?,
+	slant: { any }?, -- attic slanted-ceiling description (see src/shared/Room/Geometry.luau)
 	tweakLimits: TweakLimits,
 }
 
@@ -245,7 +246,15 @@ export type WallCanvas = {
 	hidden: boolean, -- set by moderation; hidden canvases are never sent to other clients
 }
 
-export type PipeSegmentKind = "straight" | "elbow" | "tee" | "cross" | "valve" | "end_cap" | "bracket" | "board"
+export type PipeSegmentKind =
+	"straight"
+	| "elbow"
+	| "tee"
+	| "cross"
+	| "valve"
+	| "end_cap"
+	| "bracket"
+	| "board"
 
 export type PipeSegment = {
 	uid: Uid,
@@ -284,7 +293,15 @@ export type RoomState = {
 
 -- ---------------------------------------------------------------- rounds
 
-export type RoundPhase = "Intermission" | "Briefing" | "Build" | "Lockout" | "Tour" | "Results" | "Practice" | "Freeplay"
+export type RoundPhase =
+	"Intermission"
+	| "Briefing"
+	| "Build"
+	| "Lockout"
+	| "Tour"
+	| "Results"
+	| "Practice"
+	| "Freeplay"
 
 export type RoundMode = "Competitive" | "Practice" | "Freeplay"
 
@@ -381,7 +398,7 @@ export type RoundResult = {
 
 -- ---------------------------------------------------------------- remote payloads
 
-export type OpResult = { ok: boolean, reason: string?, uid: Uid? }
+export type OpResult = { ok: boolean, reason: string?, uid: Uid?, rev: number? }
 
 export type PlaceItemRequest = {
 	itemId: ItemId,

@@ -1,0 +1,61 @@
+{
+  "id": "trophy_luxury",
+  "name": "Golden Award",
+  "family": "trophy",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cup",
+    "base"
+  ],
+  "defaultColors": {
+    "cup": "#D4A93A",
+    "base": "#1B1E24"
+  },
+  "materialOptions": {
+    "cup": [
+      "metal"
+    ],
+    "base": [
+      "wood",
+      "stone",
+      "marble"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "gold": 1.0,
+    "luxury": 1.0,
+    "sports": 0.8,
+    "velvet": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "trophy"
+  }
+}

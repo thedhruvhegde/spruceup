@@ -2,6 +2,13 @@
 
 Things the agents can't or shouldn't do. Ordered by when they block work.
 
+## First Studio session (highest value next step)
+1. `rojo serve` (or open the built `.rbxl`), enable *Studio Access to API Services*, then press Play.
+2. Set the workspace attribute `SpruceUpBots = true` to run bot builders and voters through full rounds.
+3. Watch the Output for errors. Expect a first pass of Roblox-API fixes, because none of the engine-facing code has run yet (docs/STATUS.md).
+4. Test on the device emulator at 360×640 (portrait and landscape) and with a gamepad (docs/qa/device-matrix.md).
+5. Then do a local multi-client test (Test → Clients and Servers, 3+ players) to exercise real voting.
+
 ## Blocking soon
 
 - [ ] **Create a GitHub repository and connect it to the build session** so the scaffold can be pushed and CI can run. Today the repo is a local git repo only.

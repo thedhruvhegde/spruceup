@@ -1,0 +1,47 @@
+{
+  "id": "dinosaur_bedroom",
+  "title": "A Dinosaur Bedroom",
+  "blurb": "Roar softly: someone is trying to sleep.",
+  "family": "kids",
+  "requiredTags": {
+    "kids": 1.0,
+    "sleep": 0.7,
+    "nature": 0.5
+  },
+  "bonusTags": {
+    "toys": 0.4,
+    "plants": 0.3
+  },
+  "offThemeTags": {
+    "luxury": -0.3,
+    "gothic": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        80,
+        140
+      ],
+      [
+        25,
+        45
+      ]
+    ],
+    "saturation": [
+      0.4,
+      0.8
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.5,
+      0.85
+    ],
+    "warmth": [
+      0.45,
+      0.75
+    ]
+  },
+  "difficulty": 2,
+  "template": "square_small"
+}

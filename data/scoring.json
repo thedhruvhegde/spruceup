@@ -1,20 +1,34 @@
 {
-  "version": 1,
+  "version": 2,
   "weights": { "peer": 0.60, "themeMatch": 0.25, "craft": 0.15 },
   "peer": {
     "minDwellSeconds": 3,
     "spectatorWeight": 0.5,
     "zBlend": 0.5,
     "flatVoterWeight": 0.25,
+    "flatVoterMinVotes": 3,
+    "flatVoterMaxSd": 0.01,
+    "minGlobalSd": 0.5,
     "trimMinVotes": 10,
     "trimFraction": 0.10,
     "shrinkagePriorK": 3,
-    "trust": { "min": 0.4, "max": 1.2, "initial": 1.0, "emaAlpha": 0.15 },
+    "trust": {
+      "min": 0.4, "max": 1.2, "initial": 1.0, "emaAlpha": 0.15,
+      "minVotesForUpdate": 3,
+      "flatVoterRho": 0.0,
+      "rhoForMax": 0.8
+    },
     "collusion": {
       "mutualHighStars": 5,
       "othersMaxMean": 2.5,
+      "othersBelowConsensus": 0.75,
       "minRoundsForPattern": 3,
       "patternCorrelation": 0.95,
+      "patternExcessOverConsensus": 0.3,
+      "patternMinSharedVotes": 12,
+      "favoritismMargin": 1.5,
+      "favoritismMinShare": 0.6,
+      "historyRounds": 8,
       "flaggedWeight": 0.3,
       "partyMutualWeight": 0.5
     }
@@ -28,7 +42,25 @@
     "diminishing": [1.0, 0.6, 0.35],
     "minDistinctCategories": 4,
     "duplicatePenaltyPerExtra": 0.5,
-    "duplicateFreeCopies": 2
+    "duplicateFreeCopies": 2,
+    "duplicatePenaltyMax": 15,
+    "bonusMaxShare": 0.15,
+    "palette": {
+      "wallArea": 240,
+      "floorArea": 400,
+      "finishAreaScale": 0.35,
+      "patternShare": 0.3,
+      "wainscotShare": 0.25,
+      "neutralSatMax": 0.12,
+      "neutralValueMin": 0.12,
+      "neutralCredit": 0.5,
+      "hueFalloffDeg": 40,
+      "satFalloff": 0.3,
+      "satShare": 0.3,
+      "goodThreshold": 0.7
+    },
+    "mood": { "falloff": 0.3, "goodThreshold": 0.8 },
+    "previewNumeric": false
   },
   "craft": {
     "checks": {
@@ -37,14 +69,42 @@
     },
     "leaveMinCompleteness": 0.40,
     "varietyMinCategories": 5,
-    "walkableMinPathCells": 4
+    "walkableMinPathCells": 4,
+    "gridUnitStuds": 0.5,
+    "walkCellGridUnits": 4,
+    "centreRadiusCells": 2,
+    "focalMinVolume": 18,
+    "wallsTreatedFraction": 0.5,
+    "wallDecorPerWall": 1,
+    "lightTotalBrightness": [0.5, 30],
+    "lightSpreadMinCount": 3,
+    "lightSpreadMinQuadrants": 2,
+    "functionCategories": ["seating", "beds", "tables", "kitchen_bath"],
+    "functionTags": ["seat", "bed", "desk", "table"],
+    "nonBlockingCategories": ["rugs"],
+    "completenessItemTarget": 15,
+    "completenessChecksShare": 0.5,
+    "defaultFinishes": {
+      "wallPaint": "#EDE6DA",
+      "floorStyle": "planks",
+      "floorColor": "#B08A63"
+    }
   },
   "tieBreak": ["themeMatch", "craft", "submittedAt"],
   "fairJudge": {
     "maxMultiplier": 2.0,
     "components": { "dwell": 0.35, "scaleUse": 0.25, "agreement": 0.25, "clean": 0.15 },
     "agreementTarget": 0.5,
+    "scaleUseSdTarget": 1.0,
+    "minVotesForScale": 3,
+    "lifetimeAlpha": 0.2,
     "baseJudgeXp": 10,
-    "baseJudgeCoins": 5
+    "baseJudgeCoins": 5,
+    "tiers": [
+      { "id": "juror", "minRounds": 0, "minAvgMultiplier": 0.0 },
+      { "id": "fair_judge", "minRounds": 5, "minAvgMultiplier": 1.4, "reward": "badge_fair_judge" },
+      { "id": "gavel", "minRounds": 15, "minAvgMultiplier": 1.6, "reward": "emote_gavel" },
+      { "id": "golden_gavel", "minRounds": 40, "minAvgMultiplier": 1.75, "reward": "nameplate_golden_gavel" }
+    ]
   }
 }

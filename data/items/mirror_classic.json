@@ -1,0 +1,61 @@
+{
+  "id": "mirror_classic",
+  "name": "Classic Gilt Mirror",
+  "family": "mirror",
+  "category": "wall_decor",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "glass"
+  ],
+  "defaultColors": {
+    "frame": "#C9A15A",
+    "glass": "#F5EDE0"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "glass": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "mirror",
+    "wall_art"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "mirror": 1.0,
+    "vintage": 0.5,
+    "glass": 0.4,
+    "gold": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "mirror"
+  }
+}

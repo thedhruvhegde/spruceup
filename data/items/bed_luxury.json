@@ -1,0 +1,115 @@
+{
+  "id": "bed_luxury",
+  "name": "Regal Four-Poster",
+  "family": "bed",
+  "category": "beds",
+  "footprint": [
+    6.0,
+    7.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    1.0,
+    1.0
+  ],
+  "colorSlots": [
+    "frame",
+    "mattress",
+    "blanket",
+    "pillow"
+  ],
+  "defaultColors": {
+    "frame": "#1F5C4B",
+    "mattress": "#F2E6C7",
+    "blanket": "#2E7D66",
+    "pillow": "#F2E6C7"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "fabric"
+    ],
+    "mattress": [
+      "fabric"
+    ],
+    "blanket": [
+      "fabric"
+    ],
+    "pillow": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "pillow_left",
+      "offset": [
+        -1.5,
+        2.0,
+        2.55
+      ],
+      "accepts": [
+        "pillow",
+        "plush"
+      ]
+    },
+    {
+      "name": "pillow_right",
+      "offset": [
+        1.5,
+        2.0,
+        2.55
+      ],
+      "accepts": [
+        "pillow",
+        "plush"
+      ]
+    },
+    {
+      "name": "blanket",
+      "offset": [
+        0,
+        2.0,
+        -1.25
+      ],
+      "accepts": [
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "bed",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "sleep": 1.0,
+    "gold": 0.6,
+    "velvet": 0.6,
+    "soft": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bed"
+  }
+}

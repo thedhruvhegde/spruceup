@@ -1,0 +1,60 @@
+{
+  "id": "globe_classic",
+  "name": "Classic Desk Globe",
+  "family": "globe",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "sphere"
+  ],
+  "defaultColors": {
+    "stand": "#3D2A22",
+    "sphere": "#7A2E35"
+  },
+  "materialOptions": {
+    "stand": [
+      "wood",
+      "metal"
+    ],
+    "sphere": [
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "globe": 1.0,
+    "study": 0.5,
+    "vintage": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "globe"
+  }
+}

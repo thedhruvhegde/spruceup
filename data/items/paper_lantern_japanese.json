@@ -1,0 +1,73 @@
+{
+  "id": "paper_lantern_japanese",
+  "name": "Washi Paper Lantern",
+  "family": "paper_lantern",
+  "category": "lighting",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "shade",
+    "ribs",
+    "cord"
+  ],
+  "defaultColors": {
+    "shade": "#F7F1E3",
+    "ribs": "#B5423B",
+    "cord": "#3E342C"
+  },
+  "materialOptions": {
+    "shade": [
+      "fabric",
+      "plastic"
+    ],
+    "ribs": [
+      "wood",
+      "metal"
+    ],
+    "cord": [
+      "fabric",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "japanese": 1.0,
+    "zen": 0.7,
+    "minimal": 0.4,
+    "warm": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFD9A0",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "paper_lantern"
+  }
+}

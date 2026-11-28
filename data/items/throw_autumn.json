@@ -1,0 +1,59 @@
+{
+  "id": "throw_autumn",
+  "name": "Harvest Plaid Throw",
+  "family": "throw",
+  "category": "textiles",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "stripe"
+  ],
+  "defaultColors": {
+    "fabric": "#C4622D",
+    "stripe": "#F4E2C8"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric"
+    ],
+    "stripe": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "throw"
+  ],
+  "themeTags": {
+    "autumn": 1.0,
+    "soft": 1.0,
+    "cozy": 0.5,
+    "rustic": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 4
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "throw"
+  }
+}

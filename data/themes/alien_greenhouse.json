@@ -1,0 +1,47 @@
+{
+  "id": "alien_greenhouse",
+  "title": "An Alien Greenhouse",
+  "blurb": "Plants from seven planets, some of them glowing.",
+  "family": "scifi",
+  "requiredTags": {
+    "plants": 1.0,
+    "scifi": 0.8,
+    "neon": 0.4
+  },
+  "bonusTags": {
+    "space": 0.4,
+    "crystal": 0.3
+  },
+  "offThemeTags": {
+    "vintage": -0.4,
+    "gothic": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        90,
+        170
+      ],
+      [
+        280,
+        320
+      ]
+    ],
+    "saturation": [
+      0.45,
+      0.9
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.4,
+      0.75
+    ],
+    "warmth": [
+      0.2,
+      0.55
+    ]
+  },
+  "difficulty": 4,
+  "template": "round_tower"
+}

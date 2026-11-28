@@ -23,8 +23,12 @@ function Signal.new(): Signal
 		}
 	end
 	function self.fire(_: any, ...: any)
+		-- Each listener is isolated: one failing handler never stops the others.
 		for _, fn in table.clone(handlers) do
-			fn(...)
+			local ok, err = pcall(fn, ...)
+			if not ok then
+				print("[Signal] listener error: " .. tostring(err))
+			end
 		end
 	end
 	return self :: any

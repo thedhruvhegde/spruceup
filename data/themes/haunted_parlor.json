@@ -1,0 +1,48 @@
+{
+  "id": "haunted_parlor",
+  "title": "A Haunted Parlor",
+  "blurb": "The portraits' eyes follow you. Tea?",
+  "family": "spooky",
+  "requiredTags": {
+    "spooky": 1.0,
+    "gothic": 0.8,
+    "candlelight": 0.6
+  },
+  "bonusTags": {
+    "bones": 0.3,
+    "mirror": 0.3,
+    "clock": 0.3
+  },
+  "offThemeTags": {
+    "toys": -0.5,
+    "modern": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        260,
+        300
+      ],
+      [
+        0,
+        20
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.1,
+      0.35
+    ],
+    "warmth": [
+      0.3,
+      0.7
+    ]
+  },
+  "difficulty": 2,
+  "template": "square_small"
+}

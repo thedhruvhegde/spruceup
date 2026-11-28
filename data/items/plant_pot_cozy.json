@@ -1,0 +1,63 @@
+{
+  "id": "plant_pot_cozy",
+  "name": "Cozy Succulent",
+  "family": "plant_pot",
+  "category": "plants",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#B5523B",
+    "leaves": "#5E9B4A"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "plastic",
+      "metal",
+      "tile"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "plant_small"
+  ],
+  "themeTags": {
+    "cozy": 1.0,
+    "plants": 1.0,
+    "soft": 0.5,
+    "warm": 0.5,
+    "nature": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "plant_pot"
+  }
+}

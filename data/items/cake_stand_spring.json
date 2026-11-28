@@ -1,0 +1,68 @@
+{
+  "id": "cake_stand_spring",
+  "name": "Petit Four Stand",
+  "family": "cake_stand",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "cake",
+    "frosting"
+  ],
+  "defaultColors": {
+    "stand": "#FFF5F0",
+    "cake": "#F2A7B5",
+    "frosting": "#CDE8B8"
+  },
+  "materialOptions": {
+    "stand": [
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "cake": [
+      "plastic"
+    ],
+    "frosting": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "food",
+    "decor_small"
+  ],
+  "themeTags": {
+    "pastry": 1.0,
+    "spring": 1.0,
+    "bakery": 0.7,
+    "floral": 0.5,
+    "garden": 0.4,
+    "pastel": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "cake_stand"
+  }
+}

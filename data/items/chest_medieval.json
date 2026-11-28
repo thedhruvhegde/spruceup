@@ -1,0 +1,87 @@
+{
+  "id": "chest_medieval",
+  "name": "Castle Strongbox",
+  "family": "chest",
+  "category": "storage",
+  "footprint": [
+    3.0,
+    2.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "lid",
+    "bands"
+  ],
+  "defaultColors": {
+    "body": "#8A8478",
+    "lid": "#8A8478",
+    "bands": "#7A2E35"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal"
+    ],
+    "lid": [
+      "wood",
+      "metal",
+      "leather"
+    ],
+    "bands": [
+      "metal"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "lid",
+      "offset": [
+        0,
+        2.0,
+        0
+      ],
+      "accepts": [
+        "decor_small",
+        "candle",
+        "plant_small",
+        "book",
+        "plush"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.5
+      ]
+    }
+  ],
+  "tags": [
+    "storage"
+  ],
+  "themeTags": {
+    "medieval": 1.0,
+    "treasure": 0.5,
+    "fantasy": 0.4,
+    "metal": 0.4,
+    "stone": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 15
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "chest"
+  }
+}

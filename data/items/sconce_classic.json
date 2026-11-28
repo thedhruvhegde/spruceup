@@ -1,0 +1,78 @@
+{
+  "id": "sconce_classic",
+  "name": "Classic Brass Sconce",
+  "family": "sconce",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "plate",
+    "arm",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "plate": "#3D2A22",
+    "arm": "#C9A15A",
+    "shade": "#F5EDE0",
+    "bulb": "#FFC57A"
+  },
+  "materialOptions": {
+    "plate": [
+      "metal",
+      "wood"
+    ],
+    "arm": [
+      "metal"
+    ],
+    "shade": [
+      "glass",
+      "fabric",
+      "metal"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "vintage": 0.5,
+    "gold": 0.4
+  },
+  "light": {
+    "kind": "spot",
+    "defaultColor": "#FFC57A",
+    "defaultBrightness": 1.0,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 8
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "sconce"
+  }
+}

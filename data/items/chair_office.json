@@ -1,0 +1,75 @@
+{
+  "id": "chair_office",
+  "name": "Swivel Office Chair",
+  "family": "chair",
+  "category": "seating",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "seat",
+    "legs"
+  ],
+  "defaultColors": {
+    "frame": "#B9C1CA",
+    "seat": "#E3E7EB",
+    "legs": "#3A3F46"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "seat": [
+      "fabric",
+      "leather",
+      "wood",
+      "plastic"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "office": 1.0,
+    "study": 0.4,
+    "modern": 0.3,
+    "tech": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 2
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "chair"
+  }
+}

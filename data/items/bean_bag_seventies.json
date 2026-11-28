@@ -1,0 +1,61 @@
+{
+  "id": "bean_bag_seventies",
+  "name": "Groovy Bean Bag",
+  "family": "bean_bag",
+  "category": "seating",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bag",
+    "patch"
+  ],
+  "defaultColors": {
+    "bag": "#D9822B",
+    "patch": "#8E5A2E"
+  },
+  "materialOptions": {
+    "bag": [
+      "fabric",
+      "leather"
+    ],
+    "patch": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat",
+    "plush"
+  ],
+  "themeTags": {
+    "retro": 1.0,
+    "seventies": 1.0,
+    "soft": 0.8,
+    "plush": 0.5,
+    "vintage": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bean_bag"
+  }
+}

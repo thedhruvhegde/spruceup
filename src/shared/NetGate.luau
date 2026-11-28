@@ -14,7 +14,14 @@ export type Gate = {
 	defs: { [string]: any },
 	limiters: { [string]: RateLimiter.RateLimiter },
 	anomalies: { [any]: number },
-	check: (self: Gate, playerKey: any, remote: string, payload: any, phase: string, now: number) -> (boolean, string?, string?),
+	check: (
+		self: Gate,
+		playerKey: any,
+		remote: string,
+		payload: any,
+		phase: string,
+		now: number
+	) -> (boolean, string?, string?),
 	forgetPlayer: (self: Gate, playerKey: any) -> (),
 }
 

@@ -1,0 +1,72 @@
+{
+  "id": "wardrobe_rustic",
+  "name": "Rustic Armoire",
+  "family": "wardrobe",
+  "category": "storage",
+  "footprint": [
+    4.0,
+    2.0
+  ],
+  "height": 7.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "doors",
+    "handles"
+  ],
+  "defaultColors": {
+    "body": "#A0703F",
+    "doors": "#EBDCC0",
+    "handles": "#6E8B4E"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal"
+    ],
+    "doors": [
+      "wood",
+      "glass",
+      "metal"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "storage",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "rustic": 1.0,
+    "wood": 1.0,
+    "cozy": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "wardrobe"
+  }
+}

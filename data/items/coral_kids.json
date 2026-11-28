@@ -1,0 +1,61 @@
+{
+  "id": "coral_kids",
+  "name": "Candy Coral",
+  "family": "coral",
+  "category": "plants",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rock",
+    "branches"
+  ],
+  "defaultColors": {
+    "rock": "#2D5D7B",
+    "branches": "#3FA7D6"
+  },
+  "materialOptions": {
+    "rock": [
+      "stone"
+    ],
+    "branches": [
+      "plastic",
+      "stone"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "underwater": 1.0,
+    "colorful": 0.8,
+    "candy": 0.6,
+    "ocean": 0.6,
+    "cute": 0.4,
+    "plants": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "coral"
+  }
+}

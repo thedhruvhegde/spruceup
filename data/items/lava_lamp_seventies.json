@@ -1,0 +1,73 @@
+{
+  "id": "lava_lamp_seventies",
+  "name": "Groovy Lava Lamp",
+  "family": "lava_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "glass",
+    "blobs"
+  ],
+  "defaultColors": {
+    "base": "#4E3420",
+    "glass": "#E8B04B",
+    "blobs": "#FFB04A"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "plastic"
+    ],
+    "glass": [
+      "glass"
+    ],
+    "blobs": [
+      "neon",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "retro": 1.0,
+    "seventies": 1.0,
+    "glow": 0.6,
+    "vintage": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB04A",
+    "defaultBrightness": 0.8,
+    "defaultRange": 8,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "lava_lamp"
+  }
+}

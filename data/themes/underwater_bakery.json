@@ -1,0 +1,51 @@
+{
+  "id": "underwater_bakery",
+  "title": "An Underwater Bakery",
+  "blurb": "Fresh bread, sea-salt cookies and a very damp oven.",
+  "family": "weird",
+  "requiredTags": {
+    "underwater": 1.0,
+    "bakery": 0.8,
+    "pastry": 0.6
+  },
+  "bonusTags": {
+    "ocean": 0.4,
+    "kitchen": 0.3
+  },
+  "offThemeTags": {
+    "sports": -0.4,
+    "bones": -0.3
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        170,
+        220
+      ],
+      [
+        330,
+        360
+      ],
+      [
+        30,
+        45
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.75
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.4,
+      0.7
+    ],
+    "warmth": [
+      0.3,
+      0.65
+    ]
+  },
+  "difficulty": 4,
+  "template": "round_tower"
+}

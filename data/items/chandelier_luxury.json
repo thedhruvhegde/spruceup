@@ -1,0 +1,73 @@
+{
+  "id": "chandelier_luxury",
+  "name": "Regal Chandelier",
+  "family": "chandelier",
+  "category": "lighting",
+  "footprint": [
+    3.5,
+    3.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "candles",
+    "flames"
+  ],
+  "defaultColors": {
+    "frame": "#D4A93A",
+    "candles": "#F2E6C7",
+    "flames": "#FFD58A"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "candles": [
+      "plastic",
+      "glass"
+    ],
+    "flames": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "gold": 0.6,
+    "crystal": 0.5,
+    "velvet": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.8,
+    "defaultRange": 20,
+    "castsShadows": true
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "chandelier"
+  }
+}

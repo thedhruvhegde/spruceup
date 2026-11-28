@@ -1,0 +1,69 @@
+{
+  "id": "tree_cone_spring",
+  "name": "Topiary Cone",
+  "family": "tree_cone",
+  "category": "plants",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "tree",
+    "ornaments"
+  ],
+  "defaultColors": {
+    "pot": "#F7D774",
+    "tree": "#F2A7B5",
+    "ornaments": "#FFF0B8"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "wood",
+      "metal"
+    ],
+    "tree": [
+      "plastic"
+    ],
+    "ornaments": [
+      "glass",
+      "metal",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "garden": 1.0,
+    "spring": 1.0,
+    "plants": 0.8,
+    "floral": 0.5,
+    "pastel": 0.4,
+    "classic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "tree_cone"
+  }
+}

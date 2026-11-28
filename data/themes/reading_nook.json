@@ -1,0 +1,48 @@
+{
+  "id": "reading_nook",
+  "title": "A Reading Nook",
+  "blurb": "A window seat, a blanket and a very long book.",
+  "family": "cozy",
+  "requiredTags": {
+    "books": 1.0,
+    "cozy": 0.8,
+    "soft": 0.6
+  },
+  "bonusTags": {
+    "study": 0.4,
+    "rug": 0.3,
+    "clock": 0.2
+  },
+  "offThemeTags": {
+    "neon": -0.5,
+    "sports": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        20,
+        50
+      ],
+      [
+        90,
+        140
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.4,
+      0.7
+    ],
+    "warmth": [
+      0.55,
+      0.9
+    ]
+  },
+  "difficulty": 1,
+  "template": "attic_slanted"
+}

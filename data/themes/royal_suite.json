@@ -1,0 +1,47 @@
+{
+  "id": "royal_suite",
+  "title": "A Royal Suite",
+  "blurb": "Velvet, gold and a bed fit for a monarch.",
+  "family": "luxury",
+  "requiredTags": {
+    "luxury": 1.0,
+    "gold": 0.8,
+    "velvet": 0.6
+  },
+  "bonusTags": {
+    "mirror": 0.4,
+    "art": 0.3
+  },
+  "offThemeTags": {
+    "rustic": -0.4,
+    "toys": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        270,
+        320
+      ],
+      [
+        40,
+        55
+      ]
+    ],
+    "saturation": [
+      0.4,
+      0.85
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.45,
+      0.75
+    ],
+    "warmth": [
+      0.5,
+      0.85
+    ]
+  },
+  "difficulty": 3,
+  "template": "long_rect"
+}

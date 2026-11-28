@@ -1,0 +1,91 @@
+{
+  "id": "nightstand_japanese",
+  "name": "Zen Bedside Box",
+  "family": "nightstand",
+  "category": "storage",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 2.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "drawer",
+    "handle"
+  ],
+  "defaultColors": {
+    "body": "#C9A97A",
+    "drawer": "#F7F1E3",
+    "handle": "#B5423B"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "drawer": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "handle": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        2.25,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "storage",
+    "table_surface"
+  ],
+  "themeTags": {
+    "japanese": 1.0,
+    "zen": 0.7,
+    "minimal": 0.4,
+    "sleep": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "nightstand"
+  }
+}

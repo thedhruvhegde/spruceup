@@ -1,0 +1,51 @@
+{
+  "id": "grandmas_kitchen",
+  "title": "Grandma's Kitchen",
+  "blurb": "Something is always baking and the clock always ticks.",
+  "family": "cozy",
+  "requiredTags": {
+    "kitchen": 1.0,
+    "vintage": 0.8,
+    "floral": 0.5
+  },
+  "bonusTags": {
+    "pastry": 0.4,
+    "clock": 0.3
+  },
+  "offThemeTags": {
+    "scifi": -0.5,
+    "gothic": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        0,
+        20
+      ],
+      [
+        40,
+        60
+      ],
+      [
+        90,
+        130
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.7
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.55,
+      0.85
+    ],
+    "warmth": [
+      0.55,
+      0.9
+    ]
+  },
+  "difficulty": 2,
+  "template": "long_rect"
+}

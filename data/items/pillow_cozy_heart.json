@@ -1,0 +1,61 @@
+{
+  "id": "pillow_cozy_heart",
+  "name": "Cozy Knit Pillow (Heart)",
+  "family": "pillow",
+  "category": "textiles",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "trim"
+  ],
+  "defaultColors": {
+    "fabric": "#FFF0DA",
+    "trim": "#A86A4A"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric",
+      "leather"
+    ],
+    "trim": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pillow"
+  ],
+  "themeTags": {
+    "cozy": 1.0,
+    "soft": 1.0,
+    "warm": 0.5,
+    "plush": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "dreamy_bedroom"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "pillow_cozy",
+  "asset": {
+    "status": "procedural",
+    "fallback": "pillow"
+  }
+}

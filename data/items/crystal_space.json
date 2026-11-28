@@ -1,0 +1,61 @@
+{
+  "id": "crystal_space",
+  "name": "Meteorite Crystal",
+  "family": "crystal",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rock",
+    "crystals"
+  ],
+  "defaultColors": {
+    "rock": "#12162E",
+    "crystals": "#8FA8FF"
+  },
+  "materialOptions": {
+    "rock": [
+      "stone"
+    ],
+    "crystals": [
+      "glass",
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "crystal": 1.0,
+    "space": 1.0,
+    "scifi": 0.6,
+    "arcane": 0.5,
+    "glow": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "crystal"
+  }
+}

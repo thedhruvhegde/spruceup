@@ -1,0 +1,74 @@
+{
+  "id": "paper_lantern_spring",
+  "name": "Blossom Lantern",
+  "family": "paper_lantern",
+  "category": "lighting",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "shade",
+    "ribs",
+    "cord"
+  ],
+  "defaultColors": {
+    "shade": "#FFF5F0",
+    "ribs": "#F7D774",
+    "cord": "#6E8B4E"
+  },
+  "materialOptions": {
+    "shade": [
+      "fabric",
+      "plastic"
+    ],
+    "ribs": [
+      "wood",
+      "metal"
+    ],
+    "cord": [
+      "fabric",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "spring": 1.0,
+    "floral": 0.5,
+    "festive": 0.4,
+    "garden": 0.4,
+    "pastel": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFF0B8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "paper_lantern"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "toy_train_holiday",
+  "name": "Holiday Toy Train",
+  "family": "toy_blocks",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "block_a",
+    "block_b",
+    "block_c"
+  ],
+  "defaultColors": {
+    "block_a": "#B8322F",
+    "block_b": "#F4F1EA",
+    "block_c": "#2F7D4A"
+  },
+  "materialOptions": {
+    "block_a": [
+      "wood",
+      "plastic"
+    ],
+    "block_b": [
+      "wood",
+      "plastic"
+    ],
+    "block_c": [
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "decor_small"
+  ],
+  "themeTags": {
+    "toys": 1.0,
+    "winter": 1.0,
+    "holiday": 0.6,
+    "kids": 0.6,
+    "colorful": 0.5,
+    "festive": 0.5,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "toy_blocks"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "cyberpunk_hideout",
+  "title": "A Cyberpunk Hideout",
+  "blurb": "Neon through the blinds and wires everywhere.",
+  "family": "scifi",
+  "requiredTags": {
+    "neon": 1.0,
+    "tech": 0.8,
+    "industrial": 0.5
+  },
+  "bonusTags": {
+    "metal": 0.4,
+    "music": 0.3
+  },
+  "offThemeTags": {
+    "floral": -0.5,
+    "rustic": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        280,
+        330
+      ],
+      [
+        170,
+        200
+      ]
+    ],
+    "saturation": [
+      0.6,
+      1.0
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.2,
+      0.5
+    ],
+    "warmth": [
+      0.2,
+      0.6
+    ]
+  },
+  "difficulty": 3,
+  "template": "square_small"
+}

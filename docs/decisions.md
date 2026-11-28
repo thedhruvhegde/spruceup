@@ -16,7 +16,9 @@ All positions sent over the network are integer grid units (1 unit = 0.5 stud). 
 Each voter gets their own randomized order of `RoomToken`s with server start and end times. Dwell = (vote received time − slot start), computed on the server, and clients never send dwell. Tokens are per round and per voter, so a token can't be linked to an author or to another voter's token.
 → This satisfies brief §11.1 steps 1–2 without trusting the client. Trade-off: players watch rooms in different orders, so the "shared tour moment" is weaker. The Results highlight reel (shared, same order for everyone) makes up for it.
 
-**D-004 — Persistence via ProfileStore** (2026-11-28, Economy & Data, proposed)
+**D-004 — Persistence: in-house session lock (ProfileStore deferred)** (2026-11-28, Economy & Data, accepted; revised)
+Revision: ProfileStore couldn't be downloaded in the build container, so `src/shared/Data/{Lock,Session}.luau` implement the session lock (UpdateAsync with a lock owner and a stale timeout) and are tested against a fake DataStore. Gallery soft budget is 1 MB, enforced with a "gallery full" error. Per-room keys are still TODO. Original text follows.
+
 Use MadStudio's ProfileStore (session-locked, the successor to ProfileService), vendored and version-pinned. The fallback is a thin in-house session lock using `UpdateAsync` with a lock timestamp.
 Limits: a DataStore value can hold at most 4 MiB per key, and store and key names at most 50 characters (create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits, verified (excerpt)). The room gallery stays on a per-player profile only while the total is under 1 MiB; beyond that it moves to per-room keys.
 **Open:** confirm ProfileStore's current release and license before vendoring (task E-1).
@@ -83,3 +85,27 @@ We ship only deterministic purchases. Any future randomized item needs a new dec
 - Keep a PurchaseId ledger in the profile so grants are idempotent.
 
 Roblox now audits ProcessReceipt implementations and hides products that fail (devforum 4910527, verified (excerpt)). QA writes a purchase-replay test.
+
+---
+
+**D-017 — Rooms render client-side only** (2026-11-28, Room, accepted)
+The server stores RoomState and gives each plot only an invisible collision slab. Each owner renders their own room locally, and tours, results, the highlight reel and gallery visits render from snapshots. This closes the authorship leak QA found (review #5) and removes the per-change server diffs (#17).
+
+**D-018 — Two snapshot kinds** (2026-11-28, Room + Round, accepted)
+`Room:snapshot(userId, viewer)` is used for the tour and never includes canvases. `Room:resultsSnapshot(userId, viewer)` is used from Results on: it includes canvases, drops hidden ones and blurs low-trust authors per viewer. Snapshots blank the owner, submission time and placement times.
+
+**D-019 — Receipt flow is a pure module** (2026-11-28, Economy, accepted)
+`Shared/Economy/ReceiptFlow` returns `PurchaseGranted` only after the grant has been committed to a saved profile, and returns `NotProcessedYet` otherwise (QA HIGH #2). Purchase replay is covered by tests.
+
+**D-020 — Fair Judge tiers live only in scoring.json** (2026-11-28, Scoring + Economy, accepted)
+
+**D-021 — "Party" means Roblox friends until a party system exists** (2026-11-28, Scoring, accepted)
+Friend pairs get reduced mutual vote weight (`IsFriendsWith`, cached).
+
+**D-022 — Per-player phase** (2026-11-28, Architect, accepted)
+`Net.setPhaseProvider(fn(player))`: Freeplay players are gated by their own phase, not the shared round's.
+
+**D-023 — Toolchain verified locally** (2026-11-28, Architect, supersedes parts of D-007 and D-008)
+- Rojo 7.7.1 and StyLua 2.6.0 (built with the `luau` feature).
+- luau-analyze, built from source. It strictly type-checks all pure shared modules, and CI builds it too.
+- Roblox-facing files (services, controllers, renderers) are still not type-checked. That needs luau-lsp plus Roblox definitions (A-4).

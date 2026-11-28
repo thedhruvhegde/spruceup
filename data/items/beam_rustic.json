@@ -1,0 +1,58 @@
+{
+  "id": "beam_rustic",
+  "name": "Rustic Ceiling Beam",
+  "family": "beam",
+  "category": "structure",
+  "footprint": [
+    8.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "beam",
+    "brackets"
+  ],
+  "defaultColors": {
+    "beam": "#A0703F",
+    "brackets": "#4A3222"
+  },
+  "materialOptions": {
+    "beam": [
+      "wood",
+      "metal"
+    ],
+    "brackets": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "rustic": 1.0,
+    "wood": 0.7,
+    "cozy": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "beam"
+  }
+}

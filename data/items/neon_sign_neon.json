@@ -1,0 +1,70 @@
+{
+  "id": "neon_sign_neon",
+  "name": "Neon Lightning Sign",
+  "family": "neon_sign",
+  "category": "lighting",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "backing",
+    "tube"
+  ],
+  "defaultColors": {
+    "backing": "#15101F",
+    "tube": "#FF4FD8"
+  },
+  "materialOptions": {
+    "backing": [
+      "plastic",
+      "metal",
+      "wood",
+      "glass"
+    ],
+    "tube": [
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall",
+    "wall_art",
+    "sign"
+  ],
+  "themeTags": {
+    "neon": 1.0,
+    "glow": 0.6,
+    "scifi": 0.4,
+    "eighties": 0.3
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#FF4FD8",
+    "defaultBrightness": 1.5,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "neon_sign"
+  }
+}

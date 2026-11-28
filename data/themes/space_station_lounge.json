@@ -1,0 +1,43 @@
+{
+  "id": "space_station_lounge",
+  "title": "A Space Station Lounge",
+  "blurb": "Zero-g cocktails with a view of the stars.",
+  "family": "scifi",
+  "requiredTags": {
+    "space": 1.0,
+    "scifi": 0.8,
+    "chrome": 0.6
+  },
+  "bonusTags": {
+    "neon": 0.4,
+    "tech": 0.3
+  },
+  "offThemeTags": {
+    "rustic": -0.6,
+    "floral": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        190,
+        240
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.5,
+      0.85
+    ],
+    "warmth": [
+      0.1,
+      0.45
+    ]
+  },
+  "difficulty": 2,
+  "template": "long_rect"
+}

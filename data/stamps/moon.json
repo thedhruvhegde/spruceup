@@ -1,0 +1,17 @@
+{
+  "id": "moon",
+  "name": "Moon",
+  "key": {"Y": 5},
+  "rows": [
+    "...YYYY...",
+    ".YYYYY....",
+    ".YYYY.....",
+    "YYYY......",
+    "YYYY......",
+    "YYYY......",
+    "YYYY......",
+    ".YYYY.....",
+    ".YYYYY....",
+    "...YYYY..."
+  ]
+}

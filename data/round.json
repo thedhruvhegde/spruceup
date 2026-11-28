@@ -8,5 +8,12 @@
   "maxBuilders": 12,
   "themeChoicesOffered": 3,
   "lateJoin": "spectate",
-  "leaveKeepsRoomIfCompleteness": 0.40
+  "leaveKeepsRoomIfCompleteness": 0.40,
+  "themeRecentWindow": 6,
+  "tokenLength": 16,
+  "sizeByDifficulty": { "1": "S", "2": "S", "3": "M", "4": "M", "5": "L" },
+  "defaultSize": "M",
+  "freeplay": { "templateId": "square_small", "size": "M" },
+  "tickSeconds": 0.25,
+  "bots": { "count": 7, "leaveDuringBuild": 1, "lateJoinDuringBuild": 1, "placementsPerBot": 12 }
 }

@@ -1,0 +1,73 @@
+{
+  "id": "chair_scifi",
+  "name": "Hover Chair",
+  "family": "chair",
+  "category": "seating",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "seat",
+    "legs"
+  ],
+  "defaultColors": {
+    "frame": "#E6ECF2",
+    "seat": "#A9C6D9",
+    "legs": "#3B4654"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "seat": [
+      "fabric",
+      "leather",
+      "wood",
+      "plastic"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "scifi": 1.0,
+    "chrome": 0.6,
+    "tech": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "chair"
+  }
+}

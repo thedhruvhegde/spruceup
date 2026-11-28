@@ -1,0 +1,68 @@
+{
+  "id": "light_strip_neon",
+  "name": "Neon Glow Strip",
+  "family": "light_strip",
+  "category": "lighting",
+  "footprint": [
+    6.0,
+    0.5
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "wall",
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "housing",
+    "glow"
+  ],
+  "defaultColors": {
+    "housing": "#15101F",
+    "glow": "#FF4FD8"
+  },
+  "materialOptions": {
+    "housing": [
+      "metal",
+      "plastic"
+    ],
+    "glow": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "neon": 1.0,
+    "glow": 0.6,
+    "scifi": 0.4,
+    "eighties": 0.3
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#FF4FD8",
+    "defaultBrightness": 1.0,
+    "defaultRange": 8,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "light_strip"
+  }
+}

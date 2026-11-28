@@ -1,0 +1,15 @@
+{
+  "id": "attic_slanted",
+  "name": "Cozy Attic",
+  "sizes": { "S": 0.75, "M": 1.0, "L": 1.25 },
+  "floorPolygon": [[0, 0], [48, 0], [48, 36], [0, 36]],
+  "wallHeight": 36,
+  "ceiling": "slanted",
+  "slant": { "axis": "z", "low": 12 },
+  "slots": [
+    { "kind": "door", "wallIndex": 3, "offset": 20, "width": 8, "height": 16 },
+    { "kind": "window", "wallIndex": 2, "offset": 20, "width": 10, "height": 10, "sill": 8 },
+    { "kind": "window", "wallIndex": 4, "offset": 6, "width": 10, "height": 10, "sill": 8 }
+  ],
+  "tweakLimits": { "wallLengthDelta": [-6, 6], "ceilingHeight": [30, 44], "maxWindows": 3, "doorMovable": true }
+}

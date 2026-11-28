@@ -1,0 +1,20 @@
+{
+  "id": "flower",
+  "name": "Flower",
+  "key": {"P": 12, "Y": 5, "G": 7, "L": 6},
+  "rows": [
+    "...PP.PP...",
+    "..PPPPPPP..",
+    ".PPPPYPPPP.",
+    "..PPYYYPP..",
+    ".PPPPYPPPP.",
+    "..PPPPPPP..",
+    "...PP.PP...",
+    ".....G.....",
+    "..LL.G.....",
+    "...LLG.....",
+    ".....G.LL..",
+    ".....GLL...",
+    ".....G....."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "dragon_lair",
+  "title": "A Dragon's Lair",
+  "blurb": "Gold hoard, warm stone and something snoring in the corner.",
+  "family": "fantasy",
+  "requiredTags": {
+    "stone": 1.0,
+    "gold": 0.8,
+    "candlelight": 0.5
+  },
+  "bonusTags": {
+    "crystal": 0.4,
+    "bones": 0.3
+  },
+  "offThemeTags": {
+    "kids": -0.5,
+    "minimal": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        0,
+        25
+      ],
+      [
+        40,
+        55
+      ]
+    ],
+    "saturation": [
+      0.4,
+      0.85
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.15,
+      0.45
+    ],
+    "warmth": [
+      0.6,
+      1.0
+    ]
+  },
+  "difficulty": 3,
+  "template": "round_tower"
+}

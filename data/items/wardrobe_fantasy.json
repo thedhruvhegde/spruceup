@@ -1,0 +1,72 @@
+{
+  "id": "wardrobe_fantasy",
+  "name": "Enchanted Wardrobe",
+  "family": "wardrobe",
+  "category": "storage",
+  "footprint": [
+    4.0,
+    2.0
+  ],
+  "height": 7.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "doors",
+    "handles"
+  ],
+  "defaultColors": {
+    "body": "#6A4C9C",
+    "doors": "#EDE3FF",
+    "handles": "#E8C25A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal"
+    ],
+    "doors": [
+      "wood",
+      "glass",
+      "metal"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "storage",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "arcane": 0.4,
+    "dark_wood": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "wardrobe"
+  }
+}

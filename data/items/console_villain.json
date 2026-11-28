@@ -1,0 +1,72 @@
+{
+  "id": "console_villain",
+  "name": "Doomsday Console",
+  "family": "console",
+  "category": "props",
+  "footprint": [
+    4.0,
+    2.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "panel",
+    "buttons"
+  ],
+  "defaultColors": {
+    "body": "#2A2A30",
+    "panel": "#FF3B3B",
+    "buttons": "#D7263D"
+  },
+  "materialOptions": {
+    "body": [
+      "metal",
+      "plastic"
+    ],
+    "panel": [
+      "neon",
+      "glass"
+    ],
+    "buttons": [
+      "plastic",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate",
+    "screen_large"
+  ],
+  "themeTags": {
+    "villain": 1.0,
+    "tech": 0.8,
+    "science": 0.6,
+    "scifi": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "console"
+  }
+}

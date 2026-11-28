@@ -1,0 +1,59 @@
+{
+  "id": "surfboard_beach",
+  "name": "Longboard Surfboard",
+  "family": "surfboard",
+  "category": "props",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor",
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "stripe"
+  ],
+  "defaultColors": {
+    "board": "#F1DDB0",
+    "stripe": "#F28C6B"
+  },
+  "materialOptions": {
+    "board": [
+      "plastic",
+      "wood"
+    ],
+    "stripe": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "summer": 0.6,
+    "sports": 0.5,
+    "tropical": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "surfboard"
+  }
+}

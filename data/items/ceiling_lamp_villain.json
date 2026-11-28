@@ -1,0 +1,78 @@
+{
+  "id": "ceiling_lamp_villain",
+  "name": "Interrogation Lamp",
+  "family": "ceiling_lamp",
+  "category": "lighting",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "canopy",
+    "cord",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "canopy": "#121216",
+    "cord": "#121216",
+    "shade": "#2A2A30",
+    "bulb": "#FF3B3B"
+  },
+  "materialOptions": {
+    "canopy": [
+      "metal"
+    ],
+    "cord": [
+      "metal",
+      "fabric"
+    ],
+    "shade": [
+      "metal",
+      "glass",
+      "fabric"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "villain": 1.0,
+    "office": 0.3,
+    "science": 0.3,
+    "tech": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FF3B3B",
+    "defaultBrightness": 1.5,
+    "defaultRange": 18,
+    "castsShadows": true
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "ceiling_lamp"
+  }
+}

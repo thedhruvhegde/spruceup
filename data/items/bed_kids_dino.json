@@ -1,0 +1,105 @@
+{
+  "id": "bed_kids_dino",
+  "name": "Playful Single Bed (Dino)",
+  "family": "bed",
+  "category": "beds",
+  "footprint": [
+    4.0,
+    7.5
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    1.0,
+    1.0
+  ],
+  "colorSlots": [
+    "frame",
+    "mattress",
+    "blanket",
+    "pillow"
+  ],
+  "defaultColors": {
+    "frame": "#6E8B4E",
+    "mattress": "#E4EED3",
+    "blanket": "#A9C47F",
+    "pillow": "#E4EED3"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "fabric"
+    ],
+    "mattress": [
+      "fabric"
+    ],
+    "blanket": [
+      "fabric"
+    ],
+    "pillow": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "pillow",
+      "offset": [
+        0,
+        2.0,
+        2.55
+      ],
+      "accepts": [
+        "pillow",
+        "plush"
+      ]
+    },
+    {
+      "name": "blanket",
+      "offset": [
+        0,
+        2.0,
+        -1.25
+      ],
+      "accepts": [
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "bed",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "sleep": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4,
+    "soft": 0.4,
+    "toys": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "dreamy_bedroom"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "bed_kids",
+  "asset": {
+    "status": "procedural",
+    "fallback": "bed"
+  }
+}

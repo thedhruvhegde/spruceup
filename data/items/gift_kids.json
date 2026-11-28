@@ -1,0 +1,62 @@
+{
+  "id": "gift_kids",
+  "name": "Birthday Present",
+  "family": "gift",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "box",
+    "ribbon"
+  ],
+  "defaultColors": {
+    "box": "#F25C54",
+    "ribbon": "#3FA7D6"
+  },
+  "materialOptions": {
+    "box": [
+      "plastic",
+      "fabric"
+    ],
+    "ribbon": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "colorful": 0.8,
+    "festive": 0.8,
+    "holiday": 0.6,
+    "cute": 0.4,
+    "toys": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 50
+  },
+  "cost": {
+    "coins": 50
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "gift"
+  }
+}

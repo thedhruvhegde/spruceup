@@ -1,0 +1,63 @@
+{
+  "id": "ball_beach",
+  "name": "Beach Ball",
+  "family": "ball",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "ball",
+    "stripe"
+  ],
+  "defaultColors": {
+    "ball": "#F1DDB0",
+    "stripe": "#FFF8EA"
+  },
+  "materialOptions": {
+    "ball": [
+      "plastic",
+      "leather"
+    ],
+    "stripe": [
+      "plastic",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "decor_small"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "sports": 1.0,
+    "summer": 0.6,
+    "toys": 0.4,
+    "tropical": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 225
+  },
+  "cost": {
+    "coins": 225
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "ball"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "table_villain",
+  "name": "Break Room Table",
+  "family": "table",
+  "category": "tables",
+  "footprint": [
+    5.0,
+    3.0
+  ],
+  "height": 2.75,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "colorSlots": [
+    "top",
+    "legs"
+  ],
+  "defaultColors": {
+    "top": "#2A2A30",
+    "legs": "#121216"
+  },
+  "materialOptions": {
+    "top": [
+      "wood",
+      "stone",
+      "glass",
+      "marble",
+      "metal"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.25,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.5
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.25,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.5
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface"
+  ],
+  "themeTags": {
+    "villain": 1.0,
+    "office": 0.5,
+    "kitchen": 0.4,
+    "science": 0.3,
+    "tech": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "table"
+  }
+}

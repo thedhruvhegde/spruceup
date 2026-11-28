@@ -1,0 +1,60 @@
+{
+  "id": "crystal_fantasy",
+  "name": "Fairy Geode",
+  "family": "crystal",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rock",
+    "crystals"
+  ],
+  "defaultColors": {
+    "rock": "#3A2A55",
+    "crystals": "#B48CFF"
+  },
+  "materialOptions": {
+    "rock": [
+      "stone"
+    ],
+    "crystals": [
+      "glass",
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "crystal": 1.0,
+    "fantasy": 1.0,
+    "arcane": 0.5,
+    "glow": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 5
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "crystal"
+  }
+}

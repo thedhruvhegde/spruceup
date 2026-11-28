@@ -1,0 +1,51 @@
+{
+  "id": "halloween_party",
+  "title": "A Halloween Party",
+  "blurb": "Carved pumpkins, cobwebs and a punch bowl that smokes.",
+  "family": "seasonal",
+  "requiredTags": {
+    "halloween": 1.0,
+    "spooky": 0.8,
+    "festive": 0.5
+  },
+  "bonusTags": {
+    "bones": 0.3,
+    "candlelight": 0.3
+  },
+  "offThemeTags": {
+    "spring": -0.5,
+    "beach": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        20,
+        40
+      ],
+      [
+        270,
+        300
+      ]
+    ],
+    "saturation": [
+      0.5,
+      0.95
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.15,
+      0.45
+    ],
+    "warmth": [
+      0.5,
+      0.85
+    ]
+  },
+  "difficulty": 2,
+  "template": "round_tower",
+  "availability": {
+    "startsAt": "2027-10-01",
+    "endsAt": "2027-11-01"
+  }
+}

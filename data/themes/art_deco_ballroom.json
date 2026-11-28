@@ -1,0 +1,47 @@
+{
+  "id": "art_deco_ballroom",
+  "title": "An Art Deco Ballroom",
+  "blurb": "Gold geometry, mirrors and a band about to play.",
+  "family": "luxury",
+  "requiredTags": {
+    "gold": 1.0,
+    "art": 0.8,
+    "mirror": 0.6
+  },
+  "bonusTags": {
+    "luxury": 0.4,
+    "music": 0.3
+  },
+  "offThemeTags": {
+    "kids": -0.5,
+    "industrial": -0.3
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        35,
+        55
+      ],
+      [
+        160,
+        190
+      ]
+    ],
+    "saturation": [
+      0.35,
+      0.75
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.5,
+      0.8
+    ],
+    "warmth": [
+      0.5,
+      0.8
+    ]
+  },
+  "difficulty": 4,
+  "template": "round_tower"
+}

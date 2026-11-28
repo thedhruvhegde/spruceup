@@ -1,0 +1,65 @@
+{
+  "id": "pipe_column_villain",
+  "name": "Lair Coolant Pipes",
+  "family": "pipe_column",
+  "category": "structure",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 10.0,
+  "surfaces": [
+    "floor",
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pipes",
+    "joints",
+    "valve"
+  ],
+  "defaultColors": {
+    "pipes": "#2A2A30",
+    "joints": "#D7263D",
+    "valve": "#D7263D"
+  },
+  "materialOptions": {
+    "pipes": [
+      "metal"
+    ],
+    "joints": [
+      "metal"
+    ],
+    "valve": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "pipes": 1.0,
+    "villain": 1.0,
+    "industrial": 0.6,
+    "metal": 0.6,
+    "science": 0.4,
+    "tech": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pipe_column"
+  }
+}

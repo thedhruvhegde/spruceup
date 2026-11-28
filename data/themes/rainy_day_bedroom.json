@@ -1,0 +1,47 @@
+{
+  "id": "rainy_day_bedroom",
+  "title": "A Rainy Day Bedroom",
+  "blurb": "Rain on the window and nowhere to be.",
+  "family": "cozy",
+  "requiredTags": {
+    "sleep": 1.0,
+    "soft": 0.8,
+    "plush": 0.6
+  },
+  "bonusTags": {
+    "cozy": 0.4,
+    "rug": 0.3
+  },
+  "offThemeTags": {
+    "industrial": -0.5,
+    "neon": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        200,
+        240
+      ],
+      [
+        20,
+        40
+      ]
+    ],
+    "saturation": [
+      0.15,
+      0.5
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.25,
+      0.55
+    ],
+    "warmth": [
+      0.45,
+      0.8
+    ]
+  },
+  "difficulty": 1,
+  "template": "square_small"
+}

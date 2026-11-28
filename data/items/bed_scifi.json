@@ -1,0 +1,116 @@
+{
+  "id": "bed_scifi",
+  "name": "Orbital Sleep Pod",
+  "family": "bed",
+  "category": "beds",
+  "footprint": [
+    6.0,
+    7.5
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    1.0,
+    1.0
+  ],
+  "colorSlots": [
+    "frame",
+    "mattress",
+    "blanket",
+    "pillow"
+  ],
+  "defaultColors": {
+    "frame": "#E6ECF2",
+    "mattress": "#F7FAFC",
+    "blanket": "#A9C6D9",
+    "pillow": "#F7FAFC"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "fabric"
+    ],
+    "mattress": [
+      "fabric"
+    ],
+    "blanket": [
+      "fabric"
+    ],
+    "pillow": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "pillow_left",
+      "offset": [
+        -1.5,
+        2.0,
+        2.55
+      ],
+      "accepts": [
+        "pillow",
+        "plush"
+      ]
+    },
+    {
+      "name": "pillow_right",
+      "offset": [
+        1.5,
+        2.0,
+        2.55
+      ],
+      "accepts": [
+        "pillow",
+        "plush"
+      ]
+    },
+    {
+      "name": "blanket",
+      "offset": [
+        0,
+        2.0,
+        -1.25
+      ],
+      "accepts": [
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "bed",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "scifi": 1.0,
+    "sleep": 1.0,
+    "space": 0.5,
+    "tech": 0.5,
+    "chrome": 0.4,
+    "soft": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 200
+  },
+  "cost": {
+    "coins": 200
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bed"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "bench_spring",
+  "name": "Blossom Garden Bench",
+  "family": "bench",
+  "category": "seating",
+  "footprint": [
+    4.5,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "seat",
+    "legs"
+  ],
+  "defaultColors": {
+    "seat": "#F2A7B5",
+    "legs": "#6E8B4E"
+  },
+  "materialOptions": {
+    "seat": [
+      "wood",
+      "stone",
+      "metal"
+    ],
+    "legs": [
+      "wood",
+      "metal",
+      "stone"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.8,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "spring": 1.0,
+    "garden": 0.9,
+    "floral": 0.5,
+    "pastel": 0.4,
+    "wood": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 75
+  },
+  "cost": {
+    "coins": 75
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bench"
+  }
+}

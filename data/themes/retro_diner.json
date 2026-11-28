@@ -1,0 +1,47 @@
+{
+  "id": "retro_diner",
+  "title": "A Retro Diner",
+  "blurb": "Chrome stools, checkered floors and a jukebox.",
+  "family": "retro",
+  "requiredTags": {
+    "retro": 1.0,
+    "kitchen": 0.8,
+    "chrome": 0.6
+  },
+  "bonusTags": {
+    "music": 0.3,
+    "vintage": 0.3
+  },
+  "offThemeTags": {
+    "gothic": -0.5,
+    "zen": -0.3
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        350,
+        10
+      ],
+      [
+        170,
+        195
+      ]
+    ],
+    "saturation": [
+      0.5,
+      0.9
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.6,
+      0.9
+    ],
+    "warmth": [
+      0.45,
+      0.75
+    ]
+  },
+  "difficulty": 2,
+  "template": "long_rect"
+}

@@ -1,0 +1,118 @@
+{
+  "id": "counter_villain",
+  "name": "Break Room Counter",
+  "family": "counter",
+  "category": "kitchen_bath",
+  "footprint": [
+    4.0,
+    2.5
+  ],
+  "height": 3.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "base",
+    "top",
+    "handles"
+  ],
+  "defaultColors": {
+    "base": "#2A2A30",
+    "top": "#9A9AA8",
+    "handles": "#D7263D"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "top": [
+      "marble",
+      "stone",
+      "wood",
+      "tile"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.0,
+        3.25,
+        0
+      ],
+      "accepts": [
+        "food",
+        "kitchen_item",
+        "plant_small",
+        "decor_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        2.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.0,
+        3.25,
+        0
+      ],
+      "accepts": [
+        "food",
+        "kitchen_item",
+        "plant_small",
+        "decor_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "appliance"
+  ],
+  "themeTags": {
+    "kitchen": 1.0,
+    "villain": 1.0,
+    "office": 0.4,
+    "science": 0.3,
+    "tech": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 10
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "counter"
+  }
+}
