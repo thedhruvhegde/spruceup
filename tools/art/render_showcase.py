@@ -351,7 +351,31 @@ def _window_part(p, base: Matrix, wall_color: str):
     if p["shape"] == "disc":
         rot = rot @ Matrix.Rotation(math.radians(90), 4, "Y")
         sx, sz = sz, sx
-    if p["shape"] in ("disc", "rod"):
+    if p["shape"] == "wedge":
+        # Roblox WedgePart convention (local axes): bottom face at -Y, vertical back
+        # face at +Z, and the slope rises from the front-bottom edge (-Y, -Z) to the
+        # back-top edge (+Y, +Z), facing -Z/+Y. The solid right angle is the (-Y, +Z)
+        # edge; the triangle lies in the YZ plane and is extruded along X.
+        # Decor/Render builds the part with Size = (sz, sy, sx) and orients it per the
+        # spec's solid `corner` with WEDGE_AXES (columns X_w, Y_w in base space,
+        # Z_w = X_w x Y_w). We rebuild exactly that.
+        axes = {
+            "br": ((0, 0, 1), (0, 1, 0)),
+            "tr": ((0, 0, -1), (0, -1, 0)),
+            "bl": ((0, 0, -1), (0, 1, 0)),
+            "tl": ((0, 0, 1), (0, -1, 0)),
+        }.get(p.get("corner"), ((0, 0, 1), (0, 1, 0)))
+        xw, yw = Vector(axes[0]), Vector(axes[1])
+        zw = xw.cross(yw)
+        rot = rot @ Matrix(((xw.x, yw.x, zw.x, 0), (xw.y, yw.y, zw.y, 0), (xw.z, yw.z, zw.z, 0), (0, 0, 0, 1)))
+        hx, hy, hz = sz / 2, sy / 2, sx / 2  # WedgePart Size = (depth, height, width)
+        vs = []
+        for x in (-hx, hx):
+            vs += [bm.verts.new((x, -hy, -hz)), bm.verts.new((x, -hy, hz)), bm.verts.new((x, hy, hz))]
+        a0, a1, a2, b0, b1, b2 = vs
+        for face in ((a0, a2, a1), (b0, b1, b2), (a0, a1, b1, b0), (a1, a2, b2, b1), (a2, a0, b0, b2)):
+            bm.faces.new(face)
+    elif p["shape"] in ("disc", "rod"):
         bmesh.ops.create_cone(bm, cap_ends=True, segments=28, radius1=sy / 2, radius2=sy / 2, depth=sx,
                               matrix=Matrix.Rotation(math.radians(90), 4, "Y"))
     else:

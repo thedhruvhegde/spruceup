@@ -383,6 +383,89 @@ return function(T)
 			end
 		)
 
+		T.it("no filler covers any point inside the arch outline (exact wedge triangles)", function()
+			local EPS_IN = 1e-3
+			local sizes: { { number } } =
+				{ { 4.5, 7 }, { 1, 6 }, { 8, 1.5 }, { 12, 10 }, { 0.8, 8 }, { 10, 1 }, { 3, 3 } }
+			for _, entry in templateOpenings() do
+				local o = entry[2]
+				table.insert(sizes, { o.width * gu, o.height * gu })
+			end
+			local checked = 0
+			for _, st in { "arched", "gothic" } do
+				for _, wh in sizes do
+					for _, lod in DETAILS do
+						local spec = Windows.spec(
+							finish(st),
+							{ width = wh[1], height = wh[2], wallThickness = 0.5 },
+							wcfg,
+							matCfg,
+							lod
+						)
+						local a = spec.arch
+						-- the frame outline: the chord chain through the arc points (right half)
+						local chain = {}
+						for k = 0, a.segments do
+							local x, y = Windows.archPoint(a.pointed, a.halfWidth, a.rise, k / a.segments)
+							table.insert(chain, { x, y })
+						end
+						-- signed depth of (x, y) inside the outline (> 0 inside), from the polyline
+						local function depthInside(px: number, py: number): number
+							local ax = math.abs(px)
+							local yy = py - a.spring
+							if yy < 0 or ax > a.halfWidth then
+								return -1
+							end
+							local best = math.huge
+							local below = false
+							for k = 1, #chain - 1 do
+								local p0, p1 = chain[k], chain[k + 1]
+								local dx, dy = p1[1] - p0[1], p1[2] - p0[2]
+								local L2 = dx * dx + dy * dy
+								local u = math.clamp(((ax - p0[1]) * dx + (yy - p0[2]) * dy) / L2, 0, 1)
+								best = math.min(
+									best,
+									math.sqrt((ax - p0[1] - u * dx) ^ 2 + (yy - p0[2] - u * dy) ^ 2)
+								)
+								-- x decreases along the chain; find the segment spanning ax
+								if ax <= p0[1] and ax >= p1[1] then
+									local t = if p0[1] - p1[1] > 1e-9
+										then (p0[1] - ax) / (p0[1] - p1[1])
+										else 0
+									below = yy < p0[2] + t * (p1[2] - p0[2])
+								end
+							end
+							return if below then best else -best
+						end
+						local fillers = {}
+						for _, p in spec.parts do
+							if p.role == "filler" then
+								table.insert(fillers, p)
+							end
+						end
+						local n = 36
+						for j = 0, n do
+							for i = 0, n do
+								local px = -a.halfWidth + 2 * a.halfWidth * i / n
+								local py = a.spring + a.rise * j / n
+								if depthInside(px, py) > EPS_IN then
+									for _, p in fillers do
+										assert(
+											not covers(p, px, py),
+											`{st} {wh[1]}x{wh[2]} [{lod}]: {p.shape} filler covers ({px}, {py}) inside the arch`
+										)
+									end
+									checked += 1
+								end
+							end
+						end
+					end
+				end
+			end
+			assert(checked > 1000, "too few interior points sampled")
+			print(`    [windows] {checked} interior arch points free of fillers`)
+		end)
+
 		T.it("round porthole: fillers hug the circle and the glass shows through the middle", function()
 			local W, H = 3, 3
 			local spec =
