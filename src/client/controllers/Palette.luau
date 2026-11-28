@@ -82,11 +82,14 @@ local Signal = require(Shared:WaitForChild("Signal")) :: any
 local Perks = require(SharedUI:WaitForChild("Perks")) :: any
 local Sheet = require(SharedUI:WaitForChild("Inventory"):WaitForChild("Sheet")) :: any
 local Style = require(UI:WaitForChild("Style")) :: any
+local Icon = require(UI:WaitForChild("Icon")) :: any
 local EmptyState = require(UI:WaitForChild("EmptyState")) :: any
 Palette.CollapsedChanged = Signal.new()
+Palette.LayoutChanged = Signal.new() -- (dock, extent px): fired with the TARGET size, before any tween ends
 
 local registry: any = {}
 local refs: any = {}
+local floatHidden: { [string]: boolean } = {} -- reasons the floating tools step aside
 local state = {
 	mode = "items",
 	tab = "seating",
@@ -448,24 +451,20 @@ end
 
 -- ------------------------------------------------------------------ UI helpers
 
+-- Short labels are section headers (the one Style.section look); longer
+-- strings are hints, wrapped so they never run under the next control.
 local function sectionLabel(parent: Instance, text: string, order: number): TextLabel
-	local l = Util.create("TextLabel", {
-		BackgroundTransparency = 1,
-		Text = text,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		Size = UDim2.new(1, 0, 0, 20),
-		LayoutOrder = order,
-		Parent = parent,
-	})
-	Theme.text(l, "caption", "inkSoft")
-	return l
+	if utf8.len(text) and (utf8.len(text) :: number) <= 28 then
+		return Style.section(parent, text, order)
+	end
+	return Style.label(parent, text, "caption", "inkSoft", order)
 end
 
 local function hScroll(parent: Instance, order: number, height: number?): ScrollingFrame
 	local s = Util.create("ScrollingFrame", {
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
-		Size = UDim2.new(1, 0, 0, (height or Theme.tap()) + 4),
+		Size = UDim2.new(1, 0, 0, (height or Theme.tap()) + 12),
 		CanvasSize = UDim2.new(),
 		AutomaticCanvasSize = Enum.AutomaticSize.X,
 		ScrollingDirection = Enum.ScrollingDirection.X,
@@ -546,20 +545,19 @@ local function thumbnail(card: Instance, def: any, size: number, allowViewport: 
 	})
 	Util.corner(Theme.radius("medium")).Parent = tile
 	-- fallback: the category icon (never initials; snapshot bug "BD" / "BS")
-	local catIcon = "✨"
+	local catIcon = "sparkle"
 	for _, c in tokens().palette.categories do
 		if c.id == def.category then
 			catIcon = c.icon
 		end
 	end
-	local initials = Util.create("TextLabel", {
-		BackgroundTransparency = 1,
-		Text = catIcon,
-		Size = UDim2.fromScale(1, 1),
-		Parent = tile,
+	local initials = Icon.new(catIcon, {
+		size = math.floor((size - 12) * 0.45),
+		color = "ink",
+		position = UDim2.fromScale(0.5, 0.5),
+		anchor = Vector2.new(0.5, 0.5),
+		parent = tile,
 	})
-	Theme.text(initials, "heading")
-	initials.TextColor3 = Theme.rgb(ColorUI.inkOn(hex, "#2B211A", "#FFFFFF"))
 	if not allowViewport then
 		return
 	end
@@ -709,7 +707,7 @@ local function buildItemsView(body: Frame)
 	local search = Util.create("TextBox", {
 		Name = "Search",
 		Text = "",
-		PlaceholderText = "🔍 Search items",
+		PlaceholderText = "Search items",
 		ClearTextOnFocus = false,
 		TextXAlignment = Enum.TextXAlignment.Left,
 		Size = UDim2.new(1, 0, 0, 44),
@@ -739,7 +737,7 @@ local function buildItemsView(body: Frame)
 	-- category tabs: favourites, recents, then the 12 categories
 	local tabs = {
 		{ id = "favorites", label = "Favourites", icon = Theme.glyph("star") },
-		{ id = "recents", label = "Recent", icon = "🕘" },
+		{ id = "recents", label = "Recent", icon = "clock" },
 	}
 	for _, c in tokens().palette.categories do
 		table.insert(tabs, { id = c.id, label = c.label, icon = c.icon })
@@ -879,13 +877,15 @@ function Palette:showContext(uid: number?)
 	done.instance.Position = UDim2.new(1, 0, 0, 0)
 	done.instance.AnchorPoint = Vector2.new(1, 0)
 
-	-- actions
-	local actions = add(hScroll(view, 2, 64))
+	-- actions: the floating selection toolbar already offers them; only
+	-- show this row when that controller is missing (one place per action)
+	local actions = add(hScroll(view, 2, IconButton.labeledHeight()))
+	actions.Visible = registry.SelectionBar == nil
 	local acts = {
-		{ "⟳", "Rotate", rotateItem },
-		{ "✥", "Move", moveItem },
-		{ "⧉", "Copy", duplicateItem },
-		{ "🗑", "Delete", removeItem },
+		{ "rotate", "Rotate", rotateItem },
+		{ "move", "Move", moveItem },
+		{ "duplicate", "Copy", duplicateItem },
+		{ "trash", "Delete", removeItem },
 	}
 	for i, a in acts do
 		IconButton.new({
@@ -1181,7 +1181,7 @@ function Palette:showContext(uid: number?)
 			tokens().perkLabels
 		)
 		add(sectionLabel(view, "Light effect", 25))
-		local fxRow = add(hScroll(view, 26, 64))
+		local fxRow = add(hScroll(view, 26, IconButton.labeledHeight()))
 		local fxBtns = {}
 		local speedSlider: any = nil
 		for i, a in tokens().lightAnims or {} do
@@ -1712,7 +1712,7 @@ function Palette:renderRoomView()
 		-- wave 2 wall styles: accent, two-tone, ombré, stencil (WallFinish2)
 		local w2 = finishes2().wall2 or {}
 		add(sectionLabel(view, "Wall style", 20))
-		local styleRow = hScroll(view, 21, 64)
+		local styleRow = hScroll(view, 21, IconButton.labeledHeight())
 		add(styleRow)
 		local styleBtns = {}
 		local curStyle = wallStyleOf(cur)
@@ -1966,7 +1966,7 @@ function Palette:renderRoomView()
 	if registry.PipeKit then
 		add(Button.new({
 			text = "Pipe kit",
-			icon = "🔧",
+			icon = "pipe",
 			width = UDim.new(1, 0),
 			layoutOrder = 90,
 			parent = view,
@@ -1985,12 +1985,13 @@ local function buildMoodView()
 	local r = room()
 	local amb = (r and r.ambient) or { timeOfDay = 18, preset = "cozy" }
 	local current = { timeOfDay = amb.timeOfDay or 18, preset = amb.preset or "cozy" }
-	local presetGlyph = { cozy = "🛋", bright = "☀", moody = "🌙", neon = "🌈", candlelit = "🕯" }
-	local row = hScroll(view, 2, 64)
+	local presetGlyph =
+		{ cozy = "seating", bright = "sun", moody = "moon", neon = "palette", candlelit = "bulb" }
+	local row = hScroll(view, 2, IconButton.labeledHeight())
 	local btns = {}
 	for i, p in tokens().palette.moodPresets do
 		btns[p] = IconButton.new({
-			glyph = presetGlyph[p] or "✨",
+			glyph = presetGlyph[p] or "sparkle",
 			label = Format.prettyId(p),
 			showLabel = true,
 			layoutOrder = i,
@@ -2066,10 +2067,10 @@ end
 local function buildDrawView()
 	local view = refs.drawView
 	local tools = {
-		{ "brush", "🖌", "Brush" },
-		{ "eraser", "🧽", "Eraser" },
-		{ "fill", "🪣", "Fill" },
-		{ "stamp", "⭐", "Stamp" },
+		{ "brush", "brush", "Brush" },
+		{ "eraser", "eraser", "Eraser" },
+		{ "fill", "fill", "Fill" },
+		{ "stamp", "star", "Stamp" },
 	}
 	local row = hScroll(view, 1, 64)
 	local btns = {}
@@ -2104,7 +2105,7 @@ local function buildDrawView()
 		Util.call(decorTools(), "setMirror", state.drawMirror)
 	end)
 	IconButton.new({
-		glyph = "🧹",
+		glyph = "eraser",
 		label = "Clear",
 		showLabel = true,
 		layoutOrder = 6,
@@ -2305,6 +2306,12 @@ function Palette:getFrame(): GuiObject?
 	return refs.root
 end
 
+-- Target palette size: height (bottom dock) or width (side dock), already
+-- final while the resize tween is still running.
+function Palette:getExtent(): number?
+	return state.extent
+end
+
 local function sheetHeight(snap: string): number
 	local bp = Root.breakpoint()
 	local headerH = tokens().layout.paletteCollapsedHeight
@@ -2312,13 +2319,13 @@ local function sheetHeight(snap: string): number
 		return headerH
 	elseif snap == "full" then
 		local cam = workspace.CurrentCamera
-		local h = if cam then cam.ViewportSize.Y else 640
+		local h = Root.safeSize().Y
 		local frac = (tokens().inventory and tokens().inventory.sheetFull) or 0.88
 		return math.max(sheetHeight("half"), math.floor(h * frac) - tokens().layout.hudTopHeight)
 	end
 	-- half: tall enough for the inventory toolbar, tabs and two full rows of cards
 	local cam = workspace.CurrentCamera
-	local vh = if cam then cam.ViewportSize.Y else 640
+	local vh = Root.safeSize().Y
 	local inv = tokens().inventory
 	if inv and inv.sheet then
 		return Sheet.halfHeight(vh, bp.paletteSize, headerH + 8, inv.sheet)
@@ -2336,6 +2343,11 @@ function Palette:layout()
 		frame.Position = UDim2.new(0.5, 0, 1, -8)
 		frame.AnchorPoint = Vector2.new(0.5, 1)
 		refs.floating.Position = UDim2.new(1, -8, 1, -(h + 16))
+		-- the column grows upward from the sheet; never into the HUD
+		local safe = Root.safeSize()
+		Palette.fitFloating((safe.Y - (h + 16)) - (Root.hudBottom() + 8))
+		state.extent = h
+		Root.setBottomReserve(h + 16 + 60 + 8) -- sheet + hotbar row + gap
 	else
 		local w = bp.paletteSize
 		-- side panel starts right under the HUD's first row (HUD narrows its
@@ -2347,7 +2359,12 @@ function Palette:layout()
 		frame.Position = UDim2.new(1, -8, 1, -8)
 		frame.AnchorPoint = Vector2.new(1, 1)
 		refs.floating.Position = UDim2.new(1, -(w + 16), 1, -8)
+		local safe = Root.safeSize()
+		Palette.fitFloating((safe.Y - 8) - (Root.hudBottom() + 8))
+		state.extent = w
+		Root.setBottomReserve(60 + 12) -- hotbar row along the bottom of the free area + gap
 	end
+	Palette.LayoutChanged:fire(bp.paletteDock, state.extent)
 	if state.mode == "items" and not refs.inventoryMounted then
 		self:refreshGrid()
 	end
@@ -2406,7 +2423,7 @@ local RADIAL = {
 	{ glyph = "⟳", label = "Rotate", needs = true, fn = rotateItem },
 	{ glyph = "✥", label = "Move", needs = true, fn = moveItem },
 	{
-		glyph = "🎨",
+		glyph = "palette",
 		label = "Colour",
 		needs = true,
 		fn = function(uid)
@@ -2415,10 +2432,10 @@ local RADIAL = {
 		end,
 	},
 	{ glyph = "⧉", label = "Copy", needs = true, fn = duplicateItem },
-	{ glyph = "🗑", label = "Delete", needs = true, fn = removeItem },
+	{ glyph = "trash", label = "Delete", needs = true, fn = removeItem },
 	{ glyph = "↶", label = "Undo", needs = false, fn = undo },
 	{ glyph = "↷", label = "Redo", needs = false, fn = redo },
-	{ glyph = "🔄", label = "Turn room", needs = false, fn = rotateView },
+	{ glyph = "rotate", label = "Turn room", needs = false, fn = rotateView },
 }
 local radialChoice: number? = nil
 local openRadial: (number?) -> ()
@@ -2560,7 +2577,7 @@ end
 function Palette:refreshVisibility()
 	local show = Store.isBuildPhase() and not Store.isSpectator()
 	refs.root.Visible = show
-	refs.floating.Visible = show
+	refs.floating.Visible = show and next(floatHidden) == nil
 	if not show and state.mode == "draw" then
 		self:setMode("items")
 	end
@@ -2680,10 +2697,10 @@ local function buildShell()
 		tabsHolder
 	refs.modeTabs = Tabs.new({
 		tabs = {
-			{ id = "items", label = "Items", icon = "🪑" },
-			{ id = "room", label = "Room", icon = "🧱" },
-			{ id = "mood", label = "Mood", icon = "💡" },
-			{ id = "draw", label = "Draw", icon = "🖌" },
+			{ id = "items", label = "Items", icon = "seating" },
+			{ id = "room", label = "Room", icon = "wall" },
+			{ id = "mood", label = "Mood", icon = "bulb" },
+			{ id = "draw", label = "Draw", icon = "brush" },
 		},
 		selected = "items",
 		height = 48,
@@ -2753,10 +2770,22 @@ local function buildShell()
 		Parent = layer,
 	})
 	Util.list(Enum.FillDirection.Vertical, 8, Enum.HorizontalAlignment.Center).Parent = floating
-	IconButton.new({ glyph = "↶", label = "Undo", layoutOrder = 1, parent = floating, onActivated = undo })
-	IconButton.new({ glyph = "↷", label = "Redo", layoutOrder = 2, parent = floating, onActivated = redo })
-	IconButton.new({
-		glyph = "🔄",
+	local fUndo = IconButton.new({
+		glyph = "undo",
+		label = "Undo",
+		layoutOrder = 1,
+		parent = floating,
+		onActivated = undo,
+	})
+	local fRedo = IconButton.new({
+		glyph = "redo",
+		label = "Redo",
+		layoutOrder = 2,
+		parent = floating,
+		onActivated = redo,
+	})
+	local fTurn = IconButton.new({
+		glyph = "rotate",
 		label = "Turn room",
 		layoutOrder = 3,
 		parent = floating,
@@ -2764,7 +2793,7 @@ local function buildShell()
 	})
 	-- wave 3: grid size chip (Build:getGridSizes / setGridSize; 0.5 / 1 / 2 studs)
 	refs.gridBtn = IconButton.new({
-		glyph = "▦",
+		glyph = "grid",
 		label = "Grid size",
 		layoutOrder = 5,
 		parent = floating,
@@ -2795,6 +2824,75 @@ local function buildShell()
 		onActivated = openNameEditor,
 	})
 	refs.floating = floating
+	-- priority order: what stays visible first when the column is short
+	refs.floatButtons = {
+		{ button = fUndo, label = "Undo", icon = "undo", fn = undo },
+		{ button = fRedo, label = "Redo", icon = "redo", fn = redo },
+		{ button = refs.gridBtn, label = "Grid size", icon = "grid", fn = nil },
+		{ button = fTurn, label = "Turn room", icon = "rotate", fn = rotateView },
+		{ button = refs.nameBtn, label = "Room name", icon = "✎", fn = openNameEditor },
+	}
+	refs.floatMore = IconButton.new({
+		glyph = "more",
+		label = "More tools",
+		layoutOrder = 99,
+		parent = floating,
+		onActivated = function()
+			Modal.open({
+				title = "Tools",
+				build = function(content: Frame, close: () -> ())
+					for i, e in refs.floatOverflow or {} do
+						Button.new({
+							text = e.label,
+							icon = e.icon,
+							width = UDim.new(1, 0),
+							layoutOrder = i,
+							parent = content,
+							onActivated = function()
+								close()
+								if e.fn then
+									e.fn()
+								else
+									-- the grid chip keeps its own handler: forward a tap
+									e.button.button:Activate()
+								end
+							end,
+						})
+					end
+				end,
+			})
+		end,
+	})
+	refs.floatMore.instance.Visible = false
+end
+
+-- Panels that span the width (the pipe kit) ask the floating tools to step aside.
+function Palette:setFloatingHidden(reason: string, hidden: boolean)
+	floatHidden[reason] = if hidden then true else nil
+	if refs.floating then
+		refs.floating.Visible = next(floatHidden) == nil and refs.root.Visible
+	end
+end
+
+-- Shows as many floating tools as fit in `avail` px; the rest go into "⋯".
+function Palette.fitFloating(avail: number)
+	local list = refs.floatButtons
+	if list == nil then
+		return
+	end
+	local per = Theme.tap() + 8
+	local fit = math.max(0, math.floor((avail + 8) / per))
+	local n = #list
+	local shown = if fit >= n then n else math.max(0, fit - 1)
+	refs.floatOverflow = {}
+	for i, e in list do
+		local vis = i <= shown
+		e.button.instance.Visible = vis
+		if not vis then
+			table.insert(refs.floatOverflow, e)
+		end
+	end
+	refs.floatMore.instance.Visible = shown < n and fit >= 1
 end
 
 function Palette:Init(reg: any)
@@ -2845,6 +2943,12 @@ function Palette:Start()
 				return -- keep the panel while the item is being dragged
 			end
 			self:showContext(if type(uid) == "number" then uid else nil)
+		end)
+		-- the HUD's height changed (strip moved into the chip row, compact
+		-- tutorial): re-run the layout so floating tools and the hotbar keep
+		-- clear of it
+		Util.connect(registry.HUD, "RowsChanged", function()
+			self:layout()
 		end)
 		local okG, g = Util.call(build(), "getGridSize")
 		if refs.gridBtn then

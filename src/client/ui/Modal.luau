@@ -44,6 +44,7 @@ function Modal.open(opts: any): any
 	local pad = Theme.space("l")
 	local tap = Theme.tap()
 
+	Root.modalOpened()
 	local scrim = Util.create("TextButton", {
 		Name = "ModalScrim",
 		Text = "",
@@ -158,6 +159,7 @@ function Modal.open(opts: any): any
 			return
 		end
 		closed = true
+		Root.modalClosed()
 		ContextActionService:UnbindAction("SpruceModalBack" .. id)
 		if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(scrim) then
 			GuiService.SelectedObject = if previous and previous.Parent then previous else nil

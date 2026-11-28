@@ -263,7 +263,13 @@ def box(name, x0, y0, z0, x1, y1, z1, hexv, kind="plaster", emit=0.0, alpha=1.0)
     p = {"slot": name, "shape": "block", "size": [x1 - x0, y1 - y0, z1 - z0],
          "pos": [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2]}
     ob = rs.make_part(p, Matrix.Identity(4), 0)
-    ob.data.materials.append(rs.material(rs.hex_rgb(hexv), kind, emit, alpha))
+    if kind == "neon" or emit:
+        ob.data.materials.append(rs.material(rs.hex_rgb(hexv), kind, emit, alpha))
+    else:
+        # room shell in Roblox materials: planked floors, plaster walls, tiled floors
+        enum = {"wood": "WoodPlanks", "plaster": "Plaster", "tile": "CeramicTiles", "metal": "Metal",
+                "fabric": "Fabric", "glass": "Glass", "plastic": "SmoothPlastic"}.get(kind, "SmoothPlastic")
+        ob.data.materials.append(rs.rm.material(enum, rs.hex_rgb(hexv), alpha))
     bpy.context.scene.collection.objects.link(ob)
     return ob
 
@@ -367,9 +373,9 @@ def _window_part(p, base: Matrix, wall_color: str):
         else:
             ob.data.materials.append(rs.material(rs.hex_rgb(color), kind, 0.0, max(0.12, alpha)))
     elif p["role"] == "treatment":
-        ob.data.materials.append(rs.material(rs.hex_rgb(color), "fabric"))
+        ob.data.materials.append(rs.rm.material("Fabric", rs.hex_rgb(color)))
     else:
-        ob.data.materials.append(rs.material(rs.hex_rgb(color), "wood" if p["role"] != "lead" else "metal"))
+        ob.data.materials.append(rs.rm.material("Wood" if p["role"] != "lead" else "Metal", rs.hex_rgb(color)))
     bpy.context.scene.collection.objects.link(ob)
     return ob
 

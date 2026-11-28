@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Tour: voting on a room</title><style>
+@font-face{font-family:Nunito;src:url('fonts/Nunito-latin.woff2') format('woff2');font-weight:200 1000}
+html,body{margin:0;padding:0}
+#screen{position:relative;width:390px;height:844px;overflow:hidden;background:#2b211a url('../../../docs/snapshots/rooms/wizard_study_corner.png') center/cover no-repeat; font-family:Nunito,"DejaVu Sans","Noto Color Emoji",sans-serif}
+.n{position:absolute;box-sizing:border-box}
+.tx{position:absolute;left:0;top:0;width:0;height:0}
+.ln{position:absolute;white-space:pre;display:block}
+.icon{position:absolute;inset:0;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.img{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 4px,transparent 4px 8px)}
+.vpf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font:700 12px Nunito;background:repeating-linear-gradient(135deg,rgba(80,70,60,.35) 0 6px,rgba(120,110,95,.35) 6px 12px)}
+.ov{position:absolute;border:2px solid;box-sizing:border-box;pointer-events:none}
+.ov b{position:absolute;left:-2px;top:-15px;font:700 10px/14px sans-serif;color:#fff;padding:0 3px;white-space:nowrap}
+.inset{position:absolute;background:rgba(0,0,0,.55)}
+.inset.notch{background:#000;border-radius:0 0 18px 18px}
+.core{position:absolute;width:44px;height:44px;border-radius:22px;background:rgba(18,18,21,.6);color:#fff;font:20px/44px sans-serif;text-align:center}
+.foot{position:absolute;right:6px;bottom:4px;font:600 9px/12px sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:1px 6px;border-radius:6px;z-index:9999}
+</style></head><body><div id="screen">
+<div class="n" data-name="ProgressRing" data-class="Frame" style="left:8.0px;top:113.0px;width:56.0px;height:56.0px;border-radius:28.0px;background:rgba(255,253,249,1.000);"></div>
+<div class="n" data-name="Dot1" data-class="Frame" style="left:33.5px;top:115.0px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot2" data-class="Frame" style="left:39.6px;top:115.8px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot3" data-class="Frame" style="left:45.3px;top:118.1px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot4" data-class="Frame" style="left:50.1px;top:121.9px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot5" data-class="Frame" style="left:53.9px;top:126.7px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot6" data-class="Frame" style="left:56.2px;top:132.4px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot7" data-class="Frame" style="left:57.0px;top:138.5px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot8" data-class="Frame" style="left:56.2px;top:144.6px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot9" data-class="Frame" style="left:53.9px;top:150.3px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot10" data-class="Frame" style="left:50.1px;top:155.1px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot11" data-class="Frame" style="left:45.3px;top:158.9px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot12" data-class="Frame" style="left:39.6px;top:161.2px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot13" data-class="Frame" style="left:33.5px;top:162.0px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot14" data-class="Frame" style="left:27.4px;top:161.2px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot15" data-class="Frame" style="left:21.7px;top:158.9px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot16" data-class="Frame" style="left:16.9px;top:155.1px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot17" data-class="Frame" style="left:13.1px;top:150.3px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot18" data-class="Frame" style="left:10.8px;top:144.6px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot19" data-class="Frame" style="left:10.0px;top:138.5px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot20" data-class="Frame" style="left:10.8px;top:132.4px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot21" data-class="Frame" style="left:13.1px;top:126.7px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(127,163,138,1.000);"></div>
+<div class="n" data-name="Dot22" data-class="Frame" style="left:16.9px;top:121.9px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(233,222,208,1.000);"></div>
+<div class="n" data-name="Dot23" data-class="Frame" style="left:21.7px;top:118.1px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(233,222,208,1.000);"></div>
+<div class="n" data-name="Dot24" data-class="Frame" style="left:27.4px;top:115.8px;width:5.0px;height:5.0px;border-radius:2.0px;background:rgba(233,222,208,1.000);"></div>
+<div class="n" data-name="Time" data-class="TextLabel" style="left:13.6px;top:127.0px;width:44.8px;height:28.0px;"><div class="tx" style="color:rgba(59,47,39,1.000);font-size:18.0px;font-weight:600;"><span class="ln" style="left:4.1px;top:5.0px;height:18.0px;line-height:18.0px;">1:00</span></div></div>
+<div class="n" data-name="PromptCard" data-class="TextButton" style="left:72.0px;top:113.0px;width:254.0px;height:56.0px;border-radius:12.0px;background:linear-gradient(180.0deg, rgba(255,253,249,1.000) 0.0%, rgba(241,232,221,1.000) 100.0%);box-shadow:0 0 0 1.0px rgba(226,213,198,1.000);"></div>
+<div class="n" data-name="TextLabel" data-class="TextLabel" style="left:84.0px;top:119.0px;width:230.0px;height:14.0px;"><div class="tx" style="color:rgba(118,103,90,1.000);font-size:14.0px;font-weight:500;"><span class="ln" style="left:0.0px;top:0.0px;height:14.0px;line-height:14.0px;">Room tour</span></div></div>
+<div class="n" data-name="TextLabel" data-class="TextLabel" style="left:84.0px;top:133.0px;width:230.0px;height:23.0px;"><div class="tx" style="color:rgba(59,47,39,1.000);font-size:23.0px;font-weight:700;"><span class="ln" style="left:0.0px;top:0.0px;height:23.0px;line-height:23.0px;">A Disco Dungeon</span></div></div>
+<div class="n" data-name="Button" data-class="TextButton" style="left:334.0px;top:117.0px;width:48.0px;height:48.0px;border-radius:24.0px;background:linear-gradient(180.0deg, rgba(255,253,249,1.000) 0.0%, rgba(241,232,221,1.000) 100.0%);box-shadow:0 0 0 1.0px rgba(226,213,198,1.000);"></div>
+<div class="n" data-name="Glyph" data-class="TextLabel" style="left:346.0px;top:129.0px;width:24.0px;height:24.0px;"><div class="tx" style="color:rgba(59,47,39,1.000);font-size:19.0px;font-weight:700;"><span class="ln" style="left:4.0px;top:2.5px;height:19.0px;line-height:19.0px;">✲</span></div></div>
+<div class="n" data-name="Variant" data-class="TextButton" style="left:8.0px;top:175.0px;width:59.4px;height:36.0px;border-radius:18.0px;background:linear-gradient(180.0deg, rgba(91,141,184,1.000) 0.0%, rgba(86,129,163,1.000) 100.0%);"></div>
+<div class="n" data-name="Label" data-class="TextLabel" style="left:20.0px;top:175.0px;width:35.4px;height:36.0px;"><div class="tx" style="color:rgba(255,253,249,1.000);font-size:14.0px;font-weight:500;"><span class="ln" style="left:0.0px;top:11.0px;height:14.0px;line-height:14.0px;">Twist</span></div></div>
+<div class="n" data-name="PresenterCard" data-class="Frame" style="left:8.0px;top:558.0px;width:374.0px;height:244.0px;border-radius:20.0px;background:rgba(255,253,249,0.950);"></div>
+<div class="n" data-name="TextLabel" data-class="TextLabel" style="left:22.0px;top:570.0px;width:290.0px;height:23.0px;"><div class="tx" style="color:rgba(59,47,39,1.000);font-size:23.0px;font-weight:700;"><span class="ln" style="left:0.0px;top:0.0px;height:23.0px;line-height:23.0px;">####### lair</span></div></div>
+<div class="n" data-name="TextLabel" data-class="TextLabel" style="left:22.0px;top:595.0px;width:290.0px;height:14.0px;"><div class="tx" style="color:rgba(118,103,90,1.000);font-size:14.0px;font-weight:500;"><span class="ln" style="left:0.0px;top:0.0px;height:14.0px;line-height:14.0px;">A Disco Dungeon  ·  Room 1 of 5</span></div></div>
+<div class="n" data-name="Button" data-class="TextButton" style="left:324.0px;top:570.0px;width:44.0px;height:44.0px;border-radius:22.0px;background:linear-gradient(180.0deg, rgba(255,253,249,1.000) 0.0%, rgba(241,232,221,1.000) 100.0%);box-shadow:0 0 0 1.0px rgba(226,213,198,1.000);"></div>
+<div class="n" data-name="Glyph" data-class="TextLabel" style="left:335.0px;top:581.0px;width:22.0px;height:22.0px;"><div class="tx" style="color:rgba(59,47,39,1.000);font-size:17.0px;font-weight:700;"><span class="ln" style="left:3.4px;top:2.5px;height:17.0px;line-height:17.0px;">⚑</span></div></div>
+<div class="n" data-name="TextLabel" data-class="TextLabel" style="left:22.0px;top:624.0px;width:63.1px;height:28.0px;border-radius:14.0px;background:rgba(220,233,223,1.000);"><div class="tx" style="color:rgba(59,47,39,1.000);font-size:14.0px;font-weight:500;"><span class="ln" style="left:10.0px;top:7.0px;height:14.0px;line-height:14.0px;">Moody</span></div></div>
+<div class="n" data-name="Star1" data-class="TextButton" style="left:48.0px;top:658.0px;width:54.0px;height:54.0px;"><div class="tx" style="color:rgba(228,217,204,1.000);font-size:37.0px;font-weight:800;"><span class="ln" style="left:10.4px;top:8.5px;height:37.0px;line-height:37.0px;">☆</span></div></div>
+<div class="n" data-name="Star2" data-class="TextButton" style="left:108.0px;top:658.0px;width:54.0px;height:54.0px;"><div class="tx" style="color:rgba(228,217,204,1.000);font-size:37.0px;font-weight:800;"><span class="ln" style="left:10.4px;top:8.5px;height:37.0px;line-height:37.0px;">☆</span></div></div>
+<div class="n" data-name="Star3" data-class="TextButton" style="left:168.0px;top:658.0px;width:54.0px;height:54.0px;"><div class="tx" style="color:rgba(228,217,204,1.000);font-size:37.0px;font-weight:800;"><span class="ln" style="left:10.4px;top:8.5px;height:37.0px;line-height:37.0px;">☆</span></div></div>
+<div class="n" data-name="Star4" data-class="TextButton" style="left:228.0px;top:658.0px;width:54.0px;height:54.0px;"><div class="tx" style="color:rgba(228,217,204,1.000);font-size:37.0px;font-weight:800;"><span class="ln" style="left:10.4px;top:8.5px;height:37.0px;line-height:37.0px;">☆</span></div></div>
+<div class="n" data-name="Star5" data-class="TextButton" style="left:288.0px;top:658.0px;width:54.0px;height:54.0px;"><div class="tx" style="color:rgba(228,217,204,1.000);font-size:37.0px;font-weight:800;"><span class="ln" style="left:10.4px;top:8.5px;height:37.0px;line-height:37.0px;">☆</span></div></div>
+<div class="n" data-name="Button" data-class="TextButton" style="left:84.0px;top:742.0px;width:48.0px;height:48.0px;border-radius:24.0px;background:linear-gradient(180.0deg, rgba(255,253,249,1.000) 0.0%, rgba(241,232,221,1.000) 100.0%);box-shadow:0 0 0 1.0px rgba(226,213,198,1.000);"></div>
+<div class="n" data-name="Glyph" data-class="TextLabel" style="left:96.0px;top:754.0px;width:24.0px;height:24.0px;"><div class="tx" style="color:rgba(59,47,39,1.000);font-size:19.0px;font-weight:700;"><span class="ln" style="left:3.5px;top:2.5px;height:19.0px;line-height:19.0px;">♥</span></div></div>
+<div class="n" data-name="Button" data-class="TextButton" style="left:142.0px;top:742.0px;width:48.0px;height:48.0px;border-radius:24.0px;background:linear-gradient(180.0deg, rgba(255,253,249,1.000) 0.0%, rgba(241,232,221,1.000) 100.0%);box-shadow:0 0 0 1.0px rgba(226,213,198,1.000);"></div>
+<div class="n" data-name="Glyph" data-class="TextLabel" style="left:154.0px;top:754.0px;width:24.0px;height:24.0px;"><div class="tx" style="color:rgba(59,47,39,1.000);font-size:19.0px;font-weight:700;"><span class="ln" style="left:4.0px;top:2.5px;height:19.0px;line-height:19.0px;">✦</span></div></div>
+<div class="n" data-name="Button" data-class="TextButton" style="left:200.0px;top:742.0px;width:48.0px;height:48.0px;border-radius:24.0px;background:linear-gradient(180.0deg, rgba(255,253,249,1.000) 0.0%, rgba(241,232,221,1.000) 100.0%);box-shadow:0 0 0 1.0px rgba(226,213,198,1.000);"></div>
+<div class="n" data-name="Glyph" data-class="TextLabel" style="left:212.0px;top:754.0px;width:24.0px;height:24.0px;"><div class="tx" style="color:rgba(59,47,39,1.000);font-size:19.0px;font-weight:700;"><span class="ln" style="left:2.4px;top:2.5px;height:19.0px;line-height:19.0px;">:D</span></div></div>
+<div class="n" data-name="Button" data-class="TextButton" style="left:258.0px;top:742.0px;width:48.0px;height:48.0px;border-radius:24.0px;background:linear-gradient(180.0deg, rgba(255,253,249,1.000) 0.0%, rgba(241,232,221,1.000) 100.0%);box-shadow:0 0 0 1.0px rgba(226,213,198,1.000);"></div>
+<div class="n" data-name="Glyph" data-class="TextLabel" style="left:270.0px;top:754.0px;width:24.0px;height:24.0px;"><div class="tx" style="color:rgba(59,47,39,1.000);font-size:19.0px;font-weight:700;"><span class="ln" style="left:7.3px;top:2.5px;height:19.0px;line-height:19.0px;">!!</span></div></div>
+<div class="core" style="left:12px;top:54px">☰</div><div class="core" style="left:64px;top:54px">💬</div>
+<div class="inset" style="left:0;top:0;width:390px;height:47px"></div><div class="inset" style="left:0;top:810px;width:390px;height:34px"></div><div class="inset notch" style="left:117px;top:0;width:156px;height:33px"></div>
+
+<div class="foot">Real UI code, simulated layout (not an engine capture) · Tour: voting on a room · 390x844 iPhone (notch)</div>
+</div></body></html>

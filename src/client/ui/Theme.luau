@@ -97,6 +97,17 @@ local paintBound: { [Instance]: { [string]: string } } = setmetatable({}, { __mo
 function Theme.text(obj: any, role: string, colorName: string?): any
 	obj.FontFace = Theme.font(ROLE_WEIGHT[role] or "body")
 	obj.TextSize = Theme.textSize(role)
+	-- No overlap by construction: single-line text that can grow ends in an
+	-- ellipsis instead of spilling into its neighbours (wrapped text grows
+	-- with AutomaticSize instead). TextBoxes keep their own behaviour.
+	if
+		not obj:IsA("TextBox")
+		and not obj.TextWrapped
+		and obj.TextTruncate == Enum.TextTruncate.None
+		and not obj.TextScaled
+	then
+		obj.TextTruncate = Enum.TextTruncate.AtEnd
+	end
 	if colorName then
 		obj.TextColor3 = Theme.color(colorName)
 	end

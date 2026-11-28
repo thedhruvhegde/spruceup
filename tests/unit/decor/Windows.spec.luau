@@ -11,17 +11,21 @@ local wcfg = Config.get("windows")
 local matCfg = Config.get("materials")
 local gu = F.limits.gridUnitStuds
 local EPS = 1e-3
-local STRUCTURAL = { frame = true, mullion = true, lead = true, glass = true, filler = true, sill = true }
+local STRUCTURAL =
+	{ frame = true, mullion = true, lead = true, glass = true, filler = true, sill = true, bead = true }
 
 local function finish(style: string, glass: string?, treatment: string?): any
 	return { style = style, glass = glass or "clear", frameColor = "#FFFFFF", treatment = treatment or "none" }
 end
 
 -- Asserts the spec of `f` fits an opening W x H (studs) in a wall of thickness d.
-local function checkFit(f: any, W: number, H: number, d: number, label: string)
-	local spec = Windows.spec(f, { width = W, height = H, wallThickness = d }, wcfg, matCfg)
+local DETAILS = { "low", "med", "high" }
+
+local function checkFit(f: any, W: number, H: number, d: number, label: string, detail: string?)
+	local spec = Windows.spec(f, { width = W, height = H, wallThickness = d }, wcfg, matCfg, detail)
 	assert(#spec.parts > 0, label .. ": no parts")
-	assert(#spec.parts <= wcfg.maxPartsPerWindow, `{label}: {#spec.parts} parts`)
+	local cap = wcfg.lod.maxParts[detail or "med"]
+	assert(#spec.parts <= cap, `{label} [{detail}]: {#spec.parts} parts > {cap}`)
 	local tc = wcfg.treatment
 	local styleOf: any = nil
 	for _, s in wcfg.styles do
@@ -41,7 +45,7 @@ local function checkFit(f: any, W: number, H: number, d: number, label: string)
 				`{where}: x {e.x0}..{e.x1} outside ±{W / 2}`
 			)
 			assert(e.y0 >= -EPS and e.y1 <= H + EPS, `{where}: y {e.y0}..{e.y1} outside 0..{H}`)
-			local zIn = d / 2 + wcfg.frame.sillDepthStuds + EPS
+			local zIn = d / 2 + wcfg.frame.sillDepthStuds * wcfg.lod.highSillDepthScale + EPS
 			assert(e.z0 >= -zIn and e.z1 <= math.max(d / 2, bayDepth + d) + EPS, `{where}: z {e.z0}..{e.z1}`)
 		else
 			local side = math.max(tc.overhangStuds, W * ((styleOf and styleOf.shutterFraction) or 0))
@@ -66,6 +70,21 @@ end
 -- their projected extents.
 local COVER = { frame = true, glass = true, filler = true, mullion = true, lead = true, sill = true }
 local function covers(p: any, x: number, y: number): boolean
+	if p.shape == "wedge" then
+		local u = (x - (p.cx - p.sx / 2)) / p.sx
+		local v = (y - (p.cy - p.sy / 2)) / p.sy
+		if u < 0 or u > 1 or v < 0 or v > 1 then
+			return false
+		end
+		if p.corner == "tr" then
+			return u + v >= 1
+		elseif p.corner == "tl" then
+			return v >= u
+		elseif p.corner == "br" then
+			return u >= v
+		end
+		return u + v <= 1
+	end
 	if p.shape == "disc" then
 		local rx, ry = p.sx / 2, p.sy / 2
 		local dx, dy = (x - p.cx) / rx, (y - p.cy) / ry
@@ -83,8 +102,8 @@ local function covers(p: any, x: number, y: number): boolean
 	return x >= e.x0 and x <= e.x1 and y >= e.y0 and y <= e.y1
 end
 
-local function gaps(f: any, W: number, H: number, d: number, n: number): { string }
-	local spec = Windows.spec(f, { width = W, height = H, wallThickness = d }, wcfg, matCfg)
+local function gaps(f: any, W: number, H: number, d: number, n: number, detail: string?): { string }
+	local spec = Windows.spec(f, { width = W, height = H, wallThickness = d }, wcfg, matCfg, detail)
 	local list = {}
 	for _, p in spec.parts do
 		if COVER[p.role] then
@@ -181,8 +200,17 @@ return function(T)
 				for _, st in Windows.STYLES do
 					if st ~= "skylight" then
 						for _, d in { 0.2, 1 } do
-							checkFit(finish(st), o.width * gu, o.height * gu, d, `{entry[1]} {st} d={d}`)
-							n += 1
+							for _, lod in DETAILS do
+								checkFit(
+									finish(st),
+									o.width * gu,
+									o.height * gu,
+									d,
+									`{entry[1]} {st} d={d}`,
+									lod
+								)
+								n += 1
+							end
 						end
 					end
 				end
@@ -195,11 +223,22 @@ return function(T)
 				for _, st in Windows.STYLES do
 					if st ~= "skylight" then
 						for _, t in Windows.TREATMENTS do
-							checkFit(finish(st, "stained", t), wh[1], wh[2], 0.5, `{st}/{t} {wh[1]}x{wh[2]}`)
+							for _, lod in DETAILS do
+								checkFit(
+									finish(st, "stained", t),
+									wh[1],
+									wh[2],
+									0.5,
+									`{st}/{t} {wh[1]}x{wh[2]}`,
+									lod
+								)
+							end
 						end
 					end
 				end
-				checkFit(finish("skylight"), wh[1], wh[2], 0.5, `skylight {wh[1]}x{wh[2]}`)
+				for _, lod in DETAILS do
+					checkFit(finish("skylight"), wh[1], wh[2], 0.5, `skylight {wh[1]}x{wh[2]}`, lod)
+				end
 			end
 		end)
 
@@ -215,13 +254,134 @@ return function(T)
 			local checked = 0
 			for label, wh in sizes do
 				for _, st in Windows.STYLES do
-					local miss = gaps(finish(st), wh[1], wh[2], 0.5, 28)
-					assert(#miss == 0, `{st} {label}: {#miss} uncovered points, e.g. {miss[1]}`)
-					checked += 1
+					for _, lod in DETAILS do
+						local miss = gaps(finish(st), wh[1], wh[2], 0.5, 24, lod)
+						assert(#miss == 0, `{st} {label} [{lod}]: {#miss} uncovered points, e.g. {miss[1]}`)
+						checked += 1
+					end
 				end
 			end
 			print(`    [windows] coverage checked for {checked} style x size cases`)
 		end)
+
+		T.it(
+			"arched and gothic frames follow the true arc within tolerance; fillers never cover the pane",
+			function()
+				local sizes: { { number } } =
+					{ { 1, 6 }, { 8, 1.5 }, { 12, 10 }, { 0.8, 8 }, { 10, 1 }, { 3, 3 } }
+				for _, entry in templateOpenings() do
+					local o = entry[2]
+					table.insert(sizes, { o.width * gu, o.height * gu })
+				end
+				local worst = { low = 0, med = 0, high = 0 }
+				for _, st in { "arched", "gothic" } do
+					for _, wh in sizes do
+						local W, H = wh[1], wh[2]
+						local segs = {}
+						for _, lod in DETAILS do
+							local spec = Windows.spec(
+								finish(st),
+								{ width = W, height = H, wallThickness = 0.5 },
+								wcfg,
+								matCfg,
+								lod
+							)
+							local a = assert(spec.arch, st .. " has no arch info")
+							T.expect(a.pointed).toBe(st == "gothic")
+							segs[lod] = a.segments
+							local tol = wcfg.lod.arcTolerance[lod]
+							-- chord centre lines
+							local chords = {}
+							for _, p in spec.parts do
+								if p.arch then
+									local phi = -math.rad(p.rotZ or 0)
+									local L = (p.sx - spec.frame * 0.25) / 2
+									table.insert(chords, {
+										p.cx - L * math.cos(phi),
+										p.cy - L * math.sin(phi),
+										p.cx + L * math.cos(phi),
+										p.cy + L * math.sin(phi),
+									})
+								end
+							end
+							T.expect(#chords).toBe(2 * a.segments)
+							local function nearest(px: number, py: number): number
+								local best = math.huge
+								for _, c in chords do
+									local dx, dy = c[3] - c[1], c[4] - c[2]
+									local L2 = dx * dx + dy * dy
+									local u = math.clamp(((px - c[1]) * dx + (py - c[2]) * dy) / L2, 0, 1)
+									best = math.min(
+										best,
+										math.sqrt((px - c[1] - u * dx) ^ 2 + (py - c[2] - u * dy) ^ 2)
+									)
+								end
+								return best
+							end
+							-- every point of the true arc (both halves) lies on the frame outline
+							for i = 0, 80 do
+								local x, y = Windows.archPoint(a.pointed, a.halfWidth, a.rise, i / 80)
+								for _, sgn in { 1, -1 } do
+									local dev = nearest(sgn * x, a.spring + y)
+									assert(
+										dev <= tol + 1e-6,
+										`{st} {W}x{H} [{lod}]: frame {dev} from the arc > {tol}`
+									)
+									worst[lod] = math.max(worst[lod], dev)
+								end
+							end
+							-- chord ends sit on the arc
+							for _, c in chords do
+								for _, e in { { c[1], c[2] }, { c[3], c[4] } } do
+									local best = math.huge
+									for i = 0, 400 do
+										local x, y =
+											Windows.archPoint(a.pointed, a.halfWidth, a.rise, i / 400)
+										best = math.min(
+											best,
+											math.sqrt((math.abs(e[1]) - x) ^ 2 + (e[2] - a.spring - y) ^ 2)
+										)
+									end
+									assert(
+										best <= 0.02 * math.max(1, a.halfWidth),
+										`{st} {W}x{H}: chord end off the arc ({best})`
+									)
+								end
+							end
+							-- fillers stay out of the pane: points well inside the arc are not wall-coloured
+							for i = 1, 9 do
+								local x, y = Windows.archPoint(a.pointed, a.halfWidth, a.rise, i / 10)
+								local inset = tol + spec.frame
+								local px, py = x * 0.5, a.spring + y * 0.5 -- halfway to the centre line
+								if x - inset > px then
+									for _, p in spec.parts do
+										if p.role == "filler" then
+											assert(
+												not covers(p, px, py),
+												`{st} {W}x{H} [{lod}]: filler over the pane`
+											)
+										end
+									end
+								end
+							end
+							if lod == "high" then
+								assert(
+									tol <= spec.frame / 2 + 1e-9,
+									"high tolerance must sit inside the frame band"
+								)
+							end
+						end
+						assert(
+							segs.low <= segs.med and segs.med <= segs.high,
+							`{st}: segments do not grow with detail`
+						)
+					end
+				end
+				print(
+					`    [windows] worst arc deviation low {worst.low} / med {worst.med} / high {worst.high}`
+				)
+			end
+		)
 
 		T.it("round porthole: fillers hug the circle and the glass shows through the middle", function()
 			local W, H = 3, 3
@@ -241,6 +401,55 @@ return function(T)
 			T.expect(#gaps(finish("round"), W, H, 0.5, 60)).toBe(0)
 			-- a wide opening keeps the circle and fills both sides
 			T.expect(#gaps(finish("round"), 6, 2, 0.5, 40)).toBe(0)
+		end)
+
+		T.it("LOD: high adds beads, profiles, a deeper sill, pleats + tie-backs and every slat", function()
+			local o = { width = 4, height = 4, wallThickness = 0.5 }
+			local function count(spec: any, pred: (any) -> boolean): number
+				local n = 0
+				for _, p in spec.parts do
+					if pred(p) then
+						n += 1
+					end
+				end
+				return n
+			end
+			local low = Windows.spec(finish("classic", "clear", "curtains"), o, wcfg, matCfg, "low")
+			local med = Windows.spec(finish("classic", "clear", "curtains"), o, wcfg, matCfg, "med")
+			local high = Windows.spec(finish("classic", "clear", "curtains"), o, wcfg, matCfg, "high")
+			assert(#low.parts < #med.parts and #med.parts < #high.parts, "detail does not scale")
+			local function role(r: string): (any) -> boolean
+				return function(p: any): boolean
+					return p.role == r
+				end
+			end
+			T.expect(count(low, role("bead"))).toBe(0)
+			T.expect(count(high, role("bead"))).toBe(4)
+			-- curtains: 1 panel per side at low, pleats at med/high, tie-backs at high
+			local curtain = function(p: any): boolean
+				return p.role == "treatment" and p.shape == "block"
+			end
+			T.expect(count(low, curtain)).toBe(2)
+			T.expect(count(med, curtain)).toBe(2 * wcfg.lod.pleats.med)
+			T.expect(count(high, curtain)).toBe(2 * wcfg.lod.pleats.high + 2)
+			-- deeper sill at high
+			local function sillDepth(spec: any): number
+				local d = 0
+				for _, p in spec.parts do
+					if p.role == "sill" then
+						d = math.max(d, -Windows.extents(p).z0)
+					end
+				end
+				return d
+			end
+			assert(sillDepth(high) > sillDepth(med), "sill depth")
+			-- mullion profiles at high
+			assert(count(high, role("mullion")) > count(med, role("mullion")), "mullion profiles")
+			-- blinds: a panel at low, every other slat at med, every slat at high
+			local b = function(d: string): number
+				return #Windows.spec(finish("classic", "clear", "blinds"), o, wcfg, matCfg, d).parts
+			end
+			assert(b("low") < b("med") and b("med") < b("high"), "blind slats by LOD")
 		end)
 
 		T.it("stained glass uses several colours; slim_modern has a thinner frame", function()

@@ -3,15 +3,36 @@
   "font": {
     "family": "Nunito",
     "fallbackEnum": "GothamMedium",
-    "weights": { "body": "Medium", "label": "SemiBold", "heading": "Bold", "display": "ExtraBold" }
+    "weights": {
+      "body": "Medium",
+      "label": "SemiBold",
+      "heading": "Bold",
+      "display": "ExtraBold"
+    }
   },
   "text": {
-    "sizes": { "caption": 13, "body": 16, "label": 17, "title": 21, "heading": 26, "display": 34 },
-    "scaleSteps": [0.85, 1.0, 1.15, 1.3, 1.5],
+    "sizes": {
+      "caption": 13,
+      "body": 16,
+      "label": 17,
+      "title": 21,
+      "heading": 26,
+      "display": 34
+    },
+    "scaleSteps": [
+      0.85,
+      1.0,
+      1.15,
+      1.3,
+      1.5
+    ],
     "minSize": 11,
     "maxSize": 56,
     "referenceShortSide": 360,
-    "viewportFactorRange": [0.95, 1.25]
+    "viewportFactorRange": [
+      0.95,
+      1.25
+    ]
   },
   "colors": {
     "background": "#FBF6EF",
@@ -49,15 +70,32 @@
     "info": "i",
     "star": "★",
     "starEmpty": "☆",
-    "lock": "🔒",
-    "heart": "❤",
-    "sparkle": "✨",
-    "laugh": "😂",
-    "wow": "😮"
+    "lock": "•",
+    "heart": "♥",
+    "sparkle": "✦",
+    "laugh": ":D",
+    "wow": "!!"
   },
-  "radius": { "small": 8, "medium": 14, "large": 22, "pill": 999 },
-  "spacing": { "xs": 4, "s": 8, "m": 12, "l": 16, "xl": 24, "xxl": 32 },
-  "stroke": { "thin": 1, "thick": 2, "focus": 3 },
+  "radius": {
+    "small": 8,
+    "medium": 12,
+    "large": 20,
+    "pill": 999
+  },
+  "spacing": {
+    "xxs": 2,
+    "xs": 4,
+    "s": 8,
+    "m": 12,
+    "l": 16,
+    "xl": 24,
+    "xxl": 32
+  },
+  "stroke": {
+    "thin": 1,
+    "thick": 2,
+    "focus": 3
+  },
   "tapTarget": 48,
   "minTapTarget": 44,
   "motion": {
@@ -80,97 +118,336 @@
     "cardGap": 8,
     "hudTopHeight": 56
   },
-  "timer": { "ringDots": 24, "warnSeconds": 30, "urgentSeconds": 10 },
+  "timer": {
+    "ringDots": 24,
+    "warnSeconds": 30,
+    "urgentSeconds": 10
+  },
   "palette": {
     "categories": [
-      { "id": "seating", "label": "Seating", "icon": "🪑" },
-      { "id": "beds", "label": "Beds", "icon": "🛏" },
-      { "id": "tables", "label": "Tables", "icon": "🍽" },
-      { "id": "storage", "label": "Storage", "icon": "🗄" },
-      { "id": "lighting", "label": "Lights", "icon": "💡" },
-      { "id": "rugs", "label": "Rugs", "icon": "🟫" },
-      { "id": "wall_decor", "label": "Wall decor", "icon": "🖼" },
-      { "id": "plants", "label": "Plants", "icon": "🪴" },
-      { "id": "textiles", "label": "Textiles", "icon": "🧶" },
-      { "id": "kitchen_bath", "label": "Kitchen & bath", "icon": "🚿" },
-      { "id": "props", "label": "Props", "icon": "🧸" },
-      { "id": "structure", "label": "Structure", "icon": "🧱" }
+      {
+        "id": "seating",
+        "label": "Seating",
+        "icon": "seating"
+      },
+      {
+        "id": "beds",
+        "label": "Beds",
+        "icon": "bed"
+      },
+      {
+        "id": "tables",
+        "label": "Tables",
+        "icon": "table"
+      },
+      {
+        "id": "storage",
+        "label": "Storage",
+        "icon": "storage"
+      },
+      {
+        "id": "lighting",
+        "label": "Lights",
+        "icon": "bulb"
+      },
+      {
+        "id": "rugs",
+        "label": "Rugs",
+        "icon": "rug"
+      },
+      {
+        "id": "wall_decor",
+        "label": "Wall decor",
+        "icon": "frame"
+      },
+      {
+        "id": "plants",
+        "label": "Plants",
+        "icon": "plant"
+      },
+      {
+        "id": "textiles",
+        "label": "Textiles",
+        "icon": "yarn"
+      },
+      {
+        "id": "kitchen_bath",
+        "label": "Kitchen & bath",
+        "icon": "bath"
+      },
+      {
+        "id": "props",
+        "label": "Props",
+        "icon": "toy"
+      },
+      {
+        "id": "structure",
+        "label": "Structure",
+        "icon": "brick"
+      }
     ],
     "recentsMax": 16,
     "favoritesMax": 60,
     "recentColorsMax": 8,
     "thumbnailBudget": 24,
     "curatedSwatches": [
-      "#F5EFE6", "#E8D5B7", "#C9A27E", "#8B5E3C", "#4E342E", "#2B2B2B",
-      "#B5C99A", "#6B8F71", "#3E5C49", "#A3C4DC", "#4F7CAC", "#2E3F6E",
-      "#F2B5A0", "#E07A5F", "#B23A48", "#F6D186", "#E9C46A", "#9C89B8",
-      "#FFFFFF", "#D9D9D9", "#8C8C8C", "#C08552", "#5E3023", "#1B998B"
+      "#F5EFE6",
+      "#E8D5B7",
+      "#C9A27E",
+      "#8B5E3C",
+      "#4E342E",
+      "#2B2B2B",
+      "#B5C99A",
+      "#6B8F71",
+      "#3E5C49",
+      "#A3C4DC",
+      "#4F7CAC",
+      "#2E3F6E",
+      "#F2B5A0",
+      "#E07A5F",
+      "#B23A48",
+      "#F6D186",
+      "#E9C46A",
+      "#9C89B8",
+      "#FFFFFF",
+      "#D9D9D9",
+      "#8C8C8C",
+      "#C08552",
+      "#5E3023",
+      "#1B998B"
     ],
-    "woodTypes": ["oak", "walnut", "pine", "ebony", "birch", "painted"],
-    "patterns": ["plain", "stripes", "damask", "geometric", "floral", "checker"],
-    "floorStyles": ["planks", "herringbone", "tiles", "carpet", "concrete", "stone"],
-    "moodPresets": ["cozy", "bright", "moody", "neon", "candlelit"],
+    "woodTypes": [
+      "oak",
+      "walnut",
+      "pine",
+      "ebony",
+      "birch",
+      "painted"
+    ],
+    "patterns": [
+      "plain",
+      "stripes",
+      "damask",
+      "geometric",
+      "floral",
+      "checker"
+    ],
+    "floorStyles": [
+      "planks",
+      "herringbone",
+      "tiles",
+      "carpet",
+      "concrete",
+      "stone"
+    ],
+    "moodPresets": [
+      "cozy",
+      "bright",
+      "moody",
+      "neon",
+      "candlelit"
+    ],
     "warmColor": "#FFB46B",
     "coolColor": "#BFD9FF",
     "drawPaletteFallback": [
-      "#000000", "#FFFFFF", "#7F7F7F", "#C3C3C3", "#880015", "#ED1C24", "#FF7F27", "#FFF200",
-      "#22B14C", "#B5E61D", "#00A2E8", "#99D9EA", "#3F48CC", "#7092BE", "#A349A4", "#FFAEC9"
+      "#000000",
+      "#FFFFFF",
+      "#7F7F7F",
+      "#C3C3C3",
+      "#880015",
+      "#ED1C24",
+      "#FF7F27",
+      "#FFF200",
+      "#22B14C",
+      "#B5E61D",
+      "#00A2E8",
+      "#99D9EA",
+      "#3F48CC",
+      "#7092BE",
+      "#A349A4",
+      "#FFAEC9"
     ],
     "defaultWallFinish": {
-      "paint": "#EDE3D6", "pattern": "plain", "patternColor": "#D8C8B4", "patternScale": 1,
-      "wainscoting": false, "baseboard": true, "crownMolding": false
+      "paint": "#EDE3D6",
+      "pattern": "plain",
+      "patternColor": "#D8C8B4",
+      "patternScale": 1,
+      "wainscoting": false,
+      "baseboard": true,
+      "crownMolding": false
     },
-    "defaultFloorFinish": { "style": "planks", "color": "#B88A5A", "material": { "material": "wood", "wood": "oak" } }
+    "defaultFloorFinish": {
+      "style": "planks",
+      "color": "#B88A5A",
+      "material": {
+        "material": "wood",
+        "wood": "oak"
+      }
+    }
   },
-  "hud": { "previewCooldownSeconds": 5 },
+  "hud": {
+    "previewCooldownSeconds": 5
+  },
   "tour": {
     "minDwellSeconds": 3,
-    "stageOrigin": [0, 400, 4000],
+    "stageOrigin": [
+      0,
+      400,
+      4000
+    ],
     "stageSpacing": 300,
-    "shots": { "wide": 0.35, "pan": 0.4, "close": 0.25 },
+    "shots": {
+      "wide": 0.35,
+      "pan": 0.4,
+      "close": 0.25
+    },
     "wideCornerFactor": 0.85,
     "wideHeightFactor": 0.85,
-    "viewDir": [0.55, -1],
+    "viewDir": [
+      0.55,
+      -1
+    ],
     "panRadiusFactor": 0.55,
     "panHeightFactor": 0.5,
     "panSweepDegrees": 40,
     "closeDistance": 5,
     "closeHeight": 2,
     "fov": 60,
-    "reactions": ["heart", "sparkle", "laugh", "wow"],
+    "reactions": [
+      "heart",
+      "sparkle",
+      "laugh",
+      "wow"
+    ],
     "reactionCooldownSeconds": 1.2
   },
   "results": {
-    "podiumOrder": [2, 1, 3],
+    "podiumOrder": [
+      2,
+      1,
+      3
+    ],
     "reelSecondsPerRoom": 7
   },
   "judgeTips": [
-    { "below": 1.15, "text": "Spend at least 3 seconds looking at each room before you rate it." },
-    { "below": 1.4, "text": "Use the whole scale: save 5 stars for rooms that really wow you." },
-    { "below": 1.7, "text": "Rate the room, not the builder. Honest ratings earn the most." },
-    { "below": 99, "text": "Great judging! Keep rating thoughtfully to stay at the top tier." }
+    {
+      "below": 1.15,
+      "text": "Spend at least 3 seconds looking at each room before you rate it."
+    },
+    {
+      "below": 1.4,
+      "text": "Use the whole scale: save 5 stars for rooms that really wow you."
+    },
+    {
+      "below": 1.7,
+      "text": "Rate the room, not the builder. Honest ratings earn the most."
+    },
+    {
+      "below": 99,
+      "text": "Great judging! Keep rating thoughtfully to stay at the top tier."
+    }
   ],
   "tutorial": {
     "totalSeconds": 45,
     "steps": [
-      { "id": "place", "text": "Tap an item in the palette, then tap the floor to place it." },
-      { "id": "recolor", "text": "Tap your item, then pick a new colour." },
-      { "id": "light", "text": "Add a light from the Lights tab to set the mood." },
-      { "id": "rate", "text": "In the tour you rate rooms. Try it: tap a star." }
+      {
+        "id": "place",
+        "text": "Tap an item in the palette, then tap the floor to place it."
+      },
+      {
+        "id": "recolor",
+        "text": "Tap your item, then pick a new colour."
+      },
+      {
+        "id": "light",
+        "text": "Add a light from the Lights tab to set the mood."
+      },
+      {
+        "id": "rate",
+        "text": "In the tour you rate rooms. Try it: tap a star."
+      }
     ]
   },
   "photo": {
     "filters": [
-      { "id": "none", "label": "Natural" },
-      { "id": "warm", "label": "Warm", "colorCorrection": { "brightness": 0.03, "contrast": 0.08, "saturation": 0.1, "tint": "#FFE9D2" }, "bloom": { "intensity": 0.6, "size": 24, "threshold": 1.4 } },
-      { "id": "dreamy", "label": "Dreamy", "colorCorrection": { "brightness": 0.06, "contrast": -0.05, "saturation": -0.05, "tint": "#F4ECFF" }, "bloom": { "intensity": 1.2, "size": 40, "threshold": 1.1 }, "depthOfField": { "focusDistance": 12, "inFocusRadius": 10, "nearIntensity": 0.3, "farIntensity": 0.6 } },
-      { "id": "film", "label": "Film", "colorCorrection": { "brightness": 0, "contrast": 0.15, "saturation": -0.25, "tint": "#FFF6E0" } },
-      { "id": "mono", "label": "Mono", "colorCorrection": { "brightness": 0.02, "contrast": 0.12, "saturation": -1, "tint": "#FFFFFF" } }
+      {
+        "id": "none",
+        "label": "Natural"
+      },
+      {
+        "id": "warm",
+        "label": "Warm",
+        "colorCorrection": {
+          "brightness": 0.03,
+          "contrast": 0.08,
+          "saturation": 0.1,
+          "tint": "#FFE9D2"
+        },
+        "bloom": {
+          "intensity": 0.6,
+          "size": 24,
+          "threshold": 1.4
+        }
+      },
+      {
+        "id": "dreamy",
+        "label": "Dreamy",
+        "colorCorrection": {
+          "brightness": 0.06,
+          "contrast": -0.05,
+          "saturation": -0.05,
+          "tint": "#F4ECFF"
+        },
+        "bloom": {
+          "intensity": 1.2,
+          "size": 40,
+          "threshold": 1.1
+        },
+        "depthOfField": {
+          "focusDistance": 12,
+          "inFocusRadius": 10,
+          "nearIntensity": 0.3,
+          "farIntensity": 0.6
+        }
+      },
+      {
+        "id": "film",
+        "label": "Film",
+        "colorCorrection": {
+          "brightness": 0,
+          "contrast": 0.15,
+          "saturation": -0.25,
+          "tint": "#FFF6E0"
+        }
+      },
+      {
+        "id": "mono",
+        "label": "Mono",
+        "colorCorrection": {
+          "brightness": 0.02,
+          "contrast": 0.12,
+          "saturation": -1,
+          "tint": "#FFFFFF"
+        }
+      }
     ],
     "frames": [
-      { "id": "none", "label": "No frame" },
-      { "id": "polaroid", "label": "Polaroid", "color": "#FFFDF9", "thickness": 18 },
-      { "id": "theme", "label": "Theme", "color": "#D9825B", "thickness": 12 }
+      {
+        "id": "none",
+        "label": "No frame"
+      },
+      {
+        "id": "polaroid",
+        "label": "Polaroid",
+        "color": "#FFFDF9",
+        "thickness": 18
+      },
+      {
+        "id": "theme",
+        "label": "Theme",
+        "color": "#D9825B",
+        "thickness": 12
+      }
     ],
     "moveSpeed": 10,
     "lookSpeed": 0.25,
@@ -178,39 +455,162 @@
   },
   "audio": {
     "cues": {
-      "tap": { "id": 0, "volume": 0.4 },
-      "select": { "id": 0, "volume": 0.5 },
-      "place": { "id": 0, "volume": 0.6 },
-      "error": { "id": 0, "volume": 0.5 },
-      "vote": { "id": 0, "volume": 0.6 },
-      "phase": { "id": 0, "volume": 0.6 },
-      "tick": { "id": 0, "volume": 0.35 },
-      "reveal": { "id": 0, "volume": 0.7 },
-      "reward": { "id": 0, "volume": 0.7 },
-      "toast": { "id": 0, "volume": 0.4 }
+      "tap": {
+        "id": 0,
+        "volume": 0.4
+      },
+      "select": {
+        "id": 0,
+        "volume": 0.5
+      },
+      "place": {
+        "id": 0,
+        "volume": 0.6
+      },
+      "error": {
+        "id": 0,
+        "volume": 0.5
+      },
+      "vote": {
+        "id": 0,
+        "volume": 0.6
+      },
+      "phase": {
+        "id": 0,
+        "volume": 0.6
+      },
+      "tick": {
+        "id": 0,
+        "volume": 0.35
+      },
+      "reveal": {
+        "id": 0,
+        "volume": 0.7
+      },
+      "reward": {
+        "id": 0,
+        "volume": 0.7
+      },
+      "toast": {
+        "id": 0,
+        "volume": 0.4
+      }
     },
-    "music": { "lobby": 0, "build": 0, "tour": 0, "results": 0 }
+    "music": {
+      "lobby": 0,
+      "build": 0,
+      "tour": 0,
+      "results": 0
+    }
   },
   "elevation": {
     "shadowColor": "#2B211A",
-    "low": [ { "offset": 2, "grow": 0, "transparency": 0.86 } ],
-    "high": [ { "offset": 3, "grow": 1, "transparency": 0.84 }, { "offset": 8, "grow": 5, "transparency": 0.93 } ]
+    "low": [
+      {
+        "offset": 2,
+        "grow": 0,
+        "transparency": 0.86
+      }
+    ],
+    "high": [
+      {
+        "offset": 3,
+        "grow": 1,
+        "transparency": 0.84
+      },
+      {
+        "offset": 8,
+        "grow": 5,
+        "transparency": 0.93
+      }
+    ],
+    "none": [],
+    "mid": [
+      {
+        "offset": 2,
+        "grow": 0,
+        "transparency": 0.86
+      },
+      {
+        "offset": 5,
+        "grow": 3,
+        "transparency": 0.94
+      }
+    ]
   },
   "gradients": {
-    "sheen": ["#FFFFFF", "#F1EAE2"],
-    "surface": ["#FFFFFF", "#F7EFE5"],
-    "accent": ["#E79A73", "#CF7148"],
-    "secondary": ["#93B79D", "#6C917A"],
-    "night": ["#3B2F27", "#251C16"],
-    "gold": ["#F6D186", "#E0A526"]
+    "sheen": [
+      "#FFFFFF",
+      "#F1EAE2"
+    ],
+    "surface": [
+      "#FFFFFF",
+      "#F7EFE5"
+    ],
+    "accent": [
+      "#E79A73",
+      "#CF7148"
+    ],
+    "secondary": [
+      "#93B79D",
+      "#6C917A"
+    ],
+    "night": [
+      "#3B2F27",
+      "#251C16"
+    ],
+    "gold": [
+      "#F6D186",
+      "#E0A526"
+    ],
+    "primary": [
+      "#FFFFFF",
+      "#DDD2C8"
+    ]
   },
   "cameraModes": [
-    { "id": "orbit", "label": "Orbit", "icon": "🔄", "key": "⇧1", "hint": "Drag to spin around your room" },
-    { "id": "corner", "label": "Corner", "icon": "📐", "key": "⇧2", "hint": "Tap again to hop to the next corner" },
-    { "id": "top", "label": "Top", "icon": "🗺", "key": "⇧3", "hint": "Blueprint view: drag to lasso items" },
-    { "id": "walk", "label": "Walk", "icon": "🚶", "key": "⇧4", "hint": "Stroll around at eye level" },
-    { "id": "wall", "label": "Wall", "icon": "🧱", "key": "⇧5", "hint": "Face a wall to paint it" },
-    { "id": "showcase", "label": "Show", "icon": "🎬", "key": "⇧6", "hint": "Sit back and admire your room" }
+    {
+      "id": "orbit",
+      "label": "Orbit",
+      "icon": "orbit",
+      "key": "⇧1",
+      "hint": "Drag to spin around your room"
+    },
+    {
+      "id": "corner",
+      "label": "Corner",
+      "icon": "corner",
+      "key": "⇧2",
+      "hint": "Tap again to hop to the next corner"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "icon": "map",
+      "key": "⇧3",
+      "hint": "Blueprint view: drag to lasso items"
+    },
+    {
+      "id": "walk",
+      "label": "Walk",
+      "icon": "walk",
+      "key": "⇧4",
+      "hint": "Stroll around at eye level"
+    },
+    {
+      "id": "wall",
+      "label": "Wall",
+      "icon": "wall",
+      "key": "⇧5",
+      "hint": "Face a wall to paint it"
+    },
+    {
+      "id": "showcase",
+      "label": "Show",
+      "icon": "film",
+      "key": "⇧6",
+      "hint": "Sit back and admire your room"
+    }
   ],
   "toolbar": {
     "button": 48,
@@ -237,116 +637,620 @@
   },
   "studio": {
     "tools": [
-      { "id": "brush", "label": "Brush", "icon": "🖌" },
-      { "id": "eraser", "label": "Eraser", "icon": "🧽" },
-      { "id": "line", "label": "Line", "icon": "📏" },
-      { "id": "rect", "label": "Box", "icon": "▭" },
-      { "id": "ellipse", "label": "Oval", "icon": "◯" },
-      { "id": "fill", "label": "Fill", "icon": "🪣" },
-      { "id": "spray", "label": "Spray", "icon": "💨" },
-      { "id": "eyedropper", "label": "Pick", "icon": "💧" },
-      { "id": "stamp", "label": "Stamp", "icon": "⭐" }
+      {
+        "id": "brush",
+        "label": "Brush",
+        "icon": "brush"
+      },
+      {
+        "id": "eraser",
+        "label": "Eraser",
+        "icon": "eraser"
+      },
+      {
+        "id": "line",
+        "label": "Line",
+        "icon": "line"
+      },
+      {
+        "id": "rect",
+        "label": "Box",
+        "icon": "rect"
+      },
+      {
+        "id": "ellipse",
+        "label": "Oval",
+        "icon": "ellipse"
+      },
+      {
+        "id": "fill",
+        "label": "Fill",
+        "icon": "fill"
+      },
+      {
+        "id": "spray",
+        "label": "Spray",
+        "icon": "spray"
+      },
+      {
+        "id": "eyedropper",
+        "label": "Pick",
+        "icon": "dropper"
+      },
+      {
+        "id": "stamp",
+        "label": "Stamp",
+        "icon": "stamp"
+      }
     ],
-    "shapeTools": ["rect", "ellipse"],
-    "brushSizes": [1, 2, 3],
-    "brushTools": ["brush", "eraser", "spray", "line"],
+    "shapeTools": [
+      "rect",
+      "ellipse"
+    ],
+    "brushSizes": [
+      1,
+      2,
+      3
+    ],
+    "brushTools": [
+      "brush",
+      "eraser",
+      "spray",
+      "line"
+    ],
     "symmetry": [
-      { "id": "none", "label": "Off", "icon": "▢" },
-      { "id": "horizontal", "label": "Left-right", "icon": "⇋" },
-      { "id": "vertical", "label": "Up-down", "icon": "⇵" },
-      { "id": "quad", "label": "Four-way", "icon": "✣" }
+      {
+        "id": "none",
+        "label": "Off",
+        "icon": "rect"
+      },
+      {
+        "id": "horizontal",
+        "label": "Left-right",
+        "icon": "symmetry"
+      },
+      {
+        "id": "vertical",
+        "label": "Up-down",
+        "icon": "symmetry"
+      },
+      {
+        "id": "quad",
+        "label": "Four-way",
+        "icon": "plus"
+      }
     ],
-    "canvasSizes": [32, 64],
+    "canvasSizes": [
+      32,
+      64
+    ],
     "stampPageSize": 24,
     "stampPreviewCells": 8,
     "twoFingerHintSeconds": 5,
     "stampCategories": [
-      { "id": "all", "label": "All", "icon": "✨", "keywords": [] },
-      { "id": "nature", "label": "Nature", "icon": "🌿", "keywords": ["leaf", "flower", "tree", "mushroom", "cactus", "plant", "rose", "tulip", "daisy", "fern", "acorn", "shell", "wave", "mountain", "sun", "cloud", "rainbow", "rain", "snow", "drop"] },
-      { "id": "animals", "label": "Animals", "icon": "🐾", "keywords": ["cat", "dog", "fish", "bird", "bunny", "rabbit", "bear", "frog", "owl", "fox", "paw", "bee", "butterfly", "duck", "whale", "snail", "turtle", "penguin"] },
-      { "id": "space", "label": "Space", "icon": "🚀", "keywords": ["star", "moon", "planet", "rocket", "comet", "ufo", "alien", "galaxy", "sparkle", "saturn"] },
-      { "id": "food", "label": "Food", "icon": "🍰", "keywords": ["cake", "cupcake", "apple", "cherry", "donut", "pizza", "ice cream", "icecream", "cookie", "candy", "lemon", "strawberry", "coffee", "tea", "pie", "bread"] },
-      { "id": "shapes", "label": "Shapes", "icon": "🔷", "keywords": ["heart", "circle", "square", "triangle", "diamond", "hex", "zigzag", "dots", "stripe", "chevron", "arrow", "spiral", "cross", "plus"] },
-      { "id": "seasonal", "label": "Seasonal", "icon": "🎃", "keywords": ["pumpkin", "ghost", "snowflake", "snowman", "gift", "present", "holly", "candle", "bat", "egg", "lantern", "firework", "clover"] },
-      { "id": "objects", "label": "Things", "icon": "🎈", "keywords": ["balloon", "crown", "key", "music", "note", "bell", "book", "house", "anchor", "lamp", "umbrella", "gem", "trophy", "flag", "boat", "car"] },
-      { "id": "faces", "label": "Faces", "icon": "😊", "keywords": ["face", "smile", "smiley", "wink", "happy", "emoji", "kawaii"] }
+      {
+        "id": "all",
+        "label": "All",
+        "icon": "sparkle",
+        "keywords": []
+      },
+      {
+        "id": "nature",
+        "label": "Nature",
+        "icon": "plant",
+        "keywords": [
+          "leaf",
+          "flower",
+          "tree",
+          "mushroom",
+          "cactus",
+          "plant",
+          "rose",
+          "tulip",
+          "daisy",
+          "fern",
+          "acorn",
+          "shell",
+          "wave",
+          "mountain",
+          "sun",
+          "cloud",
+          "rainbow",
+          "rain",
+          "snow",
+          "drop"
+        ]
+      },
+      {
+        "id": "animals",
+        "label": "Animals",
+        "icon": "heart",
+        "keywords": [
+          "cat",
+          "dog",
+          "fish",
+          "bird",
+          "bunny",
+          "rabbit",
+          "bear",
+          "frog",
+          "owl",
+          "fox",
+          "paw",
+          "bee",
+          "butterfly",
+          "duck",
+          "whale",
+          "snail",
+          "turtle",
+          "penguin"
+        ]
+      },
+      {
+        "id": "space",
+        "label": "Space",
+        "icon": "moon",
+        "keywords": [
+          "star",
+          "moon",
+          "planet",
+          "rocket",
+          "comet",
+          "ufo",
+          "alien",
+          "galaxy",
+          "sparkle",
+          "saturn"
+        ]
+      },
+      {
+        "id": "food",
+        "label": "Food",
+        "icon": "coin",
+        "keywords": [
+          "cake",
+          "cupcake",
+          "apple",
+          "cherry",
+          "donut",
+          "pizza",
+          "ice cream",
+          "icecream",
+          "cookie",
+          "candy",
+          "lemon",
+          "strawberry",
+          "coffee",
+          "tea",
+          "pie",
+          "bread"
+        ]
+      },
+      {
+        "id": "shapes",
+        "label": "Shapes",
+        "icon": "star",
+        "keywords": [
+          "heart",
+          "circle",
+          "square",
+          "triangle",
+          "diamond",
+          "hex",
+          "zigzag",
+          "dots",
+          "stripe",
+          "chevron",
+          "arrow",
+          "spiral",
+          "cross",
+          "plus"
+        ]
+      },
+      {
+        "id": "seasonal",
+        "label": "Seasonal",
+        "icon": "sun",
+        "keywords": [
+          "pumpkin",
+          "ghost",
+          "snowflake",
+          "snowman",
+          "gift",
+          "present",
+          "holly",
+          "candle",
+          "bat",
+          "egg",
+          "lantern",
+          "firework",
+          "clover"
+        ]
+      },
+      {
+        "id": "objects",
+        "label": "Things",
+        "icon": "toy",
+        "keywords": [
+          "balloon",
+          "crown",
+          "key",
+          "music",
+          "note",
+          "bell",
+          "book",
+          "house",
+          "anchor",
+          "lamp",
+          "umbrella",
+          "gem",
+          "trophy",
+          "flag",
+          "boat",
+          "car"
+        ]
+      },
+      {
+        "id": "faces",
+        "label": "Faces",
+        "icon": "smile",
+        "keywords": [
+          "face",
+          "smile",
+          "smiley",
+          "wink",
+          "happy",
+          "emoji",
+          "kawaii"
+        ]
+      }
     ]
   },
   "finishes": {
     "wallStyles": [
-      { "id": "plain", "label": "Plain", "icon": "▢" },
-      { "id": "accent", "label": "Accent wall", "icon": "◧" },
-      { "id": "two_tone", "label": "Two-tone", "icon": "⬓" },
-      { "id": "ombre", "label": "Ombré", "icon": "🌅" },
-      { "id": "stencil", "label": "Stencil", "icon": "❖" }
+      {
+        "id": "plain",
+        "label": "Plain",
+        "icon": "rect"
+      },
+      {
+        "id": "accent",
+        "label": "Accent wall",
+        "icon": "wall"
+      },
+      {
+        "id": "two_tone",
+        "label": "Two-tone",
+        "icon": "grid"
+      },
+      {
+        "id": "ombre",
+        "label": "Ombré",
+        "icon": "sun"
+      },
+      {
+        "id": "stencil",
+        "label": "Stencil",
+        "icon": "stamp"
+      }
     ],
-    "wallPatterns": ["plain", "stripes", "damask", "geometric", "floral", "checker", "herringbone", "plaid", "polka", "chevron", "scallop", "terrazzo", "brick_print", "wood_panel"],
-    "floorPatterns": ["none", "herringbone", "chevron", "checker", "terrazzo", "plaid"],
-    "inlays": ["none", "thin", "double", "greek_key"],
-    "splitRange": [0.2, 0.8]
+    "wallPatterns": [
+      "plain",
+      "stripes",
+      "damask",
+      "geometric",
+      "floral",
+      "checker",
+      "herringbone",
+      "plaid",
+      "polka",
+      "chevron",
+      "scallop",
+      "terrazzo",
+      "brick_print",
+      "wood_panel"
+    ],
+    "floorPatterns": [
+      "none",
+      "herringbone",
+      "chevron",
+      "checker",
+      "terrazzo",
+      "plaid"
+    ],
+    "inlays": [
+      "none",
+      "thin",
+      "double",
+      "greek_key"
+    ],
+    "splitRange": [
+      0.2,
+      0.8
+    ]
   },
   "lightAnims": [
-    { "id": "none", "label": "Steady", "icon": "💡" },
-    { "id": "flicker", "label": "Flicker", "icon": "🕯" },
-    { "id": "pulse", "label": "Pulse", "icon": "💗" },
-    { "id": "chase", "label": "Chase", "icon": "🏃" },
-    { "id": "twinkle", "label": "Twinkle", "icon": "✨" }
+    {
+      "id": "none",
+      "label": "Steady",
+      "icon": "bulb"
+    },
+    {
+      "id": "flicker",
+      "label": "Flicker",
+      "icon": "sparkle"
+    },
+    {
+      "id": "pulse",
+      "label": "Pulse",
+      "icon": "heart"
+    },
+    {
+      "id": "chase",
+      "label": "Chase",
+      "icon": "cycle"
+    },
+    {
+      "id": "twinkle",
+      "label": "Twinkle",
+      "icon": "star"
+    }
   ],
-  "lightAnimSpeed": [0.25, 4, 0.25],
+  "lightAnimSpeed": [
+    0.25,
+    4,
+    0.25
+  ],
   "pipes": {
     "segments": [
-      { "id": "straight", "label": "Straight", "icon": "┃" },
-      { "id": "elbow", "label": "Elbow", "icon": "┗" },
-      { "id": "tee", "label": "Tee", "icon": "┣" },
-      { "id": "cross", "label": "Cross", "icon": "╋" },
-      { "id": "valve", "label": "Valve", "icon": "⊗" },
-      { "id": "end_cap", "label": "Cap", "icon": "╹" },
-      { "id": "bracket", "label": "Bracket", "icon": "⊓" },
-      { "id": "board", "label": "Shelf board", "icon": "▬" }
+      {
+        "id": "straight",
+        "label": "Straight",
+        "icon": "┃"
+      },
+      {
+        "id": "elbow",
+        "label": "Elbow",
+        "icon": "┗"
+      },
+      {
+        "id": "tee",
+        "label": "Tee",
+        "icon": "┣"
+      },
+      {
+        "id": "cross",
+        "label": "Cross",
+        "icon": "╋"
+      },
+      {
+        "id": "valve",
+        "label": "Valve",
+        "icon": "⊗"
+      },
+      {
+        "id": "end_cap",
+        "label": "Cap",
+        "icon": "╹"
+      },
+      {
+        "id": "bracket",
+        "label": "Bracket",
+        "icon": "⊓"
+      },
+      {
+        "id": "board",
+        "label": "Shelf board",
+        "icon": "▬"
+      }
     ],
     "finishes": [
-      { "id": "metal", "label": "Steel", "color": "#7C7F86" },
-      { "id": "copper", "label": "Copper", "color": "#B87333" },
-      { "id": "brass", "label": "Brass", "color": "#C9A227" },
-      { "id": "black", "label": "Black", "color": "#2B2B2B" },
-      { "id": "white", "label": "White", "color": "#F2EEE6" },
-      { "id": "mint", "label": "Mint", "color": "#8FD3B6" }
+      {
+        "id": "metal",
+        "label": "Steel",
+        "color": "#7C7F86"
+      },
+      {
+        "id": "copper",
+        "label": "Copper",
+        "color": "#B87333"
+      },
+      {
+        "id": "brass",
+        "label": "Brass",
+        "color": "#C9A227"
+      },
+      {
+        "id": "black",
+        "label": "Black",
+        "color": "#2B2B2B"
+      },
+      {
+        "id": "white",
+        "label": "White",
+        "color": "#F2EEE6"
+      },
+      {
+        "id": "mint",
+        "label": "Mint",
+        "color": "#8FD3B6"
+      }
     ]
   },
   "variants": {
-    "classic": { "label": "Classic", "icon": "🏠", "tone": "secondary", "short": "One prompt, your best room.", "rules": ["Build a room that fits the prompt.", "Everyone tours and rates every room.", "Highest combined score wins."] },
-    "speed": { "label": "Speed build", "icon": "⚡", "tone": "warn", "short": "A quick sprint: be bold!", "rules": ["Much less build time than usual.", "Big pieces first, details later.", "Scoring is the same as Classic."] },
-    "twist": { "label": "Twist", "icon": "🃏", "tone": "info", "short": "A twist card lands mid-build.", "rules": ["Build as normal until the twist card arrives.", "Follow the twist for a Theme Match bonus.", "Everyone gets the same twist."] },
-    "duo": { "label": "Duo", "icon": "👯", "tone": "accent", "short": "Build one room with a partner.", "rules": ["You share a room with your partner.", "Either of you can place, move and paint.", "You both receive the room's score."] },
-    "remix": { "label": "Remix", "icon": "🔁", "tone": "secondary", "short": "Everyone starts from the same room.", "rules": ["Your room starts already furnished.", "Keep, move, recolour or remove anything.", "Make it yours and fit the prompt."] },
-    "secret": { "label": "Secret", "icon": "🤫", "tone": "info", "short": "You each get a hidden challenge.", "rules": ["You receive a secret challenge card.", "Only you can see it until the tour.", "It's revealed on your room's tour card."] },
-    "tournament": { "label": "Tournament", "icon": "🏆", "tone": "warn", "short": "Three rounds, one champion.", "rules": ["Three rounds in a row.", "Points from every round add up.", "The top three take the final podium."] }
+    "classic": {
+      "label": "Classic",
+      "icon": "home",
+      "tone": "secondary",
+      "short": "One prompt, your best room.",
+      "rules": [
+        "Build a room that fits the prompt.",
+        "Everyone tours and rates every room.",
+        "Highest combined score wins."
+      ]
+    },
+    "speed": {
+      "label": "Speed build",
+      "icon": "bolt",
+      "tone": "warn",
+      "short": "A quick sprint: be bold!",
+      "rules": [
+        "Much less build time than usual.",
+        "Big pieces first, details later.",
+        "Scoring is the same as Classic."
+      ]
+    },
+    "twist": {
+      "label": "Twist",
+      "icon": "card",
+      "tone": "info",
+      "short": "A twist card lands mid-build.",
+      "rules": [
+        "Build as normal until the twist card arrives.",
+        "Follow the twist for a Theme Match bonus.",
+        "Everyone gets the same twist."
+      ]
+    },
+    "duo": {
+      "label": "Duo",
+      "icon": "people",
+      "tone": "accent",
+      "short": "Build one room with a partner.",
+      "rules": [
+        "You share a room with your partner.",
+        "Either of you can place, move and paint.",
+        "You both receive the room's score."
+      ]
+    },
+    "remix": {
+      "label": "Remix",
+      "icon": "cycle",
+      "tone": "secondary",
+      "short": "Everyone starts from the same room.",
+      "rules": [
+        "Your room starts already furnished.",
+        "Keep, move, recolour or remove anything.",
+        "Make it yours and fit the prompt."
+      ]
+    },
+    "secret": {
+      "label": "Secret",
+      "icon": "eye_off",
+      "tone": "info",
+      "short": "You each get a hidden challenge.",
+      "rules": [
+        "You receive a secret challenge card.",
+        "Only you can see it until the tour.",
+        "It's revealed on your room's tour card."
+      ]
+    },
+    "tournament": {
+      "label": "Tournament",
+      "icon": "trophy",
+      "tone": "warn",
+      "short": "Three rounds, one champion.",
+      "rules": [
+        "Three rounds in a row.",
+        "Points from every round add up.",
+        "The top three take the final podium."
+      ]
+    }
   },
   "host": {
-    "buildTimes": [90, 150, 240, 360, 480],
-    "variants": ["classic", "speed", "twist", "duo", "remix", "secret", "tournament"],
+    "buildTimes": [
+      90,
+      150,
+      240,
+      360,
+      480
+    ],
+    "variants": [
+      "classic",
+      "speed",
+      "twist",
+      "duo",
+      "remix",
+      "secret",
+      "tournament"
+    ],
     "themePickLimit": 30
   },
   "rounds": {
     "twistRevealSeconds": 1.2,
     "twistCardSeconds": 6,
     "standingsSeconds": 8,
-    "podiumOrder": [2, 1, 3]
+    "podiumOrder": [
+      2,
+      1,
+      3
+    ]
   },
   "emptyStates": {
-    "search": { "icon": "🔎", "title": "Nothing found", "body": "Try a shorter word, or pick another category." },
-    "stamps": { "icon": "⭐", "title": "No stamps here yet", "body": "New stamps arrive with updates. Try another category!" },
-    "selection": { "icon": "👆", "title": "Nothing selected", "body": "Long-press an item to select it. Long-press more to add them." },
-    "standings": { "icon": "🏁", "title": "No scores yet", "body": "Standings appear after the first round." },
-    "pipes": { "icon": "🔧", "title": "No pipes yet", "body": "Pick a segment, then tap a wall or the floor to start a run." },
-    "favorites": { "icon": "❤", "title": "No favourites yet", "body": "Tap the heart on any item to keep it here." },
-    "recents": { "icon": "🕘", "title": "Nothing recent", "body": "Items you place show up here for quick reuse." },
-    "collections": { "icon": "📚", "title": "No collections yet", "body": "Matching sets of items arrive with the next content drop." },
-    "patterns": { "icon": "🧵", "title": "No prints yet", "body": "Fabric prints are on their way. Plain colours still look great!" },
-    "windows": { "icon": "🪟", "title": "No windows here", "body": "This room has no window openings. Try another room shape!" }
+    "search": {
+      "icon": "search",
+      "title": "Nothing found",
+      "body": "Try a shorter word, or pick another category."
+    },
+    "stamps": {
+      "icon": "star",
+      "title": "No stamps here yet",
+      "body": "New stamps arrive with updates. Try another category!"
+    },
+    "selection": {
+      "icon": "target",
+      "title": "Nothing selected",
+      "body": "Long-press an item to select it. Long-press more to add them."
+    },
+    "standings": {
+      "icon": "flag",
+      "title": "No scores yet",
+      "body": "Standings appear after the first round."
+    },
+    "pipes": {
+      "icon": "pipe",
+      "title": "No pipes yet",
+      "body": "Pick a segment, then tap a wall or the floor to start a run."
+    },
+    "favorites": {
+      "icon": "heart",
+      "title": "No favourites yet",
+      "body": "Tap the heart on any item to keep it here."
+    },
+    "recents": {
+      "icon": "clock",
+      "title": "Nothing recent",
+      "body": "Items you place show up here for quick reuse."
+    },
+    "collections": {
+      "icon": "folder",
+      "title": "No collections yet",
+      "body": "Matching sets of items arrive with the next content drop."
+    },
+    "patterns": {
+      "icon": "yarn",
+      "title": "No prints yet",
+      "body": "Fabric prints are on their way. Plain colours still look great!"
+    },
+    "windows": {
+      "icon": "window",
+      "title": "No windows here",
+      "body": "This room has no window openings. Try another room shape!"
+    }
   },
   "inventory": {
-    "sheet": { "toolbar": 54, "tabs": 50, "gap": 8, "label": 22, "minTile": 56, "maxTile": 96, "minRows": 2, "pad": 16, "maxHalfFraction": 0.5, "tapTarget": 48, "sideTop": 16 },
+    "sheet": {
+      "toolbar": 54,
+      "tabs": 50,
+      "gap": 8,
+      "label": 22,
+      "minTile": 56,
+      "maxTile": 96,
+      "minRows": 2,
+      "pad": 16,
+      "maxHalfFraction": 0.5,
+      "tapTarget": 48,
+      "sideTop": 16
+    },
     "pageSize": 48,
     "gridCard": 96,
     "listRow": 64,
@@ -358,23 +1262,123 @@
     "spinSpeed": 0.6,
     "sheetFull": 0.88,
     "colorFamilies": [
-      { "id": "red", "hex": "#E5484D" }, { "id": "orange", "hex": "#F28C28" }, { "id": "yellow", "hex": "#F7D046" },
-      { "id": "green", "hex": "#2E9E5B" }, { "id": "teal", "hex": "#2BB3B1" }, { "id": "blue", "hex": "#3D63DD" },
-      { "id": "purple", "hex": "#8E5BD9" }, { "id": "pink", "hex": "#F07AB8" }, { "id": "brown", "hex": "#8A5A3B" },
-      { "id": "white", "hex": "#FFFFFF" }, { "id": "grey", "hex": "#8F96A3" }, { "id": "black", "hex": "#1E1E24" }
+      {
+        "id": "red",
+        "hex": "#E5484D"
+      },
+      {
+        "id": "orange",
+        "hex": "#F28C28"
+      },
+      {
+        "id": "yellow",
+        "hex": "#F7D046"
+      },
+      {
+        "id": "green",
+        "hex": "#2E9E5B"
+      },
+      {
+        "id": "teal",
+        "hex": "#2BB3B1"
+      },
+      {
+        "id": "blue",
+        "hex": "#3D63DD"
+      },
+      {
+        "id": "purple",
+        "hex": "#8E5BD9"
+      },
+      {
+        "id": "pink",
+        "hex": "#F07AB8"
+      },
+      {
+        "id": "brown",
+        "hex": "#8A5A3B"
+      },
+      {
+        "id": "white",
+        "hex": "#FFFFFF"
+      },
+      {
+        "id": "grey",
+        "hex": "#8F96A3"
+      },
+      {
+        "id": "black",
+        "hex": "#1E1E24"
+      }
     ],
-    "accessLabels": { "available": "Can use", "owned": "Owned", "free": "Free", "buy": "Buy", "locked": "Locked" },
-    "surfaceLabels": { "floor": "Floor", "wall": "Wall", "ceiling": "Ceiling", "on_top": "On top of things" },
-    "sizeLabels": { "small": "Small", "medium": "Medium", "large": "Large" },
-    "tagLabels": { "seat": "Seat", "focal_candidate": "Eye-catcher", "lamp_small": "Small lamp", "book": "Books" },
+    "accessLabels": {
+      "available": "Can use",
+      "owned": "Owned",
+      "free": "Free",
+      "buy": "Buy",
+      "locked": "Locked"
+    },
+    "surfaceLabels": {
+      "floor": "Floor",
+      "wall": "Wall",
+      "ceiling": "Ceiling",
+      "on_top": "On top of things"
+    },
+    "sizeLabels": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
+    "tagLabels": {
+      "seat": "Seat",
+      "focal_candidate": "Eye-catcher",
+      "lamp_small": "Small lamp",
+      "book": "Books"
+    },
     "newSince": 3
   },
   "windows": {
-    "styles": ["classic", "grid", "arched", "round", "bay", "french", "stained", "shuttered", "slim_modern", "gothic", "skylight"],
-    "glass": ["clear", "frosted", "tinted", "stained", "rippled", "mirror", "smoked", "rainbow"],
-    "treatments": ["none", "curtains", "blinds", "shutters", "valance"],
-    "tinted": ["tinted", "stained", "smoked"],
-    "default": { "style": "classic", "glass": "clear", "frameColor": "#F2EEE6", "treatment": "none" }
+    "styles": [
+      "classic",
+      "grid",
+      "arched",
+      "round",
+      "bay",
+      "french",
+      "stained",
+      "shuttered",
+      "slim_modern",
+      "gothic",
+      "skylight"
+    ],
+    "glass": [
+      "clear",
+      "frosted",
+      "tinted",
+      "stained",
+      "rippled",
+      "mirror",
+      "smoked",
+      "rainbow"
+    ],
+    "treatments": [
+      "none",
+      "curtains",
+      "blinds",
+      "shutters",
+      "valance"
+    ],
+    "tinted": [
+      "tinted",
+      "stained",
+      "smoked"
+    ],
+    "default": {
+      "style": "classic",
+      "glass": "clear",
+      "frameColor": "#F2EEE6",
+      "treatment": "none"
+    }
   },
   "notices": {
     "default": "Something happened.",
@@ -400,6 +1404,479 @@
     "unavailable": "That isn't available yet.",
     "gallery_full": "Your gallery is full. Delete a room to make space.",
     "room_too_large": "This room is too big to save.",
-    "in_round": "You can switch once this round ends."
+    "in_round": "You can switch once this round ends.",
+    "streak_reward": "Day {day} of your streak! Here are {coins} coins. See you tomorrow!",
+    "pass_granted": "Thank you! Your {key} pass is ready. Have fun with it!",
+    "purchase_granted": "Thank you! {key} is yours. Enjoy!"
+  },
+  "icons": {
+    "back": {
+      "assetId": 0,
+      "glyph": "‹",
+      "badge": false
+    },
+    "bath": {
+      "assetId": 0,
+      "glyph": "◒",
+      "badge": true
+    },
+    "bed": {
+      "assetId": 0,
+      "glyph": "▬",
+      "badge": true
+    },
+    "bolt": {
+      "assetId": 0,
+      "glyph": "ϟ",
+      "badge": false
+    },
+    "brick": {
+      "assetId": 0,
+      "glyph": "▩",
+      "badge": true
+    },
+    "brush": {
+      "assetId": 0,
+      "glyph": "✐",
+      "badge": true
+    },
+    "bulb": {
+      "assetId": 0,
+      "glyph": "✺",
+      "badge": true
+    },
+    "camera": {
+      "assetId": 0,
+      "glyph": "◉",
+      "badge": false
+    },
+    "card": {
+      "assetId": 0,
+      "glyph": "◆",
+      "badge": false
+    },
+    "check": {
+      "assetId": 0,
+      "glyph": "✓",
+      "badge": false
+    },
+    "clock": {
+      "assetId": 0,
+      "glyph": "◷",
+      "badge": false
+    },
+    "close": {
+      "assetId": 0,
+      "glyph": "✕",
+      "badge": false
+    },
+    "coin": {
+      "assetId": 0,
+      "glyph": "¢",
+      "badge": false
+    },
+    "copy": {
+      "assetId": 0,
+      "glyph": "⧉",
+      "badge": false
+    },
+    "corner": {
+      "assetId": 0,
+      "glyph": "◸",
+      "badge": false
+    },
+    "cross": {
+      "assetId": 0,
+      "glyph": "✗",
+      "badge": false
+    },
+    "crown": {
+      "assetId": 0,
+      "glyph": "♛",
+      "badge": false
+    },
+    "cycle": {
+      "assetId": 0,
+      "glyph": "⟳",
+      "badge": false
+    },
+    "down": {
+      "assetId": 0,
+      "glyph": "▼",
+      "badge": false
+    },
+    "dropper": {
+      "assetId": 0,
+      "glyph": "◍",
+      "badge": true
+    },
+    "duplicate": {
+      "assetId": 0,
+      "glyph": "⧉",
+      "badge": false
+    },
+    "ellipse": {
+      "assetId": 0,
+      "glyph": "◯",
+      "badge": false
+    },
+    "eraser": {
+      "assetId": 0,
+      "glyph": "⌫",
+      "badge": true
+    },
+    "eye": {
+      "assetId": 0,
+      "glyph": "◉",
+      "badge": false
+    },
+    "eye_off": {
+      "assetId": 0,
+      "glyph": "◌",
+      "badge": false
+    },
+    "fill": {
+      "assetId": 0,
+      "glyph": "◕",
+      "badge": true
+    },
+    "film": {
+      "assetId": 0,
+      "glyph": "▶",
+      "badge": false
+    },
+    "filter": {
+      "assetId": 0,
+      "glyph": "≡",
+      "badge": false
+    },
+    "flag": {
+      "assetId": 0,
+      "glyph": "⚑",
+      "badge": false
+    },
+    "floor": {
+      "assetId": 0,
+      "glyph": "▱",
+      "badge": false
+    },
+    "folder": {
+      "assetId": 0,
+      "glyph": "▱",
+      "badge": false
+    },
+    "frame": {
+      "assetId": 0,
+      "glyph": "▣",
+      "badge": true
+    },
+    "grid": {
+      "assetId": 0,
+      "glyph": "▦",
+      "badge": false
+    },
+    "heart": {
+      "assetId": 0,
+      "glyph": "♥",
+      "badge": false
+    },
+    "home": {
+      "assetId": 0,
+      "glyph": "⌂",
+      "badge": false
+    },
+    "hotbar": {
+      "assetId": 0,
+      "glyph": "▭",
+      "badge": false
+    },
+    "info": {
+      "assetId": 0,
+      "glyph": "ⓘ",
+      "badge": true
+    },
+    "line": {
+      "assetId": 0,
+      "glyph": "╱",
+      "badge": false
+    },
+    "list": {
+      "assetId": 0,
+      "glyph": "☰",
+      "badge": false
+    },
+    "lock": {
+      "assetId": 0,
+      "glyph": "◘",
+      "badge": true
+    },
+    "map": {
+      "assetId": 0,
+      "glyph": "◰",
+      "badge": true
+    },
+    "medal": {
+      "assetId": 0,
+      "glyph": "●",
+      "badge": false
+    },
+    "minus": {
+      "assetId": 0,
+      "glyph": "−",
+      "badge": false
+    },
+    "moon": {
+      "assetId": 0,
+      "glyph": "☾",
+      "badge": false
+    },
+    "more": {
+      "assetId": 0,
+      "glyph": "⋯",
+      "badge": false
+    },
+    "move": {
+      "assetId": 0,
+      "glyph": "✥",
+      "badge": false
+    },
+    "music": {
+      "assetId": 0,
+      "glyph": "♪",
+      "badge": false
+    },
+    "next": {
+      "assetId": 0,
+      "glyph": "›",
+      "badge": false
+    },
+    "orbit": {
+      "assetId": 0,
+      "glyph": "◎",
+      "badge": false
+    },
+    "palette": {
+      "assetId": 0,
+      "glyph": "◐",
+      "badge": false
+    },
+    "paste": {
+      "assetId": 0,
+      "glyph": "▤",
+      "badge": false
+    },
+    "people": {
+      "assetId": 0,
+      "glyph": "⚇",
+      "badge": true
+    },
+    "pin": {
+      "assetId": 0,
+      "glyph": "⊥",
+      "badge": false
+    },
+    "pipe": {
+      "assetId": 0,
+      "glyph": "┗",
+      "badge": false
+    },
+    "plant": {
+      "assetId": 0,
+      "glyph": "♣",
+      "badge": true
+    },
+    "plus": {
+      "assetId": 0,
+      "glyph": "+",
+      "badge": false
+    },
+    "rect": {
+      "assetId": 0,
+      "glyph": "▭",
+      "badge": false
+    },
+    "redo": {
+      "assetId": 0,
+      "glyph": "↷",
+      "badge": false
+    },
+    "rotate": {
+      "assetId": 0,
+      "glyph": "⟳",
+      "badge": false
+    },
+    "rotate_ccw": {
+      "assetId": 0,
+      "glyph": "⟲",
+      "badge": false
+    },
+    "rug": {
+      "assetId": 0,
+      "glyph": "◫",
+      "badge": true
+    },
+    "save": {
+      "assetId": 0,
+      "glyph": "▣",
+      "badge": false
+    },
+    "search": {
+      "assetId": 0,
+      "glyph": "⌕",
+      "badge": false
+    },
+    "seating": {
+      "assetId": 0,
+      "glyph": "▙",
+      "badge": true
+    },
+    "settings": {
+      "assetId": 0,
+      "glyph": "✲",
+      "badge": false
+    },
+    "share": {
+      "assetId": 0,
+      "glyph": "⇪",
+      "badge": false
+    },
+    "shuffle": {
+      "assetId": 0,
+      "glyph": "⤨",
+      "badge": false
+    },
+    "smile": {
+      "assetId": 0,
+      "glyph": "☻",
+      "badge": false
+    },
+    "sort": {
+      "assetId": 0,
+      "glyph": "↕",
+      "badge": false
+    },
+    "sparkle": {
+      "assetId": 0,
+      "glyph": "✦",
+      "badge": false
+    },
+    "spray": {
+      "assetId": 0,
+      "glyph": "⁂",
+      "badge": true
+    },
+    "stamp": {
+      "assetId": 0,
+      "glyph": "★",
+      "badge": false
+    },
+    "star": {
+      "assetId": 0,
+      "glyph": "★",
+      "badge": false
+    },
+    "storage": {
+      "assetId": 0,
+      "glyph": "▤",
+      "badge": true
+    },
+    "sun": {
+      "assetId": 0,
+      "glyph": "☼",
+      "badge": false
+    },
+    "swap": {
+      "assetId": 0,
+      "glyph": "⇄",
+      "badge": false
+    },
+    "symmetry": {
+      "assetId": 0,
+      "glyph": "⇋",
+      "badge": false
+    },
+    "table": {
+      "assetId": 0,
+      "glyph": "┳",
+      "badge": true
+    },
+    "target": {
+      "assetId": 0,
+      "glyph": "◎",
+      "badge": false
+    },
+    "timer": {
+      "assetId": 0,
+      "glyph": "◷",
+      "badge": false
+    },
+    "toy": {
+      "assetId": 0,
+      "glyph": "◆",
+      "badge": true
+    },
+    "trash": {
+      "assetId": 0,
+      "glyph": "✕",
+      "badge": false
+    },
+    "trophy": {
+      "assetId": 0,
+      "glyph": "♔",
+      "badge": true
+    },
+    "undo": {
+      "assetId": 0,
+      "glyph": "↶",
+      "badge": false
+    },
+    "up": {
+      "assetId": 0,
+      "glyph": "▲",
+      "badge": false
+    },
+    "walk": {
+      "assetId": 0,
+      "glyph": "⇢",
+      "badge": true
+    },
+    "wall": {
+      "assetId": 0,
+      "glyph": "▥",
+      "badge": false
+    },
+    "wand": {
+      "assetId": 0,
+      "glyph": "✦",
+      "badge": false
+    },
+    "warn": {
+      "assetId": 0,
+      "glyph": "△",
+      "badge": true
+    },
+    "window": {
+      "assetId": 0,
+      "glyph": "▦",
+      "badge": false
+    },
+    "yarn": {
+      "assetId": 0,
+      "glyph": "✿",
+      "badge": true
+    }
+  },
+  "type": {
+    "_doc": "Type scale: role -> size (data text.sizes) and weight (font.weights). display > heading > title > label/body > caption. Every label uses one of these roles through Theme.text.",
+    "roles": [
+      "display",
+      "heading",
+      "title",
+      "label",
+      "body",
+      "caption"
+    ],
+    "maxButtonText": 240,
+    "maxPillText": 180
   }
 }

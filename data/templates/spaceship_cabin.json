@@ -53,5 +53,12 @@
     "ceilingHeight": [18, 26],
     "maxWindows": 3,
     "doorMovable": true
+  },
+  "shell": {
+    "door": "hatch",
+    "exterior": "hull",
+    "ceiling": "ribs",
+    "heater": "vent",
+    "trim": "#C7CDD3"
   }
 }

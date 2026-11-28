@@ -1,14 +1,54 @@
 {
   "id": "long_rect",
   "name": "Long Gallery",
-  "sizes": { "S": 0.75, "M": 1.0, "L": 1.25 },
-  "floorPolygon": [[0, 0], [64, 0], [64, 28], [0, 28]],
+  "sizes": {
+    "S": 0.75,
+    "M": 1.0,
+    "L": 1.25
+  },
+  "floorPolygon": [
+    [0, 0],
+    [64, 0],
+    [64, 28],
+    [0, 28]
+  ],
   "wallHeight": 24,
   "ceiling": "flat",
   "slots": [
-    { "kind": "door", "wallIndex": 4, "offset": 10, "width": 8, "height": 16 },
-    { "kind": "window", "wallIndex": 3, "offset": 12, "width": 12, "height": 8, "sill": 8 },
-    { "kind": "window", "wallIndex": 3, "offset": 40, "width": 12, "height": 8, "sill": 8 }
+    {
+      "kind": "door",
+      "wallIndex": 4,
+      "offset": 10,
+      "width": 8,
+      "height": 16
+    },
+    {
+      "kind": "window",
+      "wallIndex": 3,
+      "offset": 12,
+      "width": 12,
+      "height": 8,
+      "sill": 8
+    },
+    {
+      "kind": "window",
+      "wallIndex": 3,
+      "offset": 40,
+      "width": 12,
+      "height": 8,
+      "sill": 8
+    }
   ],
-  "tweakLimits": { "wallLengthDelta": [-8, 8], "ceilingHeight": [20, 32], "maxWindows": 4, "doorMovable": true }
+  "tweakLimits": {
+    "wallLengthDelta": [-8, 8],
+    "ceilingHeight": [20, 32],
+    "maxWindows": 4,
+    "doorMovable": true
+  },
+  "shell": {
+    "door": "panel",
+    "exterior": "brick",
+    "ceiling": "none",
+    "heater": "radiator"
+  }
 }

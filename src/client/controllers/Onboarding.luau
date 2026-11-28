@@ -33,6 +33,7 @@ local Tutorial =
 	require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("UI"):WaitForChild("Tutorial")) :: any
 
 local Onboarding = { Priority = 70 }
+local registry: any = nil
 
 local refs: any = {}
 local tstate: any = nil
@@ -59,6 +60,7 @@ local function finish()
 	Anim.tween(refs.card, "fade", { GroupTransparency = 1 })
 	task.delay(Anim.duration("fade"), function()
 		refs.card.Visible = false
+		Util.call(registry and registry.HUD, "setCompact", "tutorial", false)
 	end)
 	tstate = nil
 end
@@ -104,6 +106,20 @@ local function start()
 	tstate = Tutorial.start(os.clock())
 	lastCounts = { items = Store.counts.items, lights = Store.counts.lights }
 	refs.stars:setValue(nil)
+	-- the HUD's second row steps aside for the tutorial (room for the card)
+	Util.call(registry and registry.HUD, "setCompact", "tutorial", true)
+	-- below the HUD, inside the free area (left of a side-docked palette)
+	do
+		local safe = Root.safeSize()
+		local bp = Root.breakpoint()
+		local free = safe.X
+		if bp.paletteDock == "side" then
+			free = safe.X - (bp.paletteSize + 16)
+		end
+		refs.card.Size = UDim2.new(0, math.min(420, free - 32), 0, 0)
+		refs.card.Position =
+			UDim2.new(0, free / 2, 0, math.max(Theme.tokens.layout.hudTopHeight + 64, Root.hudBottom() + 8))
+	end
 	refs.card.Visible = true
 	refs.card.GroupTransparency = 1
 	Anim.tween(refs.card, "fade", { GroupTransparency = 0 })
@@ -217,7 +233,9 @@ local function build()
 	refs.card = card
 end
 
-function Onboarding:Init(_registry: any) end
+function Onboarding:Init(reg: any)
+	registry = reg
+end
 
 function Onboarding:Start()
 	build()

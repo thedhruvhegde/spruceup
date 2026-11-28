@@ -91,6 +91,10 @@ end
 -- Live palette size (snap points make it vary): height when docked at the
 -- bottom, width when docked at the side.
 local function paletteExtent(bp: any): number
+	local okX, extent = Util.call(registry.Palette, "getExtent")
+	if okX and type(extent) == "number" and extent > 0 then
+		return extent
+	end
 	local okF, frame = Util.call(registry.Palette, "getFrame")
 	if okF and frame and frame.Visible then
 		local sz = frame.AbsoluteSize
@@ -109,18 +113,28 @@ end
 local function screen(): any
 	local bp = Root.breakpoint()
 	local cam = workspace.CurrentCamera
-	local size = if cam then cam.ViewportSize else Vector2.new(360, 640)
+	local size = Root.safeSize()
 	local palette = paletteExtent(bp)
 	return {
 		w = size.X,
 		h = size.Y,
 		dock = bp.paletteDock,
 		paletteSize = palette,
-		top = Theme.tokens.layout.hudTopHeight + 60,
+		top = math.max(Theme.tokens.layout.hudTopHeight + 60, Root.hudBottom() + 8),
 	}
 end
 
+-- The bar's corner slot must sit below the HUD rows (they wrap at big text).
+local function hasRoom(): boolean
+	local cfg = Theme.tokens.toolbar
+	local rect = Toolbar.cameraBar(cfg, screen(), #modes(), true)
+	return rect.y >= Root.hudBottom() + 4
+end
+
 local function visible(): boolean
+	if not hasRoom() then
+		return false
+	end
 	local okE, enabled = Util.call(viewCamera(), "isEnabled")
 	return viewCamera() ~= nil
 		and not (okE and enabled == false)
@@ -154,7 +168,7 @@ local function layout()
 	refs.toggle.instance.Size = UDim2.fromOffset(rect.size, rect.size)
 	refs.toggle.button.Size = UDim2.fromOffset(rect.size, rect.size)
 	local def = modeDef(state.mode)
-	refs.toggle:setGlyph(if def then def.icon else "🎥")
+	refs.toggle:setGlyph(if def then def.icon else "")
 	refs.toggle:setBadge(if vertical then "▴" else "▸")
 	-- wall picker sits beside the bar
 	refs.wall.Visible = state.mode == "wall" and not state.collapsed
@@ -237,7 +251,7 @@ local function pick(id: string)
 	state.mode = id -- optimistic; ModeChanged confirms
 	local def = modeDef(id)
 	if def and def.hint and def.hint ~= "" then
-		Toast.show(`{def.icon} {def.hint}`, "info", 2)
+		Toast.show(def.hint, "info", 2)
 	end
 	layout()
 end
@@ -256,7 +270,7 @@ local function build()
 	refs.list.Parent = root
 	refs.buttons = {}
 	refs.toggle = IconButton.new({
-		glyph = "🎥",
+		glyph = "camera",
 		label = "Camera modes",
 		layoutOrder = 0,
 		parent = root,
@@ -351,6 +365,7 @@ function CameraBar:Start()
 			state.mode = cur
 		end
 		Util.connect(registry.Palette, "CollapsedChanged", refresh)
+		Util.connect(registry.Palette, "LayoutChanged", refresh)
 		local okF, frame = Util.call(registry.Palette, "getFrame")
 		if okF and frame then
 			frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(refresh)

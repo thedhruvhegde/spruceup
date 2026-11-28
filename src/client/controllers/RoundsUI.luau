@@ -3,7 +3,7 @@
 	RoundsUI — wave-2 round variants on screen.
 
 	Round strip (a row under the HUD top bar, HUD:addRow):
-	  [🃏 Twist] [Round 2 of 3] [👯 Building with Sam] [🃏 Add something purple!] [🤫 Secret] [👑 Host]
+	  [Twist] [Round 2 of 3] [Building with Sam] [Add something purple!] [Secret] [Host]
 	  Every pill is a button: the variant pill re-opens the rules card, the
 	  twist / secret pills re-open their card, Host opens the host panel.
 
@@ -40,6 +40,7 @@ local Modal = require(UI:WaitForChild("Modal")) :: any
 local Toast = require(UI:WaitForChild("Toast")) :: any
 local SafeNet = require(UI:WaitForChild("SafeNet")) :: any
 local Style = require(UI:WaitForChild("Style")) :: any
+local Icon = require(UI:WaitForChild("Icon")) :: any
 local Cues = require(UI:WaitForChild("Cues")) :: any
 local Fx = require(UI:WaitForChild("Fx")) :: any
 local EmptyState = require(UI:WaitForChild("EmptyState")) :: any
@@ -123,32 +124,42 @@ local function renderStrip()
 	if refs.strip == nil then
 		return
 	end
+	-- align with the HUD's chip row while building (one row of chips)
+	local inChips = Store.isBuildPhase() and not Store.isSpectator()
+	if refs.stripInChips ~= inChips then
+		if Util.call(registry.HUD, "placeStrip", refs.strip, inChips) then
+			refs.stripInChips = inChips
+		end
+	end
 	local phase = Store.phaseName()
 	local inRound = phase ~= "Intermission" and phase ~= "Freeplay"
 	local info = variantInfo()
 	local hasVariant = Store.variant ~= nil and inRound
 	refs.variant.button.Visible = hasVariant
-	refs.variant.label.Text = `{info.icon} {info.label}`
+	refs.variant.label.Text = info.label
 	Theme.paint(refs.variant.button, "BackgroundColor3", info.tone)
 	local series = Store.series
 	local seriesText = if type(series) == "table" then Variants.seriesLabel(series.round, series.of) else ""
 	refs.series.button.Visible = inRound and seriesText ~= ""
-	refs.series.label.Text = `🏆 {seriesText}`
+	refs.series.label.Text = `{seriesText}`
 	local duo = Store.variant == "duo" or Store.partner ~= nil
 	refs.partner.button.Visible = inRound and duo and not Store.isSpectator()
-	refs.partner.label.Text = `👯 {Variants.partnerLine(Store.partner and Store.partner.name)}`
+	refs.partner.label.Text = `{Variants.partnerLine(Store.partner and Store.partner.name)}`
 	local twist = Store.twist
-	refs.twist.button.Visible = twist ~= nil and twistMini and inRound
-	refs.twist.label.Text = `🃏 {if twist then Format.truncate(twist.text, 34) else ""}`
-	refs.secret.button.Visible = Store.secret ~= nil and secretMini and inRound and phase ~= "Results"
-	refs.secret.label.Text = "🤫 Your secret challenge"
+	-- card reminders matter while building (they would sit on the tour card)
+	refs.twist.button.Visible = twist ~= nil and twistMini and Store.isBuildPhase()
+	refs.twist.label.Text = `{if twist then Format.truncate(twist.text, 34) else ""}`
+	refs.secret.button.Visible = Store.secret ~= nil and secretMini and Store.isBuildPhase()
+	refs.secret.label.Text = "Your secret challenge"
 	refs.host.button.Visible = isHost() and (phase == "Intermission" or phase == "Results")
-	refs.host.label.Text = "👑 Host settings"
+	refs.host.label.Text = "Host settings"
 	local any = false
 	for _, k in { "variant", "series", "partner", "twist", "secret", "host" } do
 		any = any or refs[k].button.Visible
 	end
 	refs.strip.Visible = any
+	-- pill text and visibility settle the HUD's height: tell its dependents
+	Util.call(registry.HUD, "notifyRows")
 end
 
 -- ------------------------------------------------------------------ cards
@@ -156,7 +167,7 @@ end
 function RoundsUI:showRules()
 	local info = variantInfo()
 	Modal.open({
-		title = `{info.icon} {info.label}`,
+		title = info.label,
 		build = function(content: Frame)
 			Style.label(content, info.short, "body", "inkSoft", 1)
 			for i, line in Variants.rules(info, nil) do
@@ -186,7 +197,7 @@ local function reveal(kind: string, card: any, onTucked: () -> ())
 	local holder, face = Style.card({
 		name = "RevealCard",
 		elevation = "high",
-		size = UDim2.fromOffset(280, 360),
+		size = UDim2.fromOffset(280, math.min(360, Root.safeSize().Y - 40)),
 		position = UDim2.fromScale(0.5, 0.5),
 		anchor = Vector2.new(0.5, 0.5),
 		color = "surface",
@@ -199,20 +210,20 @@ local function reveal(kind: string, card: any, onTucked: () -> ())
 		BorderSizePixel = 0,
 		Size = UDim2.fromScale(1, 1),
 		BackgroundColor3 = Color3.new(1, 1, 1),
-		ZIndex = 4,
-		Parent = face,
+		ZIndex = 8,
+		-- decoration: parented to the holder, not into the face's list layout
+		Parent = holder,
 	})
 	Style.corner(back, "large")
 	Style.gradient(back, if secret then "night" else "accent", 135)
-	local backIcon = Util.create("TextLabel", {
-		BackgroundTransparency = 1,
-		Text = if secret then "🤫" else "🃏",
-		Size = UDim2.fromScale(1, 1),
-		ZIndex = 5,
-		Parent = back,
+	Icon.new(if secret then "eye_off" else "card", {
+		size = 96,
+		color = "inkInverse",
+		position = UDim2.fromScale(0.5, 0.5),
+		anchor = Vector2.new(0.5, 0.5),
+		zIndex = 9,
+		parent = back,
 	})
-	Theme.text(backIcon, "display", "inkInverse")
-	backIcon.TextSize = backIcon.TextSize * 2
 
 	Util.padding(Theme.space("xl")).Parent = face
 	Util.list(
@@ -292,7 +303,7 @@ local function showCardAgain(kind: string)
 		return
 	end
 	Modal.open({
-		title = if kind == "secret" then "🤫 Your secret challenge" else "🃏 Twist card",
+		title = if kind == "secret" then "Your secret challenge" else "Twist card",
 		body = card.text,
 		actions = { { text = "Back to building" } },
 	})
@@ -366,7 +377,6 @@ local function podium(parent: Instance, ranked: { any })
 	).Parent =
 		row
 	local heights = { [1] = 150, [2] = 112, [3] = 86 }
-	local medals = { [1] = "🥇", [2] = "🥈", [3] = "🥉" }
 	for i, p in Standings.podium(ranked, Theme.tokens.rounds.podiumOrder) do
 		local col = Util.create("Frame", {
 			BackgroundTransparency = 1,
@@ -385,13 +395,13 @@ local function podium(parent: Instance, ranked: { any })
 		})
 		Style.corner(block, "medium")
 		Style.gradient(block, if p.place == 1 then "gold" else "secondary")
-		local medal = Util.create("TextLabel", {
-			BackgroundTransparency = 1,
-			Text = medals[p.place] or "",
-			Size = UDim2.new(1, 0, 0, 40),
-			Parent = block,
+		Icon.new("medal", {
+			size = 28,
+			color = "ink",
+			position = UDim2.new(0.5, 0, 0, 6),
+			anchor = Vector2.new(0.5, 0),
+			parent = block,
 		})
-		Theme.text(medal, "heading", "ink")
 		local me = Players.LocalPlayer.UserId == p.row.userId
 		local nm = Util.create("TextLabel", {
 			BackgroundTransparency = 1,
@@ -427,8 +437,8 @@ local function showStandings(payload: any)
 	local final = type(payload) == "table" and payload.final == true
 	lastRanked = if final then nil else ranked
 	local title = if final
-		then "🏆 Tournament champions"
-		else `🏁 Standings · {Variants.seriesLabel(payload and payload.round, payload and payload.of)}`
+		then "Tournament champions"
+		else `Standings · {Variants.seriesLabel(payload and payload.round, payload and payload.of)}`
 	Modal.open({
 		title = title,
 		width = 460,
@@ -519,7 +529,7 @@ function RoundsUI:openHost()
 	end
 	local cur = (Store.host and Store.host.settings) or {}
 	Modal.open({
-		title = "👑 Host settings",
+		title = "Host settings",
 		width = 480,
 		build = function(content: Frame)
 			Style.label(
@@ -533,7 +543,7 @@ function RoundsUI:openHost()
 				local s = Util.create("ScrollingFrame", {
 					BackgroundTransparency = 1,
 					BorderSizePixel = 0,
-					Size = UDim2.new(1, 0, 0, 52),
+					Size = UDim2.new(1, 0, 0, 60),
 					CanvasSize = UDim2.new(),
 					AutomaticCanvasSize = Enum.AutomaticSize.X,
 					ScrollingDirection = Enum.ScrollingDirection.X,
@@ -584,7 +594,7 @@ function RoundsUI:openHost()
 			local vs = { { label = "Auto", value = "auto" } }
 			for _, v in Theme.tokens.host.variants do
 				local info = Variants.info(Theme.tokens.variants, v)
-				table.insert(vs, { label = `{info.icon} {info.label}`, value = v })
+				table.insert(vs, { label = info.label, value = v })
 			end
 			choices(5, vs, cur.variant or "auto", function(v)
 				sendHost({ variant = v })
@@ -709,7 +719,7 @@ function RoundsUI:Start()
 	Store.PartnerChanged:connect(function(p)
 		renderStrip()
 		if p and Store.isBuildPhase() then
-			Toast.show(`👯 {Variants.partnerLine(p.name)}!`, "good")
+			Toast.show(`{Variants.partnerLine(p.name)}!`, "good")
 		end
 	end)
 	Store.HostChanged:connect(renderStrip)

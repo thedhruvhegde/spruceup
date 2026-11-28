@@ -2,8 +2,8 @@
 --[[
 	SelectionBar — floating toolbar for selected items (one or a group).
 
-	  [ 3 selected ] [✥ Move] [⟳ Rotate] [⧉ Duplicate] [📋 Copy] [📥 Paste]
-	  [🎨 Recolour all] [🗑 Delete] [🎯 Fine] [✕]
+	  [ 3 selected ] [✥ Move] [⟳ Rotate] [⧉ Duplicate] [Copy] [Paste]
+	  [Recolour all] [Delete] [Fine] [✕]
 
 	Fine mode (one item) opens a card above the bar with an angle dial (15°
 	snaps), a nudge pad (±1 eighth-grid step, range from data/ui.json
@@ -21,10 +21,10 @@
 	through SafeNet when Build lacks a method.
 	Effects: Fx.play("place") after duplicate / paste succeed.
 
-	Wave 3: [🔁 Replace with…] opens the Inventory in picker mode (same
-	category) -> Build:replaceSelected(itemId); [🖌 Copy style] copies the
+	Wave 3: [Replace with…] opens the Inventory in picker mode (same
+	category) -> Build:replaceSelected(itemId); [Copy style] copies the
 	first selected item's look onto the rest (Build:copyStyle), or with one
-	item turns on the eyedropper (Build:setEyedropper); [🎨 Match colours]
+	item turns on the eyedropper (Build:setEyedropper); [Match colours]
 	recolours the selection from the room's own palette
 	(Shared/UI/Inventory/MatchColors).
 ]]
@@ -303,7 +303,7 @@ function actions.replace()
 	local def = okI and first and items[first.itemId]
 	local n = #uids
 	inv:pick(
-		if n == 1 then "🔁 Replace with…" else `🔁 Replace {n} items with…`,
+		if n == 1 then "Replace with…" else `Replace {n} items with…`,
 		if def then { category = def.category } else nil,
 		function(itemId: string)
 			local res = via("replaceSelected", { itemId }, function()
@@ -341,7 +341,7 @@ function actions.style()
 			return
 		end
 		if turnOn then
-			Toast.show("🖌 Tap the item whose look you want to copy.", "info", 3)
+			Toast.show("Tap the item whose look you want to copy.", "info", 3)
 		end
 	else
 		Toast.show("Select two or more items: the first lends its look to the rest.", "info", 3)
@@ -378,7 +378,7 @@ function actions.match()
 			end
 		end
 		Store.emit("recolor", palette[1])
-		Toast.show("🎨 Matched to your room's colours.", "good", 2)
+		Toast.show("Matched to your room's colours.", "good", 2)
 	end)
 end
 
@@ -575,6 +575,10 @@ end
 -- Live palette size (snap points make it vary): height when docked at the
 -- bottom, width when docked at the side.
 local function paletteExtent(bp: any): number
+	local okX, extent = Util.call(registry.Palette, "getExtent")
+	if okX and type(extent) == "number" and extent > 0 then
+		return extent
+	end
 	local okF, frame = Util.call(registry.Palette, "getFrame")
 	if okF and frame and frame.Visible then
 		local sz = frame.AbsoluteSize
@@ -596,7 +600,7 @@ local function layout()
 	end
 	local bp = Root.breakpoint()
 	local cam = workspace.CurrentCamera
-	local size = if cam then cam.ViewportSize else Vector2.new(360, 640)
+	local size = Root.safeSize()
 	local scr = {
 		w = size.X,
 		h = size.Y,
@@ -609,6 +613,23 @@ local function layout()
 	local h = Theme.tap() + 28 + 16
 	-- right gutter in both docks: the undo/redo column (Toolbar.aboveDock)
 	local rect = Toolbar.aboveDock(tb, scr, h, gutter, gutter)
+	-- compact (actions only) when a tall sheet leaves too little room under the HUD
+	local compact = rect.y < Root.hudBottom() + 4
+	if refs.head then
+		refs.head.Visible = not compact
+	end
+	if compact then
+		h = Theme.tap() + 16
+		rect = Toolbar.aboveDock(tb, scr, h, gutter, gutter)
+		if rect.y < Root.hudBottom() + 4 then
+			-- still no room: a full sheet steps down to half (LayoutChanged re-runs us)
+			local okS, snap = Util.call(registry.Palette, "getSnap")
+			if okS and snap == "full" then
+				Util.call(registry.Palette, "setSnap", "half")
+				return
+			end
+		end
+	end
 	refs.root.Position = UDim2.fromOffset(rect.x, rect.y)
 	refs.root.Size = UDim2.fromOffset(math.min(rect.w, 560), rect.h)
 	refs.fineHolder.Position = UDim2.fromOffset(rect.x, rect.y - 8)
@@ -618,6 +639,11 @@ end
 local function render()
 	local active = #uids > 0 and Store.isBuildPhase() and not Store.isSpectator()
 	if active and not refs.root.Visible then
+		-- a full sheet leaves no room above it: drop to half first
+		local okS, snap = Util.call(registry.Palette, "getSnap")
+		if okS and snap == "full" then
+			Util.call(registry.Palette, "setSnap", "half")
+		end
 		layout()
 		Anim.open(refs.root)
 	elseif not active then
@@ -664,14 +690,14 @@ local BUTTONS = {
 	{ "move", "✥", "Move" },
 	{ "rotate", "⟳", "Rotate" },
 	{ "duplicate", "⧉", "Duplicate" },
-	{ "copy", "📋", "Copy" },
-	{ "paste", "📥", "Paste" },
-	{ "recolor", "🎨", "Recolour all" },
-	{ "match", "🪄", "Match colours" },
-	{ "style", "🖌", "Copy style" },
-	{ "replace", "🔁", "Replace with…" },
-	{ "delete", "🗑", "Delete" },
-	{ "fine", "🎯", "Fine" },
+	{ "copy", "copy", "Copy" },
+	{ "paste", "paste", "Paste" },
+	{ "recolor", "palette", "Recolour all" },
+	{ "match", "wand", "Match colours" },
+	{ "style", "brush", "Copy style" },
+	{ "replace", "swap", "Replace with…" },
+	{ "delete", "trash", "Delete" },
+	{ "fine", "target", "Fine" },
 	{ "clear", "✕", "Done" },
 }
 
@@ -695,6 +721,7 @@ local function buildUI()
 		LayoutOrder = 1,
 		Parent = card,
 	})
+	refs.head = head
 	Util.list(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center).Parent =
 		head
 	refs.countPill = Style.pill(head, "✓", "accent", 1)
@@ -759,7 +786,8 @@ local function buildUI()
 	refs.fineHolder, refs.fineCard = fh, fc
 	Util.padding(Theme.space("m")).Parent = fc
 	Util.list(Enum.FillDirection.Vertical, Theme.space("s")).Parent = fc
-	local title = Style.label(fc, "🎯 Fine mode", "title", "ink", 0)
+	local title =
+		Style.header(fc, "Fine mode", { icon = "target", subtitle = "Small, precise tweaks", order = 0 })
 	local _ = title
 	local body = Util.create("Frame", {
 		Name = "Body",
@@ -801,6 +829,7 @@ function SelectionBar:Start()
 			end
 		end)
 		Util.connect(registry.Palette, "CollapsedChanged", layout)
+		Util.connect(registry.Palette, "LayoutChanged", layout)
 		local okF, frame = Util.call(registry.Palette, "getFrame")
 		if okF and frame then
 			frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
@@ -810,7 +839,7 @@ function SelectionBar:Start()
 			if type(m) == "table" and refs.buttons.style then
 				refs.buttons.style:setSelected(m.eyedropper == true)
 				if m.eyedropper == false and refs.eyedropperWasOn then
-					Toast.show("🖌 Style copied!", "good", 1.5)
+					Toast.show("Style copied!", "good", 1.5)
 				end
 				refs.eyedropperWasOn = m.eyedropper == true
 			end

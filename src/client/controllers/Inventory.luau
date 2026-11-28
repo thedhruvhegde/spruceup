@@ -4,8 +4,8 @@
 	~1,000 items, mounted in the palette's Items tab (a bottom sheet with
 	peek / half / full snap points in portrait, a side panel in landscape).
 
-	  [🔎 search ……………………] [⚙ Filters 2] [↕ Best match] [▦|☰]
-	  [All] [❤ Favourites] [🕘 Recent] [📚 Collections]
+	  [search ……………………] [Filters 2] [↕ Best match] [▦|☰]
+	  [All] [Favourites] [Recent] [Collections]
 	  (active filter chips ✕)
 	  grid or list of cards  ·  "Show more"  ·  friendly empty states
 	  hotbar 1–9 above the sheet (swipe row on touch)
@@ -55,6 +55,7 @@ local Modal = require(UI:WaitForChild("Modal")) :: any
 local Toast = require(UI:WaitForChild("Toast")) :: any
 local SafeNet = require(UI:WaitForChild("SafeNet")) :: any
 local Style = require(UI:WaitForChild("Style")) :: any
+local Icon = require(UI:WaitForChild("Icon")) :: any
 local SearchBox = require(UI:WaitForChild("SearchBox")) :: any
 local EmptyState = require(UI:WaitForChild("EmptyState")) :: any
 local Cues = require(UI:WaitForChild("Cues")) :: any
@@ -95,11 +96,11 @@ local layoutFit: any = nil -- Shared/UI/Inventory/Sheet.fit for the current shee
 local cards: { { button: GuiObject, tile: Frame, def: any } } = {} -- rendered cards (thumbnails)
 
 local function tileSize(): number
-	return if layoutFit then layoutFit.tile else cfg().gridCard
+	return if layoutFit then layoutFit.tile else Theme.tokens.inventory.gridCard
 end
 
 local function labelH(): number
-	local sh = cfg().sheet
+	local sh = Theme.tokens.inventory.sheet
 	return if sh then sh.label else 30
 end
 
@@ -107,7 +108,10 @@ end
 -- so no separate row eats into the grid.
 local function setCount(text: string)
 	if refs.search then
-		refs.search.box.PlaceholderText = text
+		-- narrow (compact) toolbars keep the placeholder to one short word
+		-- one short word: a count would not fit narrow side panels at 1.5x text
+		local _ = text
+		refs.search.box.PlaceholderText = "Search"
 	end
 end
 
@@ -149,7 +153,7 @@ local function categoryIcon(id: string?): string
 			return c.icon
 		end
 	end
-	return "✨"
+	return "sparkle"
 end
 
 local function categoryLabel(id: string): string
@@ -325,13 +329,14 @@ local function swatchTile(parent: Instance, def: any, size: number): Frame
 		})
 		Util.corner(4).Parent = c
 	end
-	local icon = Util.create("TextLabel", {
-		BackgroundTransparency = 1,
-		Text = categoryIcon(def.category),
-		Size = UDim2.new(1, 0, 1, -16),
-		Parent = tile,
+	Icon.new(categoryIcon(def.category), {
+		name = "CategoryIcon",
+		size = math.max(16, math.floor(size * 0.42)),
+		color = "inkSoft",
+		position = UDim2.new(0.5, 0, 0.5, -6),
+		anchor = Vector2.new(0.5, 0.5),
+		parent = tile,
 	})
-	Theme.text(icon, "heading", "ink")
 	return tile
 end
 
@@ -340,7 +345,7 @@ local function badgeFor(def: any): (string?, string?)
 	if a.state == "locked" then
 		return `{Theme.glyph("lock")} {if a.level then `Lv {a.level}` else "Locked"}`, "inkSoft"
 	elseif a.state == "buy" then
-		return `🪙 {a.price}`, "warn"
+		return `{a.price}`, "warn"
 	elseif (def.addedIn or 0) >= (cfg().newSince or 3) then
 		return "New", "accent"
 	end
@@ -398,12 +403,13 @@ local function wireDrag(card: GuiButton, id: string)
 	end)
 end
 
-local function infoButton(parent: Instance, id: string)
+local function infoButton(parent: Instance, id: string, small: boolean?)
+	local d = if small then 24 else 32
 	local b = Util.create("TextButton", {
 		Name = "Info",
 		Text = "ⓘ",
 		AutoButtonColor = false,
-		Size = UDim2.fromOffset(32, 32),
+		Size = UDim2.fromOffset(d, d),
 		Position = UDim2.new(1, -2, 0, 2),
 		AnchorPoint = Vector2.new(1, 0),
 		ZIndex = 4,
@@ -412,7 +418,7 @@ local function infoButton(parent: Instance, id: string)
 	})
 	Theme.paint(b, "BackgroundColor3", "surface")
 	Theme.text(b, "label", "inkSoft")
-	Util.corner(16).Parent = b
+	Util.corner(d // 2).Parent = b
 	Anim.bindPress(b)
 	b.Activated:Connect(function()
 		Inventory:openInfo(id)
@@ -467,23 +473,30 @@ local function card(parent: Instance, def: any, order: number)
 	end
 	local badge, tone = badgeFor(def)
 	if badge then
+		-- grid: bottom-left of the tile (the ⓘ button owns the top-right corner)
 		local b = Style.pill(btn, badge, tone :: string, 0)
-		b.Position = if list then UDim2.new(1, -44, 0.5, 0) else UDim2.fromOffset(4, 4)
-		b.AnchorPoint = if list then Vector2.new(1, 0.5) else Vector2.zero
+		b.Position = if list then UDim2.new(1, -44, 0.5, 0) else UDim2.fromOffset(8, 6 + inner - 4)
+		b.AnchorPoint = if list then Vector2.new(1, 0.5) else Vector2.new(0, 1)
+		b.Size = UDim2.fromOffset(0, 20)
 		b.ZIndex = 3
+		local cap = b:FindFirstChildOfClass("UISizeConstraint")
+		if cap and not list then
+			cap.MaxSize = Vector2.new(math.max(32, inner - 8), 20)
+		end
 	end
 	if Lists.isFavorite(favorites, def.id) then
 		local heart = Util.create("TextLabel", {
 			BackgroundTransparency = 1,
 			Text = Theme.glyph("heart"),
 			Size = UDim2.fromOffset(20, 20),
-			Position = if list then UDim2.new(1, -40, 0, 4) else UDim2.new(0, 6, 0, inner - 18),
+			Position = if list then UDim2.new(1, -40, 0, 4) else UDim2.fromOffset(8, 8),
 			ZIndex = 3,
 			Parent = btn,
 		})
 		Theme.text(heart, "caption", "bad")
 	end
-	infoButton(btn, def.id)
+	-- small tiles: a smaller ⓘ so the bottom-left price pill never touches it
+	infoButton(btn, def.id, not list and inner < 72)
 	wireDrag(btn, def.id)
 end
 
@@ -590,8 +603,8 @@ local function attach(entry: any): boolean
 	cam.CFrame = CFrame.lookAt(centre + dir * dist, centre)
 	vp.Parent = entry.tile
 	-- the category icon hides under a real thumbnail
-	local icon = entry.tile:FindFirstChildOfClass("TextLabel")
-	if icon then
+	local icon = entry.tile:FindFirstChild("CategoryIcon")
+	if icon and icon:IsA("GuiObject") then
 		icon.Visible = false
 	end
 	thumbActive[entry.button] = vp
@@ -728,7 +741,7 @@ local function renderCollections(scroller: Instance)
 	for i, c in list do
 		local b = Button.new({
 			text = `{c.name}  ·  {c.count}`,
-			icon = "📚",
+			icon = "folder",
 			role = "caption",
 			width = UDim.new(1, 0),
 			layoutOrder = i,
@@ -774,7 +787,7 @@ function Inventory:refresh()
 	local res = Query.run(catalog(), q, ctx())
 	refs.sortBtn:setText(Sort.LABELS[res.sort] or "Sort")
 	local title = if state.source == "collection" and state.collection
-		then `📚 {state.collection} · {res.total}`
+		then `{state.collection} · {res.total}`
 		else `{res.total} {if res.total == 1 then "item" else "items"}`
 	setCount(if state.text ~= "" then "Search items" else `Search {title}`)
 	if res.total == 0 then
@@ -925,7 +938,7 @@ function Inventory:openFilters()
 		end
 	end
 	Modal.open({
-		title = "⚙ Filters",
+		title = "Filters",
 		width = 520,
 		build = function(content: Frame)
 			local order = 0
@@ -986,7 +999,7 @@ function Inventory:openFilters()
 			)
 			order += 1
 			Toggle.new({
-				label = "💡 Lights only",
+				label = "Lights only",
 				value = f.lightsOnly == true,
 				layoutOrder = order,
 				parent = content,
@@ -997,7 +1010,7 @@ function Inventory:openFilters()
 			if Store.theme then
 				order += 1
 				Toggle.new({
-					label = `✨ Fits “{Store.theme.title or "the theme"}”`,
+					label = `Fits “{Store.theme.title or "the theme"}”`,
 					value = f.fitsTheme == true,
 					layoutOrder = order,
 					parent = content,
@@ -1031,10 +1044,10 @@ function Inventory:openMore()
 		title = "⋯ Show",
 		build = function(content: Frame, close: () -> ())
 			local sources = {
-				{ "all", "All", "✨" },
+				{ "all", "All", "sparkle" },
 				{ "favorites", "Favourites", Theme.glyph("heart") },
-				{ "recents", "Recent", "🕘" },
-				{ "collection", "Collections", "📚" },
+				{ "recents", "Recent", "clock" },
+				{ "collection", "Collections", "folder" },
 			}
 			for i, s in sources do
 				local b = Button.new({
@@ -1133,7 +1146,7 @@ local function preview(parent: Instance, def: any, size: number)
 		swatchTile(vp, def, size - 30).Position = UDim2.fromOffset(15, 0)
 		return vp, function() end
 	end
-	local okB, model = pcall(Builder.build, def, nil)
+	local okB, model = pcall(Builder.build, def, nil, { detail = "high" }) -- info-card preview: full detail
 	if not okB or typeof(model) ~= "Instance" then
 		swatchTile(vp, def, size - 30)
 		return vp, function() end
@@ -1246,26 +1259,66 @@ function Inventory:openInfo(id: string)
 	local cleanup: () -> () = function() end
 	Modal.open({
 		title = def.name or Format.prettyId(id),
-		width = 460,
+		width = if Root.safeSize().Y < 500 then 720 else 460,
 		onClose = function()
 			cleanup()
 		end,
 		build = function(content: Frame, close: () -> ())
-			local _, stop = preview(content, def, 200)
+			-- short (landscape) screens: preview beside the details, so every
+			-- line stays reachable without scrolling past a big picture
+			local twoCol = Root.safeSize().Y < 500
+			local details: Instance = content
+			local previewHost: Instance = content
+			if twoCol then
+				local cols = Util.create("Frame", {
+					Name = "Columns",
+					BackgroundTransparency = 1,
+					Size = UDim2.new(1, 0, 0, 0),
+					AutomaticSize = Enum.AutomaticSize.Y,
+					LayoutOrder = 1,
+					Parent = content,
+				})
+				Util.list(
+					Enum.FillDirection.Horizontal,
+					Theme.space("m"),
+					Enum.HorizontalAlignment.Left,
+					Enum.VerticalAlignment.Top
+				).Parent =
+					cols
+				previewHost = Util.create("Frame", {
+					Name = "PreviewCol",
+					BackgroundTransparency = 1,
+					Size = UDim2.new(0.42, -6, 0, 0),
+					AutomaticSize = Enum.AutomaticSize.Y,
+					LayoutOrder = 1,
+					Parent = cols,
+				})
+				Util.list(Enum.FillDirection.Vertical, Theme.space("s")).Parent = previewHost
+				details = Util.create("Frame", {
+					Name = "DetailsCol",
+					BackgroundTransparency = 1,
+					Size = UDim2.new(0.58, -6, 0, 0),
+					AutomaticSize = Enum.AutomaticSize.Y,
+					LayoutOrder = 2,
+					Parent = cols,
+				})
+				Util.list(Enum.FillDirection.Vertical, Theme.space("s")).Parent = details
+			end
+			local _, stop = preview(previewHost, def, if twoCol then 180 else 200)
 			cleanup = stop
 			local a = Filters.access(def, ctx())
-			local meta = `{categoryIcon(def.category)} {categoryLabel(def.category)}`
+			local meta = categoryLabel(def.category)
 			if def.subcategory then
 				meta ..= ` · {Format.prettyId(def.subcategory)}`
 			end
 			meta ..= ` · {(cfg().sizeLabels or {})[Filters.sizeBucket(def)] or ""}`
-			Style.label(content, meta, "caption", "inkSoft", 2)
+			Style.label(details, meta, "caption", "inkSoft", 2)
 			-- colour slots
 			local slots = {}
 			for _, s in def.colorSlots or {} do
 				table.insert(slots, `● {Format.prettyId(s)}`)
 			end
-			chips(content, 3, slots, "surfaceAlt")
+			chips(details, 3, slots, "surfaceAlt")
 			-- friendly tags
 			local tags = {}
 			for _, s in def.styles or {} do
@@ -1287,13 +1340,18 @@ function Inventory:openInfo(id: string)
 			for _, t in def.tags or {} do
 				table.insert(tags, tagLabel(t))
 			end
-			chips(content, 4, tags, "secondarySoft")
+			-- styles and theme tags overlap ("Fantasy" twice): dedupe, cap at 6 + "+N"
+			local shown, more = Format.uniqueCapped(tags, 6)
+			if more > 0 then
+				table.insert(shown, `+{more}`)
+			end
+			chips(details, 4, shown, "secondarySoft")
 			if Store.theme then
 				local fit = Filters.themeFit(def, Store.theme)
 				Style.label(
 					content,
 					if fit >= 0.5
-						then `✨ Great for “{Store.theme.title}”`
+						then `Great for “{Store.theme.title}”`
 						elseif fit >= Filters.FIT_THRESHOLD then `✓ Fits “{Store.theme.title}”`
 						else "Not much of a match for this theme",
 					"caption",
@@ -1306,7 +1364,7 @@ function Inventory:openInfo(id: string)
 				BackgroundTransparency = 1,
 				Size = UDim2.new(1, 0, 0, Theme.tap()),
 				LayoutOrder = 6,
-				Parent = content,
+				Parent = details,
 			})
 			Util.list(
 				Enum.FillDirection.Horizontal,
@@ -1319,7 +1377,7 @@ function Inventory:openInfo(id: string)
 				local afford = (Store.wallet and Store.wallet.coins or 0) >= (a.price or 0)
 				local b = Button.new({
 					text = `Buy for {a.price} coins`,
-					icon = "🪙",
+					icon = "coin",
 					style = "primary",
 					layoutOrder = 1,
 					parent = row,
@@ -1340,7 +1398,7 @@ function Inventory:openInfo(id: string)
 			else
 				Button.new({
 					text = if picker then "Choose" else "Place",
-					icon = "➕",
+					icon = "plus",
 					style = "primary",
 					layoutOrder = 1,
 					parent = row,
@@ -1367,7 +1425,7 @@ function Inventory:openInfo(id: string)
 				end,
 			})
 			IconButton.new({
-				glyph = "🔢",
+				glyph = "hotbar",
 				label = "Add to hotbar",
 				layoutOrder = 3,
 				parent = row,
@@ -1380,7 +1438,7 @@ function Inventory:openInfo(id: string)
 			-- more from this collection
 			local more = Query.collection(catalog(), def.collection, id)
 			if #more > 0 then
-				Style.label(content, `More from {def.collection}`, "label", "ink", 7)
+				Style.label(details, `More from {def.collection}`, "label", "ink", 7)
 				local strip = Util.create("ScrollingFrame", {
 					BackgroundTransparency = 1,
 					BorderSizePixel = 0,
@@ -1391,7 +1449,7 @@ function Inventory:openInfo(id: string)
 					ScrollBarThickness = 0,
 					LayoutOrder = 8,
 					SelectionGroup = true,
-					Parent = content,
+					Parent = details,
 				})
 				Util.list(Enum.FillDirection.Horizontal, 6).Parent = strip
 				for i, d in more do
@@ -1433,7 +1491,7 @@ function Inventory:chooseFolder(id: string)
 			for i, f in favorites.folders do
 				Button.new({
 					text = `{f.name} ({#f.items})`,
-					icon = "📁",
+					icon = "folder",
 					width = UDim.new(1, 0),
 					layoutOrder = i,
 					parent = content,
@@ -1504,7 +1562,7 @@ function Inventory:renderFolders()
 	all:setSelected(state.folder == nil)
 	for i, f in favorites.folders do
 		local b = Button.new({
-			text = `📁 {f.name}`,
+			text = `{f.name}`,
 			role = "caption",
 			height = 36,
 			layoutOrder = i,
@@ -1557,6 +1615,8 @@ function Inventory:renderHotbar()
 		and not Store.isSpectator()
 		and refs.sheet ~= nil
 		and refs.sheet.Visible
+		and not refs.hotbarNoRoom
+		and not Root.toastCovering -- a notice is borrowing this row for a moment
 end
 
 local function useHotbar(i: number): boolean
@@ -1628,28 +1688,46 @@ local function buildHotbar()
 				Inventory:setHotbar(i, nil) -- long-press clears
 				Toast.show(`Cleared hotbar slot {i}.`, "info", 1.5)
 			elseif not useHotbar(i) then
-				Toast.show("Open an item's ⓘ card and tap 🔢 to pin it here.", "info", 2)
+				Toast.show("Open an item's ⓘ card and tap to pin it here.", "info", 2)
 			end
 		end)
 		refs.hotSlots[i] = { button = b, tile = tile, key = key }
 	end
 end
 
+-- Hotbar geometry comes from the palette's TARGET size (Palette:getExtent),
+-- in safe-area coordinates, never from a mid-tween AbsolutePosition.
+--   portrait: a row centred just above the sheet, between the camera bar
+--             (left) and the floating tool column (right)
+--   landscape: a row at the bottom of the free area, between the camera
+--             bar and the floating column beside the side panel
 local function placeHotbar()
-	local sheet = refs.sheet
 	local bar = refs.hotbar
-	if sheet == nil or bar == nil then
+	if bar == nil then
 		return
 	end
-	local p, s = sheet.AbsolutePosition, sheet.AbsoluteSize
-	local cam = workspace.CurrentCamera
-	local vw = if cam then cam.ViewportSize.X else 360
-	bar.Size = UDim2.fromOffset(math.min(9 * 50, vw - 130), 52)
-	-- portrait: centred above the sheet; landscape: above the side panel's left edge
-	if Root.breakpoint().paletteDock == "bottom" then
-		bar.Position = UDim2.fromOffset(vw / 2, p.Y - 6)
+	local safe = Root.safeSize()
+	local okX, extent = Util.call(registry.Palette, "getExtent")
+	local bp = Root.breakpoint()
+	local ext = if okX and type(extent) == "number" then extent else bp.paletteSize
+	local tb = Theme.tokens.toolbar
+	local gutter = tb.button + tb.margin * 2 -- camera bar / floating column lanes
+	local slotsW = 9 * 50
+	if bp.paletteDock == "bottom" then
+		local w = math.min(slotsW, safe.X - gutter * 2)
+		bar.AnchorPoint = Vector2.new(0.5, 1)
+		bar.Size = UDim2.fromOffset(w, 52)
+		bar.Position = UDim2.fromOffset(safe.X / 2, safe.Y - 8 - ext - 8)
+		-- no room between the HUD and a tall sheet: hide rather than overlap
+		refs.hotbarNoRoom = (safe.Y - 8 - ext - 8 - 52) < Root.hudBottom() + 4
 	else
-		bar.Position = UDim2.fromOffset(p.X - bar.AbsoluteSize.X / 2 - 8, p.Y + s.Y)
+		refs.hotbarNoRoom = false
+		local left = gutter
+		local right = safe.X - 8 - ext - 8 - gutter
+		local w = math.max(0, math.min(slotsW, right - left))
+		bar.AnchorPoint = Vector2.new(0.5, 1)
+		bar.Size = UDim2.fromOffset(w, 52)
+		bar.Position = UDim2.fromOffset(left + (right - left) / 2, safe.Y - 8)
 	end
 end
 
@@ -1688,10 +1766,11 @@ function Inventory:mount(view: Instance, sheet: GuiObject?)
 		AnchorPoint = Vector2.new(1, 0),
 		Parent = top,
 	})
+	refs.tools = tools
 	Util.list(Enum.FillDirection.Horizontal, 4, Enum.HorizontalAlignment.Right, Enum.VerticalAlignment.Center).Parent =
 		tools
 	refs.filterIcon = IconButton.new({
-		glyph = "⚙",
+		glyph = "settings",
 		label = "Filters",
 		layoutOrder = 1,
 		parent = tools,
@@ -1740,10 +1819,10 @@ function Inventory:mount(view: Instance, sheet: GuiObject?)
 
 	refs.sources = Tabs.new({
 		tabs = {
-			{ id = "all", label = "All", icon = "✨" },
+			{ id = "all", label = "All", icon = "sparkle" },
 			{ id = "favorites", label = "Favourites", icon = Theme.glyph("heart") },
-			{ id = "recents", label = "Recent", icon = "🕘" },
-			{ id = "collection", label = "Collections", icon = "📚" },
+			{ id = "recents", label = "Recent", icon = "clock" },
+			{ id = "collection", label = "Collections", icon = "folder" },
 		},
 		selected = "all",
 		height = 44,
@@ -1832,6 +1911,11 @@ function Inventory:mount(view: Instance, sheet: GuiObject?)
 		refs.sortIcon.instance.Visible = not compact
 		refs.viewBtn.instance.Visible = not compact
 		refs.moreIcon.instance.Visible = compact
+		-- compact toolbar shows two icons: give the search the room back
+		local icons = if compact then 2 else 3
+		refs.search.instance.Size = UDim2.new(1, -(icons * 52), 1, 0)
+		refs.tools.Size = UDim2.new(0, icons * 52, 1, 0)
+		refs.compact = compact
 		local used = 0
 		for _, ch in view:GetChildren() do
 			if ch:IsA("GuiObject") and ch ~= results and ch.Visible then
@@ -1983,6 +2067,15 @@ function Inventory:Start()
 		self:renderHotbar()
 	end)
 	Root.BreakpointChanged:connect(placeHotbar)
+	Root.ToastCoveringChanged:connect(function()
+		Inventory:renderHotbar()
+	end)
+	task.defer(function()
+		Util.connect(registry.Palette, "LayoutChanged", function()
+			placeHotbar()
+			Inventory:renderHotbar()
+		end)
+	end)
 	UserInputService.InputChanged:Connect(trackDrag)
 	UserInputService.InputEnded:Connect(function(input)
 		local p = press

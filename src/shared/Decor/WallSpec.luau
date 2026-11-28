@@ -28,6 +28,7 @@
 
 local Canvas = require("./Canvas")
 local Color = require("./Color")
+local Detail = require("./Detail")
 local Walls = require("./Walls")
 
 export type Shape = {
@@ -52,7 +53,7 @@ export type FracShape = {
 	transparency: number?,
 	z: number?,
 }
-export type Spec = { shapes: { FracShape }, gradient: { top: string, bottom: string }? }
+export type Spec = { shapes: { FracShape }, gradient: { top: string, bottom: string }?, material: string? }
 export type Colors = { base: string, pattern: string, second: string }
 export type Rect = { u0: number, v0: number, u1: number, v1: number }
 export type Strip = { cx: number, cz: number, length: number, width: number, angle: number }
@@ -115,7 +116,66 @@ local function cells(W: number, H: number, cw: number, ch: number): (number, num
 	return math.max(1, math.floor(W / cw + 0.5)), math.max(1, math.floor(H / ch + 0.5))
 end
 
-local function generate(kind: string, W: number, H: number, t: number, c: Colors, seed: number): { Shape }
+-- Floral / damask motifs (wave 4): real petals and medallions, detail-scaled.
+local function motif(out: { Shape }, kind: string, cx: number, cy: number, cw: number, c: Colors, lvl: number)
+	local pc = c.pattern
+	if kind == "floral" then
+		local s = cw * 0.28
+		if lvl <= 1 then
+			rect(out, "circle", cx, cy, s, s, pc)
+			return
+		end
+		local petals = if lvl >= 3 then 5 else 4
+		local pr = s * 0.55
+		for k = 0, petals - 1 do
+			local a = 2 * math.pi * k / petals - math.pi / 2
+			rect(
+				out,
+				"circle",
+				cx + math.cos(a) * pr * 0.75,
+				cy + math.sin(a) * pr * 0.75,
+				pr,
+				pr,
+				pc,
+				nil,
+				nil,
+				1
+			)
+		end
+		rect(out, "circle", cx, cy, pr * 0.7, pr * 0.7, c.second, nil, nil, 2)
+		if lvl >= 3 then
+			local leaf = Color.lerp(pc, "#3E8E4E", 0.55)
+			rect(out, "circle", cx - s * 0.62, cy + s * 0.62, s * 0.5, s * 0.22, leaf, 35, nil, 0)
+			rect(out, "circle", cx + s * 0.62, cy + s * 0.62, s * 0.5, s * 0.22, leaf, -35, nil, 0)
+		end
+	else -- damask medallion
+		local sx = cw * 0.3
+		local sy = sx * 1.6
+		rect(out, "circle", cx, cy, sx, sy, pc, nil, nil, 1)
+		if lvl <= 1 then
+			return
+		end
+		rect(out, "circle", cx - sx * 0.62, cy, sx * 0.42, sx * 0.42, pc, nil, nil, 1)
+		rect(out, "circle", cx + sx * 0.62, cy, sx * 0.42, sx * 0.42, pc, nil, nil, 1)
+		rect(out, "rect", cx, cy - sy * 0.62, sx * 0.32, sx * 0.32, pc, 45, nil, 1)
+		if lvl >= 3 then
+			rect(out, "rect", cx, cy + sy * 0.62, sx * 0.32, sx * 0.32, pc, 45, nil, 1)
+			rect(out, "circle", cx, cy, sx * 0.45, sy * 0.5, c.base, nil, nil, 2) -- cut-out
+			rect(out, "circle", cx, cy, sx * 0.18, sy * 0.24, pc, nil, nil, 3)
+			rect(out, "rect", cx, cy, sx * 0.08, sy * 0.95, pc, nil, 0.35, 0) -- stem
+		end
+	end
+end
+
+local function generate(
+	kind: string,
+	W: number,
+	H: number,
+	t: number,
+	c: Colors,
+	seed: number,
+	lvl: number
+): { Shape }
 	local out: { Shape } = {}
 	local pc = c.pattern
 	if kind == "stripes" then
@@ -123,6 +183,9 @@ local function generate(kind: string, W: number, H: number, t: number, c: Colors
 		local cw = W / nx
 		for i = 0, nx - 1 do
 			rect(out, "rect", (i + 0.5) * cw, H / 2, cw * 0.4, H, pc)
+			if lvl >= 3 then -- pinstripe between the bands
+				rect(out, "rect", i * cw, H / 2, cw * 0.04, H, c.second, nil, 0.2)
+			end
 		end
 	elseif kind == "checker" or kind == "geometric" or kind == "damask" or kind == "floral" then
 		local nx, ny = cells(W, H, t, t)
@@ -140,9 +203,7 @@ local function generate(kind: string, W: number, H: number, t: number, c: Colors
 				else
 					local ox = if j % 2 == 1 then cw * 0.5 else 0
 					if cx + ox < W then
-						local sx = cw * (if kind == "damask" then 0.35 else 0.28)
-						local sy = sx * (if kind == "damask" then 1.6 else 1)
-						rect(out, "circle", cx + ox, cy, sx, sy, pc)
+						motif(out, kind, cx + ox, cy, cw, c, lvl)
 					end
 				end
 			end
@@ -258,19 +319,21 @@ function WallSpec.pattern(
 	tile: number,
 	colors: Colors,
 	budget: number,
-	seed: number
+	seed: number,
+	detail: string?
 ): ({ Shape }, number)
+	local lvl = Detail.level(detail)
 	if W <= 0 or H <= 0 or not table.find(WallSpec.PATTERNS, kind) then
 		return {}, tile
 	end
 	local t = math.max(0.05, tile)
-	local shapes = generate(kind, W, H, t, colors, seed)
+	local shapes = generate(kind, W, H, t, colors, seed, lvl)
 	for _ = 1, 40 do
 		if #shapes <= budget then
 			break
 		end
 		t *= 1.25
-		shapes = generate(kind, W, H, t, colors, seed)
+		shapes = generate(kind, W, H, t, colors, seed, lvl)
 	end
 	if #shapes > budget then
 		-- pathological budget: keep the first `budget` shapes
@@ -397,7 +460,8 @@ function WallSpec.wall(
 	H: number,
 	panel: any,
 	rc: any,
-	stamps: { [string]: any }?
+	stamps: { [string]: any }?,
+	detail: string?
 ): Spec
 	local c = colorsOf(finish)
 	local face: Rect = {
@@ -419,7 +483,9 @@ function WallSpec.wall(
 		spec.gradient = { top = at(face.v0), bottom = at(face.v1) }
 	end
 	local pattern = finish.pattern
-	if pattern ~= nil and pattern ~= "plain" then
+	spec.material = WallSpec.wallMaterial(finish)
+	-- brick_print uses the real Brick material: its texture is the brickwork
+	if pattern ~= nil and pattern ~= "plain" and pattern ~= "brick_print" then
 		local tile = rc.patternBaseStuds * (finish.patternScale or 1)
 		local shapes = WallSpec.pattern(
 			pattern,
@@ -428,7 +494,8 @@ function WallSpec.wall(
 			tile,
 			c,
 			rc.wallPatternBudget or rc.maxPatternFrames or 120,
-			seedOf(pattern) + math.floor(W * 10 + H)
+			seedOf(pattern) + math.floor(W * 10 + H),
+			detail
 		)
 		for _, s in shapes do
 			table.insert(all, s)
@@ -505,6 +572,404 @@ function WallSpec.border(polygon: { { number } }, border: any): { Strip }
 		end
 	end
 	return out
+end
+
+-- ------------------------------------------------------------------ wave 4: surfaces
+
+--[[
+	WallSpec.wallMaterial(finish) -> Enum.Material name for a wall panel
+	    paint / wallpaper "Plaster", brick_print "Brick", wood_panel "Wood".
+	WallSpec.trimProfile(kind "baseboard"|"crown", rc, detail?) -> { Step }
+	    Step = { y0, y1, depth }: baseboard y from the floor up; crown y measured
+	    DOWN from the top of the wall. 1 / 2 / 3 steps at low / med / high.
+	WallSpec.wainscot(width, height, rc, detail?) -> { FacePart }
+	    FacePart = { x0, x1, y0, y1, depth, role, lod } in panel space (x from the
+	    panel's left edge as seen from inside, y from the floor), depth in studs
+	    out of the wall face. Backing board + cap always; rails and stiles from
+	    med; raised panels and a cap lip at high; stile pitch grows to respect
+	    rc.lod.wainscotParts.
+	WallSpec.floorDetail(finish, polygon, rc, detail?) -> FloorPlan
+	    polygon in studs (XZ). FloorPlan = { baseMaterial, baseColor, parts = { FloorPart } }
+	    FloorPart = { cx, cz, sx, sz, angle?, color, material, role } (studs, angle radians
+	    about +Y). planks: staggered boards with per-board tone; herringbone: real
+	    2:1 blocks; tiles / stone: tiles over grout; carpet: border band; concrete:
+	    panel joints. Bounded by rc.lod.floorParts (coarsened until it fits).
+]]
+
+export type Step = { y0: number, y1: number, depth: number }
+export type FacePart = {
+	x0: number,
+	x1: number,
+	y0: number,
+	y1: number,
+	depth: number,
+	role: string,
+	lod: number,
+}
+export type FloorPart = {
+	cx: number,
+	cz: number,
+	sx: number,
+	sz: number,
+	angle: number?,
+	color: string,
+	material: string,
+	role: string,
+}
+export type FloorPlan = { baseMaterial: string, baseColor: string, parts: { FloorPart } }
+
+function WallSpec.wallMaterial(finish: any): string
+	if finish.pattern == "brick_print" then
+		return "Brick"
+	elseif finish.pattern == "wood_panel" then
+		return "Wood"
+	end
+	return "Plaster"
+end
+
+function WallSpec.trimProfile(kind: string, rc: any, detail: string?): { Step }
+	local lvl = Detail.level(detail)
+	local out: { Step } = {}
+	if kind == "baseboard" then
+		local h, d = rc.baseboardHeight, rc.baseboardDepth
+		table.insert(out, { y0 = 0, y1 = h, depth = d })
+		if lvl >= 2 then -- stepped cap
+			table.insert(out, { y0 = h, y1 = h + h * 0.18, depth = d * 0.55 })
+		end
+		if lvl >= 3 then -- shoe moulding at the floor
+			table.insert(out, { y0 = 0, y1 = h * 0.16, depth = d + d * 0.5 })
+		end
+	else
+		local h, d = rc.crownHeight, rc.crownDepth
+		if lvl <= 1 then
+			table.insert(out, { y0 = 0, y1 = h, depth = d })
+		else
+			table.insert(out, { y0 = 0, y1 = h * 0.35, depth = d })
+			table.insert(out, { y0 = h * 0.35, y1 = h * 0.75, depth = d * 0.68 })
+			if lvl >= 3 then
+				table.insert(out, { y0 = h * 0.75, y1 = h, depth = d * 0.38 })
+			end
+		end
+	end
+	return out
+end
+
+local function wainscotParts(W: number, H: number, rc: any, lvl: number, pitch: number): { FacePart }
+	local lc = rc.lod
+	local wd = rc.wainscotDepth
+	local out: { FacePart } = {}
+	local capH = math.min(0.12, H * 0.1)
+	local function add(
+		x0: number,
+		x1: number,
+		y0: number,
+		y1: number,
+		depth: number,
+		role: string,
+		lod: number
+	)
+		if x1 - x0 > 1e-3 and y1 - y0 > 1e-3 then
+			table.insert(out, { x0 = x0, x1 = x1, y0 = y0, y1 = y1, depth = depth, role = role, lod = lod })
+		end
+	end
+	add(0, W, 0, H, wd, "board", 1)
+	add(0, W, H - capH, H, wd * 2, "cap", 1)
+	if lvl >= 3 then
+		add(0, W, H - capH * 0.35, H, wd * 2.6, "cap_lip", 3)
+	end
+	if lvl < 2 then
+		return out
+	end
+	local rail = math.min(lc.railStuds, H * 0.15)
+	local stile = lc.stileStuds
+	local bottom = math.min(rc.baseboardHeight, H * 0.3)
+	local topRail0 = H - capH - rail
+	add(0, W, bottom, bottom + rail, wd * 1.5, "rail", 2)
+	add(0, W, topRail0, H - capH, wd * 1.5, "rail", 2)
+	local n = math.max(1, math.floor(W / pitch + 0.5))
+	local step = W / n
+	for k = 0, n do
+		local x = math.clamp(k * step - stile / 2, 0, W - stile)
+		add(x, x + stile, bottom + rail, topRail0, wd * 1.5, "stile", 2)
+	end
+	if lvl >= 3 then
+		local m = lc.panelMarginStuds
+		for k = 0, n - 1 do
+			local x0 = math.max(0, k * step + stile / 2) + m
+			local x1 = math.min(W, (k + 1) * step - stile / 2) - m
+			add(x0, x1, bottom + rail + m, topRail0 - m, wd * 1.8, "raised_panel", 3)
+		end
+	end
+	return out
+end
+
+function WallSpec.wainscot(W: number, H: number, rc: any, detail: string?): { FacePart }
+	local lvl = Detail.level(detail)
+	local budget = Detail.budget(rc.lod.wainscotParts, detail)
+	local pitch = rc.lod.wainscotPitch
+	local parts = wainscotParts(W, H, rc, lvl, pitch)
+	for _ = 1, 30 do
+		if #parts <= budget then
+			break
+		end
+		pitch *= 1.25
+		parts = wainscotParts(W, H, rc, lvl, pitch)
+	end
+	return parts
+end
+
+local function bboxOf(poly: { { number } }): (number, number, number, number)
+	local x0: number, z0: number = math.huge, math.huge
+	local x1: number, z1: number = -math.huge, -math.huge
+	for _, v in poly do
+		local vx: number, vz: number = v[1], v[2]
+		x0, x1 = math.min(x0, vx), math.max(x1, vx)
+		z0, z1 = math.min(z0, vz), math.max(z1, vz)
+	end
+	return x0, z0, x1, z1
+end
+
+local function rectInside(poly: { { number } }, x0: number, z0: number, x1: number, z1: number): boolean
+	local e = 0.01
+	return Walls.pointInPolygon(poly, x0 + e, z0 + e)
+		and Walls.pointInPolygon(poly, x1 - e, z0 + e)
+		and Walls.pointInPolygon(poly, x0 + e, z1 - e)
+		and Walls.pointInPolygon(poly, x1 - e, z1 - e)
+end
+
+local function tone(base: string, steps: { number }, k: number): string
+	local t = steps[(k - 1) % #steps + 1]
+	if t < 0 then
+		return Color.lerp(base, "#000000", -t)
+	elseif t > 0 then
+		return Color.lerp(base, "#FFFFFF", t)
+	end
+	return base
+end
+
+local function box(
+	out: { FloorPart },
+	x0: number,
+	z0: number,
+	x1: number,
+	z1: number,
+	color: string,
+	material: string,
+	role: string
+)
+	table.insert(out, {
+		cx = (x0 + x1) / 2,
+		cz = (z0 + z1) / 2,
+		sx = x1 - x0,
+		sz = z1 - z0,
+		color = color,
+		material = material,
+		role = role,
+	})
+end
+
+local TILE_MATERIAL: { [string]: string } =
+	{ tile = "CeramicTiles", marble = "Marble", stone = "Slate", brick = "Brick" }
+
+local function floorParts(finish: any, poly: { { number } }, rc: any, lc: any, scale: number): { FloorPart }
+	local out: { FloorPart } = {}
+	local style = finish.style
+	local color = finish.color
+	local gap = lc.boardGapStuds
+	local bx0, bz0, bx1, bz1 = bboxOf(poly)
+	local rand = rng(math.floor(bx1 * 13 + bz1 * 7) + #style)
+	if style == "planks" then
+		local pw = rc.plankWidth * scale
+		local pl = rc.plankLength * scale
+		local z = bz0
+		local row = 0
+		while z < bz1 - 1e-6 do
+			local z1 = math.min(bz1, z + pw)
+			for _, sp in Walls.scanSpans(poly, (z + z1) / 2) do
+				local x = sp[1] - rand() * pl -- staggered seams
+				while x < sp[2] - 1e-6 do
+					local len = pl * (1 + (rand() * 2 - 1) * lc.plankLengthJitter)
+					local x0, x1 = math.max(x, sp[1]), math.min(x + len, sp[2])
+					if x1 - x0 > 0.1 and rectInside(poly, x0, z, x1, z1) then
+						local k = #out + 1
+						local c =
+							tone(Color.jitter(color, rc.colorJitter, k * 7 + row), lc.toneSteps, k + row)
+						box(out, x0 + gap / 2, z + gap / 2, x1 - gap / 2, z1 - gap / 2, c, "Wood", "board")
+					end
+					x += len
+				end
+			end
+			row += 1
+			z = z1
+		end
+	elseif style == "herringbone" then
+		-- 2:1 herringbone: H blocks where (i - j) % 4 == 0, V blocks where == 3
+		local cell = rc.herringboneBlock[2] * scale
+		local ni = math.ceil((bx1 - bx0) / cell)
+		local nj = math.ceil((bz1 - bz0) / cell)
+		for j = -1, nj do
+			for i = -1, ni do
+				local d = (i - j) % 4
+				if d == 0 or d == 3 then
+					local x0, z0 = bx0 + i * cell, bz0 + j * cell
+					local x1 = x0 + (if d == 0 then 2 * cell else cell)
+					local z1 = z0 + (if d == 0 then cell else 2 * cell)
+					if rectInside(poly, x0, z0, x1, z1) then
+						local k = #out + 1
+						local c = tone(Color.jitter(color, rc.colorJitter, k * 3), lc.toneSteps, k)
+						box(out, x0 + gap / 2, z0 + gap / 2, x1 - gap / 2, z1 - gap / 2, c, "Wood", "block")
+					end
+				end
+			end
+		end
+	elseif style == "tiles" or style == "stone" then
+		local mat = TILE_MATERIAL[finish.material and finish.material.material or ""]
+			or (if style == "tiles" then "CeramicTiles" else "Slate")
+		local tw = rc.tileSize * scale * (if style == "stone" then 1.5 else 1)
+		local td = rc.tileSize * scale
+		local g = rc.groutWidth * (if style == "stone" then 1.5 else 1)
+		local row = 0
+		local z = bz0
+		while z < bz1 - 1e-6 do
+			local z1 = math.min(bz1, z + td)
+			local off = if style == "stone" and row % 2 == 1 then tw / 2 else 0
+			for _, sp in Walls.scanSpans(poly, (z + z1) / 2) do
+				local x = sp[1] - off
+				while x < sp[2] - 1e-6 do
+					local x0, x1 = math.max(x, sp[1]), math.min(x + tw, sp[2])
+					if x1 - x0 > 0.1 and rectInside(poly, x0, z, x1, z1) then
+						local c = Color.jitter(color, rc.colorJitter * 0.6, #out + row * 31)
+						box(out, x0 + g / 2, z + g / 2, x1 - g / 2, z1 - g / 2, c, mat, "tile")
+					end
+					x += tw
+				end
+			end
+			row += 1
+			z = z1
+		end
+	elseif style == "carpet" then
+		local cb = lc.carpetBorder
+		local c = Color.lerp(color, "#000000", cb.shade)
+		for _, st in WallSpec.border(poly, { inset = cb.inset * scale, width = cb.width * scale }) do
+			table.insert(out, {
+				cx = st.cx,
+				cz = st.cz,
+				sx = st.length,
+				sz = st.width,
+				angle = st.angle,
+				color = c,
+				material = "Carpet",
+				role = "border",
+			})
+		end
+	elseif style == "concrete" then
+		local P = lc.concretePanelStuds * scale
+		local j = lc.jointStuds
+		local c = Color.lerp(color, "#000000", 0.18)
+		local z = bz0 + P
+		while z < bz1 - 1e-6 do
+			for _, sp in Walls.scanSpans(poly, z) do
+				box(out, sp[1], z - j / 2, sp[2], z + j / 2, c, "Concrete", "joint")
+			end
+			z += P
+		end
+		-- joints along z: scan the transposed polygon
+		local tp: { { number } } = {}
+		for _, v in poly do
+			table.insert(tp, { v[2], v[1] })
+		end
+		local x = bx0 + P
+		while x < bx1 - 1e-6 do
+			for _, sp in Walls.scanSpans(tp, x) do
+				box(out, x - j / 2, sp[1], x + j / 2, sp[2], c, "Concrete", "joint")
+			end
+			x += P
+		end
+	end
+	return out
+end
+
+function WallSpec.floorDetail(finish: any, poly: { { number } }, rc: any, detail: string?): FloorPlan
+	local lc = rc.lod
+	local style = finish.style
+	local color = finish.color
+	local plan: FloorPlan = { baseMaterial = "Wood", baseColor = color, parts = {} }
+	if style == "planks" or style == "herringbone" then
+		plan.baseMaterial = if style == "planks" then "WoodPlanks" else "Wood"
+		plan.baseColor = Color.lerp(color, "#000000", 0.3) -- seams read darker
+	elseif style == "tiles" or style == "stone" then
+		plan.baseMaterial = "Concrete"
+		plan.baseColor = Color.lerp(color, "#000000", 0.35) -- grout
+	elseif style == "carpet" then
+		plan.baseMaterial = "Carpet"
+	elseif style == "concrete" then
+		plan.baseMaterial = "Concrete"
+	end
+	local budget = Detail.budget(lc.floorParts, detail)
+	if budget <= 0 then
+		-- low detail: the textured material alone (planks / tiles keep their look)
+		if style == "planks" then
+			plan.baseColor = color
+		elseif style == "tiles" or style == "stone" then
+			plan.baseMaterial = TILE_MATERIAL[finish.material and finish.material.material or ""]
+				or (if style == "tiles" then "CeramicTiles" else "Slate")
+			plan.baseColor = color
+		elseif style == "herringbone" then
+			plan.baseColor = color
+		end
+		return plan
+	end
+	local scale = 1
+	local parts = floorParts(finish, poly, rc, lc, scale)
+	for _ = 1, 30 do
+		if #parts <= budget then
+			break
+		end
+		scale *= 1.25
+		parts = floorParts(finish, poly, rc, lc, scale)
+	end
+	if #parts > budget then
+		parts = {}
+	end
+	plan.parts = parts
+	return plan
+end
+
+-- Structural parts one wall would get (panels + trim + wainscoting), for
+-- panels = { { w, h, bottom } } in studs. GUI pattern shapes are bounded per
+-- panel separately (rc.wallPatternBudget).
+function WallSpec.wallPartCount(panels: { { number } }, finish: any, rc: any, detail: string?): number
+	local n = 0
+	local base = #WallSpec.trimProfile("baseboard", rc, detail)
+	local crown = #WallSpec.trimProfile("crown", rc, detail)
+	for _, pn in panels do
+		local w, h, bottom = pn[1], pn[2], pn[3]
+		n += 1
+		if finish.baseboard ~= false and bottom < 1e-6 then
+			n += base
+		end
+		if finish.crownMolding then
+			n += crown
+		end
+		if finish.wainscoting and bottom < rc.wainscotHeight then
+			n += #WallSpec.wainscot(w, math.min(bottom + h, rc.wainscotHeight), rc, detail)
+		end
+	end
+	return n
+end
+
+-- The richest detail <= `detail` whose part count fits rc.lod.wallParts[that detail].
+function WallSpec.wallDetail(panels: { { number } }, finish: any, rc: any, detail: string?): string
+	for lvl = Detail.level(detail), 1, -1 do
+		local d = Detail.NAMES[lvl]
+		if
+			lvl == 1
+			or WallSpec.wallPartCount(panels, finish, rc, d) <= Detail.budget(rc.lod.wallParts, d)
+		then
+			return d
+		end
+	end
+	return "low"
 end
 
 return WallSpec

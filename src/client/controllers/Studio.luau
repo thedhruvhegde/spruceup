@@ -40,6 +40,7 @@ local Modal = require(UI:WaitForChild("Modal")) :: any
 local Toast = require(UI:WaitForChild("Toast")) :: any
 local SafeNet = require(UI:WaitForChild("SafeNet")) :: any
 local Style = require(UI:WaitForChild("Style")) :: any
+local Icon = require(UI:WaitForChild("Icon")) :: any
 local SearchBox = require(UI:WaitForChild("SearchBox")) :: any
 local EmptyState = require(UI:WaitForChild("EmptyState")) :: any
 local Root = require(UI:WaitForChild("Root")) :: any
@@ -300,53 +301,13 @@ local function twoFingerHint()
 		return
 	end
 	state.hinted = true
-	local layer = Root.layer("Overlay")
-	local holder, card = Style.card({
-		name = "TwoFingerHint",
-		elevation = "high",
-		size = UDim2.new(1, -48, 0, 0),
-		autoY = true,
-		position = UDim2.new(0.5, 0, 0, Theme.tokens.layout.hudTopHeight + 70),
-		anchor = Vector2.new(0.5, 0),
-		color = "ink",
-		gradient = false,
-		parent = layer,
-	})
-	Util.create("UISizeConstraint", { MaxSize = Vector2.new(360, math.huge), Parent = holder })
-	Util.padding(Theme.space("m"), Theme.space("l")).Parent = card
-	Util.list(
-		Enum.FillDirection.Horizontal,
-		Theme.space("m"),
-		Enum.HorizontalAlignment.Left,
-		Enum.VerticalAlignment.Center
-	).Parent =
-		card
-	local icon = Util.create("TextLabel", {
-		BackgroundTransparency = 1,
-		Text = "✌",
-		Size = UDim2.fromOffset(40, 40),
-		LayoutOrder = 1,
-		Parent = card,
-	})
-	Theme.text(icon, "heading", "inkInverse")
-	Style.label(card, "One finger paints. Use two fingers to move the camera.", "body", "inkInverse", 2, {
-		Size = UDim2.new(1, -56, 0, 0),
-	})
-	Anim.open(holder)
-	if not Theme.reducedMotion() then
-		-- gentle wiggle so the hint is noticed
-		local s = holder:FindFirstChildOfClass("UIScale")
-		if s then
-			task.delay(0.4, function()
-				Anim.pop(holder)
-			end)
-		end
-	end
-	task.delay(studioCfg().twoFingerHintSeconds or 5, function()
-		Anim.close(holder, function()
-			holder:Destroy()
-		end)
-	end)
+	-- through the toast lane: it times out on its own and never sits over a
+	-- panel after the player leaves the studio
+	refs.hintToast = Toast.show(
+		"One finger paints. Use two fingers to move the camera.",
+		"info",
+		studioCfg().twoFingerHintSeconds or 5
+	)
 end
 
 -- ------------------------------------------------------------------ stamps
@@ -395,7 +356,7 @@ function Studio:openStamps()
 	local page = studioCfg().stampPageSize or 24
 	local query, category, shown = "", "all", page
 	Modal.open({
-		title = "⭐ Stamps",
+		title = "Stamps",
 		width = 520,
 		build = function(content: Frame, close: () -> ())
 			SearchBox.new({
@@ -416,7 +377,7 @@ function Studio:openStamps()
 				end
 			end
 			if (counts.other or 0) > 0 then
-				table.insert(tabList, { id = "other", label = `More {counts.other}`, icon = "🎲" })
+				table.insert(tabList, { id = "other", label = `More {counts.other}`, icon = "shuffle" })
 			end
 			Tabs.new({
 				tabs = tabList,
@@ -548,7 +509,7 @@ end
 -- ------------------------------------------------------------------ mount
 
 local function section(parent: Instance, text: string, order: number)
-	local l = Style.label(parent, text, "caption", "inkSoft", order)
+	local l = Style.section(parent, text, order)
 	maid:give(l)
 	return l
 end
@@ -557,7 +518,7 @@ local function hRow(parent: Instance, order: number, height: number?): Scrolling
 	local s = Util.create("ScrollingFrame", {
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
-		Size = UDim2.new(1, 0, 0, (height or 64) + 4),
+		Size = UDim2.new(1, 0, 0, (height or 64) + 12),
 		CanvasSize = UDim2.new(),
 		AutomaticCanvasSize = Enum.AutomaticSize.X,
 		ScrollingDirection = Enum.ScrollingDirection.X,
@@ -585,6 +546,11 @@ end
 function Studio:mount(view: Instance)
 	maid:clean()
 	refs = {}
+	maid:give(Style.header(view, "Painting studio", {
+		icon = "brush",
+		subtitle = "Pick a tool and a colour, then paint on the wall.",
+		order = 0,
+	}))
 	local cfg = studioCfg()
 	local d = tools()
 	local okS, st = Util.call(d, "getState")
@@ -628,10 +594,10 @@ function Studio:mount(view: Instance)
 		end
 		refreshHistory()
 	end)
-	util(3, "⭐", "Stamps", function()
+	util(3, "", "Stamps", function()
 		Studio:openStamps()
 	end)
-	util(4, "🧹", "Clear wall", function()
+	util(4, "", "Clear wall", function()
 		Modal.confirm(
 			"Clear this wall?",
 			"This erases the drawing on this wall. You can undo it.",
@@ -647,7 +613,7 @@ function Studio:mount(view: Instance)
 
 	-- tools
 	section(view, "Tools", 2)
-	local toolRow = hRow(view, 3, 64)
+	local toolRow = hRow(view, 3, IconButton.labeledHeight())
 	refs.toolButtons = {}
 	for i, t in cfg.tools do
 		refs.toolButtons[t.id] = IconButton.new({
@@ -699,7 +665,7 @@ function Studio:mount(view: Instance)
 
 	-- symmetry
 	section(view, "Symmetry", 6)
-	local symRow = hRow(view, 7, 64)
+	local symRow = hRow(view, 7, IconButton.labeledHeight())
 	refs.symButtons = {}
 	for i, s in cfg.symmetry do
 		refs.symButtons[s.id] = IconButton.new({
@@ -750,7 +716,7 @@ function Studio:mount(view: Instance)
 				BackgroundTransparency = 1,
 				Size = UDim2.fromOffset(40, 10),
 				LayoutOrder = 3,
-				Parent = b.instance,
+				Parent = b.content,
 			})
 			Util.list(Enum.FillDirection.Horizontal, 0).Parent = strip
 			for k = 1, math.min(5, #(s.colors or {})) do
@@ -841,6 +807,8 @@ function Studio:onEnter(wall: number?)
 end
 
 function Studio:onExit()
+	Toast.dismiss(refs.hintToast)
+	refs.hintToast = nil
 	callAny({ "exit" })
 end
 

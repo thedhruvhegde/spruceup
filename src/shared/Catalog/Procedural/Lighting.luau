@@ -23,6 +23,17 @@ B.floor_lamp = function(k: Kit)
 	k.cyl("shade", 0, 0, H - 1.0, H - 0.45, m * 0.88)
 	k.cyl("shade", 0, 0, H - 0.45, H - 0.12, m * 0.76)
 	k.cyl("pole", 0, 0, H - 0.12, H, 0.25)
+	-- medium: a pull-chain switch under the shade; high: finial, cord to the wall, inline switch
+	k.at(2, function()
+		k.cyl("pole", m * 0.22, 0, H - 2.1, H - 1.6, 0.04)
+		k.ball("pole", m * 0.22, H - 2.15, 0, 0.12)
+	end)
+	k.at(3, function()
+		k.ball("pole", 0, H - 0.05, 0, 0.1)
+		k.cylZ("pole", 0, D / 2 - 0.05, 0, 0.04, 0.06)
+		k.cbox("base", 0, 0.06, D / 4, 0.16, 0.1, 0.24)
+		k.cyl("base", 0, 0, 0.18, 0.22, m * 0.82)
+	end)
 	k.light(0, H - 1.5, 0)
 end
 
@@ -37,6 +48,15 @@ B.table_lamp = function(k: Kit)
 	k.cyl("shade", 0, 0, H * 0.52, H * 0.78, m)
 	k.cyl("shade", 0, 0, H * 0.78, H - 0.05, m * 0.82)
 	k.cyl("base", 0, 0, H - 0.05, H, m * 0.2)
+	-- medium: a turn switch on the neck; high: a cord to the back and a base ring
+	k.at(2, function()
+		k.cylX("base", 0, m * 0.22, H * 0.5, 0, 0.06)
+		k.ball("base", m * 0.24, H * 0.5, 0, 0.1)
+	end)
+	k.at(3, function()
+		k.cylZ("base", 0, D / 2 - 0.02, 0, 0.03, 0.05)
+		k.cyl("base", 0, 0, 0.1, 0.14, m * 0.76)
+	end)
 	k.light(0, H * 0.6, 0)
 end
 
@@ -227,6 +247,30 @@ B.fireplace = function(k: Kit)
 	k.wedge("fire", 0.05, 0.35, -0.1, 0.6, 1.0, 0.3, 0, f)
 	k.ball("fire", 0, 0.55, 0.1, 0.5, f)
 	k.light(0, 0.8, 0)
+	-- medium: corbels under the mantel and a hearth slab; high: brick courses inside the firebox
+	k.at(2, function()
+		for _, sx in { -1, 1 } do
+			k.box(
+				"mantel",
+				sx * (W / 2 - 0.35) - 0.15,
+				H - 0.6,
+				-D / 2 + 0.05,
+				sx * (W / 2 - 0.35) + 0.15,
+				H - 0.3,
+				-D / 2 + 0.3
+			)
+		end
+		k.box("surround", -W / 2 + 0.2, 0.25, -D / 2 + 0.02, W / 2 - 0.2, 0.32, -D / 2 + 0.2)
+	end)
+	k.at(3, function()
+		local bx0, bx1 = -W / 2 + 0.1 + pw, W / 2 - 0.1 - pw
+		local rows = math.max(3, math.floor(openH / 0.35))
+		for r = 1, rows - 1 do
+			local y = r * openH / rows
+			k.box("firebox", bx0, y - 0.025, D / 2 - 0.43, bx1, y + 0.025, D / 2 - 0.4, { fixed = "#3A2418" })
+		end
+		k.cylX("fire", -0.7, 0.7, 0.42, 0.25, 0.25, { fixed = "#6B4630" })
+	end)
 end
 
 B.lava_lamp = function(k: Kit)

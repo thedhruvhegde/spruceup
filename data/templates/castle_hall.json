@@ -79,5 +79,12 @@
   "skylights": [
     [20, 14, 8, 8],
     [44, 14, 8, 8]
-  ]
+  ],
+  "shell": {
+    "door": "arched_oak",
+    "exterior": "stone",
+    "ceiling": "coffers",
+    "heater": "none",
+    "trim": "#6B6258"
+  }
 }

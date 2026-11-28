@@ -41,15 +41,6 @@ local function enumOf(name: string): Enum.Material
 	return Enum.Material.SmoothPlastic
 end
 
-local function assetUri(id: any): string?
-	if type(id) == "number" then
-		return "rbxassetid://" .. tostring(id)
-	elseif type(id) == "string" and id ~= "" then
-		return id
-	end
-	return nil
-end
-
 function Materials.resolve(choice: any): MaterialMap.Resolved
 	return MaterialMap.resolve(cfg(), choice)
 end
@@ -59,21 +50,30 @@ function Materials.defaultColor(wood: string): string?
 	return if w then w.defaultColor else nil
 end
 
+-- Creates the MaterialVariants whose maps have been uploaded (MaterialMap.variantPlan:
+-- PBR sets and woods with a colour-map asset id). With every assetId still 0 this
+-- creates nothing, so parts keep the built-in textured materials.
 function Materials.ensureVariants(): number
 	local c = cfg()
 	local created = 0
-	for wood, w in c.woods :: { [string]: any } do
-		local name = MaterialMap.variantName(c, wood)
-		local existing = MaterialService:FindFirstChild(name)
+	for _, plan in MaterialMap.variantPlan(c) do
+		local existing = MaterialService:FindFirstChild(plan.name)
 		local variant: MaterialVariant? = if existing and existing:IsA("MaterialVariant")
 			then existing
 			else nil
 		if variant == nil then
 			local ok, made = pcall(function()
 				local v = Instance.new("MaterialVariant")
-				v.Name = name
-				v.BaseMaterial = enumOf(w.baseMaterial)
-				v.StudsPerTile = w.studsPerTile or 4
+				v.Name = plan.name
+				v.BaseMaterial = enumOf(plan.base)
+				v.StudsPerTile = plan.studsPerTile
+				v.ColorMap = plan.colorMap
+				if plan.normalMap then
+					v.NormalMap = plan.normalMap
+				end
+				if plan.roughnessMap then
+					v.RoughnessMap = plan.roughnessMap
+				end
 				v.Parent = MaterialService
 				return v
 			end)
@@ -81,26 +81,12 @@ function Materials.ensureVariants(): number
 				variant = made
 				created += 1
 			else
-				warn("[Catalog.Materials] could not create variant " .. name .. ": " .. tostring(made))
+				warn("[Catalog.Materials] could not create variant " .. plan.name .. ": " .. tostring(made))
 			end
 		end
 		if variant then
-			local colorMap = assetUri(w.colorMap)
-			if colorMap then
-				pcall(function()
-					(variant :: any).ColorMap = colorMap
-					local normal = assetUri(w.normalMap)
-					if normal then
-						(variant :: any).NormalMap = normal
-					end
-					local rough = assetUri(w.roughnessMap)
-					if rough then
-						(variant :: any).RoughnessMap = rough
-					end
-				end)
-			end
-			ready[name] = colorMap ~= nil
-			variant:SetAttribute("SpruceUpReady", ready[name])
+			ready[plan.name] = true
+			variant:SetAttribute("SpruceUpReady", true)
 		end
 	end
 	ensured = true
@@ -110,13 +96,15 @@ end
 -- Applies material, variant, transparency and reflectance. Returns the resolved
 -- choice so callers can colour glass with MaterialMap.glassColor (wave 3: the
 -- MaterialChoice.glass look from data/materials.json "glass").
-function Materials.apply(part: BasePart, choice: any): MaterialMap.Resolved
+-- enumOverride (wave 4): the textured Enum.Material of the slot's material role
+-- (MaterialMap.roleChoice), e.g. Carpet for a rug's field, WoodPlanks for a deck.
+function Materials.apply(part: BasePart, choice: any, enumOverride: string?): MaterialMap.Resolved
 	if not ensured then
 		Materials.ensureVariants()
 	end
 	local r = MaterialMap.resolve(cfg(), choice)
-	part.Material = enumOf(r.enum)
-	if r.variant and ready[r.variant] then
+	part.Material = enumOf(enumOverride or r.enum)
+	if r.variant and ready[r.variant] and enumOverride == nil then
 		part.MaterialVariant = r.variant
 	else
 		part.MaterialVariant = ""

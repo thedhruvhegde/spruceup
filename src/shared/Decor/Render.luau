@@ -61,6 +61,8 @@ local Pipes = require(DecorFolder:WaitForChild("Pipes")) :: any
 local Walls = require(DecorFolder:WaitForChild("Walls")) :: any
 local WallSpec = require(DecorFolder:WaitForChild("WallSpec")) :: any
 local Windows = require(DecorFolder:WaitForChild("Windows")) :: any
+local Detail = require(DecorFolder:WaitForChild("Detail")) :: any
+local LightDress = require(DecorFolder:WaitForChild("LightDress")) :: any
 
 local CollectionService = game:GetService("CollectionService")
 
@@ -260,7 +262,29 @@ local function specGui(part: BasePart, face: Enum.NormalId, spec: any, rc: any, 
 end
 
 -- panelRect = { along, bottom, w, h } studs; W, H = whole wall face in studs.
-local function applyPattern(panel: BasePart, finish: any, rc: any, W: number, H: number, panelRect: any)
+-- Wave 4 level of detail for decor surfaces ("low" | "med" | "high"; Visuals'
+-- "medium" is accepted). Set from the client quality tier; tours / photo mode
+-- pass opts.detail = "high".
+local currentDetail: string? = nil
+
+function Render.setDetail(detail: string?)
+	currentDetail = detail
+end
+
+function Render.detail(opts: any?): string
+	local d = (opts and opts.detail) or currentDetail or decorCfg().render.lod.defaultDetail
+	return Detail.name(d)
+end
+
+local function applyPattern(
+	panel: BasePart,
+	finish: any,
+	rc: any,
+	W: number,
+	H: number,
+	panelRect: any,
+	detail: string
+)
 	local tex = patternTextures[finish.pattern]
 	if tex and finish.treatment == nil and finish.stencil == nil then
 		local t = Instance.new("Texture")
@@ -272,13 +296,13 @@ local function applyPattern(panel: BasePart, finish: any, rc: any, W: number, H:
 		t.Parent = panel
 		return
 	end
-	local spec = WallSpec.wall(finish, W, H, panelRect, rc, stampDefs())
+	local spec = WallSpec.wall(finish, W, H, panelRect, rc, stampDefs(), detail)
 	specGui(panel, Enum.NormalId.Front, spec, rc, "Pattern")
 end
 
 -- ------------------------------------------------------------ walls
 
-function Render.walls(room: any, geometry: any, parent: Instance): { [number]: { BasePart } }
+function Render.walls(room: any, geometry: any, parent: Instance, opts: any?): { [number]: { BasePart } }
 	local dc, lim = decorCfg(), limits()
 	local rc = dc.render
 	local gu = lim.gridUnitStuds
@@ -287,17 +311,30 @@ function Render.walls(room: any, geometry: any, parent: Instance): { [number]: {
 	local folder = replaceChild(parent, "DecorWalls", "Folder")
 	local out: { [number]: { BasePart } } = {}
 	local trim = hex3(rc.trimColor, "#FFFFFF")
+	local requested = Render.detail(opts)
 	for _, wall in geo.walls do
 		local finish = Finishes.wallFor(room, wall.index, dc.finishes)
+		local rects = Walls.panelRects(wall.length, wall.height, wall.openings)
+		local sizes: { { number } } = {}
+		for _, r in rects do
+			table.insert(sizes, { (r.x1 - r.x0) * gu, (r.y1 - r.y0) * gu, r.y0 * gu })
+		end
+		-- per-wall instance bound: step this wall down a LOD if it would exceed it
+		local detail = WallSpec.wallDetail(sizes, finish, rc, requested)
+		local baseSteps = WallSpec.trimProfile("baseboard", rc, detail)
+		local crownSteps = WallSpec.trimProfile("crown", rc, detail)
 		local paint = hex3(finish.paint, "#FFFFFF")
-		local wainColor = finish.wainscotColor or Color.lerp(finish.paint, "#000000", rc.wainscotShade)
+		local wallMat = enumMaterial(WallSpec.wallMaterial(finish), Enum.Material.SmoothPlastic)
+		local wainColor =
+			hex3(finish.wainscotColor or Color.lerp(finish.paint, "#000000", rc.wainscotShade), "#FFFFFF")
 		local panels: { BasePart } = {}
-		for _, r in Walls.panelRects(wall.length, wall.height, wall.openings) do
+		for _, r in rects do
 			local w, h = (r.x1 - r.x0) * gu, (r.y1 - r.y0) * gu
 			local along, bottom = r.x0 * gu, r.y0 * gu
 			local depth = rc.wallThickness
 			local cf = wallCF(root, wall, gu, along + w / 2, bottom + h / 2, rc.wallInset + depth / 2)
 			local panel = newPart(folder, "Wall" .. wall.index, Vector3.new(w, h, depth), cf, paint)
+			panel.Material = wallMat
 			panel.CanQuery = true
 			panel:SetAttribute("DecorWallIndex", wall.index)
 			panel:SetAttribute("AlongStart", along)
@@ -309,44 +346,65 @@ function Render.walls(room: any, geometry: any, parent: Instance): { [number]: {
 				rc,
 				wall.length * gu,
 				wall.height * gu,
-				{ along = along, bottom = bottom, w = w, h = h }
+				{ along = along, bottom = bottom, w = w, h = h },
+				detail
 			)
 			if finish.accent then
 				panel:SetAttribute("DecorAccent", true)
 			end
 			table.insert(panels, panel)
 
-			local function trimPart(name: string, y0: number, y1: number, d: number, color: Color3)
-				local th = y1 - y0
-				if th > 0.01 then
+			-- a slab on the room face of the panel: x from the panel's left edge,
+			-- y from the floor (both studs), standing `d` out of the wall
+			local function facePart(
+				name: string,
+				x0: number,
+				x1: number,
+				y0: number,
+				y1: number,
+				d: number,
+				color: Color3,
+				mat: Enum.Material?
+			)
+				local lo, hi = math.max(y0, bottom), math.min(y1, bottom + h)
+				local th, tw = hi - lo, x1 - x0
+				if th > 0.01 and tw > 0.01 then
 					local tcf = panel.CFrame
-						* CFrame.new(0, -h / 2 + (y0 - bottom) + th / 2, -(depth / 2 + d / 2))
-					local p = newPart(folder, name, Vector3.new(w, th, d), tcf, color)
+						* CFrame.new(
+							w / 2 - (x0 + x1) / 2,
+							-h / 2 + (lo - bottom) + th / 2,
+							-(depth / 2 + d / 2)
+						)
+					local p = newPart(folder, name, Vector3.new(tw, th, d), tcf, color)
+					if mat then
+						p.Material = mat
+					end
 					p.CastShadow = false
 					p.CanQuery = false
 				end
 			end
+			local wood = enumMaterial("Wood", Enum.Material.SmoothPlastic)
 			if finish.wainscoting and bottom < rc.wainscotHeight then
-				trimPart(
-					"Wainscot",
-					bottom,
-					math.min(bottom + h, rc.wainscotHeight),
-					rc.wainscotDepth,
-					hex3(wainColor, "#FFFFFF")
-				)
+				local wh = math.min(bottom + h, rc.wainscotHeight)
+				for _, fp in WallSpec.wainscot(w, wh, rc, detail) do
+					local c = if fp.role == "raised_panel"
+						then wainColor:Lerp(Color3.new(1, 1, 1), 0.06)
+						elseif fp.role == "board" then wainColor
+						else wainColor:Lerp(Color3.new(0, 0, 0), 0.05)
+					facePart("Wainscot", fp.x0, fp.x1, fp.y0, fp.y1, fp.depth, c, wood)
+				end
 			end
 			if finish.baseboard and bottom < 1e-6 then
-				trimPart(
-					"Baseboard",
-					0,
-					math.min(h, rc.baseboardHeight),
-					rc.baseboardDepth + rc.wainscotDepth,
-					trim
-				)
+				local extra = if finish.wainscoting then rc.wainscotDepth * 2 else 0
+				for _, st in baseSteps do
+					facePart("Baseboard", 0, w, st.y0, st.y1, st.depth + extra, trim, wood)
+				end
 			end
 			if finish.crownMolding and math.abs((bottom + h) - wall.height * gu) < 1e-6 then
 				local top = bottom + h
-				trimPart("Crown", top - math.min(h, rc.crownHeight), top, rc.crownDepth, trim)
+				for _, st in crownSteps do
+					facePart("Crown", 0, w, top - st.y1, top - st.y0, st.depth, trim, wood)
+				end
 			end
 		end
 		out[wall.index] = panels
@@ -397,39 +455,7 @@ local function bandRects(polyStuds: { { number } }, band: number): { { number } 
 	return out
 end
 
-local function detailCells(polyStuds: { { number } }, cw: number, cd: number, stagger: number): { { number } }
-	-- rows of cw × cd cells fully inside the polygon; row r offset by r*stagger
-	local minX, maxX, minZ, maxZ = math.huge, -math.huge, math.huge, -math.huge
-	for _, v in polyStuds do
-		minX, maxX = math.min(minX, v[1]), math.max(maxX, v[1])
-		minZ, maxZ = math.min(minZ, v[2]), math.max(maxZ, v[2])
-	end
-	local cells: { { number } } = {}
-	local row = 0
-	local z = minZ
-	while z < maxZ - 1e-6 do
-		local z1 = math.min(maxZ, z + cd)
-		for _, s in Walls.scanSpans(polyStuds, (z + z1) / 2) do
-			local x = s[1] - ((row * stagger) % cw)
-			while x < s[2] - 1e-6 do
-				local x0, x1 = math.max(x, s[1]), math.min(x + cw, s[2])
-				if
-					x1 - x0 > 0.05
-					and Walls.pointInPolygon(polyStuds, x0 + 0.01, z + 0.01)
-					and Walls.pointInPolygon(polyStuds, x1 - 0.01, z1 - 0.01)
-				then
-					table.insert(cells, { x0, z, x1, z1, row })
-				end
-				x += cw
-			end
-		end
-		row += 1
-		z = z1
-	end
-	return cells
-end
-
-function Render.floor(room: any, geometry: any, parent: Instance): Folder
+function Render.floor(room: any, geometry: any, parent: Instance, opts: any?): Folder
 	local dc, lim = decorCfg(), limits()
 	local rc = dc.render
 	local gu = lim.gridUnitStuds
@@ -445,18 +471,14 @@ function Render.floor(room: any, geometry: any, parent: Instance): Folder
 	local ft = rc.floorThickness
 	local topY = 0.02
 
-	local baseColor = finish.color
-	if style == "tiles" or style == "stone" then
-		baseColor = Color.lerp(finish.color, "#000000", 0.35) -- grout
-	end
-	local baseMat = materialFor(finish.material and finish.material.material)
+	-- wave 4: base material/colour and detail parts come from the pure plan
+	local plan = WallSpec.floorDetail(finish, poly, rc, Render.detail(opts))
+	local baseColor = plan.baseColor
+	local baseMat = enumMaterial(plan.baseMaterial, Enum.Material.SmoothPlastic)
 	if style == "carpet" then
 		baseMat = enumMaterial("Carpet", Enum.Material.Fabric)
-	elseif style == "concrete" then
-		baseMat = Enum.Material.Concrete
-	elseif style == "planks" or style == "herringbone" then
-		baseMat = enumMaterial("WoodPlanks", Enum.Material.Wood)
 	end
+	local _ = style
 	local hasPattern = finish.pattern ~= nil and finish.pattern ~= "none"
 	if hasPattern then
 		baseColor = finish.color -- the pattern replaces grout/plank detail
@@ -501,79 +523,18 @@ function Render.floor(room: any, geometry: any, parent: Instance): Folder
 		return folder
 	end
 
-	-- detail layer (slightly above the base)
-	local cw, cd, stagger, gap = 0, 0, 0, 0
-	if style == "planks" then
-		cw, cd, stagger = rc.plankLength, rc.plankWidth, rc.plankLength * 0.4
-	elseif style == "herringbone" then
-		cw, cd = rc.herringboneBlock[1] * 2, rc.herringboneBlock[1] * 2
-	elseif style == "tiles" then
-		cw, cd, gap = rc.tileSize, rc.tileSize, rc.groutWidth
-	elseif style == "stone" then
-		cw, cd, stagger, gap = rc.tileSize * 1.5, rc.tileSize, rc.tileSize * 0.75, rc.groutWidth * 1.5
-	end
-	if cw <= 0 then
-		return folder
-	end
-	local perCell = if style == "herringbone" then 2 else 1
-	local cells = detailCells(poly, cw, cd, stagger)
-	while #cells * perCell > rc.maxFloorParts do
-		cw *= 1.25
-		cd *= 1.25
-		stagger *= 1.25
-		cells = detailCells(poly, cw, cd, stagger)
-	end
-	local detailMat = if style == "planks" or style == "herringbone"
-		then Enum.Material.Wood
-		else materialFor(finish.material and finish.material.material)
-	local dt = 0.04
-	local y = topY + dt / 2
-	for i, c in cells do
-		local x0, z0, x1, z1 = c[1] + gap / 2, c[2] + gap / 2, c[3] - gap / 2, c[4] - gap / 2
-		if style == "herringbone" then
-			-- axis-aligned approximation: each cell holds two blocks whose
-			-- orientation alternates in a checker, giving the woven zig-zag look
-			local col = math.floor((c[1] - poly[1][1]) / cw + 0.5)
-			local horizontal = (col + c[5]) % 2 == 0
-			for k = 0, 1 do
-				local bx0, bz0, bx1, bz1
-				if horizontal then
-					local mid = (z0 + z1) / 2
-					bx0, bx1 = x0, x1
-					bz0, bz1 = if k == 0 then z0 else mid, if k == 0 then mid else z1
-				else
-					local mid = (x0 + x1) / 2
-					bz0, bz1 = z0, z1
-					bx0, bx1 = if k == 0 then x0 else mid, if k == 0 then mid else x1
-				end
-				local color = Color.jitter(finish.color, rc.colorJitter, i * 2 + k)
-				local cf = root * CFrame.new((bx0 + bx1) / 2, y, (bz0 + bz1) / 2)
-				local p = newPart(
-					folder,
-					"Floor",
-					Vector3.new(bx1 - bx0 - 0.03, dt, bz1 - bz0 - 0.03),
-					cf,
-					hex3(color, "#888888")
-				)
-				p.Material = detailMat
-				p.CastShadow = false
-				p.CanQuery = false
-			end
-		else
-			local color = Color.jitter(finish.color, rc.colorJitter, i)
-			local cf = root * CFrame.new((x0 + x1) / 2, y, (z0 + z1) / 2)
-			local trimW = if style == "planks" then 0.02 else 0
-			local p = newPart(
-				folder,
-				"Floor",
-				Vector3.new(x1 - x0 - trimW, dt, z1 - z0 - trimW),
-				cf,
-				hex3(color, "#888888")
-			)
-			p.Material = detailMat
-			p.CastShadow = false
-			p.CanQuery = false
+	-- detail layer (slightly above the base): boards, blocks, tiles, carpet border, joints
+	local dt = rc.lod.detailHeight
+	for _, fp in plan.parts do
+		local cf = root * CFrame.new(fp.cx, topY + dt / 2, fp.cz)
+		if fp.angle then
+			cf *= CFrame.Angles(0, fp.angle, 0)
 		end
+		local p = newPart(folder, "Floor", Vector3.new(fp.sx, dt, fp.sz), cf, hex3(fp.color, "#888888"))
+		p.Material = enumMaterial(fp.material, Enum.Material.SmoothPlastic)
+		p.CastShadow = false
+		p.CanQuery = false
+		p:SetAttribute("FloorRole", fp.role)
 	end
 	return folder
 end
@@ -852,7 +813,113 @@ local function shadowCount(root: Instance, except: Instance?): number
 	return n
 end
 
-function Render.lightFor(model: Instance, placed: any, def: any): Light?
+-- Wave 4 dressing (pure spec: Decor/LightDress): shade rims + a warm
+-- SurfaceLight glow on shades; glassy bulbs with filaments for string lights.
+local function slotParts(model: Instance, names: { string }): { BasePart }
+	local out: { BasePart } = {}
+	for _, n in names do
+		local c = model:FindFirstChild(n, true)
+		if c then
+			if c:IsA("BasePart") then
+				table.insert(out, c)
+			else
+				for _, d in c:GetDescendants() do
+					if d:IsA("BasePart") then
+						table.insert(out, d)
+					end
+				end
+			end
+		end
+	end
+	return out
+end
+
+local function dressLight(model: Instance, s: any, detail: string)
+	local cfg = decorCfg().render.lod.lightDress
+	for _, d in model:GetDescendants() do
+		if d.Name == "LightDress" and d.Parent then
+			d:Destroy() -- earlier dressing (re-render / detail change)
+		end
+	end
+	if Detail.level(detail) < 2 then
+		return
+	end
+	local warm = hex3(LightDress.warm(s.color, cfg), "#FFC27A")
+	for _, shade in slotParts(model, { "shade", "Shade" }) do
+		if shade.Name ~= "LightDress" then
+			local isCyl = shade:IsA("Part") and (shade :: Part).Shape == Enum.PartType.Cylinder
+			local size = shade.Size
+			local d = LightDress.shade({ size.X, size.Y, size.Z }, isCyl, detail, cfg)
+			local holder = Instance.new("Folder")
+			holder.Name = "LightDress"
+			holder.Parent = shade
+			for _, rim in d.rims do
+				local rs, offset
+				if rim.axis == "x" then
+					rs = Vector3.new(rim.length, size.Y * rim.scale, size.Z * rim.scale)
+					offset = CFrame.new(rim.offset, 0, 0)
+				else
+					rs = Vector3.new(size.X * rim.scale, rim.length, size.Z * rim.scale)
+					offset = CFrame.new(0, rim.offset, 0)
+				end
+				local p = newPart(
+					holder,
+					"Rim",
+					rs,
+					shade.CFrame * offset,
+					shade.Color:Lerp(Color3.new(0, 0, 0), 0.25)
+				)
+				p.Shape = if isCyl then Enum.PartType.Cylinder else Enum.PartType.Block
+				p.Material = enumMaterial("Metal", Enum.Material.SmoothPlastic)
+				p.CastShadow = false
+				p.CanQuery = false
+			end
+			if d.glow then
+				local glow = Instance.new("SurfaceLight")
+				glow.Name = "ShadeGlow"
+				-- open end that points down (cylinders run along X)
+				local face = Enum.NormalId.Bottom
+				if isCyl then
+					face = if shade.CFrame.RightVector.Y > 0 then Enum.NormalId.Left else Enum.NormalId.Right
+				end
+				glow.Face = face
+				glow.Angle = d.glow.angle
+				glow.Brightness = s.brightness * d.glow.brightness
+				glow.Range = math.max(2, s.range * 0.4)
+				glow.Color = warm
+				glow.Shadows = false
+				glow.Parent = holder
+			end
+		end
+	end
+	local bulbs = slotParts(model, { "bulbs", "bulb", "Bulb", "Bulbs" })
+	for i, bulb in bulbs do
+		if i > LightDress.maxBulbs(cfg) then
+			break
+		end
+		local size = bulb.Size
+		local bd = LightDress.bulb({ size.X, size.Y, size.Z }, detail, cfg)
+		if bd.glassy then
+			bulb.Material = enumMaterial("Glass", Enum.Material.SmoothPlastic)
+			bulb.Transparency = math.max(bulb.Transparency, 0.25)
+		end
+		if bd.filament then
+			local fs = bd.filament.size
+			local f = newPart(
+				bulb,
+				"LightDress",
+				Vector3.new(fs[1], fs[2], fs[3]),
+				bulb.CFrame,
+				hex3(bd.filament.color, "#FFE7A8")
+			)
+			f.Material = enumMaterial("Neon", Enum.Material.SmoothPlastic)
+			f.CastShadow = false
+			f.CanQuery = false
+		end
+	end
+end
+
+function Render.lightFor(model: Instance, placed: any, def: any, opts: any?): Light?
 	if def == nil or def.light == nil then
 		return nil
 	end
@@ -894,6 +961,10 @@ function Render.lightFor(model: Instance, placed: any, def: any): Light?
 	-- wave 2: animation is client-rendered; the light loop scales Brightness
 	local anim = placed.light and placed.light.anim
 	L:SetAttribute("BaseBrightness", s.brightness)
+	local okDress, err = pcall(dressLight, model, s, Render.detail(opts))
+	if not okDress then
+		warn("[Decor.Render] light dressing failed: " .. tostring(err))
+	end
 	if anim and anim ~= "none" then
 		L:SetAttribute("Anim", anim)
 		L:SetAttribute("AnimSpeed", placed.light.animSpeed or 1)
@@ -921,7 +992,37 @@ end
 
 -- ------------------------------------------------------------ windows (wave 3)
 
-local function windowPart(folder: Instance, base: CFrame, p: any, wallPaint: string): Part
+-- WedgePart orientation per solid corner (spec x = local -X of `base`, y = up).
+-- A WedgePart's right angle sits at its local (-Y, +Z) edge, so pick axes that
+-- put -Y and +Z on the requested corner. Columns: (X_w, Y_w) in base space.
+local WEDGE_AXES: { [string]: { Vector3 } } = {
+	br = { Vector3.new(0, 0, 1), Vector3.new(0, 1, 0) },
+	tr = { Vector3.new(0, 0, -1), Vector3.new(0, -1, 0) },
+	bl = { Vector3.new(0, 0, -1), Vector3.new(0, 1, 0) },
+	tl = { Vector3.new(0, 0, 1), Vector3.new(0, -1, 0) },
+}
+
+local function wedgePart(folder: Instance, base: CFrame, p: any, color: string): BasePart
+	local axes = WEDGE_AXES[p.corner] or WEDGE_AXES.br
+	local w = Instance.new("WedgePart")
+	w.Name = p.role
+	w.Anchored = true
+	w.CanCollide = false
+	w.CanTouch = false
+	w.CanQuery = false
+	w.CastShadow = false
+	w.Size = Vector3.new(p.sz, p.sy, p.sx)
+	w.CFrame = base * CFrame.new(-p.cx, p.cy, p.cz) * CFrame.fromMatrix(Vector3.zero, axes[1], axes[2])
+	w.Color = hex3(color, "#FFFFFF")
+	w.Material = Enum.Material.SmoothPlastic
+	w.Parent = folder
+	return w
+end
+
+local function windowPart(folder: Instance, base: CFrame, p: any, wallPaint: string): BasePart
+	if p.shape == "wedge" then
+		return wedgePart(folder, base, p, if p.wallColored then wallPaint else (p.color or "#FFFFFF"))
+	end
 	local cf = base * CFrame.new(-p.cx, p.cy, p.cz)
 	if p.rotY then
 		cf *= CFrame.Angles(0, -math.rad(p.rotY), 0)
@@ -963,6 +1064,7 @@ function Render.windows(room: any, geometry: any, parent: Instance, opts: any?):
 	local o = opts or {}
 	local thick = o.wallThickness or rc.wallThickness
 	local out = o.out or (rc.wallInset + rc.wallThickness / 2)
+	local detail = Render.detail(o)
 	local folder = replaceChild(parent, "DecorWindows", "Folder") :: Folder
 	local wallsByIndex: { [number]: any } = {}
 	for _, w in geo.walls do
@@ -983,7 +1085,8 @@ function Render.windows(room: any, geometry: any, parent: Instance, opts: any?):
 				finish,
 				{ width = op.width * gu, height = op.height * gu, sill = op.sill * gu, wallThickness = thick },
 				wcfg,
-				matCfg
+				matCfg,
+				detail
 			)
 			local paint = Finishes.wallFor(room, info.wallIndex, dc.finishes).paint
 			for _, p in spec.parts do
@@ -997,7 +1100,8 @@ function Render.windows(room: any, geometry: any, parent: Instance, opts: any?):
 				finish,
 				{ width = op.width * gu, height = op.depth * gu, wallThickness = thick },
 				wcfg,
-				matCfg
+				matCfg,
+				detail
 			)
 			for _, p in spec.parts do
 				windowPart(f, base, p, rc.trimColor)

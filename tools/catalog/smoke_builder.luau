@@ -94,7 +94,11 @@ local Builder = modules.Builder
 local Materials = modules.Materials
 
 local created = Materials.ensureVariants()
-assert(created == 6, "expected 6 variants, got " .. created)
+-- wave 4: variants exist only once a PBR colour map is uploaded (all assetIds are 0)
+assert(
+	created == #modules.MaterialMap.variantPlan(Config.get("materials")),
+	"variants vs plan, got " .. created
+)
 assert(Materials.ensureVariants() == 0, "ensureVariants must be idempotent")
 
 local count, parts = 0, 0
@@ -138,7 +142,7 @@ for _, def in Config.items() do
 		end
 		-- world AABB of each slot part must match the pure spec's AABB (rotation conversion check)
 		if p == nil then
-			local spec = Shapes.build(def)
+			local spec = Shapes.build(def, nil, { detail = Builder.getDefaultDetail() })
 			local i = 0
 			local bps = {}
 			for _, d in model:GetDescendants() do
@@ -198,6 +202,35 @@ do
 	local wp = if w:IsA("BasePart") then w else w:FindFirstChildWhichIsA("BasePart")
 	assert(wp:GetAttribute("Glass") == "frosted", "glass attribute")
 	assert(wp.Material == roblox.Enum.Material.SmoothPlastic, "frosted glass material")
+end
+-- wave 4: detail levels and textured material roles
+do
+	local sofa = Config.items().sofa_cozy
+	local lo = Builder.build(sofa, nil, { detail = "low" })
+	local hi = Builder.build(sofa, nil, { detail = "high" })
+	assert(lo:GetAttribute("Detail") == "low" and hi:GetAttribute("Detail") == "high", "detail attribute")
+	assert(#hi:GetDescendants() > #lo:GetDescendants(), "high detail adds parts")
+	local legs = hi:FindFirstChild("legs")
+	local lp = if legs:IsA("BasePart") then legs else legs:FindFirstChildWhichIsA("BasePart")
+	assert(lp.Material == roblox.Enum.Material.Wood, "sofa legs are Wood, got " .. tostring(lp.Material))
+	local cush = hi:FindFirstChild("cushion")
+	local cp = if cush:IsA("BasePart") then cush else cush:FindFirstChildWhichIsA("BasePart")
+	assert(
+		cp.Material == roblox.Enum.Material.Fabric,
+		"sofa cushions are Fabric, got " .. tostring(cp.Material)
+	)
+	for _, def in Config.items() do
+		if def.asset.fallback == "rug_rect" then
+			local rug = Builder.build(def)
+			local f = rug:FindFirstChild("field")
+			local fp = if f:IsA("BasePart") then f else f:FindFirstChildWhichIsA("BasePart")
+			assert(
+				fp.Material == roblox.Enum.Material.Carpet,
+				def.id .. " field is Carpet, got " .. tostring(fp.Material)
+			)
+			break
+		end
+	end
 end
 -- approved mesh that cannot be loaded falls back to procedural geometry
 local approved = table.clone(Config.items().sofa_round_cozy)

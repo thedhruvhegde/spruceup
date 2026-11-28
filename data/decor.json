@@ -164,6 +164,34 @@
     "defaultColor": "#7C7F86"
   },
   "render": {
+    "lod": {
+      "defaultDetail": "med",
+      "floorParts": { "low": 0, "med": 140, "high": 260 },
+      "wainscotParts": { "low": 2, "med": 24, "high": 48 },
+      "wallParts": { "low": 60, "med": 140, "high": 200 },
+      "wainscotPitch": 1.6,
+      "railStuds": 0.22,
+      "stileStuds": 0.2,
+      "panelMarginStuds": 0.12,
+      "concretePanelStuds": 4,
+      "jointStuds": 0.04,
+      "detailHeight": 0.04,
+      "boardGapStuds": 0.03,
+      "plankLengthJitter": 0.4,
+      "toneSteps": [-0.08, 0, 0.05, -0.03],
+      "carpetBorder": { "inset": 0.4, "width": 0.6, "shade": 0.22 },
+      "motifShapes": { "low": 1, "med": 4, "high": 8 },
+      "lightDress": {
+        "rimStuds": 0.06,
+        "rimScale": 1.06,
+        "glowBrightness": 0.35,
+        "glowAngle": 100,
+        "warmColor": "#FFC27A",
+        "warmMix": 0.45,
+        "filamentColor": "#FFE7A8",
+        "maxBulbs": 24
+      }
+    },
     "wallPatternBudget": 160,
     "floorPatternBudget": 200,
     "stencilBudget": 220,

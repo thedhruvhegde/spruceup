@@ -3,8 +3,8 @@
 	HUD — always-on top bar (brief §17: always show timer, prompt, item and
 	light counts).
 
-	  [timer ring] [phase · prompt card ...........] [⚙]
-	  [🪑 42/150] [💡 3/12] [How is my room doing?] [📷] [😊]
+	  [timer ring] [phase · prompt card ...........] []
+	  [42/150] [3/12] [How is my room doing?] [] []
 
 	Timer: PhaseInfo.endsAt vs workspace:GetServerTimeNow(); Freeplay
 	(endsAt == 0) hides it. Counts come from Build.CountsChanged when the
@@ -31,8 +31,10 @@ local Cues = require(UI:WaitForChild("Cues")) :: any
 local Fx = require(UI:WaitForChild("Fx")) :: any
 local Anim = require(UI:WaitForChild("Anim")) :: any
 local Style = require(UI:WaitForChild("Style")) :: any
+local Icon = require(UI:WaitForChild("Icon")) :: any
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Signal = require(Shared:WaitForChild("Signal")) :: any
 local Config = require(Shared:WaitForChild("Config")) :: any
 local SharedUI = Shared:WaitForChild("UI")
 local Timer = require(SharedUI:WaitForChild("Timer")) :: any
@@ -78,14 +80,7 @@ local function chip(parent: Instance, glyph: string, name: string, order: number
 	Util.padding(0, 12).Parent = f
 	Util.list(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center).Parent =
 		f
-	local icon = Util.create("TextLabel", {
-		BackgroundTransparency = 1,
-		Text = glyph,
-		Size = UDim2.fromOffset(20, 36),
-		LayoutOrder = 1,
-		Parent = f,
-	})
-	Theme.text(icon, "label")
+	Icon.new(glyph, { size = 20, color = "inkSoft", layoutOrder = 1, parent = f })
 	local label = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
 		Text = "0/0",
@@ -234,7 +229,8 @@ local function render()
 		then theme.title
 		else (if phase == "Freeplay" then "Build anything you like" else "")
 	local building = Store.isBuildPhase() and not Store.isSpectator()
-	refs.row2.Visible = building
+	refs.row2Wanted = building
+	refs.row2.Visible = building and not HUD:isCompact()
 	refs.preview.instance.Visible = building and phase ~= "Freeplay"
 	refs.photo.instance.Visible = building or phase == "Results"
 	refs.ring:setVisible(info ~= nil and Timer.hasTimer(phase, info.startedAt or 0, info.endsAt or 0))
@@ -274,31 +270,39 @@ local function build()
 	local row1 = Util.create("Frame", {
 		Name = "Row1",
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 56),
+		-- grows when the prompt card grows (1.5x text): nothing below overlaps it
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 1,
 		Parent = bar,
 	})
+	Util.create("UISizeConstraint", { MinSize = Vector2.new(0, 56), Parent = row1 })
 	refs.ring = ProgressRing.new({ size = 56, parent = row1 })
 
 	local card = Util.create("TextButton", {
 		Name = "PromptCard",
 		Text = "",
 		AutoButtonColor = false,
-		Size = UDim2.new(1, -(56 + 8 + 48 + 8), 1, 0),
+		Size = UDim2.new(1, -(56 + 8 + 48 + 8), 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
 		Position = UDim2.fromOffset(64, 0),
 		SelectionImageObject = Theme.selectionRing(),
 		Parent = row1,
 	})
+	Util.create("UISizeConstraint", { MinSize = Vector2.new(0, 56), Parent = card })
 	Theme.paint(card, "BackgroundColor3", "surface")
 	Util.corner(Theme.radius("medium")).Parent = card
 	Style.stroke(card, "stroke")
 	Style.gradient(card, "sheen")
 	Anim.bindPress(card)
 	Util.padding(6, 12).Parent = card
+	Util.list(Enum.FillDirection.Vertical, 0).Parent = card
 	refs.phase = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
 		TextXAlignment = Enum.TextXAlignment.Left,
-		Size = UDim2.new(1, 0, 0.45, 0),
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = 1,
 		Text = "",
 		Parent = card,
 	})
@@ -307,8 +311,9 @@ local function build()
 		BackgroundTransparency = 1,
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextTruncate = Enum.TextTruncate.AtEnd,
-		Size = UDim2.new(1, 0, 0.55, 0),
-		Position = UDim2.fromScale(0, 0.45),
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = 2,
 		Text = "",
 		Parent = card,
 	})
@@ -321,7 +326,7 @@ local function build()
 	end)
 
 	local gear = IconButton.new({
-		glyph = "⚙",
+		glyph = "settings",
 		label = "Settings",
 		parent = row1,
 		onActivated = function()
@@ -350,11 +355,11 @@ local function build()
 	end)
 	l2.Parent = row2
 	refs.row2 = row2
-	refs.items = chip(row2, "🪑", "Items", 1)
-	refs.lights = chip(row2, "💡", "Lights", 2)
+	refs.items = chip(row2, "seating", "Items", 1)
+	refs.lights = chip(row2, "bulb", "Lights", 2)
 	refs.preview = Button.new({
 		text = "How is my room doing?",
-		icon = "✨",
+		icon = "sparkle",
 		role = "caption",
 		height = 44,
 		layoutOrder = 3,
@@ -362,7 +367,7 @@ local function build()
 		onActivated = requestPreview,
 	})
 	refs.photo = IconButton.new({
-		glyph = "📷",
+		glyph = "camera",
 		label = "Photo mode",
 		size = 44,
 		layoutOrder = 4,
@@ -372,7 +377,7 @@ local function build()
 		end,
 	})
 	refs.emote = IconButton.new({
-		glyph = "😊",
+		glyph = "smile",
 		label = "Emotes",
 		size = 44,
 		layoutOrder = 5,
@@ -394,12 +399,12 @@ local function build()
 						Parent = grid,
 					})
 					local emotes = {
-						{ "wave", "👋" },
-						{ "cheer", "🎉" },
-						{ "heart", "❤" },
-						{ "thumbs_up", "👍" },
-						{ "think", "🤔" },
-						{ "sparkle", "✨" },
+						{ "wave", "smile" },
+						{ "cheer", "sparkle" },
+						{ "heart", "heart" },
+						{ "thumbs_up", "check" },
+						{ "think", "info" },
+						{ "sparkle", "sparkle" },
 					}
 					for i, e in emotes do
 						IconButton.new({
@@ -437,6 +442,57 @@ function HUD:addRow(frame: GuiObject, order: number): boolean
 	return true
 end
 
+-- The round strip (variant / twist pills) sits IN the chip row while
+-- building, aligned with the item and light chips; outside building it is
+-- its own row under the prompt card.
+HUD.RowsChanged = Signal.new() -- the HUD's height may have changed (strip moved, compact)
+
+-- Rows' content changed (pill text, wrapping): let dependent layouts re-run.
+function HUD:notifyRows()
+	HUD.RowsChanged:fire()
+	Root.LaneChanged:fire()
+end
+
+function HUD:placeStrip(frame: GuiObject, inChipRow: boolean): boolean
+	if refs.bar == nil or refs.row2 == nil then
+		return false
+	end
+	if inChipRow then
+		frame.Parent = refs.row2
+		frame.LayoutOrder = 10
+		frame.Size = UDim2.fromOffset(0, 0)
+		frame.AutomaticSize = Enum.AutomaticSize.XY
+	else
+		frame.Parent = refs.bar
+		frame.LayoutOrder = 5
+		frame.AutomaticSize = Enum.AutomaticSize.Y
+		frame.Size = UDim2.new(1, 0, 0, 0)
+		HUD:fitRows()
+	end
+	HUD.RowsChanged:fire()
+	Root.LaneChanged:fire()
+	return true
+end
+
+-- Temporary compact HUD: row 2 and extra rows step aside while a flow
+-- needs the space (the 45 s tutorial). Reasons stack.
+local compactReasons: { [string]: boolean } = {}
+function HUD:setCompact(reason: string, on: boolean)
+	compactReasons[reason] = if on then true else nil
+	HUD.RowsChanged:fire()
+	local compact = next(compactReasons) ~= nil
+	if refs.row2 then
+		refs.row2.Visible = not compact and refs.row2Wanted ~= false
+	end
+	for _, f in refs.extraRows or {} do
+		f.Visible = not compact and f:GetAttribute("Wanted") ~= false
+	end
+end
+
+function HUD:isCompact(): boolean
+	return next(compactReasons) ~= nil
+end
+
 -- Side-dock (landscape) layouts: rows under the top bar stop short of the
 -- palette panel, which starts right below row 1, so they wrap instead of
 -- hiding under it.
@@ -448,7 +504,9 @@ function HUD:fitRows()
 	local width = if bp.paletteDock == "side" then UDim.new(1, -(bp.paletteSize + 16)) else UDim.new(1, 0)
 	refs.row2.Size = UDim2.new(width, UDim.new(0, 0))
 	for _, f in refs.extraRows or {} do
-		f.Size = UDim2.new(width, f.Size.Y)
+		if f.Parent == refs.bar then -- rows only (the strip may sit in the chip row)
+			f.Size = UDim2.new(width, f.Size.Y)
+		end
 	end
 end
 

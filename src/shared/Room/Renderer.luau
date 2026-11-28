@@ -42,6 +42,13 @@
 	    panels, slanted ceilings, open-air rooms (no ceiling), half walls with a
 	    cap rail and roof posts, glass walls and glass ceilings, solid platforms
 	    (split level) with generic stairs and railings, mezzanines.
+	  * wave 4: ShellDetail specs (doors, window apron / casing, wall caps,
+	    exterior cladding, ceiling beams / ribs / coffers / rafters, stair nosing,
+	    level edging) in Shell/Detail; small details (switch, outlets, radiator /
+	    vent) in ShellSmall, rebuilt only when a wall or ground item changes;
+	    ceiling roses on ceiling lights. Level: opts.detail ("low"|"med"|"high"),
+	    else Renderer.setDetail(level), else limits.shellDetailDefault ("med");
+	    Renderer.setModelDetail(model, room, level) switches a live room.
 	  * wave 3: Decor.Render.windows(room, geometry, model) draws every window
 	    (pcall; on failure or absence the renderer's plain glass is the
 	    fallback). room.windows is part of the ShellKey.
@@ -54,6 +61,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local RoomFolder = script.Parent
 local Config = require(Shared:WaitForChild("Config")) :: any
 local Geometry = require(RoomFolder:WaitForChild("Geometry")) :: any
+local ShellDetail = require(RoomFolder:WaitForChild("ShellDetail")) :: any
 local Grid = require(Shared:WaitForChild("Placement"):WaitForChild("Grid")) :: any
 local Validate = require(Shared:WaitForChild("Placement"):WaitForChild("Validate")) :: any
 
@@ -555,6 +563,87 @@ local function buildStairs(shell: Instance, root: CFrame, st: any, u: number)
 	end
 end
 
+-- ------------------------------------------------------------ shell detail (wave 4)
+
+-- "low" | "med" | "high"; opts.detail per render, else Renderer.setDetail(), else limits.shellDetailDefault
+local defaultDetail: string? = nil
+local currentDetail = "med"
+
+function Renderer.setDetail(level: string)
+	if level == "medium" then
+		level = "med"
+	end
+	if level == "low" or level == "med" or level == "high" then
+		defaultDetail = level
+	end
+end
+
+local function detailFor(model: Model, opts: any?): string
+	local d = (opts and opts.detail)
+		or model:GetAttribute("Detail")
+		or defaultDetail
+		or limits().shellDetailDefault
+	if d == "medium" then
+		d = "med"
+	end
+	return if d == "low" or d == "high" then d else "med"
+end
+
+-- Sets the level for this render pass and hands it to Decor's Render, whose
+-- walls/floor/windows/lights default to Render.setDetail when no per-call
+-- opts.detail is given.
+local function setCurrentDetail(model: any, opts: any)
+	currentDetail = detailFor(model, opts)
+	local D = DecorRender()
+	if D and type(D.setDetail) == "function" then
+		pcall(D.setDetail, currentDetail)
+	end
+end
+
+local function materialOf(name: string): Enum.Material
+	local ok, m = pcall(function()
+		return (Enum.Material :: any)[name]
+	end)
+	return if ok and m then m else Enum.Material.SmoothPlastic
+end
+
+-- One Part per ShellDetail spec, room-local `root`.
+local function buildSpecs(folder: Instance, specs: { any }, root: CFrame)
+	for _, sp in specs do
+		local p = Instance.new("Part")
+		p.Name = sp.name
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanTouch = false
+		p.TopSurface = Enum.SurfaceType.Smooth
+		p.BottomSurface = Enum.SurfaceType.Smooth
+		if sp.shape == "cylinder" then
+			p.Shape = Enum.PartType.Cylinder
+		end
+		p.Size = Vector3.new(sp.size.x, sp.size.y, sp.size.z)
+		p.CFrame = root
+			* CFrame.fromMatrix(
+				Vector3.new(sp.pos.x, sp.pos.y, sp.pos.z),
+				Vector3.new(sp.xAxis.x, sp.xAxis.y, sp.xAxis.z),
+				Vector3.new(sp.yAxis.x, sp.yAxis.y, sp.yAxis.z)
+			)
+		p.Color = hexColor(sp.color, BOX_COLOR)
+		p.Material = materialOf(sp.material)
+		if sp.transparency then
+			p.Transparency = sp.transparency
+		end
+		p.CastShadow = sp.lod == 1 and sp.material ~= "Glass" and sp.material ~= "Neon"
+		if sp.wallIndex then
+			p:SetAttribute("WallIndex", sp.wallIndex)
+		end
+		p.Parent = folder
+	end
+end
+
+local function templateOf(room: any): any
+	return Config.templates()[room.templateId]
+end
+
 local function buildShell(
 	model: Model,
 	room: any,
@@ -647,6 +736,23 @@ local function buildShell(
 	for _, st in geo.stairs or {} do
 		buildStairs(shell, root, st, u)
 	end
+	-- wave 4 detail: doors, trims, caps, exterior, beams, nosing, edging
+	local okSpecs, specs = pcall(
+		ShellDetail.shell,
+		geo,
+		ShellDetail.style(templateOf(room)),
+		lim,
+		currentDetail,
+		{ windowSills = drawWindowGlass }
+	)
+	if okSpecs then
+		local detailFolder = Instance.new("Folder")
+		detailFolder.Name = "Detail"
+		detailFolder.Parent = shell
+		buildSpecs(detailFolder, specs, root)
+	else
+		warn("[Room.Renderer] shell detail failed: " .. tostring(specs))
+	end
 	for _, d in shell:GetDescendants() do
 		if d:IsA("BasePart") and d.Material ~= Enum.Material.Glass then
 			d.CastShadow = d.Name == "Ceiling" or string.sub(d.Name, 1, 4) == "Wall"
@@ -660,7 +766,8 @@ end
 function Renderer.buildItemModel(def: any, placed: any?): Model
 	local B = Builder()
 	if B and type(B.build) == "function" then
-		local ok, m = pcall(B.build, def, placed)
+		-- items follow the same detail level as the room shell (setCurrentDetail)
+		local ok, m = pcall(B.build, def, placed, { detail = currentDetail })
 		if ok and typeof(m) == "Instance" and m:IsA("Model") then
 			return m
 		end
@@ -899,6 +1006,12 @@ local function syncItem(
 		applyScale(m, scale)
 		m:PivotTo(root * cf)
 		addLight(m, it, def)
+		if it.surface == "ceiling" and def.light then
+			local okRose, rose = pcall(ShellDetail.ceilingRose, def.height * scale, currentDetail)
+			if okRose then
+				buildSpecs(m, rose, m:GetPivot())
+			end
+		end
 		m.Parent = itemsFolder
 		return
 	end
@@ -1111,6 +1224,8 @@ local function shellKey(room: any): string
 end
 
 local function rebuildShell(model: Model, room: any, geo: any, opts: any)
+	setCurrentDetail(model, opts)
+	model:SetAttribute("Detail", currentDetail)
 	for _, name in { "DecorWalls", "DecorFloor" } do
 		local f = model:FindFirstChild(name)
 		if f then
@@ -1139,7 +1254,54 @@ local function rebuildShell(model: Model, room: any, geo: any, opts: any)
 	drawWindowGlass = not windowsOk
 	buildShell(model, room, geo, rootOf(model), decorWalls, decorFloor)
 	drawWindowGlass = true
-	model:SetAttribute("ShellKey", shellKey(room))
+	model:SetAttribute("ShellKey", shellKey(room) .. "|" .. currentDetail)
+end
+
+-- Small details (switch, outlets, radiator / vent) yield to items: rebuilt
+-- only when the shell, the detail level or a wall / ground-floor item changes.
+local function smallKey(model: Model, room: any): string
+	local parts: { string } = { tostring(model:GetAttribute("ShellKey")) }
+	local uids = {}
+	for uid, it in room.items do
+		if it.surface == "wall" or (it.surface == "floor" and it.cell.y == 0) then
+			table.insert(uids, uid)
+		end
+	end
+	table.sort(uids)
+	for _, uid in uids do
+		local it = room.items[uid]
+		local f = it.fine or {}
+		table.insert(
+			parts,
+			`{uid}:{it.itemId}:{it.surface}:{it.wallIndex}:{it.cell.x},{it.cell.y},{it.cell.z}:{it.rotation}:{it.angle}:{f[1]},{f[2]}:{it.scale}`
+		)
+	end
+	return table.concat(parts, ";")
+end
+
+local function syncSmall(model: Model, room: any, geo: any)
+	local key = smallKey(model, room)
+	local old = model:FindFirstChild("ShellSmall")
+	if old and model:GetAttribute("SmallKey") == key then
+		return
+	end
+	if old then
+		old:Destroy()
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = "ShellSmall"
+	local ok, specs = pcall(ShellDetail.small, geo, ShellDetail.style(templateOf(room)), room, {
+		get = function(_: any, id: string): any
+			return defsTable()[id]
+		end,
+	}, limits(), detailFor(model, nil))
+	if ok then
+		buildSpecs(folder, specs, rootOf(model))
+	else
+		warn("[Room.Renderer] small details failed: " .. tostring(specs))
+	end
+	folder.Parent = model
+	model:SetAttribute("SmallKey", key)
 end
 
 -- ------------------------------------------------------------ public
@@ -1169,6 +1331,7 @@ function Renderer.render(room: any, parent: Instance, opts: any?): Model
 	if geo then
 		rebuildShell(model, room, geo, o)
 		syncAllItems(model, room, geo)
+		syncSmall(model, room, geo)
 	else
 		warn("[Room.Renderer] unknown template " .. tostring(room.templateId))
 	end
@@ -1181,13 +1344,15 @@ function Renderer.sync(model: Model, room: any)
 	if geo == nil then
 		return
 	end
-	if model:GetAttribute("ShellKey") ~= shellKey(room) then
+	if model:GetAttribute("ShellKey") ~= shellKey(room) .. "|" .. detailFor(model, nil) then
 		rebuildShell(model, room, geo, {
 			includeCanvases = model:GetAttribute("IncludeCanvases") ~= false,
 			blurCanvases = model:GetAttribute("BlurCanvases") == true,
 		})
 	end
+	setCurrentDetail(model, nil)
 	syncAllItems(model, room, geo)
+	syncSmall(model, room, geo)
 end
 
 function Renderer.update(model: Model, room: any, changedUid: number?)
@@ -1227,9 +1392,22 @@ function Renderer.update(model: Model, room: any, changedUid: number?)
 		table.insert(order, uid)
 	end
 	table.sort(order)
+	setCurrentDetail(model, nil)
 	for _, uid in order do
 		syncItem(folder, room, uid, geo, root, defs, u)
 	end
+	syncSmall(model, room, geo)
+end
+
+--- Changes the shell detail level of a rendered room ("low" | "med" | "high")
+--- and rebuilds the shell, small details and ceiling roses.
+function Renderer.setModelDetail(model: Model, room: any, level: string)
+	model:SetAttribute("Detail", if level == "medium" then "med" else level)
+	local items = model:FindFirstChild("Items")
+	if items then
+		items:ClearAllChildren() -- ceiling roses follow the level: rebuild item models
+	end
+	Renderer.sync(model, room)
 end
 
 Renderer.geometryFor = geometryFor

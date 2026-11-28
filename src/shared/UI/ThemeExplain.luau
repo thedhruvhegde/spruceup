@@ -257,6 +257,99 @@ function ThemeExplain.tagRows(tagHits: { [string]: number }?, glyphs: Glyphs): {
 	return out
 end
 
+export type Chip = { text: string, good: boolean, key: string }
+
+local function prettyWord(s: string): string
+	local w = string.gsub(s, "_", " ")
+	return (string.gsub(w, "^%l", string.upper))
+end
+
+-- Compact chips for the podium ("Glow ✓✓", "Palette ✗"): theme hits first
+-- (most checks first), then palette and mood, then misses. At most `max`
+-- chips; `more` counts the rest for a "+N" disclosure. Built from the
+-- scorer's own notes (tagHits as a fallback), never a number.
+function ThemeExplain.chips(b: any, max: number, glyphs: Glyphs): { chips: { Chip }, more: number }
+	type Hit = { chip: Chip, rank: number, marks: number }
+	local hits: { Hit } = {}
+	local seenTag: { [string]: boolean } = {}
+	for _, n in (if type(b) == "table" and type(b.notes) == "table" then b.notes else {}) do
+		local p = ThemeExplain.parseNote(n)
+		if p then
+			if (p.key == "tag" or p.key == "bonus") and p.tag then
+				seenTag[p.tag] = true
+				local good = p.verdict == "good"
+				local mark = if good then string.rep(glyphs.good, math.clamp(p.marks, 1, 3)) else glyphs.bad
+				table.insert(hits, {
+					chip = { text = `{prettyWord(p.tag)} {mark}`, good = good, key = p.tag },
+					rank = if good then 1 else 4,
+					marks = p.marks,
+				})
+			elseif p.key == "palette" or p.key == "mood" then
+				local good = p.verdict == "good"
+				table.insert(hits, {
+					chip = {
+						text = `{prettyWord(p.key)} {if good then glyphs.good else glyphs.bad}`,
+						good = good,
+						key = p.key,
+					},
+					rank = if good then 2 else 3,
+					marks = 0,
+				})
+			elseif p.key == "offtheme" then
+				table.insert(hits, {
+					chip = { text = `Off-theme {glyphs.bad}`, good = false, key = "offtheme" },
+					rank = 5,
+					marks = 0,
+				})
+			end
+		end
+	end
+	if type(b) == "table" and type(b.tagHits) == "table" then
+		for tag, n in b.tagHits do
+			if not seenTag[tag] then
+				local good = n > 0
+				table.insert(hits, {
+					chip = {
+						text = `{prettyWord(tag)} {if good
+							then string.rep(glyphs.good, math.clamp(n, 1, 3))
+							else glyphs.bad}`,
+						good = good,
+						key = tag,
+					},
+					rank = if good then 1 else 4,
+					marks = n,
+				})
+			end
+		end
+	end
+	-- one chip per key (off-theme notes come one per tag)
+	local byKey: { [string]: boolean } = {}
+	local uniq: { Hit } = {}
+	for _, h in hits do
+		if not byKey[h.chip.key] then
+			byKey[h.chip.key] = true
+			table.insert(uniq, h)
+		end
+	end
+	table.sort(uniq, function(a: Hit, c: Hit): boolean
+		if a.rank ~= c.rank then
+			return a.rank < c.rank
+		end
+		if a.marks ~= c.marks then
+			return a.marks > c.marks
+		end
+		return a.chip.text < c.chip.text
+	end)
+	local out: { Chip } = {}
+	for i, h in uniq do
+		if i > max then
+			break
+		end
+		table.insert(out, h.chip)
+	end
+	return { chips = out, more = math.max(0, #uniq - max) }
+end
+
 -- "books ✓✓, candlelight ✓, palette ✓, mood ✗ too bright"
 function ThemeExplain.summary(b: any, glyphs: Glyphs): string
 	local parts = {}

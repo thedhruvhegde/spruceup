@@ -15,10 +15,18 @@
 	  layoutOrder, zIndex, canvas (CanvasGroup card for fade-in), visible
 	Style.pill(parent, text, tone, order?) -> TextLabel  rounded badge
 	Style.label(parent, text, role, color, order?, props?) -> TextLabel
-	Style.space(name) -> px   spacing tokens (xs s m l xl xxl)
+	Style.space(name) -> px   spacing tokens on a 4-pt grid (xxs 2, xs 4, s 8, m 12, l 16, xl 24, xxl 32)
+	Style.primaryDepth(button)  primary buttons: vertical UIGradient plus a
+	  soft inner highlight along the top edge
+	Style.header(parent, title, { icon?, subtitle?, order? }) -> Frame
+	  the one panel-header style: icon badge + title (+ subtitle), truncating
+	Style.section(parent, text, order) -> TextLabel   section header (caption,
+	  bold, ink-soft), the same in every panel
+	Style.divider(parent, order) -> Frame   1 px hairline in the stroke colour
 ]]
 local Theme = require(script.Parent:WaitForChild("Theme")) :: any
 local Util = require(script.Parent:WaitForChild("Util")) :: any
+local Icon = require(script.Parent:WaitForChild("Icon")) :: any
 
 local Style = {}
 
@@ -36,6 +44,127 @@ function Style.gradient(inst: Instance, name: string, rotation: number?): UIGrad
 	grad.Rotation = rotation or 90
 	grad.Parent = inst
 	return grad
+end
+
+-- Decoration only: never call this on a frame whose own children are laid
+-- out by a UIListLayout / UIGridLayout (the highlight would become a list
+-- item). Buttons keep their laid-out children in an inner Content frame.
+function Style.primaryDepth(btn: GuiObject)
+	Style.gradient(btn, "primary")
+	if btn:FindFirstChildOfClass("UIListLayout") or btn:FindFirstChildOfClass("UIGridLayout") then
+		return
+	end
+	local hi = Instance.new("Frame")
+	hi.Name = "InnerHighlight"
+	hi.BorderSizePixel = 0
+	hi.BackgroundColor3 = Color3.new(1, 1, 1)
+	hi.BackgroundTransparency = 0.78
+	hi.Size = UDim2.new(1, -16, 0, 1)
+	hi.Position = UDim2.new(0.5, 0, 0, 2)
+	hi.AnchorPoint = Vector2.new(0.5, 0)
+	hi.ZIndex = btn.ZIndex + 1
+	hi.Parent = btn
+end
+
+function Style.section(parent: Instance, text: string, order: number?): TextLabel
+	local l = Util.create("TextLabel", {
+		Name = "Section",
+		BackgroundTransparency = 1,
+		Text = string.upper(text),
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		Size = UDim2.new(1, 0, 0, 20),
+		LayoutOrder = order or 0,
+	})
+	Theme.text(l, "caption", "inkSoft")
+	l.FontFace = Theme.font("label")
+	l.Parent = parent
+	return l
+end
+
+function Style.divider(parent: Instance, order: number?): Frame
+	local f = Util.create("Frame", {
+		Name = "Divider",
+		BorderSizePixel = 0,
+		Size = UDim2.new(1, 0, 0, 1),
+		LayoutOrder = order or 0,
+	})
+	Theme.paint(f, "BackgroundColor3", "stroke")
+	f.Parent = parent
+	return f
+end
+
+function Style.header(parent: Instance, title: string, opts: any?): Frame
+	local o = opts or {}
+	local h = Util.create("Frame", {
+		Name = "Header",
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = o.order or 0,
+	})
+	Util.list(
+		Enum.FillDirection.Horizontal,
+		Theme.space("s"),
+		Enum.HorizontalAlignment.Left,
+		Enum.VerticalAlignment.Center
+	).Parent =
+		h
+	local textW = 0
+	if o.icon then
+		local badge = Util.create("Frame", {
+			Name = "IconBadge",
+			Size = UDim2.fromOffset(32, 32),
+			LayoutOrder = 1,
+			Parent = h,
+		})
+		Theme.paint(badge, "BackgroundColor3", "accentSoft")
+		Util.corner(Theme.radius("small")).Parent = badge
+		Icon.new(o.icon, {
+			size = 20,
+			color = "accent",
+			position = UDim2.fromScale(0.5, 0.5),
+			anchor = Vector2.new(0.5, 0.5),
+			parent = badge,
+		})
+		textW = 40
+	end
+	local col = Util.create("Frame", {
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, -textW, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = 2,
+		Parent = h,
+	})
+	Util.list(Enum.FillDirection.Vertical, 0).Parent = col
+	local t = Util.create("TextLabel", {
+		Name = "Title",
+		BackgroundTransparency = 1,
+		Text = title,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = 1,
+		Parent = col,
+	})
+	Theme.text(t, "title", "ink")
+	if o.subtitle then
+		local st = Util.create("TextLabel", {
+			Name = "Subtitle",
+			BackgroundTransparency = 1,
+			Text = o.subtitle,
+			TextXAlignment = Enum.TextXAlignment.Left,
+			TextWrapped = true,
+			Size = UDim2.new(1, 0, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			LayoutOrder = 2,
+			Parent = col,
+		})
+		Theme.text(st, "caption", "inkSoft")
+	end
+	h.Parent = parent
+	return h
 end
 
 function Style.stroke(inst: Instance, colorName: string?, thickness: number?): UIStroke
@@ -112,8 +241,13 @@ function Style.pill(parent: Instance, text: string, tone: string, order: number?
 	})
 	Theme.paint(l, "BackgroundColor3", tone)
 	Theme.text(l, "caption", "inkInverse")
+	l.TextTruncate = Enum.TextTruncate.AtEnd
 	Util.corner(Theme.radius("pill")).Parent = l
 	Util.padding(0, 10).Parent = l
+	Util.create("UISizeConstraint", {
+		MaxSize = Vector2.new((Theme.tokens.type and Theme.tokens.type.maxPillText) or 180, math.huge),
+		Parent = l,
+	})
 	return l
 end
 

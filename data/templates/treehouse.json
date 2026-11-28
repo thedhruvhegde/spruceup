@@ -63,5 +63,12 @@
     "ceilingHeight": [22, 30],
     "maxWindows": 3,
     "doorMovable": true
+  },
+  "shell": {
+    "door": "plank",
+    "exterior": "siding",
+    "ceiling": "dome_ribs",
+    "heater": "none",
+    "trim": "#7A5432"
   }
 }

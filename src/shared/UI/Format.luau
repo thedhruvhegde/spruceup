@@ -94,13 +94,35 @@ function Format.multiplier(m: number): string
 end
 
 -- Fills "{1}", "{2}" placeholders from args (used for Notice codes).
-function Format.template(tpl: string, args: { any }?): string
+-- Case-insensitive de-duplication (first spelling wins) capped at `max`;
+-- returns the kept labels and how many more there were (for a "+N" chip).
+function Format.uniqueCapped(list: { string }, max: number): ({ string }, number)
+	local seen: { [string]: boolean } = {}
+	local uniq: { string } = {}
+	for _, s in list do
+		local k = string.lower(s)
+		if s ~= "" and not seen[k] then
+			seen[k] = true
+			table.insert(uniq, s)
+		end
+	end
+	local out = {}
+	for i = 1, math.min(max, #uniq) do
+		out[i] = uniq[i]
+	end
+	return out, math.max(0, #uniq - max)
+end
+
+-- Fills "{1}" (positional) and "{name}" (named) placeholders; missing
+-- values become "" so a notice never shows raw braces.
+function Format.template(tpl: string, args: { [any]: any }?): string
 	if not args then
 		return tpl
 	end
 	return (
-		string.gsub(tpl, "{(%d+)}", function(i: string)
-			local v = args[tonumber(i) :: number]
+		string.gsub(tpl, "{([%w_]+)}", function(k: string)
+			local n = tonumber(k)
+			local v = if n then args[n] else args[k]
 			return if v == nil then "" else tostring(v)
 		end)
 	)

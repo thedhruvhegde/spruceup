@@ -34,5 +34,11 @@
     "ceilingHeight": [22, 30],
     "maxWindows": 0,
     "doorMovable": true
+  },
+  "shell": {
+    "door": "none",
+    "exterior": "siding",
+    "ceiling": "dome_ribs",
+    "heater": "none"
   }
 }

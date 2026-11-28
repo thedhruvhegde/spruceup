@@ -1,0 +1,1375 @@
+{
+ "version": 1,
+ "style": "monoline 2/24 stroke, round caps, white on transparent; tint with ImageColor3",
+ "sizes": [
+  64,
+  128
+ ],
+ "icons": {
+  "back": {
+   "assetId": 0,
+   "glyph": "‹",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/back_64.png",
+     "sha1": "b482d563cf4a3a70e576802de581d35cc1091119"
+    },
+    "128": {
+     "path": "art/ui/icons/png/back_128.png",
+     "sha1": "5856452c0ef954a739af4c3d3df4a127603c9a71"
+    }
+   }
+  },
+  "bath": {
+   "assetId": 0,
+   "glyph": "◒",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/bath_64.png",
+     "sha1": "406ed55629be6e8e8e5cf54534a2ee5f1d1003f7"
+    },
+    "128": {
+     "path": "art/ui/icons/png/bath_128.png",
+     "sha1": "c17f882b8daef1ffff38363b341836c3e99bb1ad"
+    }
+   }
+  },
+  "bed": {
+   "assetId": 0,
+   "glyph": "▬",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/bed_64.png",
+     "sha1": "d3acaec3c1e604821908261befd3497d00323aec"
+    },
+    "128": {
+     "path": "art/ui/icons/png/bed_128.png",
+     "sha1": "ea421d824c70aef13a2cb45cfb4a06aa230b851c"
+    }
+   }
+  },
+  "bolt": {
+   "assetId": 0,
+   "glyph": "ϟ",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/bolt_64.png",
+     "sha1": "a98b24c3b72d8c43adeab8fb34691dd28c0514c9"
+    },
+    "128": {
+     "path": "art/ui/icons/png/bolt_128.png",
+     "sha1": "e665880d044888bd4795735da46ecdb0523b3c35"
+    }
+   }
+  },
+  "brick": {
+   "assetId": 0,
+   "glyph": "▩",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/brick_64.png",
+     "sha1": "15da455dc36e477e99ac4f06d81cbd0df17b64bb"
+    },
+    "128": {
+     "path": "art/ui/icons/png/brick_128.png",
+     "sha1": "7662a9f3995b7c377e9bbf0f8ecf9b890ad950b7"
+    }
+   }
+  },
+  "brush": {
+   "assetId": 0,
+   "glyph": "✐",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/brush_64.png",
+     "sha1": "161f32312d291a726132bed363e80e4ffac2cfab"
+    },
+    "128": {
+     "path": "art/ui/icons/png/brush_128.png",
+     "sha1": "88d9551146585d2f8c7bfb2887ba998292eb406c"
+    }
+   }
+  },
+  "bulb": {
+   "assetId": 0,
+   "glyph": "✺",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/bulb_64.png",
+     "sha1": "c56793026e015a0737e3e06a2ebe56130469d86a"
+    },
+    "128": {
+     "path": "art/ui/icons/png/bulb_128.png",
+     "sha1": "059e5509030737aa10ab7b71352e866f652b724e"
+    }
+   }
+  },
+  "camera": {
+   "assetId": 0,
+   "glyph": "◉",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/camera_64.png",
+     "sha1": "5a0c43ba10cca3b9326f907e031b0f396dc710a3"
+    },
+    "128": {
+     "path": "art/ui/icons/png/camera_128.png",
+     "sha1": "c6aad58cc5b396184580a2acca5ce204711416f9"
+    }
+   }
+  },
+  "card": {
+   "assetId": 0,
+   "glyph": "◆",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/card_64.png",
+     "sha1": "f453a5e69494ece4d5d06082e0f25a61b0008a9d"
+    },
+    "128": {
+     "path": "art/ui/icons/png/card_128.png",
+     "sha1": "9373e73386daaaaf97f00fce119940fbb26d6663"
+    }
+   }
+  },
+  "check": {
+   "assetId": 0,
+   "glyph": "✓",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/check_64.png",
+     "sha1": "a46aacf6527fc34a60a3fa06f097696047089484"
+    },
+    "128": {
+     "path": "art/ui/icons/png/check_128.png",
+     "sha1": "bc8356aba5662407f98c9adfb974f03cfacda232"
+    }
+   }
+  },
+  "clock": {
+   "assetId": 0,
+   "glyph": "◷",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/clock_64.png",
+     "sha1": "7d1a35cf84766072e57604372fbcde3f25aa2bed"
+    },
+    "128": {
+     "path": "art/ui/icons/png/clock_128.png",
+     "sha1": "05c9a88742f9d6ed21a5933c8ad2640cdc967ff8"
+    }
+   }
+  },
+  "close": {
+   "assetId": 0,
+   "glyph": "✕",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/close_64.png",
+     "sha1": "f01b6b00b91ead4950f65c2fc9ddca622d8a7543"
+    },
+    "128": {
+     "path": "art/ui/icons/png/close_128.png",
+     "sha1": "135158149acd6451022c6ee327ace0a713084463"
+    }
+   }
+  },
+  "coin": {
+   "assetId": 0,
+   "glyph": "¢",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/coin_64.png",
+     "sha1": "af6f9ccb139581d73403c98328c3fa09b1138926"
+    },
+    "128": {
+     "path": "art/ui/icons/png/coin_128.png",
+     "sha1": "01d3f63acf7ccc11001fe64263a97df0d2bd0fbf"
+    }
+   }
+  },
+  "copy": {
+   "assetId": 0,
+   "glyph": "⧉",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/copy_64.png",
+     "sha1": "56fa7e3fc07909ac40dc2379491ee5f679ed0b74"
+    },
+    "128": {
+     "path": "art/ui/icons/png/copy_128.png",
+     "sha1": "0fae49fff81124f665976f9e5fbc7396f98412fd"
+    }
+   }
+  },
+  "corner": {
+   "assetId": 0,
+   "glyph": "◸",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/corner_64.png",
+     "sha1": "53a3f8b56321e835f7ca82758062ec47f3767b8d"
+    },
+    "128": {
+     "path": "art/ui/icons/png/corner_128.png",
+     "sha1": "85a2f97d86fe5adfdb1960bb2c30ac12a424fc1f"
+    }
+   }
+  },
+  "cross": {
+   "assetId": 0,
+   "glyph": "✗",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/cross_64.png",
+     "sha1": "4e0f78e8436c9a782c3c4386f613e8a4c57d14d8"
+    },
+    "128": {
+     "path": "art/ui/icons/png/cross_128.png",
+     "sha1": "8cfe045d4e11feda9832e2687cebf15fd1f75e5c"
+    }
+   }
+  },
+  "crown": {
+   "assetId": 0,
+   "glyph": "♛",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/crown_64.png",
+     "sha1": "a0e64fe8c03320c442632f9e938989b0974ffb44"
+    },
+    "128": {
+     "path": "art/ui/icons/png/crown_128.png",
+     "sha1": "e9c2daecdccc840ff523c2cc7fe5ae966b5de4d0"
+    }
+   }
+  },
+  "cycle": {
+   "assetId": 0,
+   "glyph": "⟳",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/cycle_64.png",
+     "sha1": "6c2d108ee6f6920a992a3b9318810dd571ebc41d"
+    },
+    "128": {
+     "path": "art/ui/icons/png/cycle_128.png",
+     "sha1": "706d84bfd4d276a06f5500a2936de04d79a2a627"
+    }
+   }
+  },
+  "down": {
+   "assetId": 0,
+   "glyph": "▼",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/down_64.png",
+     "sha1": "a5a17803051034fb99c41b55d3deeea9bb1ab5ae"
+    },
+    "128": {
+     "path": "art/ui/icons/png/down_128.png",
+     "sha1": "e677ada7726773a30598093eb6a7f30b2d0f9c2a"
+    }
+   }
+  },
+  "dropper": {
+   "assetId": 0,
+   "glyph": "◍",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/dropper_64.png",
+     "sha1": "b734db821a3cf82ff0c33561902e560629edeac5"
+    },
+    "128": {
+     "path": "art/ui/icons/png/dropper_128.png",
+     "sha1": "f32dccd7f6298bba977a03f8bd55cae52ef31f27"
+    }
+   }
+  },
+  "duplicate": {
+   "assetId": 0,
+   "glyph": "⧉",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/duplicate_64.png",
+     "sha1": "1b4284704ff61681f468ff729d9c05b0b3f6fe17"
+    },
+    "128": {
+     "path": "art/ui/icons/png/duplicate_128.png",
+     "sha1": "55c77b057987f69f0b204db86417a38430f55627"
+    }
+   }
+  },
+  "ellipse": {
+   "assetId": 0,
+   "glyph": "◯",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/ellipse_64.png",
+     "sha1": "ec00f1acbe9959fd2b16d8ba30b99057e5da75f3"
+    },
+    "128": {
+     "path": "art/ui/icons/png/ellipse_128.png",
+     "sha1": "96eee74a642490cf4041cad07cbd44e86767cb32"
+    }
+   }
+  },
+  "eraser": {
+   "assetId": 0,
+   "glyph": "⌫",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/eraser_64.png",
+     "sha1": "c1d007208062fff1fb124a7724bab31158e40978"
+    },
+    "128": {
+     "path": "art/ui/icons/png/eraser_128.png",
+     "sha1": "1c49f5566859c0d694db8cf8ced094e36a5019c8"
+    }
+   }
+  },
+  "eye": {
+   "assetId": 0,
+   "glyph": "◉",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/eye_64.png",
+     "sha1": "4e80388cd7719fb5c8c7ed1474c5b7bd81bc6988"
+    },
+    "128": {
+     "path": "art/ui/icons/png/eye_128.png",
+     "sha1": "e13dd2b4f2e25d3925c391bd8300078a439a7d8d"
+    }
+   }
+  },
+  "eye_off": {
+   "assetId": 0,
+   "glyph": "◌",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/eye_off_64.png",
+     "sha1": "51d96030686bb01ee704f0f1036469feb9414220"
+    },
+    "128": {
+     "path": "art/ui/icons/png/eye_off_128.png",
+     "sha1": "97b23336046a5a54a3c98e6a02ea27bdbbb54175"
+    }
+   }
+  },
+  "fill": {
+   "assetId": 0,
+   "glyph": "◕",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/fill_64.png",
+     "sha1": "00b28e1dbbe4ee147ee549dd5396cd667a0488ed"
+    },
+    "128": {
+     "path": "art/ui/icons/png/fill_128.png",
+     "sha1": "7a87645155b006b4b05213fcedd5eecaf1b27cc2"
+    }
+   }
+  },
+  "film": {
+   "assetId": 0,
+   "glyph": "▶",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/film_64.png",
+     "sha1": "1db7b230a68aebe886c2aa17e82557a8e2fcfd2f"
+    },
+    "128": {
+     "path": "art/ui/icons/png/film_128.png",
+     "sha1": "073b5d81c6c7107ac6551545489d64b8f7151812"
+    }
+   }
+  },
+  "filter": {
+   "assetId": 0,
+   "glyph": "≡",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/filter_64.png",
+     "sha1": "fa209ac00de4e9129268a0294d0a27e430c1de9a"
+    },
+    "128": {
+     "path": "art/ui/icons/png/filter_128.png",
+     "sha1": "84d4c3c724e585cc33778eeaf019f34eafc3c7ec"
+    }
+   }
+  },
+  "flag": {
+   "assetId": 0,
+   "glyph": "⚑",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/flag_64.png",
+     "sha1": "f342199acf96c4d3a7737defa464ef148203ac88"
+    },
+    "128": {
+     "path": "art/ui/icons/png/flag_128.png",
+     "sha1": "2daf93086d4e1c651f97a3b46123cf5ce9c8498b"
+    }
+   }
+  },
+  "floor": {
+   "assetId": 0,
+   "glyph": "▱",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/floor_64.png",
+     "sha1": "a1e2a4e47d0ccaa2f3de89a3137327f6a1a49901"
+    },
+    "128": {
+     "path": "art/ui/icons/png/floor_128.png",
+     "sha1": "72d155d343e139275ff2db38109b1d5f6ede2da4"
+    }
+   }
+  },
+  "folder": {
+   "assetId": 0,
+   "glyph": "▱",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/folder_64.png",
+     "sha1": "ebabadecc06f2c0c1691fef74bca6a297ec21e6c"
+    },
+    "128": {
+     "path": "art/ui/icons/png/folder_128.png",
+     "sha1": "da933c84886dfe4ee6e626130b796ca15c0dacd2"
+    }
+   }
+  },
+  "frame": {
+   "assetId": 0,
+   "glyph": "▣",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/frame_64.png",
+     "sha1": "73cce7ae1b42dc543e980b363631bb1f0fe690e0"
+    },
+    "128": {
+     "path": "art/ui/icons/png/frame_128.png",
+     "sha1": "e3514f9b01138cbb730149643b45643935c16fb7"
+    }
+   }
+  },
+  "grid": {
+   "assetId": 0,
+   "glyph": "▦",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/grid_64.png",
+     "sha1": "86537aeb784aceed1d3beea4a86bfbb393f4d96c"
+    },
+    "128": {
+     "path": "art/ui/icons/png/grid_128.png",
+     "sha1": "9b745d87521911b4690bba58878d2376da4be353"
+    }
+   }
+  },
+  "heart": {
+   "assetId": 0,
+   "glyph": "♥",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/heart_64.png",
+     "sha1": "5c71939800f20b4d33c8325919bfd74e752de2d3"
+    },
+    "128": {
+     "path": "art/ui/icons/png/heart_128.png",
+     "sha1": "6426228470a48b7c0cadb8bf47656a11cc22c528"
+    }
+   }
+  },
+  "home": {
+   "assetId": 0,
+   "glyph": "⌂",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/home_64.png",
+     "sha1": "0ac4177745db08d04541e4d4277eb72c26017502"
+    },
+    "128": {
+     "path": "art/ui/icons/png/home_128.png",
+     "sha1": "3f30bc6347783b5d5ce02c9a27058364c3f10538"
+    }
+   }
+  },
+  "hotbar": {
+   "assetId": 0,
+   "glyph": "▭",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/hotbar_64.png",
+     "sha1": "bca3d5456791890fffb1e09b1a07c30680d29259"
+    },
+    "128": {
+     "path": "art/ui/icons/png/hotbar_128.png",
+     "sha1": "0d6f0e852018b52419b1fc0ba52407071fa33aae"
+    }
+   }
+  },
+  "info": {
+   "assetId": 0,
+   "glyph": "ⓘ",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/info_64.png",
+     "sha1": "438deea94b0c8da85f4c46eb5047730bacb824a7"
+    },
+    "128": {
+     "path": "art/ui/icons/png/info_128.png",
+     "sha1": "a6843149d89c5b1c33b8652c974b4b181e697751"
+    }
+   }
+  },
+  "line": {
+   "assetId": 0,
+   "glyph": "╱",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/line_64.png",
+     "sha1": "bf26d4b0d98eb72bb9c90d4d7fbac963fcb484a6"
+    },
+    "128": {
+     "path": "art/ui/icons/png/line_128.png",
+     "sha1": "6007fcbcf191ba1354e0e56ca524bddda79390ba"
+    }
+   }
+  },
+  "list": {
+   "assetId": 0,
+   "glyph": "☰",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/list_64.png",
+     "sha1": "8f3c349d7bc44ac22cca9312a4972420fa40b399"
+    },
+    "128": {
+     "path": "art/ui/icons/png/list_128.png",
+     "sha1": "c832aa6e542ab180d92a61aa2a709e8f5c323811"
+    }
+   }
+  },
+  "lock": {
+   "assetId": 0,
+   "glyph": "◘",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/lock_64.png",
+     "sha1": "e1d8064b30a4ffdecc455a9e582c7aeb01ed3227"
+    },
+    "128": {
+     "path": "art/ui/icons/png/lock_128.png",
+     "sha1": "4dcae1d7567f9e61c057c4665729dea9f7ac8a96"
+    }
+   }
+  },
+  "map": {
+   "assetId": 0,
+   "glyph": "◰",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/map_64.png",
+     "sha1": "de3c94d69175e13ef2ba620c4931d8fc3a4246e3"
+    },
+    "128": {
+     "path": "art/ui/icons/png/map_128.png",
+     "sha1": "cd374ce3d038631fb62dc7f52f303f2ffb6a4b42"
+    }
+   }
+  },
+  "medal": {
+   "assetId": 0,
+   "glyph": "●",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/medal_64.png",
+     "sha1": "7cd6d2544a6e76ce74d3a48b3714e497f0728a35"
+    },
+    "128": {
+     "path": "art/ui/icons/png/medal_128.png",
+     "sha1": "81b4d0a29041b027801dc52ffcfe234a39c759e7"
+    }
+   }
+  },
+  "minus": {
+   "assetId": 0,
+   "glyph": "−",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/minus_64.png",
+     "sha1": "832cadeb1c2acd9352f5bc502c778c766fbede33"
+    },
+    "128": {
+     "path": "art/ui/icons/png/minus_128.png",
+     "sha1": "844f134bb68b5f99932860de0f008c381e8f53a9"
+    }
+   }
+  },
+  "moon": {
+   "assetId": 0,
+   "glyph": "☾",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/moon_64.png",
+     "sha1": "bf2d8bbd47bc897c2f8bc3400c97407cf353e970"
+    },
+    "128": {
+     "path": "art/ui/icons/png/moon_128.png",
+     "sha1": "f16e8b76e17dcfb1ac01fc918f4ce78b72c809d6"
+    }
+   }
+  },
+  "more": {
+   "assetId": 0,
+   "glyph": "⋯",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/more_64.png",
+     "sha1": "65f0ae76f3e2dc9d3360c97b6ef0ea928f8e3388"
+    },
+    "128": {
+     "path": "art/ui/icons/png/more_128.png",
+     "sha1": "00c09a6d03ca4e36c82efe92739aeae6c4eb6f83"
+    }
+   }
+  },
+  "move": {
+   "assetId": 0,
+   "glyph": "✥",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/move_64.png",
+     "sha1": "3645f728a28ef5f898ac76a593f4be0146442d0a"
+    },
+    "128": {
+     "path": "art/ui/icons/png/move_128.png",
+     "sha1": "5a38e5f529816b388318f290aaef188fee5cd293"
+    }
+   }
+  },
+  "music": {
+   "assetId": 0,
+   "glyph": "♪",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/music_64.png",
+     "sha1": "040cb5d39432a44d29626dae8ce3a6aff9271be4"
+    },
+    "128": {
+     "path": "art/ui/icons/png/music_128.png",
+     "sha1": "d8a04b7a20246f51c13ce778a8cba8acba68dd16"
+    }
+   }
+  },
+  "next": {
+   "assetId": 0,
+   "glyph": "›",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/next_64.png",
+     "sha1": "d1e1394908c324239b2ec8915d6f802c47ae8815"
+    },
+    "128": {
+     "path": "art/ui/icons/png/next_128.png",
+     "sha1": "aa6cc7d685da9c6b37f67afab13413aca44d9a73"
+    }
+   }
+  },
+  "orbit": {
+   "assetId": 0,
+   "glyph": "◎",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/orbit_64.png",
+     "sha1": "fb524fcf8455abe91c38bdfb858171eeea2c1d4e"
+    },
+    "128": {
+     "path": "art/ui/icons/png/orbit_128.png",
+     "sha1": "52d0c28bf40faae77cbd1dfc052c177c81b06a70"
+    }
+   }
+  },
+  "palette": {
+   "assetId": 0,
+   "glyph": "◐",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/palette_64.png",
+     "sha1": "44dc34ee633fe0c7e64ed4ba9463964ff7c7d420"
+    },
+    "128": {
+     "path": "art/ui/icons/png/palette_128.png",
+     "sha1": "25b3f0e73b829ff1e7127215ae34824907c579cd"
+    }
+   }
+  },
+  "paste": {
+   "assetId": 0,
+   "glyph": "▤",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/paste_64.png",
+     "sha1": "7bf1875e239d66ca419d7ea4afd83ca927e34bce"
+    },
+    "128": {
+     "path": "art/ui/icons/png/paste_128.png",
+     "sha1": "333bb169cfc9175432ee39b4d334eb43bb1e67fe"
+    }
+   }
+  },
+  "people": {
+   "assetId": 0,
+   "glyph": "⚇",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/people_64.png",
+     "sha1": "8cf70b3d6669c534bb244a1191ac4756abad7cbb"
+    },
+    "128": {
+     "path": "art/ui/icons/png/people_128.png",
+     "sha1": "ec7be24e74f32c750a76ecfb31d55076e5646241"
+    }
+   }
+  },
+  "pin": {
+   "assetId": 0,
+   "glyph": "⊥",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/pin_64.png",
+     "sha1": "c7e3c8de132a052ec9ec5768afb5ab5ef2ee4519"
+    },
+    "128": {
+     "path": "art/ui/icons/png/pin_128.png",
+     "sha1": "c6aff8372e1f57a68a3c8e3e7a210eeb7f106584"
+    }
+   }
+  },
+  "pipe": {
+   "assetId": 0,
+   "glyph": "┗",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/pipe_64.png",
+     "sha1": "b184f937cd447a641d72903a2bc3323289c7c708"
+    },
+    "128": {
+     "path": "art/ui/icons/png/pipe_128.png",
+     "sha1": "4325d06d6f04ec5d0f81215b924d93a17fc08083"
+    }
+   }
+  },
+  "plant": {
+   "assetId": 0,
+   "glyph": "♣",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/plant_64.png",
+     "sha1": "7e6d4856d130fd2b376edd532ded1dda8f81d4f5"
+    },
+    "128": {
+     "path": "art/ui/icons/png/plant_128.png",
+     "sha1": "812ea87f0fe0a145109e7d44564b6e5d70b47020"
+    }
+   }
+  },
+  "plus": {
+   "assetId": 0,
+   "glyph": "+",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/plus_64.png",
+     "sha1": "b7c4838d9311e7044fc0d187e0a0e6d2880ccfff"
+    },
+    "128": {
+     "path": "art/ui/icons/png/plus_128.png",
+     "sha1": "af55cb7f233edb921ec7d6cc7ac585f3f2ccd579"
+    }
+   }
+  },
+  "rect": {
+   "assetId": 0,
+   "glyph": "▭",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/rect_64.png",
+     "sha1": "67838f8e70976f13d41ee63b3d6e64b8ee3d5c85"
+    },
+    "128": {
+     "path": "art/ui/icons/png/rect_128.png",
+     "sha1": "d64a635946fc874826f9df916953891259b5bca2"
+    }
+   }
+  },
+  "redo": {
+   "assetId": 0,
+   "glyph": "↷",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/redo_64.png",
+     "sha1": "7b14c1ddc13d54c0ba0dcc49b8357655a0a38d0b"
+    },
+    "128": {
+     "path": "art/ui/icons/png/redo_128.png",
+     "sha1": "b5bdc12827525749705908ea70475c539375c9e1"
+    }
+   }
+  },
+  "rotate": {
+   "assetId": 0,
+   "glyph": "⟳",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/rotate_64.png",
+     "sha1": "afcd5f9af5c49bd0e012333c72804d57040c60c3"
+    },
+    "128": {
+     "path": "art/ui/icons/png/rotate_128.png",
+     "sha1": "94ee25a85767c321ac5b8de427de8a8b25cc79a6"
+    }
+   }
+  },
+  "rotate_ccw": {
+   "assetId": 0,
+   "glyph": "⟲",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/rotate_ccw_64.png",
+     "sha1": "ec366050d3e7da6bc0360333a8f971ec2290ca8a"
+    },
+    "128": {
+     "path": "art/ui/icons/png/rotate_ccw_128.png",
+     "sha1": "a44f460b3c72fd07cd2fcee02581988d779dcd5a"
+    }
+   }
+  },
+  "rug": {
+   "assetId": 0,
+   "glyph": "◫",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/rug_64.png",
+     "sha1": "4afabd74616cbb91bedbcbaeb07ef2bbfeda1f6c"
+    },
+    "128": {
+     "path": "art/ui/icons/png/rug_128.png",
+     "sha1": "c0b6cc97dc9bbeaefe21238cf3dcf24341142a80"
+    }
+   }
+  },
+  "save": {
+   "assetId": 0,
+   "glyph": "▣",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/save_64.png",
+     "sha1": "b67293ce1941fe908eb0bbc6ca94ab0eaf6d0f3a"
+    },
+    "128": {
+     "path": "art/ui/icons/png/save_128.png",
+     "sha1": "522d6ad4c6930276714f5252b5c367934d4c76e7"
+    }
+   }
+  },
+  "search": {
+   "assetId": 0,
+   "glyph": "⌕",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/search_64.png",
+     "sha1": "71d4b2a4f092ce0b5456ada210ab73aa9023c04a"
+    },
+    "128": {
+     "path": "art/ui/icons/png/search_128.png",
+     "sha1": "6f51968ecfd63d3dc7b25445ab960c558ee999cd"
+    }
+   }
+  },
+  "seating": {
+   "assetId": 0,
+   "glyph": "▙",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/seating_64.png",
+     "sha1": "4dd6d503473720219bcfd63dde776a8d24eabf31"
+    },
+    "128": {
+     "path": "art/ui/icons/png/seating_128.png",
+     "sha1": "e66c310f78fc0e502adbabfaff55c7bdfed8c67e"
+    }
+   }
+  },
+  "settings": {
+   "assetId": 0,
+   "glyph": "✲",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/settings_64.png",
+     "sha1": "732240eccda2b5be7c0cc4b619d789578ba2dec8"
+    },
+    "128": {
+     "path": "art/ui/icons/png/settings_128.png",
+     "sha1": "d99b111eb9c7f25b1955f849c8f8d7b4ead08096"
+    }
+   }
+  },
+  "share": {
+   "assetId": 0,
+   "glyph": "⇪",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/share_64.png",
+     "sha1": "40aa74f229f810f7e8faf0b382bf15bee2a76a8f"
+    },
+    "128": {
+     "path": "art/ui/icons/png/share_128.png",
+     "sha1": "14701c4617a299fa7df4e72d3963e43b229dc969"
+    }
+   }
+  },
+  "shuffle": {
+   "assetId": 0,
+   "glyph": "⤨",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/shuffle_64.png",
+     "sha1": "35958703f9628f5ed19012ed933e6316c6706946"
+    },
+    "128": {
+     "path": "art/ui/icons/png/shuffle_128.png",
+     "sha1": "52bd74a9c48c1f09e629e5d4ecb051886180e4ec"
+    }
+   }
+  },
+  "smile": {
+   "assetId": 0,
+   "glyph": "☻",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/smile_64.png",
+     "sha1": "43703657915d8d87667730588d12f0f828f16e00"
+    },
+    "128": {
+     "path": "art/ui/icons/png/smile_128.png",
+     "sha1": "2a828abf01c59b7a284f39e1c9e84608fe08c037"
+    }
+   }
+  },
+  "sort": {
+   "assetId": 0,
+   "glyph": "↕",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/sort_64.png",
+     "sha1": "90bf5eafd9806ce871db3726736530319837fe37"
+    },
+    "128": {
+     "path": "art/ui/icons/png/sort_128.png",
+     "sha1": "cff41953c9ca17a53ea8dc27032703a471d66a92"
+    }
+   }
+  },
+  "sparkle": {
+   "assetId": 0,
+   "glyph": "✦",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/sparkle_64.png",
+     "sha1": "3a763f19540460e235a3b5228aff9a495302b2b2"
+    },
+    "128": {
+     "path": "art/ui/icons/png/sparkle_128.png",
+     "sha1": "28950e7e1aa0c0da40ef7aa81fc24da9efc432d4"
+    }
+   }
+  },
+  "spray": {
+   "assetId": 0,
+   "glyph": "⁂",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/spray_64.png",
+     "sha1": "71fb8c9d70bdd0eabce9632a3648658b92e05a06"
+    },
+    "128": {
+     "path": "art/ui/icons/png/spray_128.png",
+     "sha1": "ae590fcc3ba4c4f82a1fa7b5da708f196b05ddc6"
+    }
+   }
+  },
+  "stamp": {
+   "assetId": 0,
+   "glyph": "★",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/stamp_64.png",
+     "sha1": "23db07834ec1cdb25aa6702d71e1d7e6343980ab"
+    },
+    "128": {
+     "path": "art/ui/icons/png/stamp_128.png",
+     "sha1": "f829cd3d866515bbe4e527a3ee05f0149d3e58ef"
+    }
+   }
+  },
+  "star": {
+   "assetId": 0,
+   "glyph": "★",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/star_64.png",
+     "sha1": "43e2a860384936e84ff8da93dddc8ed8363f4a96"
+    },
+    "128": {
+     "path": "art/ui/icons/png/star_128.png",
+     "sha1": "a7d5a1931c8c571ef6e85bd907cb3e2104d5e8dc"
+    }
+   }
+  },
+  "storage": {
+   "assetId": 0,
+   "glyph": "▤",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/storage_64.png",
+     "sha1": "13baee468b92282d8e013fc2b97e543f3c0e47fe"
+    },
+    "128": {
+     "path": "art/ui/icons/png/storage_128.png",
+     "sha1": "be1085762d08f5102c7f6ea41f2c2da0f026b7b8"
+    }
+   }
+  },
+  "sun": {
+   "assetId": 0,
+   "glyph": "☼",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/sun_64.png",
+     "sha1": "1f6a8e91aa4550ff5ec7c87bcb63c9d77294eb5b"
+    },
+    "128": {
+     "path": "art/ui/icons/png/sun_128.png",
+     "sha1": "876f96dd5070c278c5d92e583f05647d43fa69fc"
+    }
+   }
+  },
+  "swap": {
+   "assetId": 0,
+   "glyph": "⇄",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/swap_64.png",
+     "sha1": "a37968ac062c61d8c948b8ae5747d95d48f3649b"
+    },
+    "128": {
+     "path": "art/ui/icons/png/swap_128.png",
+     "sha1": "e83606881dde4f840f4e0fda8e013e14c70489fa"
+    }
+   }
+  },
+  "symmetry": {
+   "assetId": 0,
+   "glyph": "⇋",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/symmetry_64.png",
+     "sha1": "c23788e747b2c4f41b43a1204c946ce02ffd47a6"
+    },
+    "128": {
+     "path": "art/ui/icons/png/symmetry_128.png",
+     "sha1": "b0a3643821a1a1f0e321601adef678155edd23d6"
+    }
+   }
+  },
+  "table": {
+   "assetId": 0,
+   "glyph": "┳",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/table_64.png",
+     "sha1": "2a9b8af07149691d1bef56568ee090814540fc69"
+    },
+    "128": {
+     "path": "art/ui/icons/png/table_128.png",
+     "sha1": "cd1df42ef3475825a42466ba9f5ffe12b0d5bb7a"
+    }
+   }
+  },
+  "target": {
+   "assetId": 0,
+   "glyph": "◎",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/target_64.png",
+     "sha1": "877ea2e769ae2fbe51f74c59b262576ed1eaedc8"
+    },
+    "128": {
+     "path": "art/ui/icons/png/target_128.png",
+     "sha1": "b972fc4ed322018a6bf3ad896bf8c0bb46174907"
+    }
+   }
+  },
+  "timer": {
+   "assetId": 0,
+   "glyph": "◷",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/timer_64.png",
+     "sha1": "1c02978eaff0461b098f918faaeccc86473b00e5"
+    },
+    "128": {
+     "path": "art/ui/icons/png/timer_128.png",
+     "sha1": "de01efeb39002f7c6d09d45498b6c820e6365580"
+    }
+   }
+  },
+  "toy": {
+   "assetId": 0,
+   "glyph": "◆",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/toy_64.png",
+     "sha1": "6b812565eb39697e3ceeb11e17c2af1034095e40"
+    },
+    "128": {
+     "path": "art/ui/icons/png/toy_128.png",
+     "sha1": "5fb974636bf3aba102ccb9ef042f4cc4295a95d3"
+    }
+   }
+  },
+  "trash": {
+   "assetId": 0,
+   "glyph": "✕",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/trash_64.png",
+     "sha1": "86956f1e5646611b9c5b4dea0f32ec2677aa0736"
+    },
+    "128": {
+     "path": "art/ui/icons/png/trash_128.png",
+     "sha1": "71be6b5fe0ae5029a8574d3e6e796d5cfffb4816"
+    }
+   }
+  },
+  "trophy": {
+   "assetId": 0,
+   "glyph": "♔",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/trophy_64.png",
+     "sha1": "c2aecc9a8651d550ac25b319d928d7cabb81f5e8"
+    },
+    "128": {
+     "path": "art/ui/icons/png/trophy_128.png",
+     "sha1": "b18ac0b0f7fea8d27ee21c6698fb0da60323d59f"
+    }
+   }
+  },
+  "undo": {
+   "assetId": 0,
+   "glyph": "↶",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/undo_64.png",
+     "sha1": "fd76bafb90e5072737c79456ee4080ce645eb97f"
+    },
+    "128": {
+     "path": "art/ui/icons/png/undo_128.png",
+     "sha1": "ab43fe792487c9995486f7ccc271a3c2225670f5"
+    }
+   }
+  },
+  "up": {
+   "assetId": 0,
+   "glyph": "▲",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/up_64.png",
+     "sha1": "ba6ad928802f09225d60d4f5900942ac6f84ebea"
+    },
+    "128": {
+     "path": "art/ui/icons/png/up_128.png",
+     "sha1": "489b26a3e67663da5681c1d1c4532921ce52d45e"
+    }
+   }
+  },
+  "walk": {
+   "assetId": 0,
+   "glyph": "⇢",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/walk_64.png",
+     "sha1": "86914d4eb96064becd831f4c22ebffbe4820661f"
+    },
+    "128": {
+     "path": "art/ui/icons/png/walk_128.png",
+     "sha1": "5ce1ba9b6ca2b48ee5acda664da81b4838e84f44"
+    }
+   }
+  },
+  "wall": {
+   "assetId": 0,
+   "glyph": "▥",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/wall_64.png",
+     "sha1": "4059f37d6fb4e225ca7cad88bccbde95ba2e4fa4"
+    },
+    "128": {
+     "path": "art/ui/icons/png/wall_128.png",
+     "sha1": "662a357a1b736be02fdfa6d0b6d50cfe1ca1b37c"
+    }
+   }
+  },
+  "wand": {
+   "assetId": 0,
+   "glyph": "✦",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/wand_64.png",
+     "sha1": "9ac602779fb7621fb30d9dc4618c12972e6a033c"
+    },
+    "128": {
+     "path": "art/ui/icons/png/wand_128.png",
+     "sha1": "888f8a0a9e8b684acc98fb36943cb15ac6289c64"
+    }
+   }
+  },
+  "warn": {
+   "assetId": 0,
+   "glyph": "△",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/warn_64.png",
+     "sha1": "0d1e94225dc924718ab793d42dfb306de425ab92"
+    },
+    "128": {
+     "path": "art/ui/icons/png/warn_128.png",
+     "sha1": "7bc00801bd04d8ee39cac2c27257c9d8da62e794"
+    }
+   }
+  },
+  "window": {
+   "assetId": 0,
+   "glyph": "▦",
+   "badge": false,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/window_64.png",
+     "sha1": "7bfc4a94cef25e803a8cf566025d2bf30f22aad0"
+    },
+    "128": {
+     "path": "art/ui/icons/png/window_128.png",
+     "sha1": "07fe7ba9e24f55d3e0f1169ffb4770927f6c3dac"
+    }
+   }
+  },
+  "yarn": {
+   "assetId": 0,
+   "glyph": "✿",
+   "badge": true,
+   "files": {
+    "64": {
+     "path": "art/ui/icons/png/yarn_64.png",
+     "sha1": "30bb992d45c7707f5ad1703b4c1a3fcbef700c23"
+    },
+    "128": {
+     "path": "art/ui/icons/png/yarn_128.png",
+     "sha1": "b868da0edba35d58fa0153338bfd3f374c801a68"
+    }
+   }
+  }
+ }
+}

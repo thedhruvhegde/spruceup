@@ -214,3 +214,56 @@ Builder sets the attribute `Lit` on emissive parts, so effects and tests can tel
 - **playroom**: a porthole and a rainbow stained-glass window, star, polka, chevron and heart prints, and 8+ lights.
 
 Every window is the real `Decor/Windows.spec` output, run under Lune by `tools/art/windows_export.luau` and rebuilt part for part, with treatments and Art's glass looks. Each room uses a different window style.
+
+---
+
+# Wave 4: detail, textures and materials
+
+## Level of detail
+
+`Shapes.build(def, placed?, { detail = "low"|"med"|"high" })` builds the spec for one level. Every PartSpec carries `lod`, the lowest level that emits it (1, 2 or 3). Builder takes `opts.detail`; its default comes from `Builder.setDefaultDetail(qualityTier)` (Visuals/Quality: low / medium / high), and item previews, tours and photo mode pass "high". The spec cache is keyed per level.
+
+### How the Kit adapts by level
+
+| Level | What changes |
+|---|---|
+| **Low** | `rbox` collapses to one block (a full pill becomes its core cylinder), `bun` feet become plain cylinders, `arcZ` hoops use about a third of the discs. The result stays close to the wave-1 to wave-3 look. |
+| **Medium** | Rounded edges come back (`rbox` edge cylinders are tagged lod 2). Hand-authored medium details appear: welted plinths, arm scrolls, upholstered headboard panels, raised drawer and door panels, crown mouldings, shelf lips, rug border bands and medallions, pot saucers, lamp pull-chains and switches, worktop nosing, mantel corbels and hearth slab. |
+| **High** | Generic craftsmanship on every family (below), plus hand-authored high details: nailhead trim and foot collars on sofas, deep-buttoned headboards, stitched mattress bands, knob rosettes and keyholes, wardrobe hinges, gilt book-spine bands, chest rivets, hinges and keyhole, rug fringe and rosettes, pot lips and pebbles, lamp cords, finials and inline switches, firebox brick courses, chair spindles, and table and desk edge beads. |
+
+Generic craftsmanship at high:
+- turned legs: bead collars on slim upright wooden posts
+- leaf clusters: satellite leaf balls on every leafy ball
+- upholstery: piping along the rounded edges of fabric, velvet, knit and leather pieces, and tufting buttons on big fabric and leather faces
+
+### Budgets
+
+The WAVE4 budgets (hero 40/90/160, standard 30/70/120, small 12/30/60) are enforced by the `Families` test at every level and four sizes. `Shapes` has a safety-net trim that keeps each slot's biggest part and a glow part, then the largest remaining parts. `tools/art/lod_report.luau` lists which families rely on the trim, so their builders can be thinned by hand later.
+
+## Material roles and textured materials
+
+- `Families.materialRole(key, slot)` gives every shape slot a role. Examples: legs and frame → wood, cushion → fabric, blanket → knit, drape → velvet, rug field → carpet, deck → planks, leaves → grass, books → cardboard, wheels → rubber, chalkboard → slate.
+- `data/materials.json`:
+  - **roles**: role → a built-in textured Enum.Material plus a base MaterialKey.
+  - **materials**: each entry gains a variant name and a defaultColor.
+  - **pbr**: 16 sets with assetIds 0.
+- Every enum name is checked against `@lune/roblox` in `tests/unit/catalog/MaterialsData.spec.luau`. `Paper` is not a part material, so it is not used.
+- `MaterialMap.roleChoice` decides the default material. Content's first material option wins. The role refines it when the role's base is that same material (rug fabric → Carpet, deck wood → WoodPlanks), upgrades a plain-plastic default when the role's base is among the options, and decides alone when a slot has no options.
+- `Materials.apply(part, choice, enumOverride)` applies the result. The smoke test checks that sofa legs are Wood, cushions are Fabric and rug fields are Carpet.
+
+## PBR library
+
+`tools/art/textures/pbr.py` generates 16 sets: oak, walnut, pine (planks), ebony, birch, painted wood, linen, velvet, knit, leather, marble, terrazzo, brick, plaster, tile and carpet. Each set has colour, normal and roughness maps at 256 px, saved to `art/textures/pbr/`. All signals are integer-frequency sinusoids, toroidal Voronoi or toroidal stamps, so every map passes the same seamless test as the prints (`pbr.py --check`). Colour maps are near-neutral (D-006). Normals are derived from height with wrap-around gradients.
+
+`MaterialMap.variantPlan` creates MaterialVariants only for sets whose colour assetId is non-zero, so today nothing is created and parts use the built-in textured enums.
+
+## Blender previews
+
+`tools/art/rbx_materials.py` is the shared module for render_shapes, render_showcase and Snapshots. It provides procedural Cycles approximations of each Roblox material: wood grain bands, plank seams, fabric weave, carpet pile, leather Voronoi grain, marble veins, granite and slate speckle, brick courses, ceramic tile grout, brushed metal, foil and tread plate, grass, pebble and sand, rubber, cardboard, glass, neon and ForceField. It also includes `enum_for`, a Python mirror of `roleChoice`.
+
+`shapes_export.luau` exports the Builder's exact per-slot enum (`enums`) and the detail level, so previews use the game's own mapping. The showcase room shells use WoodPlanks floors, Plaster walls and CeramicTiles.
+
+## Sheets and showcase
+
+- `wave4/low/families_*.png` and `wave4/high/families_*.png`: all 264 families at low and at high detail, textured.
+- `docs/art/showcase/*.png`: all 8 rooms re-rendered at high detail with textured materials.

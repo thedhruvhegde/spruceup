@@ -4,7 +4,7 @@
 	every builder key at its reference size) to JSON for the Blender preview
 	renderer (tools/art/render_shapes.py).
 
-	  ~/.cargo/bin/lune run tools/art/shapes_export.luau [out.json]
+	  ~/.cargo/bin/lune run tools/art/shapes_export.luau [out.json] [low|med|high]
 
 	Default output: art/out/shapes.json (gitignored).
 ]]
@@ -15,6 +15,29 @@ local process = require("@lune/process")
 local Config = require("../../src/shared/Config")
 local Shapes = require("../../src/shared/Catalog/Shapes")
 local Families = require("../../src/shared/Catalog/Procedural/Families")
+local MaterialMap = require("../../src/shared/Catalog/MaterialMap")
+local MATCFG = Config.get("materials")
+
+-- slot -> Enum.Material name the Builder would use by default (role-aware)
+local function enumsFor(def, roles)
+	local out = {}
+	for _, slot in def.colorSlots do
+		local choice, enumOverride = MaterialMap.roleChoice(MATCFG, def, slot, roles and roles[slot])
+		out[slot] = enumOverride or MaterialMap.resolve(MATCFG, choice).enum
+	end
+	return out
+end
+
+local function partEnums(spec)
+	for _, p in spec.parts do
+		if p.material then
+			p.enum = MaterialMap.resolve(MATCFG, { material = p.material }).enum
+		end
+	end
+	return spec.parts
+end
+
+local DETAIL = process.args[2] or "high"
 
 local function firstMats(def)
 	local m = {}
@@ -41,7 +64,7 @@ end
 table.sort(ids)
 for _, id in ids do
 	local def = Config.items()[id]
-	local spec = Shapes.build(def)
+	local spec = Shapes.build(def, nil, { detail = DETAIL })
 	table.insert(items, {
 		id = def.id,
 		name = def.name,
@@ -57,8 +80,11 @@ for _, id in ids do
 		mats = firstMats(def),
 		light = def.light ~= nil,
 		lightColor = def.light and def.light.defaultColor or nil,
-		parts = spec.parts,
+		parts = partEnums(spec),
 		lightAnchor = spec.lightAnchor,
+		roles = spec.roles,
+		enums = enumsFor(def, spec.roles),
+		detail = DETAIL,
 	})
 end
 
@@ -68,7 +94,7 @@ for _, key in Shapes.keys() do
 	local fam = Families.get(key)
 	if fam then
 		local def = Families.sampleDef(key)
-		local spec = Shapes.build(def)
+		local spec = Shapes.build(def, nil, { detail = DETAIL })
 		table.insert(refs, {
 			id = "ref_" .. key,
 			name = key,
@@ -82,8 +108,10 @@ for _, key in Shapes.keys() do
 			roles = rolesOf(fam),
 			light = def.light ~= nil,
 			lightColor = def.light and def.light.defaultColor or nil,
-			parts = spec.parts,
+			parts = partEnums(spec),
 			lightAnchor = spec.lightAnchor,
+			enums = enumsFor(def, spec.roles),
+			detail = DETAIL,
 		})
 	end
 end

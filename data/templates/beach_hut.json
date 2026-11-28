@@ -52,5 +52,12 @@
   },
   "skylights": [
     [16, 12, 8, 8]
-  ]
+  ],
+  "shell": {
+    "door": "slatted",
+    "exterior": "shingle",
+    "ceiling": "beams",
+    "heater": "none",
+    "trim": "#F2EDE3"
+  }
 }

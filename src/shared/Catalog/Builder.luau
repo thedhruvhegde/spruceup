@@ -2,7 +2,10 @@
 --[[
 	Builder (Roblox-facing) — ItemDef (+ PlacedItem) -> Model.
 
-	  Builder.build(def, placed?) -> Model
+	  Builder.build(def, placed?, opts?) -> Model   opts.detail = "low"|"med"|"high"
+	    (wave 4 LOD; default Builder.setDefaultDetail(qualityTier), "med").
+	    Previews, tours and photo mode should pass { detail = "high" }.
+	    Every slot part carries attributes Role (material role) and Lod.
 	    * Model.Name = def.id, attributes ItemId, Uid (0 when unplaced), Procedural.
 	    * PrimaryPart "Root": an invisible collision/selection box sized
 	      footprint x height whose PivotOffset puts the model pivot at the
@@ -65,7 +68,34 @@ function Builder.isLightOn(def: any, placed: any?): boolean
 	return true
 end
 
-local function specFor(def: any): any
+-- Wave 4 detail levels. The client sets the default from its quality tier
+-- (Visuals/Quality: low / medium / high) with Builder.setDefaultDetail; item
+-- previews, tours and photo mode pass opts.detail = "high".
+local defaultDetail = "med"
+
+function Builder.detailForTier(tier: string?): string
+	if tier == "low" then
+		return "low"
+	elseif tier == "high" then
+		return "high"
+	end
+	return "med"
+end
+
+function Builder.setDefaultDetail(tierOrDetail: string?)
+	if tierOrDetail == "low" or tierOrDetail == "med" or tierOrDetail == "high" then
+		defaultDetail = tierOrDetail
+	else
+		defaultDetail = Builder.detailForTier(tierOrDetail)
+	end
+end
+
+function Builder.getDefaultDetail(): string
+	return defaultDetail
+end
+
+local function specFor(def: any, detail: string?): any
+	local level = detail or defaultDetail
 	local key = def.id
 		.. "|"
 		.. def.footprint[1]
@@ -75,9 +105,11 @@ local function specFor(def: any): any
 		.. def.height
 		.. "|"
 		.. def.asset.fallback
+		.. "|"
+		.. level
 	local s = specCache[key]
 	if s == nil then
-		s = Shapes.build(def)
+		s = Shapes.build(def, nil, { detail = level :: any })
 		specCache[key] = s
 	end
 	return s
@@ -170,12 +202,17 @@ local function parentBySlot(model: Model, def: any, partsBySlot: { [string]: { I
 	end
 end
 
-local function buildProcedural(model: Model, def: any)
-	local spec = specFor(def)
+local function buildProcedural(model: Model, def: any, detail: string?)
+	local spec = specFor(def, detail)
 	local small = isSmallDecor(def)
 	local bySlot: { [string]: { Instance } } = {}
 	for _, p in spec.parts do
 		local part = makePart(p, small)
+		local role = spec.roles and spec.roles[p.slot]
+		if role then
+			part:SetAttribute("Role", role)
+		end
+		part:SetAttribute("Lod", p.lod or 1)
 		local list = bySlot[p.slot]
 		if list == nil then
 			list = {}
@@ -321,16 +358,22 @@ function Builder.applySlots(model: Model, def: any, placed: any?)
 		local slot = part:GetAttribute("Slot") :: string
 		local chosen = placed and placed.materials and placed.materials[slot]
 		local choice = chosen
+		local roleEnum: string? = nil
 		if choice == nil then
 			local override = part:GetAttribute("PartMaterial")
-			choice = if type(override) == "string"
-				then { material = override }
-				else MaterialMap.slotDefault(cfg, def, slot)
+			if type(override) == "string" then
+				choice = { material = override }
+			else
+				-- wave 4: the shape's material role gives a textured default
+				local role = part:GetAttribute("Role")
+				choice, roleEnum =
+					MaterialMap.roleChoice(cfg, def, slot, if type(role) == "string" then role else nil)
+			end
 		end
 		if part:GetAttribute("Emissive") and not lightOn and (choice :: any).material == "neon" then
 			choice = { material = "plastic" } -- unlit flames and glow tubes stop glowing
 		end
-		local resolved = Materials.apply(part, choice)
+		local resolved = Materials.apply(part, choice, roleEnum)
 		local fixed = part:GetAttribute("FixedColor")
 		local hex = if type(fixed) == "string"
 			then fixed
@@ -365,7 +408,9 @@ function Builder.applySlots(model: Model, def: any, placed: any?)
 	end
 end
 
-function Builder.build(def: any, placed: any?): Model
+-- opts.detail = "low" | "med" | "high" (default: Builder.setDefaultDetail, "med")
+function Builder.build(def: any, placed: any?, opts: any?): Model
+	local detail = (opts and opts.detail) or defaultDetail
 	local w, d, h = def.footprint[1], def.footprint[2], def.height
 	local model = Instance.new("Model")
 	model.Name = def.id
@@ -404,7 +449,8 @@ function Builder.build(def: any, placed: any?): Model
 	end
 	local spec = nil
 	if not usedMesh then
-		spec = buildProcedural(model, def)
+		spec = buildProcedural(model, def, detail)
+		model:SetAttribute("Detail", detail)
 	end
 	model:SetAttribute("Procedural", not usedMesh)
 

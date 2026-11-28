@@ -59,5 +59,11 @@
     "ceilingHeight": [28, 36],
     "maxWindows": 4,
     "doorMovable": true
+  },
+  "shell": {
+    "door": "panel",
+    "exterior": "siding",
+    "ceiling": "none",
+    "heater": "radiator"
   }
 }

@@ -36,5 +36,11 @@
       "wall": 3,
       "height": 24
     }
-  ]
+  ],
+  "shell": {
+    "door": "none",
+    "exterior": "brick",
+    "ceiling": "none",
+    "heater": "none"
+  }
 }

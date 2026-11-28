@@ -115,5 +115,41 @@ return function(T)
 			T.expect(#extra).toBe(1)
 			T.expect(extra[1]).toBe("3 extra copies don't count.")
 		end)
+		T.it("podium chips: hits first, capped at 4 with a +N count, no duplicates", function()
+			local b = {
+				notes = {
+					"glow ✓✓✓",
+					"festive ✓",
+					"medieval ✗",
+					"bonus disco ✓✓",
+					"palette ✗ try more purple tones",
+					"mood ✓",
+					"off-theme beach ✗",
+					"off-theme office ✗",
+				},
+			}
+			local r = ThemeExplain.chips(b, 4, glyphs)
+			T.expect(#r.chips).toBe(4)
+			T.expect(r.chips[1].text).toBe("Glow ✓✓✓")
+			T.expect(r.chips[2].text).toBe("Disco ✓✓")
+			T.expect(r.chips[3].text).toBe("Festive ✓")
+			T.expect(r.chips[4].text).toBe("Mood ✓")
+			T.expect(r.more).toBe(3) -- palette ✗, medieval ✗, off-theme ✗ (once)
+			local all = ThemeExplain.chips(b, 99, glyphs)
+			T.expect(#all.chips).toBe(7)
+			T.expect(all.chips[#all.chips].text).toBe("Off-theme ✗")
+		end)
+		T.it("podium chips work from real ThemeMatch output and tagHits alone", function()
+			ThemeMatch.clearCache()
+			local b = ThemeMatch.compute(room(), wizard, cat, cfg, { brightness = 1, warmth = 0.7 })
+			local r = ThemeExplain.chips(b, 4, glyphs)
+			T.expect(#r.chips >= 1 and #r.chips <= 4).toBe(true)
+			for _, c in r.chips do
+				T.expect(string.find(c.text, "%d")).toBe(nil) -- never a number
+			end
+			local only = ThemeExplain.chips({ tagHits = { books = 2, rug = 0 } }, 4, glyphs)
+			T.expect(only.chips[1].text).toBe("Books ✓✓")
+			T.expect(only.chips[2].good).toBe(false)
+		end)
 	end)
 end

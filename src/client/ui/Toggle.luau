@@ -21,24 +21,30 @@ function Toggle.new(opts: any): any
 		Text = "",
 		AutoButtonColor = false,
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, tap),
+		-- grows with a wrapped label (big text, long translations); never below a tap target
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = opts.layoutOrder or 0,
 		SelectionImageObject = Theme.selectionRing(),
 	})
+	Util.create("UISizeConstraint", { MinSize = Vector2.new(0, tap), Parent = row })
+	Util.padding(6, 0).Parent = row
 	local label = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
 		Text = opts.label or "",
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextWrapped = true,
-		Size = UDim2.new(1, -110, 1, 0),
+		Size = UDim2.new(1, -110, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
 		Parent = row,
 	})
 	Theme.text(label, "body", "ink")
+	Util.create("UISizeConstraint", { MinSize = Vector2.new(0, tap - 12), Parent = label })
 	local state = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
 		Size = UDim2.fromOffset(40, tap),
-		Position = UDim2.new(1, -60, 0, 0),
-		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -60, 0.5, 0),
+		AnchorPoint = Vector2.new(1, 0.5),
 		TextXAlignment = Enum.TextXAlignment.Right,
 		Parent = row,
 	})

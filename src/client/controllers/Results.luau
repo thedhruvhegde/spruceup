@@ -22,6 +22,7 @@ local Anim = require(UI:WaitForChild("Anim")) :: any
 local Button = require(UI:WaitForChild("Button")) :: any
 local Cues = require(UI:WaitForChild("Cues")) :: any
 local Fx = require(UI:WaitForChild("Fx")) :: any
+local Style = require(UI:WaitForChild("Style")) :: any
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any
@@ -64,10 +65,13 @@ local function judgeCap(): number
 	return if type(cap) == "number" then cap else 2
 end
 
+local chipRow: (Instance, number, any, number) -> Frame
+
 local function buildPodium(parent: Instance, entries: { any })
 	local row = Util.create("Frame", {
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 170),
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 2,
 		Parent = parent,
 	})
@@ -78,22 +82,18 @@ local function buildPodium(parent: Instance, entries: { any })
 		Enum.VerticalAlignment.Bottom
 	).Parent =
 		row
-	local heights = { 130, 100, 80 }
-	local medals = { "🥇", "🥈", "🥉" }
+	local heights = { 150, 124, 104 }
+
 	local me = Players.LocalPlayer.UserId
 	for i, p in Podium.arrange(entries, Theme.tokens.results.podiumOrder) do
-		local col = Util.create("Frame", {
-			BackgroundTransparency = 1,
-			Size = UDim2.new(1 / 3, -8, 1, 0),
+		-- blocks grow with their text (big text scale) but keep the podium steps
+		local block = Util.create("Frame", {
+			Size = UDim2.new(1 / 3, -8, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
 			LayoutOrder = i,
 			Parent = row,
 		})
-		local block = Util.create("Frame", {
-			Size = UDim2.new(1, 0, 0, heights[p.place]),
-			Position = UDim2.fromScale(0, 1),
-			AnchorPoint = Vector2.new(0, 1),
-			Parent = col,
-		})
+		Util.create("UISizeConstraint", { MinSize = Vector2.new(0, heights[p.place]), Parent = block })
 		Theme.paint(
 			block,
 			"BackgroundColor3",
@@ -101,37 +101,111 @@ local function buildPodium(parent: Instance, entries: { any })
 		)
 		Util.corner(Theme.radius("medium")).Parent = block
 		Util.padding(6).Parent = block
-		local medal = label(
+		-- hierarchy: place (big), room name (2 lines max), score, "You!" tag
+		local medal = label(block, Format.ordinal(p.place), "title", "ink", 1, Enum.TextXAlignment.Center)
+		local _ = medal
+		local name = label(
 			block,
-			medals[p.place] .. " " .. Format.ordinal(p.place),
+			if p.entry.roomName ~= "" then p.entry.roomName else "A room",
 			"label",
 			"ink",
-			1,
-			Enum.TextXAlignment.Center
-		)
-		local _ = medal
-		label(
-			block,
-			(p.entry.roomName ~= "" and p.entry.roomName or "A room")
-				.. (if p.entry.ownerUserId == me then "\n(you!)" else ""),
-			"caption",
-			"inkSoft",
 			2,
 			Enum.TextXAlignment.Center
 		)
+		name.TextTruncate = Enum.TextTruncate.AtEnd
+		Util.create("UISizeConstraint", {
+			MaxSize = Vector2.new(math.huge, Theme.textSize("label") * 2.6),
+			Parent = name,
+		})
+		if type(p.entry.finalScore) == "number" then
+			label(
+				block,
+				`{math.floor(p.entry.finalScore + 0.5)} pts`,
+				"caption",
+				"inkSoft",
+				3,
+				Enum.TextXAlignment.Center
+			)
+		end
+		if p.entry.ownerUserId == me then
+			local you = Style.pill(block, "You!", "accent", 4)
+			you.AutomaticSize = Enum.AutomaticSize.X
+		end
 		Util.list(Enum.FillDirection.Vertical, 2, Enum.HorizontalAlignment.Center).Parent = block
 		if not Theme.reducedMotion() then
-			block.Size = UDim2.new(1, 0, 0, 0)
 			task.delay(0.15 * (4 - p.place), function()
-				Anim.tween(
-					block,
-					"slow",
-					{ Size = UDim2.new(1, 0, 0, heights[p.place]) },
-					Enum.EasingStyle.Back
-				)
+				Anim.open(block)
 			end)
 		end
 	end
+end
+
+-- One row: "1st" + up to 4 theme chips + a "+N" button that expands in place.
+function chipRow(parent: Instance, place: number, b: any, order: number): Frame
+	local glyphs = { good = Theme.glyph("good"), bad = Theme.glyph("bad") }
+	local row = Util.create("Frame", {
+		Name = "Chips" .. place,
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = order,
+		Parent = parent,
+	})
+	local list = Util.list(
+		Enum.FillDirection.Horizontal,
+		6,
+		Enum.HorizontalAlignment.Left,
+		Enum.VerticalAlignment.Center
+	)
+	pcall(function()
+		(list :: any).Wraps = true
+	end)
+	list.Parent = row
+	local placeLabel = Util.create("TextLabel", {
+		BackgroundTransparency = 1,
+		Text = Format.ordinal(place),
+		Size = UDim2.fromOffset(40, 28),
+		TextXAlignment = Enum.TextXAlignment.Left,
+		LayoutOrder = 0,
+		Parent = row,
+	})
+	Theme.text(placeLabel, "label", "ink")
+	local chips: { Instance } = {}
+	local function render(max: number)
+		for _, c in chips do
+			c:Destroy()
+		end
+		chips = {}
+		local r = ThemeExplain.chips(b, max, glyphs)
+		for i, c in r.chips do
+			local pill = Style.pill(row, c.text, if c.good then "secondarySoft" else "surfaceAlt", i)
+			Theme.text(pill, "caption", "ink")
+			table.insert(chips, pill)
+		end
+		if r.more > 0 then
+			local more = Util.create("TextButton", {
+				Name = "More",
+				Text = `+{r.more} more`,
+				AutoButtonColor = false,
+				Size = UDim2.fromOffset(0, 28),
+				AutomaticSize = Enum.AutomaticSize.X,
+				LayoutOrder = 99,
+				SelectionImageObject = Theme.selectionRing(),
+				Parent = row,
+			})
+			Theme.paint(more, "BackgroundColor3", "surface")
+			Theme.text(more, "caption", "accent")
+			Util.corner(Theme.radius("pill")).Parent = more
+			Util.padding(0, 10).Parent = more
+			Style.stroke(more, "stroke")
+			more.Activated:Connect(function()
+				render(99)
+			end)
+			table.insert(chips, more)
+		end
+	end
+	render(4)
+	return row
 end
 
 local function rewardsText(): string
@@ -158,6 +232,10 @@ local function render()
 		return
 	end
 	refs.root.Visible = true
+	-- start below the HUD (its rows wrap differently per device)
+	local safe = Root.safeSize()
+	local top = math.max(Theme.tokens.layout.hudTopHeight + 32, Root.hudBottom() + 8)
+	refs.root.Size = UDim2.new(1, -16, 0, math.max(200, safe.Y - top - 8))
 	local body = refs.body
 	local function add(i: Instance)
 		maid:give(i)
@@ -183,7 +261,8 @@ local function render()
 	elseif #entries > 0 then
 		local holder = Util.create("Frame", {
 			BackgroundTransparency = 1,
-			Size = UDim2.new(1, 0, 0, 170),
+			Size = UDim2.new(1, 0, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
 			LayoutOrder = 2,
 			Parent = body,
 		})
@@ -197,21 +276,14 @@ local function render()
 			Fx.preset(Store.theme and (Store.theme.id or Store.theme.themeId), "podium")
 			Fx.play("win", nil, { userId = winner.ownerUserId, isMe = winner.ownerUserId == me })
 		end
-		-- one-line explanation for each podium room
+		-- compact chips per podium room (top 4, "+N" opens the rest); the full
+		-- sentence-level explanation is only in your own Theme Match section
 		for i, e in Podium.ranked(entries) do
 			if i > 3 then
 				break
 			end
 			if e.themeMatch then
-				add(
-					label(
-						body,
-						`{Format.ordinal(i)}: {ThemeExplain.summary(e.themeMatch, glyphs)}`,
-						"caption",
-						"inkSoft",
-						2 + i
-					)
-				)
+				add(chipRow(body, i, e.themeMatch, 2 + i))
 			end
 		end
 	end
@@ -221,7 +293,7 @@ local function render()
 	if type(highlights) == "table" and #highlights > 0 and registry.Tour then
 		local reel = Button.new({
 			text = "Watch the highlight reel",
-			icon = "🎬",
+			icon = "film",
 			style = "primary",
 			layoutOrder = 6,
 			parent = body,
@@ -256,8 +328,8 @@ local function render()
 				label(
 					body,
 					if mine.twistMet
-						then `{if secret then "🤫" else "🃏"} {what}: {Theme.glyph("good")} done, nice!`
-						else `{if secret then "🤫" else "🃏"} {what}: {Theme.glyph("bad")} not this time`,
+						then `{if secret then "" else ""} {what}: {Theme.glyph("good")} done, nice!`
+						else `{if secret then "" else ""} {what}: {Theme.glyph("bad")} not this time`,
 					"body",
 					if mine.twistMet then "good" else "inkSoft",
 					10
@@ -329,7 +401,8 @@ local function build()
 	local body = Util.create("ScrollingFrame", {
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
-		Size = UDim2.new(1, -24, 1, -64),
+		-- ends above the pinned Close button (48 px + 8 margin + 8 gap)
+		Size = UDim2.new(1, -24, 1, -(12 + Theme.tap() + 16)),
 		Position = UDim2.fromOffset(12, 12),
 		CanvasSize = UDim2.new(),
 		AutomaticCanvasSize = Enum.AutomaticSize.Y,

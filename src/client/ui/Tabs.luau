@@ -13,6 +13,7 @@ local Theme = require(script.Parent:WaitForChild("Theme")) :: any
 local Util = require(script.Parent:WaitForChild("Util")) :: any
 local Cues = require(script.Parent:WaitForChild("Cues")) :: any
 local Anim = require(script.Parent:WaitForChild("Anim")) :: any
+local Icon = require(script.Parent:WaitForChild("Icon")) :: any
 
 local Tabs = {}
 
@@ -41,6 +42,38 @@ function Tabs.new(opts: any): any
 
 	local self: any = { instance = scroller, buttons = {}, order = {}, current = nil }
 
+	-- When the labels don't fit, unselected tabs that have an icon show the
+	-- icon only (the selected tab keeps its label), so a tab is never cut
+	-- through its label at the edge.
+	local compact = false
+	local fullWidth = 0
+	local function applyCompact()
+		for id, b in self.buttons do
+			b.label.Visible = (not compact) or id == self.current or not b.hasIcon
+		end
+	end
+	local function fitLabels()
+		local avail = scroller.AbsoluteSize.X
+		if avail <= 0 then
+			return
+		end
+		if not compact then
+			local total, n = 0, 0
+			for _, b in self.buttons do
+				total += b.button.AbsoluteSize.X
+				n += 1
+			end
+			fullWidth = total + math.max(0, n - 1) * Theme.space("s") + 4
+		end
+		local want = fullWidth > avail
+		if want ~= compact then
+			compact = want
+			applyCompact()
+		end
+	end
+	self.fitLabels = fitLabels
+	scroller:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitLabels)
+
 	local function style(id: string)
 		for tid, b in self.buttons do
 			local on = tid == id
@@ -58,6 +91,7 @@ function Tabs.new(opts: any): any
 		end
 		self.current = id
 		style(id)
+		applyCompact()
 		local b = self.buttons[id].button
 		-- keep the selected tab in view
 		local x = b.AbsolutePosition.X - scroller.AbsolutePosition.X + scroller.CanvasPosition.X
@@ -98,13 +132,32 @@ function Tabs.new(opts: any): any
 			stroke.Parent = btn
 			Util.padding(0, Theme.space("m")).Parent = btn
 			Util.minSize(height, height).Parent = btn
-			local label = Util.create("TextLabel", {
-				Name = "Label",
+			-- icon + label in their own row so the underline stays free-floating
+			local row = Util.create("Frame", {
+				Name = "Row",
 				BackgroundTransparency = 1,
-				Text = if t.icon then `{t.icon} {t.label}` else t.label,
 				Size = UDim2.fromScale(0, 1),
 				AutomaticSize = Enum.AutomaticSize.X,
 				Parent = btn,
+			})
+			Util.list(
+				Enum.FillDirection.Horizontal,
+				Theme.space("xs"),
+				Enum.HorizontalAlignment.Center,
+				Enum.VerticalAlignment.Center
+			).Parent =
+				row
+			if t.icon then
+				Icon.new(t.icon, { size = 18, color = "inkSoft", layoutOrder = 1, parent = row })
+			end
+			local label = Util.create("TextLabel", {
+				Name = "Label",
+				BackgroundTransparency = 1,
+				Text = t.label,
+				Size = UDim2.fromScale(0, 1),
+				AutomaticSize = Enum.AutomaticSize.X,
+				LayoutOrder = 2,
+				Parent = row,
 			})
 			Theme.text(label, "label", "inkSoft")
 			local bar = Util.create("Frame", {
@@ -123,9 +176,12 @@ function Tabs.new(opts: any): any
 				Cues.play("select")
 				self:select(t.id)
 			end)
-			self.buttons[t.id] = { button = btn, stroke = stroke, label = label, bar = bar }
+			self.buttons[t.id] =
+				{ button = btn, stroke = stroke, label = label, bar = bar, hasIcon = t.icon ~= nil }
 			table.insert(self.order, t.id)
 		end
+		compact = false
+		fitLabels()
 		local first = self.order[1]
 		if self.current and self.buttons[self.current] then
 			style(self.current)
@@ -133,6 +189,7 @@ function Tabs.new(opts: any): any
 			self.current = first
 			style(first)
 		end
+		applyCompact()
 	end
 
 	function self.cycle(_: any, dir: number)

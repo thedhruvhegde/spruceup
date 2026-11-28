@@ -51,5 +51,11 @@
   },
   "skylights": [
     [20, 18, 8, 8]
-  ]
+  ],
+  "shell": {
+    "door": "plank",
+    "exterior": "shingle",
+    "ceiling": "rafters",
+    "heater": "radiator"
+  }
 }

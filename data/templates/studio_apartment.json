@@ -57,5 +57,11 @@
   },
   "skylights": [
     [24, 14, 8, 8]
-  ]
+  ],
+  "shell": {
+    "door": "panel",
+    "exterior": "stucco",
+    "ceiling": "none",
+    "heater": "radiator"
+  }
 }

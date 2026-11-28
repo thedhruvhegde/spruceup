@@ -6,52 +6,83 @@
   "materials": {
     "wood": {
       "enum": "Wood",
-      "label": "Wood"
+      "label": "Wood",
+      "defaultColor": "#C98B5A",
+      "variant": "SpruceUp_Wood",
+      "pbr": "oak"
     },
     "metal": {
       "enum": "Metal",
-      "label": "Metal"
+      "label": "Metal",
+      "defaultColor": "#9AA0A6",
+      "variant": "SpruceUp_Metal"
     },
     "glass": {
       "enum": "Glass",
       "label": "Glass",
-      "transparency": 0.35
+      "transparency": 0.35,
+      "defaultColor": "#BFE3F0",
+      "variant": "SpruceUp_Glass"
     },
     "fabric": {
       "enum": "Fabric",
-      "label": "Fabric"
+      "label": "Fabric",
+      "defaultColor": "#E9D3B4",
+      "variant": "SpruceUp_Fabric",
+      "pbr": "linen"
     },
     "stone": {
       "enum": "Slate",
-      "label": "Stone"
+      "label": "Stone",
+      "defaultColor": "#8A8478",
+      "variant": "SpruceUp_Stone"
     },
     "brick": {
       "enum": "Brick",
-      "label": "Brick"
+      "label": "Brick",
+      "defaultColor": "#A5523B",
+      "variant": "SpruceUp_Brick",
+      "pbr": "brick"
     },
     "plaster": {
       "enum": "Plaster",
-      "label": "Plaster"
+      "label": "Plaster",
+      "defaultColor": "#EDE5D8",
+      "variant": "SpruceUp_Plaster",
+      "pbr": "plaster"
     },
     "tile": {
       "enum": "CeramicTiles",
-      "label": "Tile"
+      "label": "Tile",
+      "defaultColor": "#F2F0EC",
+      "variant": "SpruceUp_Tile",
+      "pbr": "tile"
     },
     "marble": {
       "enum": "Marble",
-      "label": "Marble"
+      "label": "Marble",
+      "defaultColor": "#EEEAE4",
+      "variant": "SpruceUp_Marble",
+      "pbr": "marble"
     },
     "leather": {
       "enum": "Leather",
-      "label": "Leather"
+      "label": "Leather",
+      "defaultColor": "#7A4A30",
+      "variant": "SpruceUp_Leather",
+      "pbr": "leather"
     },
     "plastic": {
       "enum": "SmoothPlastic",
-      "label": "Plastic"
+      "label": "Plastic",
+      "defaultColor": "#D8D8D8",
+      "variant": "SpruceUp_Plastic"
     },
     "neon": {
       "enum": "Neon",
-      "label": "Glow"
+      "label": "Glow",
+      "defaultColor": "#FFB25A",
+      "variant": "SpruceUp_Neon"
     }
   },
   "woods": {
@@ -63,7 +94,8 @@
       "studsPerTile": 4,
       "colorMap": null,
       "normalMap": null,
-      "roughnessMap": null
+      "roughnessMap": null,
+      "pbr": "oak"
     },
     "walnut": {
       "label": "Walnut",
@@ -73,7 +105,8 @@
       "studsPerTile": 4,
       "colorMap": null,
       "normalMap": null,
-      "roughnessMap": null
+      "roughnessMap": null,
+      "pbr": "walnut"
     },
     "pine": {
       "label": "Pine",
@@ -83,7 +116,8 @@
       "studsPerTile": 4,
       "colorMap": null,
       "normalMap": null,
-      "roughnessMap": null
+      "roughnessMap": null,
+      "pbr": "pine"
     },
     "ebony": {
       "label": "Ebony",
@@ -93,7 +127,8 @@
       "studsPerTile": 4,
       "colorMap": null,
       "normalMap": null,
-      "roughnessMap": null
+      "roughnessMap": null,
+      "pbr": "ebony"
     },
     "birch": {
       "label": "Birch",
@@ -103,7 +138,8 @@
       "studsPerTile": 4,
       "colorMap": null,
       "normalMap": null,
-      "roughnessMap": null
+      "roughnessMap": null,
+      "pbr": "birch"
     },
     "painted": {
       "label": "Painted",
@@ -113,11 +149,12 @@
       "studsPerTile": 4,
       "colorMap": null,
       "normalMap": null,
-      "roughnessMap": null
+      "roughnessMap": null,
+      "pbr": "painted"
     }
   },
   "emissiveMaterial": "neon",
-  "notes": "Enum names are Enum.Material item names. Wood variants are created under MaterialService by Materials.ensureVariants(); a variant is only assigned to parts once its colorMap is set (an empty MaterialVariant would flatten the base material's built-in grain). Painted wood is SmoothPlastic so the tint reads as paint. Glass looks (MaterialChoice.glass) are shared with window glass: color overrides the slot colour unless useTint (then the slot/tint colour is used, optionally saturated).",
+  "notes": "Enum names are Enum.Material item names. Wood variants are created under MaterialService by Materials.ensureVariants(); a variant is only assigned to parts once its colorMap is set (an empty MaterialVariant would flatten the base material's built-in grain). Painted wood is SmoothPlastic so the tint reads as paint. Glass looks (MaterialChoice.glass) are shared with window glass: color overrides the slot colour unless useTint (then the slot/tint colour is used, optionally saturated). Wave 4: 'roles' are texture refinements a shape slot can declare (Catalog/Procedural/Families.materialRole); Builder uses the role's textured enum when the role's base MaterialKey is one of the item's options for that slot (or the slot has none). 'pbr' sets (art/textures/pbr) become MaterialVariants only once their colorMap assetId is non-zero.",
   "defaultGlass": "clear",
   "glass": {
     "clear": {
@@ -175,6 +212,372 @@
       "enum": "ForceField",
       "transparency": 0.2,
       "reflectance": 0.0
+    }
+  },
+  "roles": {
+    "carpet": {
+      "enum": "Carpet",
+      "base": "fabric",
+      "label": "Carpet",
+      "pbr": "carpet"
+    },
+    "velvet": {
+      "enum": "Fabric",
+      "base": "fabric",
+      "label": "Velvet",
+      "pbr": "velvet"
+    },
+    "knit": {
+      "enum": "Fabric",
+      "base": "fabric",
+      "label": "Knit",
+      "pbr": "knit"
+    },
+    "planks": {
+      "enum": "WoodPlanks",
+      "base": "wood",
+      "label": "Planks",
+      "pbr": "pine"
+    },
+    "grass": {
+      "enum": "Grass",
+      "base": "plastic",
+      "label": "Leaves"
+    },
+    "rubber": {
+      "enum": "Rubber",
+      "base": "plastic",
+      "label": "Rubber"
+    },
+    "cardboard": {
+      "enum": "Cardboard",
+      "base": "plastic",
+      "label": "Paper"
+    },
+    "concrete": {
+      "enum": "Concrete",
+      "base": "stone",
+      "label": "Concrete"
+    },
+    "terrazzo": {
+      "enum": "Concrete",
+      "base": "stone",
+      "label": "Terrazzo",
+      "pbr": "terrazzo"
+    },
+    "granite": {
+      "enum": "Granite",
+      "base": "stone",
+      "label": "Granite"
+    },
+    "slate": {
+      "enum": "Slate",
+      "base": "stone",
+      "label": "Slate"
+    },
+    "sand": {
+      "enum": "Sand",
+      "base": "stone",
+      "label": "Sand"
+    },
+    "pebble": {
+      "enum": "Pebble",
+      "base": "stone",
+      "label": "Pebbles"
+    },
+    "foil": {
+      "enum": "Foil",
+      "base": "metal",
+      "label": "Foil"
+    },
+    "diamondplate": {
+      "enum": "DiamondPlate",
+      "base": "metal",
+      "label": "Tread plate"
+    },
+    "clay_tiles": {
+      "enum": "ClayRoofTiles",
+      "base": "tile",
+      "label": "Clay tiles"
+    },
+    "shingles": {
+      "enum": "RoofShingles",
+      "base": "wood",
+      "label": "Shingles"
+    }
+  },
+  "pbr": {
+    "oak": {
+      "label": "Oak",
+      "baseMaterial": "Wood",
+      "variant": "SpruceUp_PBR_oak",
+      "studsPerTile": 4,
+      "appliesTo": "woods.oak",
+      "files": {
+        "color": "art/textures/pbr/oak_color.png",
+        "normal": "art/textures/pbr/oak_normal.png",
+        "roughness": "art/textures/pbr/oak_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "walnut": {
+      "label": "Walnut",
+      "baseMaterial": "Wood",
+      "variant": "SpruceUp_PBR_walnut",
+      "studsPerTile": 4,
+      "appliesTo": "woods.walnut",
+      "files": {
+        "color": "art/textures/pbr/walnut_color.png",
+        "normal": "art/textures/pbr/walnut_normal.png",
+        "roughness": "art/textures/pbr/walnut_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "pine": {
+      "label": "Pine planks",
+      "baseMaterial": "WoodPlanks",
+      "variant": "SpruceUp_PBR_pine",
+      "studsPerTile": 6,
+      "appliesTo": "woods.pine",
+      "files": {
+        "color": "art/textures/pbr/pine_color.png",
+        "normal": "art/textures/pbr/pine_normal.png",
+        "roughness": "art/textures/pbr/pine_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "ebony": {
+      "label": "Ebony",
+      "baseMaterial": "Wood",
+      "variant": "SpruceUp_PBR_ebony",
+      "studsPerTile": 4,
+      "appliesTo": "woods.ebony",
+      "files": {
+        "color": "art/textures/pbr/ebony_color.png",
+        "normal": "art/textures/pbr/ebony_normal.png",
+        "roughness": "art/textures/pbr/ebony_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "birch": {
+      "label": "Birch",
+      "baseMaterial": "Wood",
+      "variant": "SpruceUp_PBR_birch",
+      "studsPerTile": 4,
+      "appliesTo": "woods.birch",
+      "files": {
+        "color": "art/textures/pbr/birch_color.png",
+        "normal": "art/textures/pbr/birch_normal.png",
+        "roughness": "art/textures/pbr/birch_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "painted": {
+      "label": "Painted wood",
+      "baseMaterial": "SmoothPlastic",
+      "variant": "SpruceUp_PBR_painted",
+      "studsPerTile": 4,
+      "appliesTo": "woods.painted",
+      "files": {
+        "color": "art/textures/pbr/painted_color.png",
+        "normal": "art/textures/pbr/painted_normal.png",
+        "roughness": "art/textures/pbr/painted_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "linen": {
+      "label": "Linen",
+      "baseMaterial": "Fabric",
+      "variant": "SpruceUp_PBR_linen",
+      "studsPerTile": 2,
+      "appliesTo": "materials.fabric",
+      "files": {
+        "color": "art/textures/pbr/linen_color.png",
+        "normal": "art/textures/pbr/linen_normal.png",
+        "roughness": "art/textures/pbr/linen_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "velvet": {
+      "label": "Velvet",
+      "baseMaterial": "Fabric",
+      "variant": "SpruceUp_PBR_velvet",
+      "studsPerTile": 3,
+      "appliesTo": "roles.velvet",
+      "files": {
+        "color": "art/textures/pbr/velvet_color.png",
+        "normal": "art/textures/pbr/velvet_normal.png",
+        "roughness": "art/textures/pbr/velvet_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "knit": {
+      "label": "Knit",
+      "baseMaterial": "Fabric",
+      "variant": "SpruceUp_PBR_knit",
+      "studsPerTile": 2,
+      "appliesTo": "roles.knit",
+      "files": {
+        "color": "art/textures/pbr/knit_color.png",
+        "normal": "art/textures/pbr/knit_normal.png",
+        "roughness": "art/textures/pbr/knit_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "leather": {
+      "label": "Leather",
+      "baseMaterial": "Leather",
+      "variant": "SpruceUp_PBR_leather",
+      "studsPerTile": 2,
+      "appliesTo": "materials.leather",
+      "files": {
+        "color": "art/textures/pbr/leather_color.png",
+        "normal": "art/textures/pbr/leather_normal.png",
+        "roughness": "art/textures/pbr/leather_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "marble": {
+      "label": "Marble",
+      "baseMaterial": "Marble",
+      "variant": "SpruceUp_PBR_marble",
+      "studsPerTile": 6,
+      "appliesTo": "materials.marble",
+      "files": {
+        "color": "art/textures/pbr/marble_color.png",
+        "normal": "art/textures/pbr/marble_normal.png",
+        "roughness": "art/textures/pbr/marble_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "terrazzo": {
+      "label": "Terrazzo",
+      "baseMaterial": "Concrete",
+      "variant": "SpruceUp_PBR_terrazzo",
+      "studsPerTile": 4,
+      "appliesTo": "roles.terrazzo",
+      "files": {
+        "color": "art/textures/pbr/terrazzo_color.png",
+        "normal": "art/textures/pbr/terrazzo_normal.png",
+        "roughness": "art/textures/pbr/terrazzo_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "brick": {
+      "label": "Brick",
+      "baseMaterial": "Brick",
+      "variant": "SpruceUp_PBR_brick",
+      "studsPerTile": 6,
+      "appliesTo": "materials.brick",
+      "files": {
+        "color": "art/textures/pbr/brick_color.png",
+        "normal": "art/textures/pbr/brick_normal.png",
+        "roughness": "art/textures/pbr/brick_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "plaster": {
+      "label": "Plaster",
+      "baseMaterial": "Plaster",
+      "variant": "SpruceUp_PBR_plaster",
+      "studsPerTile": 6,
+      "appliesTo": "materials.plaster",
+      "files": {
+        "color": "art/textures/pbr/plaster_color.png",
+        "normal": "art/textures/pbr/plaster_normal.png",
+        "roughness": "art/textures/pbr/plaster_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "tile": {
+      "label": "Tile",
+      "baseMaterial": "CeramicTiles",
+      "variant": "SpruceUp_PBR_tile",
+      "studsPerTile": 4,
+      "appliesTo": "materials.tile",
+      "files": {
+        "color": "art/textures/pbr/tile_color.png",
+        "normal": "art/textures/pbr/tile_normal.png",
+        "roughness": "art/textures/pbr/tile_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
+    },
+    "carpet": {
+      "label": "Carpet",
+      "baseMaterial": "Carpet",
+      "variant": "SpruceUp_PBR_carpet",
+      "studsPerTile": 4,
+      "appliesTo": "roles.carpet",
+      "files": {
+        "color": "art/textures/pbr/carpet_color.png",
+        "normal": "art/textures/pbr/carpet_normal.png",
+        "roughness": "art/textures/pbr/carpet_roughness.png"
+      },
+      "assetIds": {
+        "color": 0,
+        "normal": 0,
+        "roughness": 0
+      }
     }
   }
 }

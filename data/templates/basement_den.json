@@ -44,5 +44,12 @@
     "ceilingHeight": [17, 22],
     "maxWindows": 4,
     "doorMovable": true
+  },
+  "shell": {
+    "door": "panel",
+    "exterior": "concrete",
+    "ceiling": "beams",
+    "heater": "vent",
+    "trim": "#BDB6A8"
   }
 }

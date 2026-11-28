@@ -367,6 +367,7 @@ function PhotoMode:enter()
 	orbit.yaw = math.atan2(-lv.X, -lv.Z)
 	orbit.pitch = -0.35
 	Util.call(registry.Build, "setOrbitCamera", false) -- stop the builder camera fighting ours
+	Util.call(registry.Build, "setRoomDetail", "high") -- photos always get full detail
 	if registry.Camera then
 		registry.Camera:take("photo")
 	end
@@ -393,6 +394,7 @@ function PhotoMode:exit()
 	if Store.isBuildPhase() then
 		Util.call(registry.Build, "setOrbitCamera", true)
 	end
+	Util.call(registry.Build, "setRoomDetail", nil)
 	PhotoMode.Exited:fire()
 end
 
@@ -484,7 +486,7 @@ local function build()
 	})
 	Button.new({
 		text = "Save to gallery",
-		icon = "💾",
+		icon = "save",
 		style = "primary",
 		layoutOrder = 2,
 		parent = actions,

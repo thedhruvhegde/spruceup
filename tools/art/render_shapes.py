@@ -28,6 +28,9 @@ import bpy
 import bmesh
 from mathutils import Matrix, Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rbx_materials as rm  # noqa: E402
+
 # ---------------------------------------------------------------- colour + material
 
 def srgb_to_linear(c: float) -> float:
@@ -159,28 +162,32 @@ def make_part(p: dict, xform: Matrix, index: int = 0):
 
 
 def part_material(item: dict, p: dict, light_on: bool):
+    """Same decisions as Catalog/Builder.applySlots, drawn with rbx_materials shaders."""
     colors = item.get("colors") or {}
     mats = item.get("mats") or {}
+    enums = item.get("enums") or {}
     hexv = p.get("fixedColor") or colors.get(p["slot"]) or "#D8D8D8"
     kind = p.get("material") or mats.get(p["slot"]) or "plastic"
+    enum = p.get("enum") or (None if p.get("material") else enums.get(p["slot"])) or rm.enum_for(kind)
+    if kind == "glass" or enum == "Glass":
+        kind, enum = "glass", "Glass"
     emit = 0.0
     if p.get("emissive"):
         if light_on:
             if kind == "glass" and not p.get("fixedColor") and item.get("lightColor"):
                 hexv = item["lightColor"]
-            kind = "neon"
-        elif kind == "neon":
-            kind = "plastic"
-    if kind == "neon":
-        emit = 1.2 if light_on or not p.get("emissive") else 0
-        if p.get("softGlow") and light_on:
-            # big glowing faces: Builder lights them as bright matte SmoothPlastic
-            kind, emit = "plastic", 0.35
-            hexv = _mix_hex(hexv, "#FFFFFF", 0.3)
+            if p.get("softGlow"):
+                # big glowing faces: Builder lights them as bright matte SmoothPlastic
+                return rm.material("SmoothPlastic", hex_rgb(_mix_hex(hexv, "#FFFFFF", 0.3)), 1.0, 0.35)
+            return rm.material("Neon", hex_rgb(hexv), 1.0, 1.2)
+        if kind == "neon":
+            enum = "SmoothPlastic"
+    elif kind == "neon":
+        return rm.material("Neon", hex_rgb(hexv), 1.0, 1.2)
     alpha = 1.0 - float(p.get("transparency") or 0)
-    if kind == "glass" and alpha == 1.0:
-        alpha = 0.6  # data/materials.json clear glass: transparency 0.55 -> render alpha ~0.45-0.6
-    return material(hex_rgb(hexv), kind, emit, alpha)
+    if enum == "Glass" and alpha == 1.0:
+        alpha = 0.6  # data/materials.json clear glass: transparency 0.55
+    return rm.material(enum, hex_rgb(hexv), alpha, emit)
 
 
 def _mix_hex(a: str, b: str, t: float) -> str:
@@ -275,6 +282,7 @@ def reset_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     _mat_cache.clear()
     _pat_cache.clear()
+    rm.reset()
 
 
 def setup_render(size: int, samples: int, square: bool = True, height: int | None = None):

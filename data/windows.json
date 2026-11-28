@@ -4,14 +4,14 @@
   "styles": [
     { "id": "classic", "name": "Classic", "cols": 2, "rows": 2 },
     { "id": "grid", "name": "Grid", "paneStuds": 0.9, "maxCols": 5, "maxRows": 5 },
-    { "id": "arched", "name": "Arched", "archSegments": 5, "cols": 2 },
+    { "id": "arched", "name": "Arched", "cols": 2 },
     { "id": "round", "name": "Porthole", "fillerSlices": 5 },
     { "id": "bay", "name": "Bay", "depthStuds": 1.2, "depthFraction": 0.3 },
     { "id": "french", "name": "French", "rows": 3 },
     { "id": "stained", "name": "Stained Glass", "cols": 3, "rows": 3 },
     { "id": "shuttered", "name": "Shuttered", "cols": 2, "rows": 2, "shutterFraction": 0.5 },
     { "id": "slim_modern", "name": "Slim Modern", "frameScale": 0.4 },
-    { "id": "gothic", "name": "Gothic", "archSegments": 5 },
+    { "id": "gothic", "name": "Gothic" },
     { "id": "skylight", "name": "Skylight", "cols": 2, "rows": 1, "ceilingOnly": true }
   ],
   "glassTypes": ["clear", "frosted", "tinted", "stained", "rippled", "mirror", "smoked", "rainbow"],
@@ -47,5 +47,14 @@
     "treatmentColor": "#E8D8C0",
     "tint": "#8FB8D8"
   },
-  "maxPartsPerWindow": 40
+  "maxPartsPerWindow": 40,
+  "lod": {
+    "maxParts": { "low": 32, "med": 52, "high": 96 },
+    "arcSegments": { "low": [2, 3], "med": [3, 5], "high": [4, 9] },
+    "arcTolerance": { "low": 0.5, "med": 0.12, "high": 0.05 },
+    "pleats": { "low": 1, "med": 3, "high": 6 },
+    "beadStuds": 0.04,
+    "highSillDepthScale": 1.5,
+    "tieBackStuds": 0.12
+  }
 }

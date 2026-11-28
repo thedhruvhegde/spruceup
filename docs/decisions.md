@@ -117,3 +117,12 @@ Friend pairs get reduced mutual vote weight (`IsFriendsWith`, cached).
 - Camera modes moved to Shift+1..6 with V to cycle, so plain 1..9 belong to the inventory hotbar.
 - The hotbar and favourite folders persist through `SaveInventoryLayout`, with a dense 9-slot array where "" means empty.
 - `addedIn` holds the content drop number (1, 2 or 3).
+
+**D-025: Wave 4 detail and polish** (2026-11-28, lead)
+- **Detail levels:** Room shell, Decor and Catalog all use low/med/high. Room Renderer `setCurrentDetail` sets one level per render pass and passes it to Decor and Builder.
+- **Who gets which level:** the client follows the World quality tier (low→low, medium→med, high→high). Tours, photo mode and the inventory info-card preview always use high.
+- **Materials:** built-in textured Enum.Materials by slot role, with names verified against @lune/roblox. The PBR MaterialVariants (16 sets) are created only once a colour map has been uploaded.
+- **Icons:** 91 icons drawn as PNGs (assetId 0 until upload). The fallback is neutral shape glyphs, never emoji or letters, and a test enforces this.
+- **UI quality gate:** the UI-Sim layout simulator runs the real client at 6 sizes × 2 text scales. 0 HIGH findings is a CI gate (`tests/uisim/Lint.spec`).
+- **Door leaves:** non-colliding.
+- **Ceiling on visual quality:** procedural primitives cap how good furniture can look. The next step change is uploading Blender meshes, which needs an Open Cloud key.

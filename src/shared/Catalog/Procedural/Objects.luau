@@ -33,7 +33,19 @@ B.counter = function(k: Kit)
 		k.rbox("base", x0 + 0.08, H - 0.85, -D / 2 + 0.1, x0 + dw - 0.08, H - 0.35, -D / 2 + 0.2, 0.1, "z")
 		k.cylX("handles", x0 + dw * 0.3, x0 + dw * 0.7, H - 0.6, -D / 2 + 0.06, 0.12)
 		k.ball("handles", x0 + dw * 0.5, H - 1.3, -D / 2 + 0.1, 0.2)
+		-- medium: raised door panels; high: hinge knuckles
+		k.at(2, function()
+			k.rbox("base", x0 + 0.25, 0.55, -D / 2 + 0.07, x0 + dw - 0.25, H - 1.15, -D / 2 + 0.1, 0.08, "z")
+		end)
+		k.at(3, function()
+			for _, y in { 0.6, H - 1.2 } do
+				k.cyl("handles", x0 + 0.14, -D / 2 + 0.1, y - 0.1, y + 0.1, 0.07)
+			end
+		end)
 	end
+	k.at(2, function()
+		k.cylX("top", -W / 2 + 0.05, W / 2 - 0.05, H - 0.27, -D / 2 + 0.06, 0.08) -- worktop nosing
+	end)
 end
 
 B.fridge = function(k: Kit)
@@ -149,6 +161,23 @@ B.books = function(k: Kit)
 			{ fixed = "#E8C25A" }
 		)
 	end
+	-- high: raised bands across every spine
+	k.at(3, function()
+		for i, sp in specs do
+			local y0 = (i - 1) * h
+			for _, f in { 0.25, 0.75 } do
+				k.box(
+					slots[i],
+					sp[1] - 0.01,
+					y0 + h * f - 0.02,
+					sp[3] + 0.02,
+					sp[1] + 0.03,
+					y0 + h * f + 0.02,
+					sp[4] - 0.02
+				)
+			end
+		end
+	end)
 end
 
 B.globe = function(k: Kit)

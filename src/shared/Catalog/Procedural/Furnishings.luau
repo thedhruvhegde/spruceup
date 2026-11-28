@@ -63,6 +63,14 @@ local function bedDeck(k: Kit, y0: number, fh: number, mt: number, inset: number
 			"x"
 		)
 	end
+	-- high: a stitched band around the mattress
+	k.at(3, function()
+		local my = (fh + mt) / 2
+		local x0, x1 = -W / 2 + inset + 0.1, W / 2 - inset - 0.1
+		k.box("mattress", x0, my - 0.03, -D / 2 + inset + 0.08, x1, my + 0.03, -D / 2 + inset + 0.12)
+		k.box("mattress", x0, my - 0.03, -D / 2 + inset + 0.12, x0 + 0.04, my + 0.03, D / 2 - inset - 0.12)
+		k.box("mattress", x1 - 0.04, my - 0.03, -D / 2 + inset + 0.12, x1, my + 0.03, D / 2 - inset - 0.12)
+	end)
 end
 
 -- ------------------------------------------------------------------ seating

@@ -62,5 +62,12 @@
       "width": 8,
       "depth": 8
     }
-  ]
+  ],
+  "shell": {
+    "door": "glazed",
+    "exterior": "glass",
+    "ceiling": "beams",
+    "heater": "none",
+    "trim": "#2F4F3F"
+  }
 }

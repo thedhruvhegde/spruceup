@@ -3,7 +3,7 @@
 	PipeKit — the pipe-kit panel (decor pipes: shelves, rails, industrial runs).
 
 	  [┃ Straight] [┗ Elbow] [┣ Tee] [╋ Cross] [⊗ Valve] [╹ Cap] [⊓ Bracket] [▬ Board]
-	  [⟳ Turn] [⤾ Tilt] [− length 2 +] [➕ Place | 🗑 Remove] [✓ Done]
+	  [⟳ Turn] [⤾ Tilt] [− length 2 +] [Place | Remove] [✓ Done]
 	  Finish: steel copper brass …     "3 / 48 segments · ✓ snapped"
 	  (empty state until the first segment is placed)
 
@@ -162,6 +162,7 @@ function PipeKit:close()
 		return
 	end
 	open = false
+	Util.call(registry.Palette, "setFloatingHidden", "pipekit", false)
 	callAny({ "exit" })
 	Anim.close(refs.root)
 	Util.call(registry.Palette, "setCollapsed", false)
@@ -188,6 +189,11 @@ function PipeKit:open()
 		return
 	end
 	open = true
+	-- the kit spans the width: the floating tools step aside while it is open
+	Util.call(registry.Palette, "setFloatingHidden", "pipekit", true)
+	if refs.fitHeight then
+		refs.fitHeight()
+	end
 	refs.lastCount = segmentCount()
 	pickSegment(state.segment)
 	for fid, b in refs.finishButtons do
@@ -205,8 +211,7 @@ local function buildUI()
 	local holder, card = Style.card({
 		name = "PipeKit",
 		elevation = "high",
-		autoY = true,
-		size = UDim2.new(1, -16, 0, 0),
+		size = UDim2.new(1, -16, 0, 200),
 		position = UDim2.new(0.5, 0, 1, -(Theme.tokens.layout.paletteCollapsedHeight + 16)),
 		anchor = Vector2.new(0.5, 1),
 		visible = false,
@@ -220,11 +225,12 @@ local function buildUI()
 
 	local head = Util.create("Frame", {
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 28),
+		Size = UDim2.new(1, 0, 0, 36),
 		LayoutOrder = 1,
 		Parent = card,
 	})
-	local title = Style.label(head, "🔧 Pipe kit", "title", "ink", 1, { Size = UDim2.new(0.5, 0, 1, 0) })
+	local title = Style.header(head, "Pipe kit", { icon = "pipe", order = 1 })
+	title.Size = UDim2.new(0.6, 0, 0, 0)
 	local _ = title
 	refs.count = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
@@ -236,11 +242,46 @@ local function buildUI()
 	})
 	Theme.text(refs.count, "caption", "inkSoft")
 
+	-- everything under the header scrolls, so the card fits a 390 px tall
+	-- landscape safe area (header and Done stay reachable)
+	local surface = card
+	local body = Util.create("ScrollingFrame", {
+		Name = "Body",
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		Size = UDim2.new(1, 0, 1, -(36 + Theme.space("s"))),
+		CanvasSize = UDim2.new(),
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		ScrollingDirection = Enum.ScrollingDirection.Y,
+		ScrollBarThickness = 4,
+		LayoutOrder = 2,
+		SelectionGroup = true,
+		Parent = surface,
+	})
+	body.ScrollBarImageColor3 = Theme.color("stroke")
+	local bodyList = Util.list(Enum.FillDirection.Vertical, Theme.space("s"))
+	bodyList.Parent = body
+	card = body
+	-- Anchored to the top of the free area (right under the HUD rows) and
+	-- capped above the collapsed palette: never under the HUD, never off-screen.
+	local function fitHeight()
+		local safe = Root.safeSize()
+		local bottomGap = Theme.tokens.layout.paletteCollapsedHeight + 16
+		local top = Root.hudBottom() + 8
+		local maxH = safe.Y - bottomGap - top
+		local want = 36 + Theme.space("s") + bodyList.AbsoluteContentSize.Y + Theme.space("m") * 2 + 4
+		holder.AnchorPoint = Vector2.new(0.5, 0)
+		holder.Position = UDim2.new(0.5, 0, 0, top)
+		holder.Size = UDim2.new(1, -16, 0, math.max(96, math.min(want, maxH)))
+	end
+	bodyList:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(fitHeight)
+	refs.fitHeight = fitHeight
+
 	local function row(order: number, h: number): ScrollingFrame
 		local s = Util.create("ScrollingFrame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
-			Size = UDim2.new(1, 0, 0, h + 4),
+			Size = UDim2.new(1, 0, 0, h + 12),
 			CanvasSize = UDim2.new(),
 			AutomaticCanvasSize = Enum.AutomaticSize.X,
 			ScrollingDirection = Enum.ScrollingDirection.X,
@@ -259,7 +300,7 @@ local function buildUI()
 		return s
 	end
 
-	local segRow = row(2, 66)
+	local segRow = row(2, IconButton.labeledHeight())
 	refs.segButtons = {}
 	for i, s in segments() do
 		refs.segButtons[s.id] = IconButton.new({
@@ -333,7 +374,7 @@ local function buildUI()
 	})
 	refs.placeBtn = Button.new({
 		text = "Place",
-		icon = "➕",
+		icon = "plus",
 		role = "caption",
 		layoutOrder = 4,
 		parent = actRow,
@@ -349,7 +390,7 @@ local function buildUI()
 	})
 	refs.modeBtn = Button.new({
 		text = "Remove",
-		icon = "🗑",
+		icon = "trash",
 		style = "danger",
 		role = "caption",
 		layoutOrder = 5,
@@ -393,7 +434,7 @@ local function buildUI()
 			BackgroundColor3 = Theme.rgb(f.color),
 			Size = UDim2.fromOffset(16, 16),
 			LayoutOrder = 1,
-			Parent = b.instance,
+			Parent = b.content,
 		})
 		Util.corner(8).Parent = dot
 		Style.stroke(dot, "stroke")

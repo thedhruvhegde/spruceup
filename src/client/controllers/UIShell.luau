@@ -344,7 +344,20 @@ function UIShell:Start()
 		end
 		local notices = Theme.tokens.notices
 		local tpl = notices[n.code] or notices.default
-		Toast.show(Format.template(tpl, n.args), n.kind or "info")
+		-- ids ("neon_lights") read as words ("Neon lights") inside sentences
+		local args = {}
+		for k, v in (if type(n.args) == "table" then n.args else {}) do
+			args[k] = if type(v) == "string" and string.find(v, "^[%l%d_]+$") then Format.prettyId(v) else v
+		end
+		local kind = n.kind
+			or (
+				if n.code == "purchase_granted"
+						or n.code == "pass_granted"
+						or n.code == "streak_reward"
+					then "good"
+					else "info"
+			)
+		Toast.show(Format.template(tpl, args), kind)
 	end)
 	SafeNet.on("RoundRewardSummary", function(s)
 		Store.rewardSummary = s

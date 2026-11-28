@@ -36,6 +36,7 @@
 ]]
 
 local Color = require("./Color")
+local Detail = require("./Detail")
 local MaterialMap = require("../Catalog/MaterialMap")
 
 export type Part = {
@@ -56,12 +57,16 @@ export type Part = {
 	reflectance: number?,
 	enum: string?,
 	material: string?,
+	lod: number?, -- 1 always, 2 med+, 3 high only (wave 4)
+	corner: string?, -- wedge only: the solid right-angle corner "tl"|"tr"|"bl"|"br"
+	arch: boolean?, -- frame chord along an arch (tests measure its deviation)
 }
 export type Spec = {
 	parts: { Part },
 	inner: { x0: number, x1: number, y0: number, y1: number },
 	frame: number,
 	depth: number,
+	arch: any?, -- arched / gothic: { pointed, spring, halfWidth, rise, segments }
 }
 export type Opening = { width: number, height: number, sill: number?, wallThickness: number }
 export type SlotInfo = {
@@ -237,6 +242,7 @@ type Ctx = {
 	frameColor: string,
 	look: GlassLook,
 	cfg: any,
+	lvl: number, -- 1 low, 2 med, 3 high (Decor/Detail)
 }
 
 local function add(c: Ctx, p: Part)
@@ -279,7 +285,37 @@ local function filler(c: Ctx, x0: number, y0: number, x1: number, y1: number, de
 	end
 end
 
-local function glassPart(c: Ctx, x0: number, y0: number, x1: number, y1: number, color: string?): Part?
+-- Glazing beads (high detail): four thin strips just inside a pane's edges,
+-- on the room side of the glass.
+local function beads(c: Ctx, x0: number, y0: number, x1: number, y1: number)
+	local b = c.cfg.lod.beadStuds
+	if c.lvl < 3 or x1 - x0 < 4 * b or y1 - y0 < 4 * b then
+		return
+	end
+	local z = -(c.cfg.frame.glassDepthStuds / 2 + b / 2)
+	local rects = {
+		{ x0, y0, x1, y0 + b },
+		{ x0, y1 - b, x1, y1 },
+		{ x0, y0 + b, x0 + b, y1 - b },
+		{ x1 - b, y0 + b, x1, y1 - b },
+	}
+	for _, r in rects do
+		local p = block(c, "bead", r[1], r[2], r[3], r[4], z, b, c.frameColor)
+		if p then
+			p.lod = 3
+		end
+	end
+end
+
+local function glassPart(
+	c: Ctx,
+	x0: number,
+	y0: number,
+	x1: number,
+	y1: number,
+	color: string?,
+	noBeads: boolean?
+): Part?
 	local p = block(c, "glass", x0, y0, x1, y1, 0, c.cfg.frame.glassDepthStuds, color or c.look.color)
 	if p then
 		p.glass = c.look.glass
@@ -287,6 +323,9 @@ local function glassPart(c: Ctx, x0: number, y0: number, x1: number, y1: number,
 		p.reflectance = c.look.reflectance
 		p.enum = c.look.enum
 		p.material = "glass"
+		if not noBeads then
+			beads(c, x0, y0, x1, y1)
+		end
 	end
 	return p
 end
@@ -316,92 +355,159 @@ local function mullions(
 )
 	local m = width or c.cfg.frame.mullionStuds
 	local r = role or "mullion"
+	-- high detail: a narrower, deeper profile fillet down each bar's middle
+	local profile = c.lvl >= 3 and r == "mullion"
 	for k = 1, cols - 1 do
 		local x = x0 + (x1 - x0) * k / cols
 		block(c, r, x - m / 2, y0, x + m / 2, y1, 0, c.fd * 0.6, color or c.frameColor)
+		if profile then
+			local p = block(c, r, x - m / 4, y0, x + m / 4, y1, 0, c.fd * 0.9, color or c.frameColor)
+			if p then
+				p.lod = 3
+			end
+		end
 	end
 	for k = 1, rows - 1 do
 		local y = y0 + (y1 - y0) * k / rows
 		block(c, r, x0, y - m / 2, x1, y + m / 2, 0, c.fd * 0.6, color or c.frameColor)
+		if profile then
+			local p = block(c, r, x0, y - m / 4, x1, y + m / 4, 0, c.fd * 0.9, color or c.frameColor)
+			if p then
+				p.lod = 3
+			end
+		end
 	end
 end
 
 local function sill(c: Ctx)
 	local fc = c.cfg.frame
 	local h = math.min(fc.sillHeightStuds, c.f)
-	-- an interior ledge: from the wall face into the room
-	block(
-		c,
-		"sill",
-		-c.W / 2,
-		0,
-		c.W / 2,
-		h,
-		-(c.d / 2 + fc.sillDepthStuds / 2),
-		fc.sillDepthStuds,
-		c.frameColor
-	)
+	-- an interior ledge from the wall face into the room; deeper, with a nose, at high
+	local depth = fc.sillDepthStuds * (if c.lvl >= 3 then c.cfg.lod.highSillDepthScale else 1)
+	block(c, "sill", -c.W / 2, 0, c.W / 2, h, -(c.d / 2 + depth / 2), depth, c.frameColor)
+	if c.lvl >= 3 then
+		local nose = block(
+			c,
+			"sill",
+			-c.W / 2,
+			0,
+			c.W / 2,
+			math.min(h * 1.6, c.H * 0.25),
+			-(c.d / 2 + depth - 0.03),
+			0.06,
+			c.frameColor
+		)
+		if nose then
+			nose.lod = 3
+		end
+	end
 end
 
--- Rounded / pointed tops: glass slices + wall-coloured fillers + frame segments.
-local function archTop(c: Ctx, yb: number, archH: number, segments: number, pointed: boolean)
-	local W, f = c.W, c.f
-	local hwMax = W / 2 - f
-	local function halfWidth(t: number): number -- t = 0 at the spring line .. 1 at the apex
-		if pointed then
-			return hwMax * (1 - t)
-		end
-		return hwMax * math.sqrt(math.max(0, 1 - t * t))
-	end
-	for i = 0, segments - 1 do
-		local t0, t1 = i / segments, (i + 1) / segments
-		local y0, y1 = yb + archH * t0, yb + archH * t1
-		local hw = halfWidth(t1) -- narrower edge: glass never pokes past the curve
-		if hw > 1e-3 then
-			glassPart(c, -hw, y0, hw, y1)
-		end
-		filler(c, -W / 2, y0, -hw, y1)
-		filler(c, hw, y0, W / 2, y1)
-	end
-	-- frame along the curve (chords), thickness f, kept inside the opening
+-- Arch profiles (right half, opening-local x, y above the spring line), t = 0
+-- at the spring point (hw, 0) .. 1 at the apex (0, h).
+--   round ("arched"): quarter ellipse with half-width hw and rise h
+--   pointed ("gothic"): an equilateral two-centred arch (each arc centred on the
+--   opposite spring point, radius 2*hw), scaled vertically to rise h
+function Windows.archPoint(pointed: boolean, hw: number, h: number, t: number): (number, number)
 	if pointed then
-		local L = math.sqrt(hwMax * hwMax + archH * archH)
-		local ang = math.deg(math.atan2(archH, hwMax))
-		for _, sgn in { -1, 1 } do
-			add(c, {
-				role = "frame",
-				shape = "block",
-				cx = sgn * hwMax / 2,
-				cy = yb + archH / 2,
-				cz = 0,
-				sx = L,
-				sy = f,
-				sz = c.fd,
-				rotZ = -sgn * ang,
-				color = c.frameColor,
-			})
+		local th = t * math.pi / 3
+		local x = -hw + 2 * hw * math.cos(th)
+		local y0 = 2 * hw * math.sin(th)
+		return math.max(0, x), y0 * h / (math.sqrt(3) * hw)
+	end
+	local a = t * math.pi / 2
+	return hw * math.cos(a), h * math.sin(a)
+end
+
+local function pointSegDist(px: number, py: number, ax: number, ay: number, bx: number, by: number): number
+	local dx, dy = bx - ax, by - ay
+	local L2 = dx * dx + dy * dy
+	local u = if L2 > 0 then math.clamp(((px - ax) * dx + (py - ay) * dy) / L2, 0, 1) else 0
+	return math.sqrt((px - ax - u * dx) ^ 2 + (py - ay - u * dy) ^ 2)
+end
+
+-- Largest distance between the true arc and a chain of n chords (sampled).
+function Windows.archDeviation(pointed: boolean, hw: number, h: number, n: number): number
+	local worst = 0
+	for k = 0, n - 1 do
+		local ax, ay = Windows.archPoint(pointed, hw, h, k / n)
+		local bx, by = Windows.archPoint(pointed, hw, h, (k + 1) / n)
+		for s = 1, 7 do
+			local px, py = Windows.archPoint(pointed, hw, h, (k + s / 8) / n)
+			worst = math.max(worst, pointSegDist(px, py, ax, ay, bx, by))
 		end
-	else
-		local n = segments
-		for i = 0, n - 1 do
-			local a0, a1 = math.pi * i / n, math.pi * (i + 1) / n
-			local p0x, p0y = hwMax * math.cos(a0), archH * math.sin(a0)
-			local p1x, p1y = hwMax * math.cos(a1), archH * math.sin(a1)
-			local L = math.sqrt((p1x - p0x) ^ 2 + (p1y - p0y) ^ 2)
+	end
+	return worst
+end
+
+-- Fewest chords per half (within cfg.lod.arcSegments[detail]) that keep the
+-- frame within cfg.lod.arcTolerance[detail] of the true arc.
+function Windows.archSegments(pointed: boolean, hw: number, h: number, cfg: any, lvl: number): number
+	local name = Detail.NAMES[lvl]
+	local range = cfg.lod.arcSegments[name]
+	local tol = cfg.lod.arcTolerance[name]
+	for n = range[1], range[2] do
+		if Windows.archDeviation(pointed, hw, h, n) <= tol then
+			return n
+		end
+	end
+	return range[2]
+end
+
+-- The arch above the spring line `yb`: per chord (each half) a frame chord, a
+-- wall-coloured rect filler from the chord up to the top of the inner area and
+-- a wall-coloured wedge filling exactly the triangle between chord and rect.
+-- Glass behind (one pane, from the caller) shows only inside the chord chain.
+local function archTop(c: Ctx, yb: number, archH: number, pointed: boolean): number
+	local W, f = c.W, c.f
+	local hw = W / 2 - f
+	local top = yb + archH
+	local fillerDepth = c.fd * 0.9 -- frame chords stand proud of the fillers
+	-- wall strips beside the arch, above the side frames
+	filler(c, -W / 2, yb, -hw, top, fillerDepth)
+	filler(c, hw, yb, W / 2, top, fillerDepth)
+	local n = Windows.archSegments(pointed, hw, archH, c.cfg, c.lvl)
+	for k = 0, n - 1 do
+		local x0, y0 = Windows.archPoint(pointed, hw, archH, k / n) -- lower, outer end
+		local x1, y1 = Windows.archPoint(pointed, hw, archH, (k + 1) / n) -- upper, inner end
+		for _, sgn in { 1, -1 } do
+			local lo, hi = math.min(sgn * x0, sgn * x1), math.max(sgn * x0, sgn * x1)
+			filler(c, lo, yb + y1, hi, top, fillerDepth)
+			if hi - lo > 1e-4 and y1 - y0 > 1e-4 then
+				add(c, {
+					role = "filler",
+					shape = "wedge",
+					corner = if sgn > 0 then "tr" else "tl", -- the outer, upper corner is solid
+					cx = (lo + hi) / 2,
+					cy = yb + (y0 + y1) / 2,
+					cz = 0,
+					sx = hi - lo,
+					sy = y1 - y0,
+					sz = fillerDepth,
+					wallColored = true,
+				})
+			end
+			local dx, dy = sgn * (x1 - x0), y1 - y0
 			add(c, {
 				role = "frame",
 				shape = "block",
-				cx = (p0x + p1x) / 2,
-				cy = yb + (p0y + p1y) / 2,
+				cx = sgn * (x0 + x1) / 2,
+				cy = yb + (y0 + y1) / 2,
 				cz = 0,
-				sx = L,
+				sx = math.sqrt(dx * dx + dy * dy) + f * 0.25, -- slight overlap closes the joints
 				sy = f * 0.8,
 				sz = c.fd,
-				rotZ = -math.deg(math.atan2(p1y - p0y, p1x - p0x)),
+				rotZ = -math.deg(math.atan2(dy, dx)),
 				color = c.frameColor,
+				arch = true,
 			})
 		end
 	end
+	return n
+end
+
+local function shade(color: string, t: number): string
+	return Color.lerp(color, "#000000", t)
 end
 
 local function treatments(c: Ctx, finish: any)
@@ -417,8 +523,46 @@ local function treatments(c: Ctx, finish: any)
 	local top = H + tc.rodRiseStuds
 	if t == "curtains" then
 		local cw = W * tc.curtainFraction + ov
-		block(c, "treatment", -W / 2 - ov, 0, -W / 2 - ov + cw, top, z, tc.fabricDepthStuds, color)
-		block(c, "treatment", W / 2 + ov - cw, 0, W / 2 + ov, top, z, tc.fabricDepthStuds, color)
+		local pleats = Detail.budget(c.cfg.lod.pleats, Detail.NAMES[c.lvl])
+		local fold = shade(color, 0.12)
+		for _, x0 in { -W / 2 - ov, W / 2 + ov - cw } do
+			-- slim pleats alternating in depth read as folds
+			local pw = cw / pleats
+			for k = 0, pleats - 1 do
+				local px0 = x0 + k * pw
+				local deep = k % 2 == 1
+				local p = block(
+					c,
+					"treatment",
+					px0,
+					0,
+					px0 + pw,
+					top,
+					z - (if deep then tc.fabricDepthStuds * 0.6 else 0),
+					tc.fabricDepthStuds,
+					if deep then fold else color
+				)
+				if p and k > 0 then
+					p.lod = 2
+				end
+			end
+			if c.lvl >= 3 then -- tie-back band gathering the curtain
+				local p = block(
+					c,
+					"treatment",
+					x0,
+					H * 0.4,
+					x0 + cw,
+					H * 0.4 + c.cfg.lod.tieBackStuds,
+					z - tc.fabricDepthStuds * 0.6,
+					tc.fabricDepthStuds * 2.2,
+					shade(color, 0.3)
+				)
+				if p then
+					p.lod = 3
+				end
+			end
+		end
 		add(c, {
 			role = "treatment",
 			shape = "rod",
@@ -435,19 +579,37 @@ local function treatments(c: Ctx, finish: any)
 		local n = math.clamp(math.floor(span / tc.slatStuds), 2, tc.maxSlats)
 		local pitch = span / n
 		block(c, "treatment", -W / 2, H - pitch * 0.4, W / 2, H, z, tc.fabricDepthStuds * 1.5, color)
-		for k = 1, n - 1 do
-			local y = H - k * pitch
-			block(
-				c,
-				"treatment",
-				-W / 2 + c.f,
-				y - pitch * 0.18,
-				W / 2 - c.f,
-				y + pitch * 0.18,
-				z,
-				0.04,
-				color
-			)
+		if c.lvl <= 1 then
+			-- low detail: one lowered blind panel
+			block(c, "treatment", -W / 2 + c.f, H - span, W / 2 - c.f, H - pitch * 0.4, z, 0.04, color)
+		else
+			-- med: every other slat (wider); high: every individual slat plus a bottom rail
+			local stride = if c.lvl >= 3 then 1 else 2
+			for k = 1, n - 1, stride do
+				local y = H - k * pitch
+				local h = pitch * (if stride == 2 then 0.7 else 0.36)
+				local p =
+					block(c, "treatment", -W / 2 + c.f, y - h / 2, W / 2 - c.f, y + h / 2, z, 0.04, color)
+				if p then
+					p.lod = 2
+				end
+			end
+			if c.lvl >= 3 then
+				local rail = block(
+					c,
+					"treatment",
+					-W / 2 + c.f,
+					H - span,
+					W / 2 - c.f,
+					H - span + 0.08,
+					z,
+					0.06,
+					shade(color, 0.2)
+				)
+				if rail then
+					rail.lod = 3
+				end
+			end
 		end
 	elseif t == "shutters" then
 		local h = H * tc.shutterCover
@@ -468,7 +630,7 @@ local function treatments(c: Ctx, finish: any)
 	end
 end
 
-function Windows.spec(finish: any, opening: Opening, cfg: any, matCfg: any): Spec
+function Windows.spec(finish: any, opening: Opening, cfg: any, matCfg: any, detail: string?): Spec
 	local style = styleCfg(cfg, finish.style) or styleCfg(cfg, "classic")
 	local fc = cfg.frame
 	local W, H = opening.width, opening.height
@@ -488,8 +650,10 @@ function Windows.spec(finish: any, opening: Opening, cfg: any, matCfg: any): Spe
 		frameColor = finish.frameColor or cfg.defaults.window.frameColor,
 		look = Windows.glass(matCfg, finish.glass, finish.tint or cfg.defaults.tint),
 		cfg = cfg,
+		lvl = Detail.level(detail),
 	}
 	local ix0, ix1, iy0, iy1 = -W / 2 + f, W / 2 - f, f, H - f
+	local arch: any = nil
 	local id = style.id
 	if id == "classic" or id == "shuttered" or id == "skylight" or id == "grid" or id == "slim_modern" then
 		frameBox(c, true)
@@ -562,8 +726,11 @@ function Windows.spec(finish: any, opening: Opening, cfg: any, matCfg: any): Spe
 		block(c, "frame", -W / 2, f, ix0, spring, 0, c.fd, c.frameColor)
 		block(c, "frame", ix1, f, W / 2, spring, 0, c.fd, c.frameColor)
 		filler(c, -W / 2, iy1, W / 2, H)
+		-- one pane for the whole inner area; the arch fillers hide it outside the curve
 		glassPart(c, ix0, iy0, ix1, spring)
-		archTop(c, spring, archH, style.archSegments or 5, pointed)
+		glassPart(c, ix0, spring, ix1, iy1, nil, true)
+		local segments = archTop(c, spring, archH, pointed)
+		arch = { pointed = pointed, spring = spring, halfWidth = ix1, rise = archH, segments = segments }
 		mullions(c, ix0, iy0, ix1, spring, style.cols or 1, 1)
 		if pointed then
 			local m = fc.mullionStuds
@@ -589,7 +756,7 @@ function Windows.spec(finish: any, opening: Opening, cfg: any, matCfg: any): Spe
 		-- slices: boundaries at R*sin(k*pi/2N) so every slice hugs the curve
 		-- equally; each filler reaches the circle's NARROWER edge in its slice,
 		-- so nothing outside the circle is left open.
-		local N = style.fillerSlices or 5
+		local N = if c.lvl <= 1 then 2 else (style.fillerSlices or 5)
 		for k = 0, N - 1 do
 			local a, b = R * math.sin(math.pi / 2 * k / N), R * math.sin(math.pi / 2 * (k + 1) / N)
 			local hw = math.sqrt(math.max(0, R * R - b * b))
@@ -664,14 +831,14 @@ function Windows.spec(finish: any, opening: Opening, cfg: any, matCfg: any): Spe
 		block(c, "frame", -W / 2, H - f, W / 2, H, b / 2, b + m, c.frameColor)
 		-- centre pane (parallel to the wall, b outward)
 		local cx0, cx1 = -(W / 2 - b) + m / 2, (W / 2 - b) - m / 2
-		local p = glassPart(c, cx0, iy0, cx1, iy1)
+		local p = glassPart(c, cx0, iy0, cx1, iy1, nil, true)
 		if p then
 			p.cz = b
 		end
 		-- angled side panes (45°)
 		local L = b * math.sqrt(2) - m
 		for _, sgn in { -1, 1 } do
-			local g = glassPart(c, -L / 2, iy0, L / 2, iy1)
+			local g = glassPart(c, -L / 2, iy0, L / 2, iy1, nil, true)
 			if g then
 				g.cx = sgn * (W / 2 - b / 2)
 				g.cz = b / 2
@@ -683,7 +850,26 @@ function Windows.spec(finish: any, opening: Opening, cfg: any, matCfg: any): Spe
 	if id ~= "skylight" then
 		treatments(c, finish)
 	end
-	return { parts = c.parts, inner = { x0 = ix0, x1 = ix1, y0 = iy0, y1 = iy1 }, frame = f, depth = d }
+	-- hard cap per LOD: shed high-only extras first, then med extras
+	local cap = Detail.budget(cfg.lod.maxParts, detail)
+	for _, drop in { 3, 2 } do
+		if #c.parts > cap then
+			local kept: { Part } = {}
+			for _, p in c.parts do
+				if (p.lod or 1) < drop then
+					table.insert(kept, p)
+				end
+			end
+			c.parts = kept
+		end
+	end
+	return {
+		parts = c.parts,
+		inner = { x0 = ix0, x1 = ix1, y0 = iy0, y1 = iy1 },
+		frame = f,
+		depth = d,
+		arch = arch,
+	}
 end
 
 return Windows

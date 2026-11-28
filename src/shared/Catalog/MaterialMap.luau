@@ -40,10 +40,40 @@ export type Config = {
 	defaultMaterial: string,
 	defaultWood: string,
 	variantPrefix: string,
-	materials: { [string]: { enum: string, label: string, transparency: number? } },
+	materials: {
+		[string]: {
+			enum: string,
+			label: string,
+			transparency: number?,
+			pbr: string?,
+			variant: string?,
+			defaultColor: string?,
+		},
+	},
 	woods: { [string]: { label: string, baseMaterial: string, variant: string, defaultColor: string } },
 	glass: { [string]: GlassLook }?,
 	defaultGlass: string?,
+	roles: { [string]: { enum: string, base: string, label: string?, pbr: string? } }?,
+	pbr: { [string]: PbrSet }?,
+}
+
+export type PbrSet = {
+	label: string?,
+	baseMaterial: string,
+	variant: string,
+	studsPerTile: number,
+	appliesTo: string?,
+	files: { [string]: string }?,
+	assetIds: { color: number, normal: number?, roughness: number? },
+}
+
+export type VariantPlan = {
+	name: string,
+	base: string, -- Enum.Material name
+	studsPerTile: number,
+	colorMap: string,
+	normalMap: string?,
+	roughnessMap: string?,
 }
 
 local MaterialMap = {}
@@ -77,6 +107,13 @@ function MaterialMap.resolve(cfg: Config, choice: Types.MaterialChoice?): Resolv
 		out.variant = cfg.variantPrefix .. w.variant
 		out.variantBase = w.baseMaterial
 		out.defaultColor = w.defaultColor
+	end
+	if key ~= "wood" and m.pbr then
+		local v = MaterialMap.pbrVariant(cfg, m.pbr)
+		if v then
+			out.variant = v
+			out.variantBase = m.enum
+		end
 	end
 	if key == "glass" and cfg.glass then
 		local g = if choice
@@ -127,6 +164,95 @@ function MaterialMap.glassColor(r: Resolved, slotHex: string): string
 		return math.clamp(math.round(c + (c - mean) * sat), 0, 255)
 	end
 	return string.format("#%02X%02X%02X", push(rr), push(gg), push(bb))
+end
+
+-- ------------------------------------------------------------------ wave 4: roles, PBR variants
+
+local function uri(id: any): string?
+	if type(id) == "number" and id > 0 then
+		return "rbxassetid://" .. tostring(id)
+	elseif type(id) == "string" and id ~= "" then
+		return id
+	end
+	return nil
+end
+
+-- The MaterialVariants to create: only sets whose colour map has an uploaded
+-- asset id (PBR library) and woods with a colorMap. Empty until a human uploads.
+function MaterialMap.variantPlan(cfg: Config): { VariantPlan }
+	local out: { VariantPlan } = {}
+	local seen: { [string]: boolean } = {}
+	for wood, w in cfg.woods :: { [string]: any } do
+		local set = if w.pbr and cfg.pbr then cfg.pbr[w.pbr] else nil
+		local color = uri(w.colorMap) or (set and uri(set.assetIds.color))
+		if color then
+			local name = MaterialMap.variantName(cfg, wood)
+			seen[name] = true
+			table.insert(out, {
+				name = name,
+				base = w.baseMaterial,
+				studsPerTile = w.studsPerTile or (set and set.studsPerTile) or 4,
+				colorMap = color,
+				normalMap = uri(w.normalMap) or (set and uri(set.assetIds.normal)),
+				roughnessMap = uri(w.roughnessMap) or (set and uri(set.assetIds.roughness)),
+			})
+		end
+	end
+	for _, set in (cfg.pbr or {}) :: { [string]: PbrSet } do
+		local color = uri(set.assetIds.color)
+		if color and not seen[set.variant] then
+			table.insert(out, {
+				name = set.variant,
+				base = set.baseMaterial,
+				studsPerTile = set.studsPerTile,
+				colorMap = color,
+				normalMap = uri(set.assetIds.normal),
+				roughnessMap = uri(set.assetIds.roughness),
+			})
+		end
+	end
+	table.sort(out, function(a: VariantPlan, b: VariantPlan): boolean
+		return a.name < b.name
+	end)
+	return out
+end
+
+-- PBR variant name for a non-wood material or role, when its set is uploaded.
+function MaterialMap.pbrVariant(cfg: Config, pbrId: string?): string?
+	local set = if pbrId and cfg.pbr then cfg.pbr[pbrId] else nil
+	if set and uri(set.assetIds.color) then
+		return set.variant
+	end
+	return nil
+end
+
+-- Default material for a slot that the player has not chosen. The item's first
+-- material option (Content) wins; the shape's material role refines it when
+-- the role is a texture of that same base (fabric -> carpet / knit / velvet,
+-- wood -> planks, stone -> pebble ...), upgrades a plain-plastic default when
+-- the role's base is among the options, and decides alone when the slot has
+-- no options. Returns the MaterialChoice and the textured Enum.Material name
+-- to use instead of the base material's enum (nil = the base's enum).
+function MaterialMap.roleChoice(
+	cfg: Config,
+	def: Types.ItemDef,
+	slot: string,
+	role: string?
+): (Types.MaterialChoice, string?)
+	local opts = def.materialOptions[slot]
+	local first = if opts and opts[1] then opts[1] :: string else nil
+	local r = if role and cfg.roles then cfg.roles[role] else nil
+	local base = if r then r.base else role
+	if base == nil or cfg.materials[base] == nil then
+		return { material = (first or cfg.defaultMaterial) :: any }, nil
+	end
+	local allowed = first == nil
+		or first == base
+		or (first == "plastic" and table.find(opts :: any, base) ~= nil)
+	if allowed then
+		return { material = base :: any }, if r then r.enum else nil
+	end
+	return { material = first :: any }, nil
 end
 
 function MaterialMap.slotDefault(cfg: Config, def: Types.ItemDef, slot: string): Types.MaterialChoice

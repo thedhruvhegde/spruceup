@@ -31,5 +31,7 @@
   "scaleRange": [0.75, 1.25],
   "lightAnimSpeed": [0.25, 4],
   "selectionMax": 50,
-  "doorClearanceStuds": 2
+  "doorClearanceStuds": 2,
+  "shellDetail": { "density": 1, "outletSpacingStuds": 10, "switchHeightStuds": 2.4, "outletHeightStuds": 0.6 },
+  "shellDetailDefault": "med"
 }

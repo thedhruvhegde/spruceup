@@ -10,13 +10,14 @@ local Theme = require(script.Parent:WaitForChild("Theme")) :: any
 local Util = require(script.Parent:WaitForChild("Util")) :: any
 local Anim = require(script.Parent:WaitForChild("Anim")) :: any
 local Button = require(script.Parent:WaitForChild("Button")) :: any
+local Icon = require(script.Parent:WaitForChild("Icon")) :: any
 
 local EmptyState = {}
 
 function EmptyState.new(kind: string, opts: any?): Frame
 	local o = opts or {}
 	local copy = (Theme.tokens.emptyStates or {})[kind]
-		or { icon = "✨", title = "Nothing here yet", body = "" }
+		or { icon = "sparkle", title = "Nothing here yet", body = "" }
 	local f = Util.create("Frame", {
 		Name = "Empty_" .. kind,
 		BackgroundTransparency = 1,
@@ -26,16 +27,21 @@ function EmptyState.new(kind: string, opts: any?): Frame
 	})
 	Util.padding(Theme.space("l"), Theme.space("m")).Parent = f
 	Util.list(Enum.FillDirection.Vertical, Theme.space("xs"), Enum.HorizontalAlignment.Center).Parent = f
-	local icon = Util.create("TextLabel", {
+	local icon = Util.create("Frame", {
 		Name = "Icon",
-		Text = copy.icon or "✨",
 		Size = UDim2.fromOffset(56, 56),
 		LayoutOrder = 1,
 		Parent = f,
 	})
 	Theme.paint(icon, "BackgroundColor3", "surfaceAlt")
-	Theme.text(icon, "heading", "ink")
 	Util.corner(28).Parent = icon
+	Icon.new(copy.icon or "sparkle", {
+		size = 28,
+		color = "inkSoft",
+		position = UDim2.fromScale(0.5, 0.5),
+		anchor = Vector2.new(0.5, 0.5),
+		parent = icon,
+	})
 	for i, part in { { copy.title or "", "label", "ink" }, { copy.body or "", "caption", "inkSoft" } } do
 		if part[1] ~= "" then
 			local l = Util.create("TextLabel", {

@@ -71,6 +71,32 @@ local function lounge(k: Kit, cushions: number)
 			"x"
 		)
 	end
+	-- medium: welted plinth edge and rolled-arm scroll discs
+	k.at(2, function()
+		k.cylX("frame", -W / 2 + aw, W / 2 - aw, baseTop - 0.05, -D / 2 + 0.09, 0.09)
+		for _, sx in { -1, 1 } do
+			local ax = sx * (W / 2 - aw / 2)
+			k.cylZ("frame", -D / 2, -D / 2 + 0.06, ax, armTop - aw * 0.55, aw * 0.78)
+		end
+	end)
+	-- high: nailhead trim down the arm fronts, a plinth seam, collars on the feet
+	k.at(3, function()
+		for _, sx in { -1, 1 } do
+			local ax = sx * (W / 2 - aw / 2)
+			local n = math.max(3, math.floor((armTop - aw - lh) / 0.22))
+			for i = 0, n - 1 do
+				k.ball("legs", ax, lh + 0.18 + i * (armTop - aw - lh - 0.2) / n, -D / 2 + 0.03, 0.08)
+			end
+		end
+		k.cylX("frame", -W / 2 + 0.2, W / 2 - 0.2, (lh + baseTop) / 2, -D / 2 + 0.06, 0.05)
+		local x = k.W / 2 - 0.2 - 0.35 / 2
+		local z = k.D / 2 - 0.2 - 0.35 / 2
+		for _, fx in { -1, 1 } do
+			for _, fz in { -1, 1 } do
+				k.cyl("legs", fx * x, fz * z, lh - 0.07, lh, 0.42)
+			end
+		end
+	end)
 end
 
 B.sofa_box = function(k: Kit)
@@ -147,6 +173,14 @@ B.chair = function(k: Kit)
 		math.max(0.05, r - 0.2),
 		"z"
 	)
+	-- high: spindles in the backrest opening and a seat-front welt
+	k.at(3, function()
+		for _, x in { -0.25, 0, 0.25 } do
+			if math.abs(x) < W / 2 - 0.45 then
+				k.cyl("frame", x * (W / 2) / 0.6, D / 2 - 0.2, seatY + 0.42, H * 0.6, 0.1)
+			end
+		end
+	end)
 end
 
 B.stool = function(k: Kit)
@@ -249,9 +283,43 @@ B.bed = function(k: Kit)
 		)
 	else
 		-- headboard: a big rounded slab with a padded panel
-		k.rbox("frame", -W / 2, lh, D / 2 - 0.45, W / 2, H, D / 2, math.min(0.9, (H - lh) / 2), "z")
+		local hr = math.min(0.9, (H - lh) / 2)
+		k.rbox("frame", -W / 2, lh, D / 2 - 0.45, W / 2, H, D / 2, hr, "z")
 		k.rbox("frame", -W / 2 + 0.1, lh, -D / 2, W / 2 - 0.1, fh + 0.35, -D / 2 + 0.3, 0.15, "z", nil, true)
+		-- medium: an upholstered inner panel on the headboard; high: deep buttons
+		k.at(2, function()
+			local py0 = math.max(lh + 0.3, k.H * 0.55)
+			k.rbox(
+				"pillow",
+				-W / 2 + 0.35,
+				py0,
+				D / 2 - 0.55,
+				W / 2 - 0.35,
+				H - 0.3,
+				D / 2 - 0.45,
+				math.max(0.05, hr - 0.3),
+				"z"
+			)
+			k.at(3, function()
+				local cols = math.max(2, math.floor((W - 1.2) / 0.8))
+				for i = 0, cols - 1 do
+					for j = 0, 1 do
+						local x = -W / 2 + 0.6 + (i + 0.5) * (W - 1.2) / cols
+						local y = py0 + (j + 0.5) * (H - 0.3 - py0) / 2
+						k.ball("frame", x, y, D / 2 - 0.55, 0.12)
+					end
+				end
+			end)
+		end)
 	end
+	-- high: a stitched band around the mattress and a footboard rail
+	k.at(3, function()
+		local my = (fh + mt) / 2
+		k.box("mattress", -W / 2 + 0.13, my - 0.03, -D / 2 + 0.13, W / 2 - 0.13, my + 0.03, -D / 2 + 0.17)
+		k.box("mattress", -W / 2 + 0.13, my - 0.03, -D / 2 + 0.17, -W / 2 + 0.17, my + 0.03, D / 2 - 0.47)
+		k.box("mattress", W / 2 - 0.17, my - 0.03, -D / 2 + 0.17, W / 2 - 0.13, my + 0.03, D / 2 - 0.47)
+		k.cylX("frame", -W / 2 + 0.1, W / 2 - 0.1, fh - 0.06, -D / 2 + 0.03, 0.08)
+	end)
 end
 
 -- ------------------------------------------------------------------ tables
@@ -285,6 +353,26 @@ B.desk = function(k: Kit)
 		k.cyl("legs", -W / 2 + 0.35, sz * (D / 2 - 0.4), 0, H - t, 0.32)
 	end
 	k.cylZ("legs", -D / 2 + 0.4, D / 2 - 0.4, -W / 2 + 0.35, 0.45, 0.2)
+	-- medium: a bead under the top; high: rosettes behind the knobs and a keyhole
+	k.at(2, function()
+		k.cylX("top", -W / 2 + 0.3, W / 2 - 0.3, H - t - 0.02, -D / 2 + 0.06, 0.07)
+	end)
+	k.at(3, function()
+		for i = 0, rows - 1 do
+			local y = 0.25 + i * rh
+			k.cylZ("handles", -D / 2 + 0.06, -D / 2 + 0.08, W / 2 - pw / 2 - 0.05, y + rh / 2, 0.3)
+		end
+		k.box(
+			"handles",
+			W / 2 - pw / 2 - 0.09,
+			H - t - 0.5,
+			-D / 2 + 0.06,
+			W / 2 - pw / 2 - 0.01,
+			H - t - 0.36,
+			-D / 2 + 0.08,
+			{ fixed = "#2A1F2E" }
+		)
+	end)
 end
 
 B.table = function(k: Kit)
@@ -301,7 +389,17 @@ B.table = function(k: Kit)
 	end
 	if H > 2 then
 		k.rbox("top", -W / 2 + 0.3, H - t - 0.3, -D / 2 + 0.3, W / 2 - 0.3, H - t, D / 2 - 0.3, 0.2, "y")
+		k.at(2, function()
+			for _, sz in { -1, 1 } do
+				k.cylX("top", -W / 2 + 0.55, W / 2 - 0.55, H - t - 0.3, sz * (D / 2 - 0.3), 0.08)
+			end
+		end)
 	end
+	k.at(3, function()
+		-- an edge bead under the tabletop
+		k.cylX("top", -W / 2 + 0.4, W / 2 - 0.4, H - t - 0.02, -D / 2 + 0.06, 0.07)
+		k.cylX("top", -W / 2 + 0.4, W / 2 - 0.4, H - t - 0.02, D / 2 - 0.06, 0.07)
+	end)
 end
 
 B.table_round = function(k: Kit)
@@ -331,6 +429,9 @@ B.bookshelf = function(k: Kit)
 		local y0 = base + i * inner / n
 		if i > 0 then
 			k.box("shelves", -W / 2 + 0.22, y0 - 0.08, -D / 2 + 0.02, W / 2 - 0.22, y0 + 0.08, D / 2 - 0.12)
+			k.at(2, function()
+				k.cylX("frame", -W / 2 + 0.22, W / 2 - 0.22, y0 + 0.02, -D / 2 + 0.04, 0.1) -- rounded shelf lip
+			end)
 		end
 		local top = y0 + (if i > 0 then 0.08 else 0)
 		local avail = math.min(inner / n - 0.3, 1.25)
@@ -341,6 +442,20 @@ B.bookshelf = function(k: Kit)
 			local bh = avail * (0.72 + 0.09 * ((i * 2 + j) % 4))
 			local bw = 0.24 + 0.06 * ((i * 3 + j) % 3)
 			k.box("books", x, top, -D / 2 + 0.22, x + bw, top + bh, D / 2 - 0.15)
+			-- high: gilt bands across each spine
+			k.at(3, function()
+				for _, f in { 0.15, 0.82 } do
+					k.box(
+						"shelves",
+						x + 0.01,
+						top + bh * f,
+						-D / 2 + 0.2,
+						x + bw - 0.01,
+						top + bh * f + 0.05,
+						-D / 2 + 0.22
+					)
+				end
+			end)
 			x += bw + 0.02
 			j += 1
 		end
@@ -378,8 +493,42 @@ local function drawers(
 			0.12,
 			"z"
 		)
+		-- medium: a raised field on each drawer front; high: knob rosettes and a keyhole
+		k.at(2, function()
+			if rh > 0.5 and W > 1.2 then
+				k.rbox(
+					slotDrawer,
+					-W / 2 + 0.28,
+					a + 0.18,
+					-D / 2 + 0.05,
+					W / 2 - 0.28,
+					a + rh - 0.18,
+					-D / 2 + 0.08,
+					0.08,
+					"z"
+				)
+			end
+		end)
 		local knob = math.min(0.3, rh * 0.35)
 		local kz = -D / 2 + knob / 2
+		k.at(3, function()
+			local xs = if W >= 3 then { -W / 4, W / 4 } else { 0 }
+			for _, x in xs do
+				k.cylZ(slotHandle, -D / 2 + 0.04, -D / 2 + 0.05, x, a + rh / 2, knob * 1.2)
+			end
+			if i == rows - 1 then
+				k.box(
+					slotHandle,
+					-0.04,
+					a + rh * 0.7 - 0.08,
+					-D / 2 + 0.03,
+					0.04,
+					a + rh * 0.7 + 0.04,
+					-D / 2 + 0.05,
+					{ fixed = "#2A1F2E" }
+				)
+			end
+		end)
 		if W >= 3 then
 			k.ball(slotHandle, -W / 4, a + rh / 2, kz, knob)
 			k.ball(slotHandle, W / 4, a + rh / 2, kz, knob)
@@ -395,6 +544,10 @@ B.dresser = function(k: Kit)
 	local rows = math.max(2, math.floor((H - 0.6) / 1.0))
 	drawers(k, "body", "drawers", "handles", rows, 0.35, H - 0.3)
 	k.rbox("body", -W / 2, H - 0.25, -D / 2, W / 2, H, D / 2, 0.2, "y")
+	k.at(2, function()
+		k.cylX("body", -W / 2 + 0.2, W / 2 - 0.2, H - 0.28, -D / 2 + 0.1, 0.08) -- bead under the top
+		k.box("body", -W / 2 + 0.05, 0.3, -D / 2 + 0.12, W / 2 - 0.05, 0.4, D / 2 - 0.05) -- plinth band
+	end)
 end
 
 B.nightstand = function(k: Kit)
@@ -415,7 +568,35 @@ B.wardrobe = function(k: Kit)
 		local x0, x1 = if sx < 0 then -W / 2 + 0.12 else 0.04, if sx < 0 then -0.04 else W / 2 - 0.12
 		k.rbox("doors", x0, 0.65, -D / 2 + 0.08, x1, H - 0.55, -D / 2 + 0.2, 0.18, "z")
 		k.cyl("handles", sx * 0.25, -D / 2 + 0.1, H * 0.42, H * 0.58, 0.16)
+		-- medium: two raised panels per door; high: hinges and a keyhole
+		k.at(2, function()
+			local mid = (0.65 + H - 0.55) / 2
+			k.rbox("doors", x0 + 0.2, 0.85, -D / 2 + 0.05, x1 - 0.2, mid - 0.15, -D / 2 + 0.08, 0.12, "z")
+			k.rbox("doors", x0 + 0.2, mid + 0.1, -D / 2 + 0.05, x1 - 0.2, H - 0.75, -D / 2 + 0.08, 0.12, "z")
+		end)
+		k.at(3, function()
+			local hx = if sx < 0 then x0 + 0.04 else x1 - 0.04
+			for _, y in { 1.0, H - 1.0 } do
+				k.cyl("handles", hx, -D / 2 + 0.08, y - 0.18, y + 0.18, 0.1)
+			end
+		end)
 	end
+	k.at(2, function()
+		-- stepped crown moulding
+		k.box("body", -W / 2 + 0.06, H - 0.58, -D / 2 + 0.03, W / 2 - 0.06, H - 0.45, D / 2 - 0.05)
+	end)
+	k.at(3, function()
+		k.box(
+			"handles",
+			-0.05,
+			H * 0.5 - 0.12,
+			-D / 2 + 0.05,
+			0.05,
+			H * 0.5 + 0.02,
+			-D / 2 + 0.08,
+			{ fixed = "#2A1F2E" }
+		)
+	end)
 end
 
 B.chest = function(k: Kit)
@@ -454,6 +635,19 @@ B.chest = function(k: Kit)
 		)
 	end
 	k.rbox("bands", -0.25, 0.42 * H, -D / 2, 0.25, 0.72 * H, -D / 2 + 0.1, 0.1, "z")
+	k.at(2, function()
+		for _, sx in { -1, 1 } do
+			for i = 0, 3 do
+				k.ball("bands", sx * W / 3, 0.12 + i * (0.6 * H - 0.24) / 3, -D / 2 + 0.01, 0.08)
+			end
+		end
+	end)
+	k.at(3, function()
+		k.box("lid", -0.05, 0.5 * H, -D / 2 - 0, 0.05, 0.62 * H, -D / 2 + 0.02, { fixed = "#2A1F2E" })
+		for _, sx in { -1, 1 } do
+			k.cylX("bands", sx * W / 4 - 0.2, sx * W / 4 + 0.2, 0.6 * H, D / 2 - 0.06, 0.1)
+		end
+	end)
 end
 
 B.crate = function(k: Kit)

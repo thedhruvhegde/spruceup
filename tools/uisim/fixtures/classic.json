@@ -1,0 +1,1799 @@
+{
+  "events": [
+    {
+      "name": "ChatPolicy",
+      "payload": {
+        "enabled": true
+      },
+      "phase": "Intermission",
+      "t": 0
+    },
+    {
+      "name": "Notice",
+      "payload": {
+        "args": {
+          "coins": 10,
+          "day": 1
+        },
+        "code": "streak_reward"
+      },
+      "phase": "Intermission",
+      "t": 0.05
+    },
+    {
+      "name": "QuestsChanged",
+      "payload": {
+        "daily": [
+          {
+            "coins": 30,
+            "description": "Adjust 5 lights",
+            "done": false,
+            "id": "lights_5",
+            "progress": 0,
+            "target": 5,
+            "title": "Set the mood"
+          },
+          {
+            "coins": 50,
+            "description": "Earn a Fair Judge bonus of x1.5 or more",
+            "done": false,
+            "id": "fair_judge_great_1",
+            "progress": 0,
+            "target": 1,
+            "title": "Thoughtful eye"
+          },
+          {
+            "coins": 70,
+            "description": "Play 4 rounds",
+            "done": false,
+            "id": "play_rounds_4",
+            "progress": 0,
+            "target": 4,
+            "title": "Regular decorator"
+          }
+        ],
+        "streak": {
+          "best": 1,
+          "count": 1
+        },
+        "weekly": [
+          {
+            "coins": 200,
+            "description": "Finish building 10 rooms",
+            "done": false,
+            "id": "w_build_rooms_10",
+            "progress": 0,
+            "target": 10,
+            "title": "Room after room"
+          },
+          {
+            "coins": 150,
+            "description": "Adjust 25 lights",
+            "done": false,
+            "id": "w_lights_25",
+            "progress": 0,
+            "target": 25,
+            "title": "Lighting designer"
+          },
+          {
+            "coins": 180,
+            "description": "Rate the rooms in 10 rounds",
+            "done": false,
+            "id": "w_judge_rounds_10",
+            "progress": 0,
+            "target": 10,
+            "title": "Trusted judge"
+          }
+        ]
+      },
+      "phase": "Intermission",
+      "t": 0.05
+    },
+    {
+      "name": "WalletChanged",
+      "payload": {
+        "coins": 10,
+        "level": 1,
+        "xp": 0
+      },
+      "phase": "Intermission",
+      "t": 0.05
+    },
+    {
+      "name": "ChatPolicy",
+      "payload": {
+        "enabled": true
+      },
+      "phase": "Briefing",
+      "t": 20
+    },
+    {
+      "name": "PhaseChanged",
+      "payload": {
+        "endsAt": 1795000028,
+        "mode": "Competitive",
+        "phase": "Briefing",
+        "role": "builder",
+        "roundId": "BD1B13C4r1",
+        "startedAt": 1795000020,
+        "variant": "classic"
+      },
+      "phase": "Briefing",
+      "t": 20
+    },
+    {
+      "name": "Briefing",
+      "payload": {
+        "buildSeconds": 240,
+        "moodBoard": {},
+        "size": "M",
+        "templateId": "castle_hall",
+        "theme": {
+          "blurb": "Castle stones, a mirror ball and dancing knights.",
+          "bonusTags": {
+            "festive": 0.3,
+            "glow": 0.3
+          },
+          "difficulty": 4,
+          "family": "weird",
+          "id": "disco_dungeon",
+          "mood": {
+            "brightness": [
+              0.25,
+              0.6
+            ],
+            "warmth": [
+              0.35,
+              0.75
+            ]
+          },
+          "offThemeTags": {
+            "beach": -0.4,
+            "office": -0.4
+          },
+          "palette": {
+            "hueRanges": [
+              [
+                260,
+                310
+              ],
+              [
+                30,
+                50
+              ]
+            ],
+            "saturation": [
+              0.3,
+              0.8
+            ]
+          },
+          "requiredTags": {
+            "disco": 0.8,
+            "medieval": 1,
+            "stone": 0.4
+          },
+          "template": "castle_hall",
+          "title": "A Disco Dungeon",
+          "twists": [
+            "disco_fever",
+            "light_trio"
+          ]
+        },
+        "variant": "classic"
+      },
+      "phase": "Intermission",
+      "t": 20
+    },
+    {
+      "name": "RoomAssigned",
+      "payload": {
+        "ambient": {
+          "preset": "bright",
+          "timeOfDay": 14
+        },
+        "canvases": {},
+        "encoded": "R3y3B52OR-x5plainskSsBcastle_hall1M7My Room6planksif9n4wood3oak6bright4aywsY1345000004401242801242C01242G01242678190000u1A004000",
+        "floor": {
+          "color": "#C49A6C",
+          "material": {
+            "material": "wood",
+            "wood": "oak"
+          },
+          "style": "planks"
+        },
+        "itemCount": 0,
+        "itemList": {},
+        "items": {},
+        "lightCount": 0,
+        "name": "My Room",
+        "nextUid": 1,
+        "origin": [
+          2000,
+          0,
+          0
+        ],
+        "ownerUserId": 9100001,
+        "pipes": {},
+        "rev": 1,
+        "schemaVersion": 1,
+        "size": "M",
+        "templateId": "castle_hall",
+        "tweaks": {},
+        "walls": [
+          {
+            "baseboard": true,
+            "crownMolding": false,
+            "paint": "#EFE6D8",
+            "pattern": "plain",
+            "patternColor": "#D9CBB6",
+            "patternScale": 1,
+            "wainscoting": false
+          },
+          {
+            "baseboard": true,
+            "crownMolding": false,
+            "paint": "#EFE6D8",
+            "pattern": "plain",
+            "patternColor": "#D9CBB6",
+            "patternScale": 1,
+            "wainscoting": false
+          },
+          {
+            "baseboard": true,
+            "crownMolding": false,
+            "paint": "#EFE6D8",
+            "pattern": "plain",
+            "patternColor": "#D9CBB6",
+            "patternScale": 1,
+            "wainscoting": false
+          },
+          {
+            "baseboard": true,
+            "crownMolding": false,
+            "paint": "#EFE6D8",
+            "pattern": "plain",
+            "patternColor": "#D9CBB6",
+            "patternScale": 1,
+            "wainscoting": false
+          }
+        ]
+      },
+      "phase": "Intermission",
+      "t": 20
+    },
+    {
+      "name": "ChatPolicy",
+      "payload": {
+        "enabled": false
+      },
+      "phase": "Build",
+      "t": 28
+    },
+    {
+      "name": "PhaseChanged",
+      "payload": {
+        "endsAt": 1795000268,
+        "mode": "Competitive",
+        "phase": "Build",
+        "role": "builder",
+        "roundId": "BD1B13C4r1",
+        "startedAt": 1795000028,
+        "variant": "classic"
+      },
+      "phase": "Build",
+      "t": 28
+    },
+    {
+      "name": "EmoteShown",
+      "payload": {
+        "emote": "wave",
+        "userId": 9100005
+      },
+      "phase": "Build",
+      "t": 259.9999999999891
+    },
+    {
+      "name": "RoomSync",
+      "payload": {
+        "encoded": "R3wW2q1g5G0005415floorHDw_Jrug_round_halloweenOR-x5plainskSsxoSt7stripes8cfgBcastle_hall1MC####### lairHmoon_lamp_fantasyBcactus_kidsGplush_nutcracker4bodyWb5DItv_retro_seventiesKpatio_umbrella_patioGplant_tall_beachKhamster_habitat_petsEdollhouse_kidsHfireplace_classicKhologram_table_scifiJpillow_pirate_sleepDthrow_cottageFlava_lamp_spaceMpipe_column_industrialPsculpture_abstract_modernImodel_rocket_spaceKottoman_round_luxuryFrug_round_candy9ball_kidsJpipe_column_villainFtoy_blocks_kidsLtable_lamp_moon_night_ZwZItripod_lamp_modernuA-_Hplanter_box_patioGcactus_seventiesIclock_tall_classicBgift_winterFfloor_lamp_cozyQ9x_Jcoffee_machine_cafeMhalf_wall_castle_stone6planksif9n4wood3oak4cozy4aywsY19AB0000W18C0e40O800000113Wy1u10000WwYtry-m6C20q60W3C00000000WbZ1KD0i20y2000000000WhRW1E000y300003FG0000Wdg2a1H040u1C00000000Ww7e120u60C400000000WtBm1I0W70u1C00000000WhRy1J0e108C00000000Wyk1W2K0e50a3000000000WeVa2L0W60e1000000000Wz3i2M0C0GC00000111I1.4400000000000002W20000Wdg2m2N0y20a3000000000WhRq2O0y50e4800000000WjY2u2P0m50e1800000000Ww7y2Q0q20W1400000111I0.6400000000000001W10000WtBW3R0e10y1400000000WqFa3S0a204400000000WqFe3T0i304800000000Ww7i3U0e40y2800000000Wyk1m3V0i104C00000000Wdg2q3W10y50K400000000WqFu3X10W30W2C00000000WqFy3Y10i30y1C00000000Wz3W4Z10W10m2C000001a14e10000WqFa4b10a60y18000001c13Wh2u10000Wz3e4d10m20m1400000000Wdg2i4e10y20i1400000000Wpw1m4f10W10i3800000000WnJq4g10a60m3C00000000Ww7u4h10e70S4000001i13Wh2u10000WqFy4j10u40u3C00000000Wz3W5k10u20e1800000000WtB4434542867842C34542G67842l1m1n11o10000u2p1442W2a13qF000g3lGEHFo9AY1Ec3EbBCa23e48e48t3B_O3HAt3CH9xM4ByE8bBDp13ZA7i62Y1DfDa1Y14e47Y18g5M83wDf2t35X9e20Ce48z6g3e49p1AdCAp1DjF3sSBt36mg1CY19k77c34WH5a25gM3sS9kO7-F1lG7_72g5C2W3q13w7000o1p14t37cu25a21cK9qA6tb1Fgu1BbBMk7Dx54d1Y1BbBL0MfD4dC4i68lX11lG9vc1AY15c3CZA9wn2Fze182e1a13qF000Z3um28p1Cr2Dp16uCEk7Lsj1Be4CqA767HZ1sBK7KH1bB9K5K5301p11a2Dx5f301qAAH35K1H1uCK51H1fD3HIzNDi69cKFbS1aa17pI7a24bSAqADjFDHBr2Ap1FlG7i65hE3c31m8G2e1a13qF000g2hE9Wp1DbBEY17r28lGCfD7H8cKEze13fU5WHFH4qAr406ZAE0M3u1dC9f235fD538Me41m8f2ZA8c3M9yEM-F5uk14v4Boh12WHFkO6iNCm84p10a5W4O0",
+        "origin": [
+          2000,
+          0,
+          0
+        ],
+        "rev": 98
+      },
+      "phase": "Build",
+      "t": 263.1999999999891
+    },
+    {
+      "name": "ChatPolicy",
+      "payload": {
+        "enabled": true
+      },
+      "phase": "Lockout",
+      "t": 268
+    },
+    {
+      "name": "PhaseChanged",
+      "payload": {
+        "endsAt": 1795000271,
+        "mode": "Competitive",
+        "phase": "Lockout",
+        "role": "builder",
+        "roundId": "BD1B13C4r1",
+        "startedAt": 1795000268,
+        "variant": "classic"
+      },
+      "phase": "Lockout",
+      "t": 268
+    },
+    {
+      "name": "TourSchedule",
+      "payload": [
+        {
+          "endsAt": 1795000283,
+          "isOwn": false,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "Z3bVeTjFjmAjBeFmAjaYG28m3InpAnW0C88mpQnbMH6In0AnyMHcMGzcGjQG5wx5UG58lxwmwMn5kmxIkxwS6wmy8F0EG2wmAGkpUH34m8AC3sw1IE6EGxUzvYmwkG5kHlkw3cnT-F7wSbOm3QHkemygE6km1kmvQHGOG08F18zzUziAnV6G68F4w1U-G9kHkMHienv423IGben0M3TukzKn0-lLGG3Qmv0myQm0UGsyGk0mF6mvsy2AHm-YkOn8cEyUmxsmUiznW3wI23wktaGzUGb2mwkWDj73ga54GlIn6cmvIn38zIjTdS1b7mhE4BX3nC7yok5sxwsGre2qiy2UHXOmkgdGSn5Ycdv6yLnzf63Uc0gcTKZffS3Qe57dAvyW-l3MGlxjtEqEAuaV2ZkGIFbUf_mbcEIlSZTHXytWhheoHNRb8SHHcIfuhN5YQmkFevUSUYQGV1YCIdtZOYYlUL1nFahxi9Y2kU0CWxTkj4RNEXOlbMHrxUMH2AQ6GrhLZG5gbQD3xCRGzwbod2gYkRnBaQH0AMYD3AOMQDUTgD5AMsEwwUEmqZYeEBBM0GyAMUHxwaumPhQADxxMAD5xMAmqZMEDzwVYGzwgeHXBdqmhRMME55NknzAXWnDUZEDEReWDwwVQD_JlmGxgmGGa6VMDOKlmnxQR8m0pe6pDUgOoF6hmor5caEwQYsncadGrEqheFIqiGm5RMcEwQZEnJLqSQyASEmM6kSphhMkEErMIt1ZaIDiKXqnM7bKDKBMcsfLzGHywZem1RcyssrBNQtRMktrZeIDCEvStnKlWqOBMkGQ6TQvL6M8EILXyo7r2ODQhZupygCvm6ZU8vxJv6uzgU8mg5VAxMbfmmthNkneMgSF0glum0ANUFWRiSDyAOIDSKMPEz8KLDHxNDzYRMkFxgWEoMqaOnihiyps7xC",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 13
+            },
+            "moodBadge": "bright",
+            "name": "Sunny nook",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000271,
+          "token": "8GxsESw4L92Beocq"
+        },
+        {
+          "endsAt": 1795000295,
+          "isOwn": true,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "R3pW2s1g5G0005445floorHDw_Jrug_round_halloweenOR-x5plainskSsxoSt7stripes8cfgBcastle_hall1MC####### lairHmoon_lamp_fantasyBcactus_kidsGplush_nutcracker4bodyWb5DItv_retro_seventiesKpatio_umbrella_patioGplant_tall_beachKhamster_habitat_petsEdollhouse_kidsHfireplace_classicKhologram_table_scifiJpillow_pirate_sleepDthrow_cottageFlava_lamp_spaceMpipe_column_industrialPsculpture_abstract_modernImodel_rocket_spaceKottoman_round_luxuryFrug_round_candy9ball_kidsJpipe_column_villainFtoy_blocks_kidsLtable_lamp_moon_night_ZwZItripod_lamp_modernuA-_Hplanter_box_patioGcactus_seventiesIclock_tall_classicBgift_winterFfloor_lamp_cozyQ9x_Jcoffee_machine_cafeMhalf_wall_castle_stoneGbbq_grill_rusticJgarden_gnome_spring6planksif9n4wood3oak4cozy409AB0000Y18C0e40O800000113Wy1u100000C20q60W3C000000000KD0i20y20000000000W1E000y300003FG00000a1H040u1C000000000e120u60C4000000000m1I0W70u1C000000000y1J0e108C000000000W2K0e50a30000000000a2L0W60e10000000000i2M0C0GC00000111I1.4400000000000002W200000m2N0y20a30000000000q2O0y50e48000000000u2P0m50e18000000000y2Q0q20W1400000111I0.6400000000000001W100000W3R0e10y14000000000a3S0a2044000000000e3T0i3048000000000i3U0e40y28000000000m3V0i104C000000000q3W10y50K4000000000u3X10W30W2C000000000y3Y10i30y1C000000000W4Z10W10m2C000001a14e100000a4b10a60y18000001c13Wh2u100000e4d10m20m14000000000i4e10y20i14000000000m4f10W10i38000000000q4g10a60m3C000000000u4h10e70S4000001i13Wh2u100000y4j10u40u3C000000000W5k10u20e18000000000a5l10u60m30000000000e5m10e10e140000000004434542867842C34542G67842n1o1p11q10000u2r1442W2a13qF000g3lGEHFo9AY1Ec3EbBCa23e48e48t3B_O3HAt3CH9xM4ByE8bBDp13ZA7i62Y1DfDa1Y14e47Y18g5M83wDf2t35X9e20Ce48z6g3e49p1AdCAp1DjF3sSBt36mg1CY19k77c34WH5a25gM3sS9kO7-F1lG7_72g5C2W3q13w7000o1p14t37cu25a21cK9qA6tb1Fgu1BbBMk7Dx54d1Y1BbBL0MfD4dC4i68lX11lG9vc1AY15c3CZA9wn2Fze182e1a13qF000Z3um28p1Cr2Dp16uCEk7Lsj1Be4CqA767HZ1sBK7KH1bB9K5K5301p11a2Dx5f301qAAH35K1H1uCK51H1fD3HIzNDi69cKFbS1aa17pI7a24bSAqADjFDHBr2Ap1FlG7i65hE3c31m8G2e1a13qF000g2hE9Wp1DbBEY17r28lGCfD7H8cKEze13fU5WHFH4qAr406ZAE0M3u1dC9f235fD538Me41m8f2ZA8c3M9yEM-F5uk14v4Boh12WHFkO6iNCm84p10i5e4O0",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 40
+            },
+            "moodBadge": "cozy",
+            "name": "####### lair",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000283,
+          "token": "9gOwvHULPTMDHYo8"
+        },
+        {
+          "endsAt": 1795000307,
+          "isOwn": false,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "Z3js1mk13FjmADZAjCCjjskYUDzwm38G58lbYl7gn3MF6cj5QH5kG4Um5gjxYmzUkwEn6EGOWn28l3MmyEG3IkxEmxQn6Mnvsm0Qm5MzwoR2UmvgmwwG2EQjIFH2GQMinC1o6ki2GNWGIWUxkG6EG68F5Em04Gx8m7MEy8x18lx8G6w1zUGaQWyknnkEzQElMG5kHNa0vIGjymvMH44w1kHlYY6km34GCjmywGz8lUST3Umks3-y1BH4j-FzEW-ekNWmhyWM_l7IW6cVkcZyI0vomUu6Wf1k4a5AWVyyaDnY-xMHc5wYG7YaHmgj55UGh85BX4HSn5UkYP7xwGcubiIn6cmvWGb-FPWdYHm1MU_6GyA40f18c3G-w1iT004HTTzUGj0GH-YsRY0GwxXsduRKlEnRKhWP2Z4GvRbMUBHy1ErkYIHSmASYcV7tWC4cMHpxYAbRWISYlhXpdAlIOGHBN5V0RZdVfx_hWyhbwEslZwfDVbUT4nqZjXlbcEkxbcUoxbgTrnh9GIGSAHCob4VLWNKWpxPyGKBaNHqlASgVmcwSyxbQW0B6pecYM5eFGH5GnxSwQOEENG3X-Rb1BcKUKWacUl1X5SqnXNHCVZAHKIDWGOIEKhh2oJfo1YoWjRRlGQEYJWklZZeAWZ4eklSWE0BaUmqmoRlAVesEL2ulHrWkJZrFYZGVHRQql5dsWt1bVGIxQOYl5kmi6EPZdT5u9YfnGNiRROgHfxtCTooXJaXq8BsB6wSoB3LREN0wCRTnxNHPhU0C4RNIlhlb4lTxcYDrrbsGioZkDuBNcHOEZMDvR6VD_3bQX0AMcD4QOYQwgZEDHRQAD5BB_EJ8EDDLhQADDBMcFyABXQzwQQET8TUEwQbQQmcGTxF0UYEwQYQwxxMgDqcBVGK0BVxpsKnGMsGfDPMBRzlcMgEwQZ8zxsQ_w3cbMDFUHrybcSAD1BBnGc8EHDxwMUHYhWnEatLE0KNMEDTcYIDKhGPzm8MTzlhMsEu8MPFQNFf1MBVXDAtbrymsAVQLhOXQaNX71XhZnwxhM4EUNB3GJONXHygEnH_MMY3TceIDQRJ70hRkH1zQUADpxPL4Z9W31fdYP2Kdo7yzgUADxhNoxY9bPDThG708sSnGzAVY02-VQDZeC30Vxtv0KdMbFGNBxz9NFXHzAiP3UtML05xM41uMBJxCdxnFmdb84weZr6edMA2xgYT2E-ZTDahZXG2OZHXguL_zX9vTD2eew2Z8EamPxgZrqV6caCt4ANYMY2SDEs6QMYwNxqakBz2ub6RxgY2MsHNgCmwuCLEzmErMo9oZhhawZwsFHegxANYCrMUDQDmtrgTTuJ0SD1AfXYw210Uathaga4Ay2UgJsYwaIGQD6gKuaASh5t5ghGk6AAjFa7iZHPDSeoG4GqhfuPm4zGcFJI4AQoBx4JDmBoRcwbIGAHiBtQagMYIkGRjHh6ocUOEDmDxA6gWTCmwyDxA7QirHmClb",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 40
+            },
+            "moodBadge": "moody",
+            "name": "Room ##########",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000295,
+          "token": "LGHWXayz0ETdmR2Y"
+        },
+        {
+          "endsAt": 1795000319,
+          "isOwn": false,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "Z3cq1nj13FjzUDZADYkjCCjYUDzwm38G58lbYl7QDx8GyknnIlWgnaAH2Em04m5smpMH88mpQnbMH6In0AnyMHcMGzcGhMmw0S2UmvgmwwG2EjmMkRY0jOCQAy0InmMnycHRemv0mwMG0IyeOm3QH6EmzUmn8GiMFjImwAxcKH68F2UH8UH5kHjET2ax7wGqexyIH3oEQWH3QG5-lzSyyw21kGyMHkQn0o4vQnHe1vomAfGeikcume2ywI4vMH48S3cmjs12An6QH--F7kmgGS30kx0wxsmvQm0cm0418WGejmHLzN_mwwW5Y1cbbdOn0MGiAn0A638lmPnnPmkIn3gbp6zH-0voYGXEQ6mW33vMdl36hQH0097obZyX6MEL-m1Mnvg2c6GlxRcWBF75bfhyJS31mpcmBbpWPYDSHzROQGyUuVePnYoH5gRIH1xUJHlxYwWW4TtWDRL9G2RPdWdmc9E1RVoGIxzVgfEopeF2bgGjF6peuRhVGWFaUE4Y6xec119G6xcpf8HaUGshZIawhVVG1Ic8QTICucCJRuEcmn5Vh2Y0dpR2ljKRUJYvB99UI3S2VfVZ4hgIC-GBGZcdgGGVEtWYIaIWb9WxVecEu0QSGtRslXj2WOHKRbUHzh85QtRbFGq2XYGhkcZWOEUKlUpYocZXSMHuhbWVB5HRpoB5tYNmYKak5e6i8VekEMkDlWvaa8GBpF1jJhXJG8UmupMqbkGVFbwEtGZgRfRvljvGQVGpXWJETXQ5mLZTeEPKdwGCHb1G7VfZDHJ_lGmRO4G0wd4QkxMccrRNguXUeQDGUQIEIEMMGxwRMEwQZEDwQeMDB8MIDERADDLRRAD1RCfFxQ_GxI0TYESMMkGE0GjQhBBDDhBOADYsGPyIMScyMcYMDpcAHDxwMUHYhNnE2sLIyjcNHxpRMkEwQcUDqMDD0wQbEDKxBfDqsMYwAtFvEfcYID08InHxATUx9bTv0SdTowIdJP2ZtTUxI9YDyywTY0R9SwyFkNPDhxUgxRcbIDQhCnwWcdHxxhMEFfsFP21hMIFGdYPDDeAnHywUoyIdZIDROCdFzAVUx2gCn5IkDXFRsMbFnc_mGKNQXGzwef0g8MQ1wgDrzC9MkFJcZg0J-S3GzgWE4guFT729Nn37dAHH4dC3GgOMs1bcdMDihzH19t0HxL8AXxEE1r9B8VQDkRCnHRd0v0hBNgwyOMMEaeBVG0gZcxg-UY8CNNcGJcaE1ue-Lg1GoBohLGBBHEARIxBawQ7kRQKc5v7WObn1z-ZjtEWArOQDUDmvd3sbpxvWD7u-HkbpdFqBCFHHMA_p-yX7OaW87gVDcDGwDmWLid3SeYQESaoG8GSYrPQ2Ock1G8I9v-1TIBWQOaxhRIgbwJB1ZEtKobzuFxoB0AIXNgGo1sB3AcAXcI4FBjygjgWkLKHiBzhYAdwm57KIZN7AGsOUD0gxN",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 43
+            },
+            "moodBadge": "moody",
+            "name": "####### lair",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000307,
+          "token": "g7hj97mSUBPoa7Nc"
+        },
+        {
+          "endsAt": 1795000331,
+          "isOwn": false,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "Z3pc1YZ1qFjgADYcFZklwAjaYG28m3IH88mpQnbMH6In0AnyMHcMGzcmiAH2EG3QnvAn3USx8G08GhMmwUR2UmvgmwwG2EjmQEqkG3kHQAvPxIcBCyUG3oE3kmzgG6UxRSmvomwAnRqxygE6EGxIzvIn3UH3E1vqS6QE6gmvenvMGUq1zUGi02wSnyIHTGG6km3oERGWyIn88FxAz1UmS2W9knzKnycz0MH8qX-242KnoGywkH7-FyA52ikMTSTiyv0memm2YTn0WS-V2w234m58muan0czw0zioyZr7vYmRq15kHjIn6cGvWmxUSjOH7SHkQ2SLm6QGyI4pTHj8y6wGAL7vEG58S3Umi423oa38F2UH8UnAbk5cS6wml2UTXn5kmxcncoHfxRcGMkYMTiUbAHtXYNeygR8FfRQgWq1gtS81C9G3BnZHw0M1W0xbhVvkh9FPlYViwxF5GnBT0aWUtFbzWtNT0XYMGlRfFGcY7FGJYJWG2xRpXaUQED4hAGS7Ha8FuRdQHjhcYjGmcQEiEcQHvhC2GvhRJHuRRISkkdxewRaEl1VUkDHJRURvRQ-F3Wu1TGXWeg4XJZey2T8FxhAiha4dxhPXFyS2gotG8nZkDuBNcHNEZMDvRYsG1wWyl5BNkQ2wNMQDEVsE4AMgpwQcEDhaniqEUMkDwQYIDwQa8qpKqWGBEBVDwQdMDZ6sOQtRMIEtaMQqxwQ0rDUpasZqryr9adEDERr-qXRxesiaMUEwQZYDt6uatFkRItDkxesu6RArT7watlhMgE5KnGGzg1iuZK1qqkbv2GyQS0q4aeEDN7sGHygSQqhapeq9aeIDLhwCDB8seFzATADtRmeEJ8sGvNRFLvhBEDDxgTMDXBaIDPbqWGebaUvgMqmGzwT0q1rMkxhMUQymMKjqtxMEFwKuGHzA-KwzgUArZatOv66UArcbaouHbeMDUBBJv_LRnqXBNUF5KuCzQcMYFk8bED2Lq-x2LKry2MtSDYxwmGhqu6yDELnFDbPnrzgNHDaBAr08MNEG5NuKzWbcQDixwutX7sGDjRMkzncUPQ1BNQGD7_2x19DTDxgMsr1MoL6DBpTDywRc6yQtaGxwZEDxAaU5EOUPQYqQ3w",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 15
+            },
+            "moodBadge": "moody",
+            "name": "Tiny 🌸 den",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000319,
+          "token": "vsGRksavWUWuzuVC"
+        }
+      ],
+      "phase": "Lockout",
+      "t": 271
+    },
+    {
+      "name": "PhaseChanged",
+      "payload": {
+        "endsAt": 1795000341,
+        "mode": "Competitive",
+        "phase": "Tour",
+        "role": "builder",
+        "roundId": "BD1B13C4r1",
+        "startedAt": 1795000271,
+        "variant": "classic"
+      },
+      "phase": "Tour",
+      "t": 271
+    },
+    {
+      "name": "ChatPolicy",
+      "payload": {
+        "enabled": true
+      },
+      "phase": "Tour",
+      "t": 271
+    },
+    {
+      "name": "ChatPolicy",
+      "payload": {
+        "enabled": true
+      },
+      "phase": "Results",
+      "t": 341
+    },
+    {
+      "name": "WalletChanged",
+      "payload": {
+        "coins": 214,
+        "level": 2,
+        "xp": 157
+      },
+      "phase": "Tour",
+      "t": 341
+    },
+    {
+      "name": "RoundRewardSummary",
+      "payload": {
+        "coins": 154,
+        "judgeCoins": 9,
+        "judgeXp": 17,
+        "levelUp": 2,
+        "multiplier": 1.71875,
+        "participationCoins": 25,
+        "placementCoins": 120,
+        "rank": 1,
+        "roundId": "BD1B13C4r1",
+        "xp": 117
+      },
+      "phase": "Tour",
+      "t": 341
+    },
+    {
+      "name": "PhaseChanged",
+      "payload": {
+        "endsAt": 1795000361,
+        "mode": "Competitive",
+        "phase": "Results",
+        "role": "builder",
+        "roundId": "BD1B13C4r1",
+        "startedAt": 1795000341,
+        "variant": "classic"
+      },
+      "phase": "Results",
+      "t": 341
+    },
+    {
+      "name": "QuestsChanged",
+      "payload": {
+        "completed": [
+          {
+            "coins": 50,
+            "id": "fair_judge_great_1",
+            "xp": 40
+          }
+        ],
+        "daily": [
+          {
+            "coins": 30,
+            "description": "Adjust 5 lights",
+            "done": false,
+            "id": "lights_5",
+            "progress": 1,
+            "target": 5,
+            "title": "Set the mood"
+          },
+          {
+            "coins": 50,
+            "description": "Earn a Fair Judge bonus of x1.5 or more",
+            "done": true,
+            "id": "fair_judge_great_1",
+            "progress": 1,
+            "target": 1,
+            "title": "Thoughtful eye"
+          },
+          {
+            "coins": 70,
+            "description": "Play 4 rounds",
+            "done": false,
+            "id": "play_rounds_4",
+            "progress": 1,
+            "target": 4,
+            "title": "Regular decorator"
+          }
+        ],
+        "streak": {
+          "best": 1,
+          "count": 1
+        },
+        "weekly": [
+          {
+            "coins": 200,
+            "description": "Finish building 10 rooms",
+            "done": false,
+            "id": "w_build_rooms_10",
+            "progress": 1,
+            "target": 10,
+            "title": "Room after room"
+          },
+          {
+            "coins": 150,
+            "description": "Adjust 25 lights",
+            "done": false,
+            "id": "w_lights_25",
+            "progress": 1,
+            "target": 25,
+            "title": "Lighting designer"
+          },
+          {
+            "coins": 180,
+            "description": "Rate the rooms in 10 rounds",
+            "done": false,
+            "id": "w_judge_rounds_10",
+            "progress": 1,
+            "target": 10,
+            "title": "Trusted judge"
+          }
+        ]
+      },
+      "phase": "Tour",
+      "t": 341
+    },
+    {
+      "name": "Results",
+      "payload": {
+        "entries": [
+          {
+            "craft": {
+              "checks": {
+                "floorTreated": true,
+                "focalPoint": true,
+                "function": true,
+                "lighting": true,
+                "overlapFree": true,
+                "variety": true,
+                "walkable": true,
+                "wallsTreated": true
+              },
+              "completeness": 1,
+              "total": 100
+            },
+            "finalScore": 60.63070655702935,
+            "left": false,
+            "members": [
+              9100001
+            ],
+            "ownerUserId": 9100001,
+            "peerScore": 50.82175384493182,
+            "rank": 1,
+            "roomName": "Final touch",
+            "submittedAt": 1795000268,
+            "themeMatch": {
+              "moodFit": 19.789848917835744,
+              "notes": [
+                "medieval ✓",
+                "disco ✗",
+                "stone ✓✓",
+                "bonus festive ✓✓",
+                "bonus glow ✓✓✓",
+                "palette ✗ try more purple tones",
+                "mood ✓",
+                "off-theme beach ✗"
+              ],
+              "offThemePenalty": -2.051282051282051,
+              "paletteFit": 13.340200818798404,
+              "tagCoverage": 23.416787614900823,
+              "tagHits": {
+                "disco": 0,
+                "festive": 2,
+                "glow": 3,
+                "medieval": 1,
+                "stone": 2
+              },
+              "total": 60.55061700028103
+            },
+            "voteCount": 4
+          },
+          {
+            "craft": {
+              "checks": {
+                "floorTreated": true,
+                "focalPoint": true,
+                "function": true,
+                "lighting": true,
+                "overlapFree": true,
+                "variety": true,
+                "walkable": true,
+                "wallsTreated": true
+              },
+              "completeness": 1,
+              "total": 100
+            },
+            "finalScore": 58.075503561786824,
+            "left": false,
+            "members": [
+              9100005
+            ],
+            "ownerUserId": 9100005,
+            "peerScore": 50.45109833739515,
+            "rank": 2,
+            "roomName": "Tiny 🌸 den",
+            "submittedAt": 1795000268,
+            "themeMatch": {
+              "moodFit": 16.232995375750026,
+              "notes": [
+                "medieval ✗",
+                "disco ✓",
+                "stone ✗",
+                "bonus festive ✓✓",
+                "bonus glow ✓✓✓",
+                "palette ✗ colours too washed out",
+                "mood ✗ too bright",
+                "off-theme office ✗"
+              ],
+              "offThemePenalty": -1.2307692307692306,
+              "paletteFit": 13.919355536215747,
+              "tagCoverage": 17.17585873246251,
+              "tagHits": {
+                "disco": 1,
+                "festive": 2,
+                "glow": 3,
+                "medieval": 0,
+                "stone": 0
+              },
+              "total": 51.21937823739895
+            },
+            "voteCount": 4
+          },
+          {
+            "craft": {
+              "checks": {
+                "floorTreated": true,
+                "focalPoint": true,
+                "function": true,
+                "lighting": true,
+                "overlapFree": true,
+                "variety": true,
+                "walkable": true,
+                "wallsTreated": true
+              },
+              "completeness": 1,
+              "total": 100
+            },
+            "finalScore": 57.51171547082979,
+            "left": false,
+            "members": [
+              9100003
+            ],
+            "ownerUserId": 9100003,
+            "peerScore": 49.81306715999233,
+            "rank": 3,
+            "roomName": "Sunny nook",
+            "submittedAt": 1795000268,
+            "themeMatch": {
+              "moodFit": 13.39878412232916,
+              "notes": [
+                "medieval ✓",
+                "disco ✗",
+                "stone ✓",
+                "bonus festive ✓",
+                "bonus glow ✓✓",
+                "palette ✗ colours too washed out",
+                "mood ✗ too bright",
+                "off-theme beach ✗"
+              ],
+              "offThemePenalty": -0.6153846153846153,
+              "paletteFit": 13.407592244858888,
+              "tagCoverage": 19.254958877600387,
+              "tagHits": {
+                "disco": 0,
+                "festive": 1,
+                "glow": 2,
+                "medieval": 1,
+                "stone": 1
+              },
+              "total": 50.49550069933758
+            },
+            "voteCount": 4
+          },
+          {
+            "craft": {
+              "checks": {
+                "floorTreated": true,
+                "focalPoint": true,
+                "function": true,
+                "lighting": true,
+                "overlapFree": true,
+                "variety": true,
+                "walkable": true,
+                "wallsTreated": true
+              },
+              "completeness": 1,
+              "total": 100
+            },
+            "finalScore": 55.8983919227588,
+            "left": false,
+            "members": [
+              9100004
+            ],
+            "ownerUserId": 9100004,
+            "peerScore": 53.18810780608161,
+            "rank": 4,
+            "roomName": "####### lair",
+            "submittedAt": 1795000268,
+            "themeMatch": {
+              "moodFit": 20,
+              "notes": [
+                "medieval ✗",
+                "disco ✗",
+                "stone ✗",
+                "bonus festive ✓",
+                "bonus glow ✓",
+                "palette ✗ try more purple tones",
+                "mood ✓",
+                "off-theme beach ✗",
+                "off-theme office ✗"
+              ],
+              "offThemePenalty": -4.307692307692308,
+              "paletteFit": 13.75283274874896,
+              "tagCoverage": 2.9027576197387517,
+              "tagHits": {
+                "disco": 0,
+                "festive": 1,
+                "glow": 1,
+                "medieval": 0,
+                "stone": 0
+              },
+              "total": 35.942108956439334
+            },
+            "voteCount": 4
+          },
+          {
+            "craft": {
+              "checks": {
+                "floorTreated": true,
+                "focalPoint": true,
+                "function": true,
+                "lighting": true,
+                "overlapFree": true,
+                "variety": true,
+                "walkable": true,
+                "wallsTreated": true
+              },
+              "completeness": 1,
+              "total": 100
+            },
+            "finalScore": 52.79306147246651,
+            "left": false,
+            "members": [
+              9100002
+            ],
+            "ownerUserId": 9100002,
+            "peerScore": 42.14802647626611,
+            "rank": 5,
+            "roomName": "Room ##########",
+            "submittedAt": 1795000268,
+            "themeMatch": {
+              "moodFit": 20,
+              "notes": [
+                "medieval ✓",
+                "disco ✗",
+                "stone ✗",
+                "bonus festive ✓✓",
+                "bonus glow ✓✓✓",
+                "palette ✗ colours too washed out",
+                "mood ✓",
+                "off-theme beach ✗"
+              ],
+              "offThemePenalty": -0.9846153846153847,
+              "paletteFit": 13.661970130528784,
+              "tagCoverage": 12.337929366231252,
+              "tagHits": {
+                "disco": 0,
+                "festive": 2,
+                "glow": 3,
+                "medieval": 1,
+                "stone": 0
+              },
+              "total": 50.0169823468274
+            },
+            "voteCount": 4
+          }
+        ],
+        "flaggedVoters": {},
+        "highlights": [
+          {
+            "blurCanvases": false,
+            "encoded": "R3oW2s1g5G0005445floorHDw_Jrug_round_halloweenOR-x5plainskSsxoSt7stripes8cfgBcastle_hall1MBFinal touchHmoon_lamp_fantasyBcactus_kidsGplush_nutcracker4bodyWb5DItv_retro_seventiesKpatio_umbrella_patioGplant_tall_beachKhamster_habitat_petsEdollhouse_kidsHfireplace_classicKhologram_table_scifiJpillow_pirate_sleepDthrow_cottageFlava_lamp_spaceMpipe_column_industrialPsculpture_abstract_modernImodel_rocket_spaceKottoman_round_luxuryFrug_round_candy9ball_kidsJpipe_column_villainFtoy_blocks_kidsLtable_lamp_moon_night_ZwZItripod_lamp_modernuA-_Hplanter_box_patioGcactus_seventiesIclock_tall_classicBgift_winterFfloor_lamp_cozyQ9x_Jcoffee_machine_cafeMhalf_wall_castle_stoneGbbq_grill_rusticJgarden_gnome_spring6planksif9n4wood3oak4cozy409AB0000Y18C0e40O800000113Wy1u100000C20q60W3C000000000KD0i20y20000000000W1E000y300003FG00000a1H040u1C000000000e120u60C4000000000m1I0W70u1C000000000y1J0e108C000000000W2K0e50a30000000000a2L0W60e10000000000i2M0C0GC00000111I1.4400000000000002W200000m2N0y20a30000000000q2O0y50e48000000000u2P0m50e18000000000y2Q0q20W1400000111I0.6400000000000001W100000W3R0e10y14000000000a3S0a2044000000000e3T0i3048000000000i3U0e40y28000000000m3V0i104C000000000q3W10y50K4000000000u3X10W30W2C000000000y3Y10i30y1C000000000W4Z10W10m2C000001a14e100000a4b10a60y18000001c13Wh2u100000e4d10m20m14000000000i4e10y20i14000000000m4f10W10i38000000000q4g10a60m3C000000000u4h10e70S4000001i13Wh2u100000y4j10u40u3C000000000W5k10u20e18000000000a5l10u60m30000000000e5m10e10e140000000004434542867842C34542G67842n1o1p11q10000u2r1442W2a13qF000g3lGEHFo9AY1Ec3EbBCa23e48e48t3B_O3HAt3CH9xM4ByE8bBDp13ZA7i62Y1DfDa1Y14e47Y18g5M83wDf2t35X9e20Ce48z6g3e49p1AdCAp1DjF3sSBt36mg1CY19k77c34WH5a25gM3sS9kO7-F1lG7_72g5C2W3q13w7000o1p14t37cu25a21cK9qA6tb1Fgu1BbBMk7Dx54d1Y1BbBL0MfD4dC4i68lX11lG9vc1AY15c3CZA9wn2Fze182e1a13qF000Z3um28p1Cr2Dp16uCEk7Lsj1Be4CqA767HZ1sBK7KH1bB9K5K5301p11a2Dx5f301qAAH35K1H1uCK51H1fD3HIzNDi69cKFbS1aa17pI7a24bSAqADjFDHBr2Ap1FlG7i65hE3c31m8G2e1a13qF000g2hE9Wp1DbBEY17r28lGCfD7H8cKEze13fU5WHFH4qAr406ZAE0M3u1dC9f235fD538Me41m8f2ZA8c3M9yEM-F5uk14v4Boh12WHFkO6iNCm84p10i5e4O0",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 40
+            },
+            "moodBadge": "cozy",
+            "name": "Final touch",
+            "themeId": "disco_dungeon"
+          },
+          {
+            "blurCanvases": false,
+            "encoded": "R3pt1j1A00W2Ya05floorxoSt7stripes8cfgEplant_pot_bohoBcastle_hall1MDTiny 🌸 denJnightstand_japaneseHtable_round_robotDthrow_cottageDcounter_patioJlaundry_basket_cozyDtrellis_patioJrecord_player_discoHplant_pot_minimalNcontrol_console_villainEbonsai_fantasyFrug_rect_desertHrobot_buddy_robotFcauldron_arcaneEottoman_luxuryFspotlight_musicw9z_Gglobe_lamp_lunar2F__Athrow_bohoJflower_vase_cottageHcake_stand_springLcontrol_console_spaceJlava_lamp_seventiesA1x_Gplush_nutcrackerDlaptop_modernElantern_pirateQ9x_Dstove_villainFrope_light_neonO_q_Gflower_vase_boho6planksif9n4wood3oak5moody405670000TK80y40q18000000000W190a20i20000000000e1A0W50u34000000000m1B0a10q1C000000000q1C040a24000000000u1D0a20W1C000000000y1E0e60a34000000000W2F0a200C000000000a2G0i20W10000000000e2H0u70a30000000000i240W10W1C000000000m2I0a50y14000000000q2J0q80q18000000000y2K0a1040000000000W3L0m40G8000000000a3M0m30a40000001N3Wh2u100000e340i40W40000000000i3O0a40W28000001P3Wh2u100000m3Q0i50q3C000000000q3R0i40e10000000000u3S0i60i10000000000y3T0W30y1C000000000W4U0u50i34000001V3Wo1W100000a4W10u10e38000000000e4X10i80u34000000000i4Y10m30u38000001Z14e100000m4a10m50O0000000000q4b10e60y10000001c13Wh2u100000u4d10y10m340000000004412342812342C12342G12342e1f1g11h10000a1i14G2e1a13qF000Z3p17hEFm81c31a27fUAp1Fa2F0F0DZAW1HBHn1v4Fg5W10n10n10d1X9e5Mk72p1C9p29W15H1X9e55X97Hn1l1Y25H1X9n1l1Y2M0IhEd1_7AqR4eL7fU5Y11dk1ElX17CqA7i64-W12bj15jW11o9BuCC2W3q13w7000i29sB9Y1D0CYI1_7B06t39gM2kOAm8A06g5FYI5nH9_O5H7o9FWY1Bgf28c3Dv42Xh1BwDBH3x5AcK4H1i6DY1Akw1Bi69p12r23sBFiNDpI80BH82e1a13qF000-2_7Bc38yEEm89c36fD7-F1i621v4Ep1Z1hEb2fDd3v432x5f4jFCH1Y13p15cb19e48qR3r26t34v4Fz62p1Ctb1DbB4aJ1t3FnY1DCx5Fc37H2e43H4a25YZ14tKCuC9xM8_77c34wDCyEBe442W2a13qF000n1ZR9v4609pZ1EeL1tK9t38i6Co9Cz69m8Ckf11fD2pI3mi2Alo1At35t38sB5dk1Eie19a2Ccb15zN6e40y4q3K0",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 15
+            },
+            "moodBadge": "moody",
+            "name": "Tiny 🌸 den",
+            "themeId": "disco_dungeon"
+          }
+        ],
+        "mode": "Competitive",
+        "roundId": "BD1B13C4r1",
+        "templateId": "castle_hall",
+        "themeId": "disco_dungeon",
+        "variant": "classic",
+        "voterRewards": [
+          {
+            "coins": 9,
+            "fairJudgeMultiplier": 1.71875,
+            "judgeXp": 17,
+            "userId": 9100001
+          }
+        ]
+      },
+      "phase": "Tour",
+      "t": 341
+    },
+    {
+      "name": "ChatPolicy",
+      "payload": {
+        "enabled": true
+      },
+      "phase": "Intermission",
+      "t": 361
+    },
+    {
+      "name": "PhaseChanged",
+      "payload": {
+        "endsAt": 1795000381,
+        "mode": "Competitive",
+        "phase": "Intermission",
+        "role": "builder",
+        "roundId": "BD1B13C4r2",
+        "startedAt": 1795000361,
+        "variant": "classic"
+      },
+      "phase": "Intermission",
+      "t": 361
+    },
+    {
+      "name": "VariantChoices",
+      "payload": {
+        "choices": [
+          {
+            "blurb": "One prompt, full build time.",
+            "buildSeconds": 240,
+            "title": "Classic",
+            "variant": "classic"
+          }
+        ],
+        "pinned": true,
+        "roundId": "BD1B13C4r2"
+      },
+      "phase": "Results",
+      "t": 361
+    },
+    {
+      "name": "ThemeChoices",
+      "payload": [
+        {
+          "blurb": "A cat tower, a cozy dog bed and paw-print rugs.",
+          "themeId": "pet_lovers_lounge",
+          "title": "A Pet Lover's Lounge"
+        },
+        {
+          "blurb": "Ferns, a fountain and sunlight through glass.",
+          "themeId": "greenhouse_conservatory",
+          "title": "A Greenhouse Conservatory"
+        },
+        {
+          "blurb": "Glowing geodes and a seer's crystal ball.",
+          "themeId": "crystal_cavern",
+          "title": "A Crystal Cavern Hideout"
+        }
+      ],
+      "phase": "Results",
+      "t": 361
+    }
+  ],
+  "invokes": {
+    "GalleryList": {
+      "ok": false,
+      "reason": "wrong_phase"
+    },
+    "GalleryTop": {
+      "ok": false,
+      "reason": "wrong_phase"
+    },
+    "GetLeaderboard": {
+      "ok": false,
+      "reason": "wrong_phase"
+    },
+    "GetProfileView": {
+      "favouriteFolders": {},
+      "favourites": {},
+      "flair": {},
+      "gallery": {
+        "cap": 6,
+        "used": 0
+      },
+      "hotbar": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "judge": {
+        "average": 0,
+        "best": 0,
+        "last": 0,
+        "rounds": 0,
+        "tier": 0
+      },
+      "ok": true,
+      "owned": {},
+      "packs": {},
+      "passes": {},
+      "quests": {
+        "daily": [
+          {
+            "coins": 30,
+            "description": "Adjust 5 lights",
+            "done": false,
+            "id": "lights_5",
+            "progress": 0,
+            "target": 5,
+            "title": "Set the mood"
+          },
+          {
+            "coins": 50,
+            "description": "Earn a Fair Judge bonus of x1.5 or more",
+            "done": false,
+            "id": "fair_judge_great_1",
+            "progress": 0,
+            "target": 1,
+            "title": "Thoughtful eye"
+          },
+          {
+            "coins": 70,
+            "description": "Play 4 rounds",
+            "done": false,
+            "id": "play_rounds_4",
+            "progress": 0,
+            "target": 4,
+            "title": "Regular decorator"
+          }
+        ],
+        "streak": {
+          "best": 1,
+          "count": 1
+        },
+        "weekly": [
+          {
+            "coins": 200,
+            "description": "Finish building 10 rooms",
+            "done": false,
+            "id": "w_build_rooms_10",
+            "progress": 0,
+            "target": 10,
+            "title": "Room after room"
+          },
+          {
+            "coins": 150,
+            "description": "Adjust 25 lights",
+            "done": false,
+            "id": "w_lights_25",
+            "progress": 0,
+            "target": 25,
+            "title": "Lighting designer"
+          },
+          {
+            "coins": 180,
+            "description": "Rate the rooms in 10 rounds",
+            "done": false,
+            "id": "w_judge_rounds_10",
+            "progress": 0,
+            "target": 10,
+            "title": "Trusted judge"
+          }
+        ]
+      },
+      "recents": {},
+      "seasonPass": {
+        "claimable": {},
+        "seasonId": "s1_cozy_start",
+        "tier": 0,
+        "xp": 0
+      },
+      "settings": {
+        "colorblind": false,
+        "musicVolume": 0.42984439432621,
+        "reducedMotion": false,
+        "sfxVolume": 0.8,
+        "textScale": 1
+      },
+      "stats": {
+        "podiums": 0,
+        "roundsBuilt": 0,
+        "roundsPlayed": 0,
+        "wins": 0
+      },
+      "swatches": {},
+      "tutorialSeen": false,
+      "wallet": {
+        "coins": 10,
+        "level": 1,
+        "xp": 0,
+        "xpForNext": 100,
+        "xpIntoLevel": 0
+      }
+    },
+    "GetRoundState": {
+      "briefing": {
+        "buildSeconds": 240,
+        "moodBoard": {},
+        "size": "M",
+        "templateId": "castle_hall",
+        "theme": {
+          "blurb": "Castle stones, a mirror ball and dancing knights.",
+          "bonusTags": {
+            "festive": 0.3,
+            "glow": 0.3
+          },
+          "difficulty": 4,
+          "family": "weird",
+          "id": "disco_dungeon",
+          "mood": {
+            "brightness": [
+              0.25,
+              0.6
+            ],
+            "warmth": [
+              0.35,
+              0.75
+            ]
+          },
+          "offThemeTags": {
+            "beach": -0.4,
+            "office": -0.4
+          },
+          "palette": {
+            "hueRanges": [
+              [
+                260,
+                310
+              ],
+              [
+                30,
+                50
+              ]
+            ],
+            "saturation": [
+              0.3,
+              0.8
+            ]
+          },
+          "requiredTags": {
+            "disco": 0.8,
+            "medieval": 1,
+            "stone": 0.4
+          },
+          "template": "castle_hall",
+          "title": "A Disco Dungeon",
+          "twists": [
+            "disco_fever",
+            "light_trio"
+          ]
+        },
+        "variant": "classic"
+      },
+      "phase": {
+        "endsAt": 1795000268,
+        "mode": "Competitive",
+        "phase": "Build",
+        "role": "builder",
+        "roundId": "BD1B13C4r1",
+        "startedAt": 1795000028,
+        "variant": "classic"
+      },
+      "role": "builder"
+    },
+    "GetStoreCatalog": {
+      "isVipServer": false,
+      "ok": true,
+      "passes": [
+        {
+          "description": "Unlocks the paid track of the current season: extra coins and cosmetic flair.",
+          "gamePassId": 2003,
+          "key": "season_pass",
+          "owned": false,
+          "title": "Season Pass"
+        },
+        {
+          "description": "Keeps up to 30 saved rooms instead of 6.",
+          "gamePassId": 2002,
+          "key": "expanded_gallery",
+          "owned": false,
+          "title": "Expanded Gallery"
+        },
+        {
+          "description": "A monthly exclusive cosmetic set, a VIP name-plate and a gold gallery frame. No voting weight, no score bonus.",
+          "gamePassId": 2001,
+          "key": "vip",
+          "owned": false,
+          "title": "VIP"
+        }
+      ],
+      "products": [
+        {
+          "description": "Unlocks the round tower and slanted attic shells for Freeplay. Competitive rounds always give everyone the same room.",
+          "key": "templates_tower_attic",
+          "kind": "template_pack",
+          "productId": 1003,
+          "title": "Tower & Attic Freeplay Rooms"
+        },
+        {
+          "description": "Room for five more saved rooms in your personal gallery.",
+          "key": "gallery_slots_5",
+          "kind": "gallery_slots",
+          "productId": 1002,
+          "title": "+5 Gallery Slots"
+        },
+        {
+          "description": "Plush velvet editions of cozy furniture. Same look-and-score as the free versions, just extra soft.",
+          "key": "pack_velvet_lounge",
+          "kind": "item_pack",
+          "productId": 1001,
+          "title": "Velvet Lounge Pack"
+        }
+      ]
+    },
+    "RequestResync": {
+      "encoded": "R3y3B52OR-x5plainskSsBcastle_hall1M7My Room6planksif9n4wood3oak6bright4aywsY1345000004401242801242C01242G01242678190000u1A004000",
+      "locked": false,
+      "ok": true,
+      "origin": [
+        2000,
+        0,
+        0
+      ],
+      "rev": 1
+    },
+    "RequestThemePreview": {
+      "moodFit": 20,
+      "notes": [
+        "medieval ✗",
+        "disco ✗",
+        "stone ✗",
+        "palette ✗ try more purple tones",
+        "mood ✓"
+      ],
+      "offThemePenalty": 0,
+      "paletteFit": 10,
+      "tagCoverage": 0,
+      "tagHits": {
+        "disco": 0,
+        "medieval": 0,
+        "stone": 0
+      },
+      "total": 0
+    }
+  },
+  "names": {
+    "9100001": "Maple",
+    "9100002": "Juniper",
+    "9100003": "Wren",
+    "9100004": "Basil",
+    "9100005": "Clover"
+  },
+  "roundState": {
+    "Briefing": {
+      "briefing": {
+        "buildSeconds": 240,
+        "moodBoard": {},
+        "size": "M",
+        "templateId": "castle_hall",
+        "theme": {
+          "blurb": "Castle stones, a mirror ball and dancing knights.",
+          "bonusTags": {
+            "festive": 0.3,
+            "glow": 0.3
+          },
+          "difficulty": 4,
+          "family": "weird",
+          "id": "disco_dungeon",
+          "mood": {
+            "brightness": [
+              0.25,
+              0.6
+            ],
+            "warmth": [
+              0.35,
+              0.75
+            ]
+          },
+          "offThemeTags": {
+            "beach": -0.4,
+            "office": -0.4
+          },
+          "palette": {
+            "hueRanges": [
+              [
+                260,
+                310
+              ],
+              [
+                30,
+                50
+              ]
+            ],
+            "saturation": [
+              0.3,
+              0.8
+            ]
+          },
+          "requiredTags": {
+            "disco": 0.8,
+            "medieval": 1,
+            "stone": 0.4
+          },
+          "template": "castle_hall",
+          "title": "A Disco Dungeon",
+          "twists": [
+            "disco_fever",
+            "light_trio"
+          ]
+        },
+        "variant": "classic"
+      },
+      "phase": {
+        "endsAt": 1795000028,
+        "mode": "Competitive",
+        "phase": "Briefing",
+        "role": "builder",
+        "roundId": "BD1B13C4r1",
+        "startedAt": 1795000020,
+        "variant": "classic"
+      },
+      "role": "builder"
+    },
+    "Build": {
+      "briefing": {
+        "buildSeconds": 240,
+        "moodBoard": {},
+        "size": "M",
+        "templateId": "castle_hall",
+        "theme": {
+          "blurb": "Castle stones, a mirror ball and dancing knights.",
+          "bonusTags": {
+            "festive": 0.3,
+            "glow": 0.3
+          },
+          "difficulty": 4,
+          "family": "weird",
+          "id": "disco_dungeon",
+          "mood": {
+            "brightness": [
+              0.25,
+              0.6
+            ],
+            "warmth": [
+              0.35,
+              0.75
+            ]
+          },
+          "offThemeTags": {
+            "beach": -0.4,
+            "office": -0.4
+          },
+          "palette": {
+            "hueRanges": [
+              [
+                260,
+                310
+              ],
+              [
+                30,
+                50
+              ]
+            ],
+            "saturation": [
+              0.3,
+              0.8
+            ]
+          },
+          "requiredTags": {
+            "disco": 0.8,
+            "medieval": 1,
+            "stone": 0.4
+          },
+          "template": "castle_hall",
+          "title": "A Disco Dungeon",
+          "twists": [
+            "disco_fever",
+            "light_trio"
+          ]
+        },
+        "variant": "classic"
+      },
+      "phase": {
+        "endsAt": 1795000268,
+        "mode": "Competitive",
+        "phase": "Build",
+        "role": "builder",
+        "roundId": "BD1B13C4r1",
+        "startedAt": 1795000028,
+        "variant": "classic"
+      },
+      "role": "builder"
+    },
+    "Intermission": {
+      "phase": {
+        "endsAt": 1795000020,
+        "mode": "Competitive",
+        "phase": "Intermission",
+        "role": "builder",
+        "roundId": "BD1B13C4r1",
+        "startedAt": 1795000000,
+        "variant": "classic"
+      },
+      "role": "pending",
+      "themeChoices": [
+        {
+          "blurb": "Pinball, a tube TV and a radical poster.",
+          "themeId": "eighties_basement_den",
+          "title": "An Eighties Basement Den"
+        },
+        {
+          "blurb": "Gnarled trees, creepy terrariums and whispering vines.",
+          "themeId": "haunted_greenhouse",
+          "title": "A Haunted Greenhouse"
+        },
+        {
+          "blurb": "Castle stones, a mirror ball and dancing knights.",
+          "themeId": "disco_dungeon",
+          "title": "A Disco Dungeon"
+        }
+      ],
+      "variantChoices": {
+        "choices": [
+          {
+            "blurb": "One prompt, full build time.",
+            "buildSeconds": 240,
+            "title": "Classic",
+            "variant": "classic"
+          }
+        ],
+        "pinned": true,
+        "roundId": "BD1B13C4r1"
+      }
+    },
+    "Lockout": {
+      "briefing": {
+        "buildSeconds": 240,
+        "moodBoard": {},
+        "size": "M",
+        "templateId": "castle_hall",
+        "theme": {
+          "blurb": "Castle stones, a mirror ball and dancing knights.",
+          "bonusTags": {
+            "festive": 0.3,
+            "glow": 0.3
+          },
+          "difficulty": 4,
+          "family": "weird",
+          "id": "disco_dungeon",
+          "mood": {
+            "brightness": [
+              0.25,
+              0.6
+            ],
+            "warmth": [
+              0.35,
+              0.75
+            ]
+          },
+          "offThemeTags": {
+            "beach": -0.4,
+            "office": -0.4
+          },
+          "palette": {
+            "hueRanges": [
+              [
+                260,
+                310
+              ],
+              [
+                30,
+                50
+              ]
+            ],
+            "saturation": [
+              0.3,
+              0.8
+            ]
+          },
+          "requiredTags": {
+            "disco": 0.8,
+            "medieval": 1,
+            "stone": 0.4
+          },
+          "template": "castle_hall",
+          "title": "A Disco Dungeon",
+          "twists": [
+            "disco_fever",
+            "light_trio"
+          ]
+        },
+        "variant": "classic"
+      },
+      "phase": {
+        "endsAt": 1795000271,
+        "mode": "Competitive",
+        "phase": "Lockout",
+        "role": "builder",
+        "roundId": "BD1B13C4r1",
+        "startedAt": 1795000268,
+        "variant": "classic"
+      },
+      "role": "builder"
+    },
+    "Results": {
+      "briefing": {
+        "buildSeconds": 240,
+        "moodBoard": {},
+        "size": "M",
+        "templateId": "castle_hall",
+        "theme": {
+          "blurb": "Castle stones, a mirror ball and dancing knights.",
+          "bonusTags": {
+            "festive": 0.3,
+            "glow": 0.3
+          },
+          "difficulty": 4,
+          "family": "weird",
+          "id": "disco_dungeon",
+          "mood": {
+            "brightness": [
+              0.25,
+              0.6
+            ],
+            "warmth": [
+              0.35,
+              0.75
+            ]
+          },
+          "offThemeTags": {
+            "beach": -0.4,
+            "office": -0.4
+          },
+          "palette": {
+            "hueRanges": [
+              [
+                260,
+                310
+              ],
+              [
+                30,
+                50
+              ]
+            ],
+            "saturation": [
+              0.3,
+              0.8
+            ]
+          },
+          "requiredTags": {
+            "disco": 0.8,
+            "medieval": 1,
+            "stone": 0.4
+          },
+          "template": "castle_hall",
+          "title": "A Disco Dungeon",
+          "twists": [
+            "disco_fever",
+            "light_trio"
+          ]
+        },
+        "variant": "classic"
+      },
+      "phase": {
+        "endsAt": 1795000361,
+        "mode": "Competitive",
+        "phase": "Results",
+        "role": "builder",
+        "roundId": "BD1B13C4r1",
+        "startedAt": 1795000341,
+        "variant": "classic"
+      },
+      "role": "builder",
+      "tour": [
+        {
+          "endsAt": 1795000283,
+          "isOwn": false,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "R3kt1c1M000WL05floorSp--xoSt7stripes8cfgFdresser_classicBcastle_hall1MASunny nookBtable_fairyJflower_vase_cottageHtiki_torch_jungleEplant_pot_cozyHsnow_globe_winterKtorch_stand_medievalHmoon_lamp_fantasyGdeck_chair_patioLcoffee_machine_modernJrug_round_halloweenCglobe_pirateJspeaker_tower_musicIsports_rack_sportsGdog_house_modernIshower_glass_oceanKclock_digital_modernGtable_round_jazzMmicrophone_stand_musicIwindow_seat_modernHtable_lamp_arcane_R-VOR-x5plainskSs6planksif9n4wood3oak6bright406780000M890K0S0000000000GA0m20u10000000000OB0q30y3800000113Wf33WwW100000a1C0q70q34000000000e1D0q50W48000000000i150a50W3C000000000q1E0m10q3800000113Wf33WwW100000u1F0a30W4000000113Wf33WwW100000y1G0e20e20000000000W2H000a14000000000a2I000y24000000000i250a40q30000000000m2J0G0q30000000000q2K0K0u20000000000u2L000m14000000000y2M0W40a2C000000000W3N0i70O4000000000a3O0e40a1C000000000i3P0K0W2C000000000q3Q0i20W40000000000u3R0m80W2C000000000y3S0m60q2C000001T4e10000044UVW142823442C23442G23442X1Y1Z11a10000u1b14C2W3q13w7000g2x5FpZ1CuT80Baa16eLBXQ5gd1F0CY1Dm83bBEHF3pZ19r22DdC4dCDo9BZA8Y14bB79i66HFuTBmPEbS9tK8m89wD7uT3t36c32i66uC7x5E082e1a13qF000v4r28bB4X9DZA2wD6z61bBDtK60Be47Y16fD6EaJ1_O5r24ZAAz67z6F01Y11k71c3CY1I0IwD10101x51DIr26p110101z66HUt31Y11m8Jt31Y11x5Z102H2c31Y11k71-1206sB21BCj12bB1D1S5j12dC2-1CB2uCt2A1fUEDFqA3yEFx52g58t33p12a29ZA308_79k7BeL7wD9uC42W2a13qF000r60a19x4W1H4i6_6W1m8z5W1r1g55Y1v592y12m8t4292Q2v4B0Ep18n1l1W1t2e4Cc3Y2l1Fa13r1Bm8Ca220r102k7Fv4r1g57_72H2c31p11Y11fD5IH1H5p18Y18r29t310101wD1HIg5Dk71Y11t3705r26a2FY11Y11H6c323k71Y11c3Bc32i6Ep1Ci6Fp13t31H8a27t31e44c36fDDa23g5Cc39vL504t32Y1806o95sB8t36v45i6Fz692e4Ac32a27v4Dr24H2lGDbBFc38r24z6FlG10Bp1Cc3Be46v430G2e1a13qF000z1rJDeLCt31p1CH2t3Dx5Arc28Yb22ra1Z1bBDHCH1Y11wD1Y11wD1Y11t36c3Fv410101wD1H1yEI01lZ27p18Zk27dk10W4u2G0",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 13
+            },
+            "moodBadge": "bright",
+            "name": "Sunny nook",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000271,
+          "token": "8GxsESw4L92Beocq"
+        },
+        {
+          "endsAt": 1795000295,
+          "isOwn": true,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "R3oW2s1g5G0005445floorHDw_Jrug_round_halloweenOR-x5plainskSsxoSt7stripes8cfgBcastle_hall1MBFinal touchHmoon_lamp_fantasyBcactus_kidsGplush_nutcracker4bodyWb5DItv_retro_seventiesKpatio_umbrella_patioGplant_tall_beachKhamster_habitat_petsEdollhouse_kidsHfireplace_classicKhologram_table_scifiJpillow_pirate_sleepDthrow_cottageFlava_lamp_spaceMpipe_column_industrialPsculpture_abstract_modernImodel_rocket_spaceKottoman_round_luxuryFrug_round_candy9ball_kidsJpipe_column_villainFtoy_blocks_kidsLtable_lamp_moon_night_ZwZItripod_lamp_modernuA-_Hplanter_box_patioGcactus_seventiesIclock_tall_classicBgift_winterFfloor_lamp_cozyQ9x_Jcoffee_machine_cafeMhalf_wall_castle_stoneGbbq_grill_rusticJgarden_gnome_spring6planksif9n4wood3oak4cozy409AB0000Y18C0e40O800000113Wy1u100000C20q60W3C000000000KD0i20y20000000000W1E000y300003FG00000a1H040u1C000000000e120u60C4000000000m1I0W70u1C000000000y1J0e108C000000000W2K0e50a30000000000a2L0W60e10000000000i2M0C0GC00000111I1.4400000000000002W200000m2N0y20a30000000000q2O0y50e48000000000u2P0m50e18000000000y2Q0q20W1400000111I0.6400000000000001W100000W3R0e10y14000000000a3S0a2044000000000e3T0i3048000000000i3U0e40y28000000000m3V0i104C000000000q3W10y50K4000000000u3X10W30W2C000000000y3Y10i30y1C000000000W4Z10W10m2C000001a14e100000a4b10a60y18000001c13Wh2u100000e4d10m20m14000000000i4e10y20i14000000000m4f10W10i38000000000q4g10a60m3C000000000u4h10e70S4000001i13Wh2u100000y4j10u40u3C000000000W5k10u20e18000000000a5l10u60m30000000000e5m10e10e140000000004434542867842C34542G67842n1o1p11q10000u2r1442W2a13qF000g3lGEHFo9AY1Ec3EbBCa23e48e48t3B_O3HAt3CH9xM4ByE8bBDp13ZA7i62Y1DfDa1Y14e47Y18g5M83wDf2t35X9e20Ce48z6g3e49p1AdCAp1DjF3sSBt36mg1CY19k77c34WH5a25gM3sS9kO7-F1lG7_72g5C2W3q13w7000o1p14t37cu25a21cK9qA6tb1Fgu1BbBMk7Dx54d1Y1BbBL0MfD4dC4i68lX11lG9vc1AY15c3CZA9wn2Fze182e1a13qF000Z3um28p1Cr2Dp16uCEk7Lsj1Be4CqA767HZ1sBK7KH1bB9K5K5301p11a2Dx5f301qAAH35K1H1uCK51H1fD3HIzNDi69cKFbS1aa17pI7a24bSAqADjFDHBr2Ap1FlG7i65hE3c31m8G2e1a13qF000g2hE9Wp1DbBEY17r28lGCfD7H8cKEze13fU5WHFH4qAr406ZAE0M3u1dC9f235fD538Me41m8f2ZA8c3M9yEM-F5uk14v4Boh12WHFkO6iNCm84p10i5e4O0",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 40
+            },
+            "moodBadge": "cozy",
+            "name": "Final touch",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000283,
+          "token": "9gOwvHULPTMDHYo8"
+        },
+        {
+          "endsAt": 1795000307,
+          "isOwn": false,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "Z3z-1fv13FjmADZAjCCjjskYUDzwm38G58lbYl7gn3MF6cj5QH5kG4Um5gjxYmzUkwEn6EGOWn28l3MmyEG3IkxEmxQn6Mnvsm0Qm5MzwoR2UmvgmwwG2EQjIFH2GQMinC1o6ki2GNWGIWUxkG6EG68F5Em04Gx8m7MEy8x18lx8G6w1zUGaQWyknnkEzQElMG5kHNa0vIGjymvMH44w1kHlYY6km34GCjmywGz8lUST3Umks3-y1BH4j-FzEW-ekNWmhyWM_l7IW6cVkcZyI0vomUu6Wf1k4a5AWVyyaDnY-xMHc5wYG7YaHmgj55UGh85BX4HSn5UkYP7xwGcubiIn6cmvWGb-FPWdYHm1MU_6GyA40f18c3G-w1iT004HTTzUGj0GH-YsRY0GwxXsduRKlEnRKhWP2Z4GvRbMUBHy1ErkYIHSmASYcV7tWC4cMHpxYAbRWISYlhXpdAlIOGHBN5V0RZdVfx_hWyhbwEslZwfDVbUT4nqZjXlbcEkxbcUoxbgTrnh9GIGSAHCob4VLWNKWpxPyGKBaNHqlASgVmcwSyxbQW0B6pecYM5eFGH5GnxSwQOEENG3X-Rb1BcKUKWacUl1X5SqnXNHCVZAHKIDWGOIEKhh2oJfo1YoWjRRlGQEYJWklZZeAWZ4eklSWE0BaUmqmoRlAVesEL2ulHrWkJZrFYZGVHRQql5dsWt1bVGIxQOYl5kmi6EPZdT5u9YfnGNiRROgHfxtCTooXJaXq8BsB6wSoB3LREN0wCRTnxNHPhU0C4RNIlhlb4lTxcYDrrbsGioZkDuBNcHOEZMDvR6VD_3bQX0AMcD4QOYQwgZEDHRQAD5BB_EJ8EDDLhQADDBMcFyABXQzwQQET8TUEwQbQQmcGTxF0UYEwQYQwxxMgDqcBVGK0BVxpsKnGMsGfDPMBRzlcMgEwQZ8zxsQ_w3cbMDFUHrybcSAD1BBnGc8EHDxwMUHYhWnEatLE0KNMEDTcYIDKhGPzm8MTzlhMsEu8MPFQNFf1MBVXDAtbrymsAVQLhOXQaNX71XhZnwxhM4EUNB3GJONXHygEnH_MMY3TceIDQRJ70hRkH1zQUADpxPL4Z9W31fdYP2Kdo7yzgUADxhNoxY9bPDThG708sSnGzAVY02-VQDZeC30Vxtv0KdMbFGNBxz9NFXHzAiP3UtML05xM41uMBJxCdxnFmdb84weZr6edMA2xgYT2E-ZTDahZXG2OZHXguL_zX9vTD2eew2Z8EamPxgZrqV6caCt4ANYMY2SDEs6QMYwNxqakBz2ub6RxgY2MsHNgCmwuCLEzmErMo9oZhhawZwsFHegxANYCrMUDQDmtrgTTuJ0SD1AfXYw210Uathaga4Ay2UgJsYwaIGQD6gKuaASh5t5ghGk6AAjFa7iZHPDSeoG4GqhfuPm4zGcFJI4AQoBx4JDmBoRcwbIGAHiBtQagMYIkGRjHh6ocUOEDmDxA6gWTCmwyDxA7gSEHIDsZguZQcol5xwC4hcQQINoFuB3RE5WbRaQwCzg4COIOEEKJyAAGOgoFDUDGBZwb8GgFyB5A0mRoFYEKCpBbQIRNioqByhQJarI4JnBthVoQYNcDwlzRxwUIIQ-CC3BigR4NODGDqx0VQ4MUDmB-kcQK6FuKJCnhmARAau3CCpLZAWIKQEWlZMhgn8GQ-ICkPjAaDHoHsZGB6wMIGkLnBahgQOIPUEsBQzYAb4IgPDlmS54GLRiJLIQB7ZMAWGDWmxAyXMANUEofZB63D1IsR7oQ0PqRQMID-C4hgAd0G2CnB3hLHM4WRGkB3A7ANAHYGqCDh5gcoaKTFCtAZo88MQQ6hpQ5G",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 40
+            },
+            "moodBadge": "moody",
+            "name": "Room ##########",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000295,
+          "token": "LGHWXayz0ETdmR2Y"
+        },
+        {
+          "endsAt": 1795000319,
+          "isOwn": false,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "Z3qY2v-13FjzUDZADYkjCCjYUDzwm38G58lbYl7QDx8GyknnIlWgnaAH2Em04m5smpMH88mpQnbMH6In0AnyMHcMGzcGhMmw0S2UmvgmwwG2EjmMkRY0jOCQAy0InmMnycHRemv0mwMG0IyeOm3QH6EmzUmn8GiMFjImwAxcKH68F2UH8UH5kHjET2ax7wGqexyIH3oEQWH3QG5-lzSyyw21kGyMHkQn0o4vQnHe1vomAfGeikcume2ywI4vMH48S3cmjs12An6QH--F7kmgGS30kx0wxsmvQm0cm0418WGejmHLzN_mwwW5Y1cbbdOn0MGiAn0A638lmPnnPmkIn3gbp6zH-0voYGXEQ6mW33vMdl36hQH0097obZyX6MEL-m1Mnvg2c6GlxRcWBF75bfhyJS31mpcmBbpWPYDSHzROQGyUuVePnYoH5gRIH1xUJHlxYwWW4TtWDRL9G2RPdWdmc9E1RVoGIxzVgfEopeF2bgGjF6peuRhVGWFaUE4Y6xec119G6xcpf8HaUGshZIawhVVG1Ic8QTICucCJRuEcmn5Vh2Y0dpR2ljKRUJYvB99UI3S2VfVZ4hgIC-GBGZcdgGGVEtWYIaIWb9WxVecEu0QSGtRslXj2WOHKRbUHzh85QtRbFGq2XYGhkcZWOEUKlUpYocZXSMHuhbWVB5HRpoB5tYNmYKak5e6i8VekEMkDlWvaa8GBpF1jJhXJG8UmupMqbkGVFbwEtGZgRfRvljvGQVGpXWJETXQ5mLZTeEPKdwGCHb1G7VfZDHJ_lGmRO4G0wd4QkxMccrRNguXUeQDGUQIEIEMMGxwRMEwQZEDwQeMDB8MIDERADDLRRAD1RCfFxQ_GxI0TYESMMkGE0GjQhBBDDhBOADYsGPyIMScyMcYMDpcAHDxwMUHYhNnE2sLIyjcNHxpRMkEwQcUDqMDD0wQbEDKxBfDqsMYwAtFvEfcYID08InHxATUx9bTv0SdTowIdJP2ZtTUxI9YDyywTY0R9SwyFkNPDhxUgxRcbIDQhCnwWcdHxxhMEFfsFP21hMIFGdYPDDeAnHywUoyIdZIDROCdFzAVUx2gCn5IkDXFRsMbFnc_mGKNQXGzwef0g8MQ1wgDrzC9MkFJcZg0J-S3GzgWE4guFT729Nn37dAHH4dC3GgOMs1bcdMDihzH19t0HxL8AXxEE1r9B8VQDkRCnHRd0v0hBNgwyOMMEaeBVG0gZcxg-UY8CNNcGJcaE1ue-Lg1GoBohLGBBHEARIxBawQ7kRQKc5v7WObn1z-ZjtEWArOQDUDmvd3sbpxvWD7u-HkbpdFqBCFHHMA_p-yX7OaW87gVDcDGwDmWLid3SeYQESaoG8GSYrPQ2Ock1G8I9v-1TIBWQOaxhRIgbwJB1ZEtKobzuFxoB0AIXNgGo1sB3AcAXcI4FBjygjgWkLKHiBzhYAdwm57KIZN7QGjLeFkBlsZQcwjVQaatBoQNAJIEwBfhnANwOwEICkhhQApGMECDlMPSSQGMGse4A8SMIIkF4ZzBhgQQgA6kBpBngRgHFDGCREpTT0s0CiBEhsGNQOIDuBkBR4QY-NEaD4gjgMAhdHzjIE4gMAuEDEeFpYQLwIYMNCNxipuLGcHICxgmZRS4RKFhFphQRAbOEMDQzsp3cIUH0mfzsZiccqNTkvhZwzUECI1dTBdnQQMIEqcryVo8cVKDECyAO4mMLQDCnAsKnQoNgFqB4gdZMoXqHhBryISQIrdDODNBiwYYJgDwCFQKmMgbGEUDGhigdYgREsDYRBCNYMMDSYGB9gNwG0RMCo0d5ALHQSrBahgAOQPIHllDBZwao-ZDCCV0ZQEhGwSXp2AIWNwO0GPpWPbASYIAHSC9UOXTUdi-shk0EWOoZGOToygYwXNrFDgD2sba9yNo7-nUhZgAhmSD6qJBawagQWRvBHTpjNjbi5emDMvG30OsRhm0gYwADXKEoDQO2YMgvKDuCwTPqMoNw_qBXBkgMIOIFCCohmGOoPeQYbaw4G",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 43
+            },
+            "moodBadge": "moody",
+            "name": "####### lair",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000307,
+          "token": "g7hj97mSUBPoa7Nc"
+        },
+        {
+          "endsAt": 1795000331,
+          "isOwn": false,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "R3pt1j1A00W2Ya05floorxoSt7stripes8cfgEplant_pot_bohoBcastle_hall1MDTiny 🌸 denJnightstand_japaneseHtable_round_robotDthrow_cottageDcounter_patioJlaundry_basket_cozyDtrellis_patioJrecord_player_discoHplant_pot_minimalNcontrol_console_villainEbonsai_fantasyFrug_rect_desertHrobot_buddy_robotFcauldron_arcaneEottoman_luxuryFspotlight_musicw9z_Gglobe_lamp_lunar2F__Athrow_bohoJflower_vase_cottageHcake_stand_springLcontrol_console_spaceJlava_lamp_seventiesA1x_Gplush_nutcrackerDlaptop_modernElantern_pirateQ9x_Dstove_villainFrope_light_neonO_q_Gflower_vase_boho6planksif9n4wood3oak5moody405670000TK80y40q18000000000W190a20i20000000000e1A0W50u34000000000m1B0a10q1C000000000q1C040a24000000000u1D0a20W1C000000000y1E0e60a34000000000W2F0a200C000000000a2G0i20W10000000000e2H0u70a30000000000i240W10W1C000000000m2I0a50y14000000000q2J0q80q18000000000y2K0a1040000000000W3L0m40G8000000000a3M0m30a40000001N3Wh2u100000e340i40W40000000000i3O0a40W28000001P3Wh2u100000m3Q0i50q3C000000000q3R0i40e10000000000u3S0i60i10000000000y3T0W30y1C000000000W4U0u50i34000001V3Wo1W100000a4W10u10e38000000000e4X10i80u34000000000i4Y10m30u38000001Z14e100000m4a10m50O0000000000q4b10e60y10000001c13Wh2u100000u4d10y10m340000000004412342812342C12342G12342e1f1g11h10000a1i14G2e1a13qF000Z3p17hEFm81c31a27fUAp1Fa2F0F0DZAW1HBHn1v4Fg5W10n10n10d1X9e5Mk72p1C9p29W15H1X9e55X97Hn1l1Y25H1X9n1l1Y2M0IhEd1_7AqR4eL7fU5Y11dk1ElX17CqA7i64-W12bj15jW11o9BuCC2W3q13w7000i29sB9Y1D0CYI1_7B06t39gM2kOAm8A06g5FYI5nH9_O5H7o9FWY1Bgf28c3Dv42Xh1BwDBH3x5AcK4H1i6DY1Akw1Bi69p12r23sBFiNDpI80BH82e1a13qF000-2_7Bc38yEEm89c36fD7-F1i621v4Ep1Z1hEb2fDd3v432x5f4jFCH1Y13p15cb19e48qR3r26t34v4Fz62p1Ctb1DbB4aJ1t3FnY1DCx5Fc37H2e43H4a25YZ14tKCuC9xM8_77c34wDCyEBe442W2a13qF000n1ZR9v4609pZ1EeL1tK9t38i6Co9Cz69m8Ckf11fD2pI3mi2Alo1At35t38sB5dk1Eie19a2Ccb15zN6e40y4q3K0",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 15
+            },
+            "moodBadge": "moody",
+            "name": "Tiny 🌸 den",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000319,
+          "token": "vsGRksavWUWuzuVC"
+        }
+      ]
+    },
+    "Tour": {
+      "briefing": {
+        "buildSeconds": 240,
+        "moodBoard": {},
+        "size": "M",
+        "templateId": "castle_hall",
+        "theme": {
+          "blurb": "Castle stones, a mirror ball and dancing knights.",
+          "bonusTags": {
+            "festive": 0.3,
+            "glow": 0.3
+          },
+          "difficulty": 4,
+          "family": "weird",
+          "id": "disco_dungeon",
+          "mood": {
+            "brightness": [
+              0.25,
+              0.6
+            ],
+            "warmth": [
+              0.35,
+              0.75
+            ]
+          },
+          "offThemeTags": {
+            "beach": -0.4,
+            "office": -0.4
+          },
+          "palette": {
+            "hueRanges": [
+              [
+                260,
+                310
+              ],
+              [
+                30,
+                50
+              ]
+            ],
+            "saturation": [
+              0.3,
+              0.8
+            ]
+          },
+          "requiredTags": {
+            "disco": 0.8,
+            "medieval": 1,
+            "stone": 0.4
+          },
+          "template": "castle_hall",
+          "title": "A Disco Dungeon",
+          "twists": [
+            "disco_fever",
+            "light_trio"
+          ]
+        },
+        "variant": "classic"
+      },
+      "phase": {
+        "endsAt": 1795000341,
+        "mode": "Competitive",
+        "phase": "Tour",
+        "role": "builder",
+        "roundId": "BD1B13C4r1",
+        "startedAt": 1795000271,
+        "variant": "classic"
+      },
+      "role": "builder",
+      "tour": [
+        {
+          "endsAt": 1795000283,
+          "isOwn": false,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "Z3bVeTjFjmAjBeFmAjaYG28m3InpAnW0C88mpQnbMH6In0AnyMHcMGzcGjQG5wx5UG58lxwmwMn5kmxIkxwS6wmy8F0EG2wmAGkpUH34m8AC3sw1IE6EGxUzvYmwkG5kHlkw3cnT-F7wSbOm3QHkemygE6km1kmvQHGOG08F18zzUziAnV6G68F4w1U-G9kHkMHienv423IGben0M3TukzKn0-lLGG3Qmv0myQm0UGsyGk0mF6mvsy2AHm-YkOn8cEyUmxsmUiznW3wI23wktaGzUGb2mwkWDj73ga54GlIn6cmvIn38zIjTdS1b7mhE4BX3nC7yok5sxwsGre2qiy2UHXOmkgdGSn5Ycdv6yLnzf63Uc0gcTKZffS3Qe57dAvyW-l3MGlxjtEqEAuaV2ZkGIFbUf_mbcEIlSZTHXytWhheoHNRb8SHHcIfuhN5YQmkFevUSUYQGV1YCIdtZOYYlUL1nFahxi9Y2kU0CWxTkj4RNEXOlbMHrxUMH2AQ6GrhLZG5gbQD3xCRGzwbod2gYkRnBaQH0AMYD3AOMQDUTgD5AMsEwwUEmqZYeEBBM0GyAMUHxwaumPhQADxxMAD5xMAmqZMEDzwVYGzwgeHXBdqmhRMME55NknzAXWnDUZEDEReWDwwVQD_JlmGxgmGGa6VMDOKlmnxQR8m0pe6pDUgOoF6hmor5caEwQYsncadGrEqheFIqiGm5RMcEwQZEnJLqSQyASEmM6kSphhMkEErMIt1ZaIDiKXqnM7bKDKBMcsfLzGHywZem1RcyssrBNQtRMktrZeIDCEvStnKlWqOBMkGQ6TQvL6M8EILXyo7r2ODQhZupygCvm6ZU8vxJv6uzgU8mg5VAxMbfmmthNkneMgSF0glum0ANUFWRiSDyAOIDSKMPEz8KLDHxNDzYRMkFxgWEoMqaOnihiyps7xC",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 13
+            },
+            "moodBadge": "bright",
+            "name": "Sunny nook",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000271,
+          "token": "8GxsESw4L92Beocq"
+        },
+        {
+          "endsAt": 1795000295,
+          "isOwn": true,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "R3pW2s1g5G0005445floorHDw_Jrug_round_halloweenOR-x5plainskSsxoSt7stripes8cfgBcastle_hall1MC####### lairHmoon_lamp_fantasyBcactus_kidsGplush_nutcracker4bodyWb5DItv_retro_seventiesKpatio_umbrella_patioGplant_tall_beachKhamster_habitat_petsEdollhouse_kidsHfireplace_classicKhologram_table_scifiJpillow_pirate_sleepDthrow_cottageFlava_lamp_spaceMpipe_column_industrialPsculpture_abstract_modernImodel_rocket_spaceKottoman_round_luxuryFrug_round_candy9ball_kidsJpipe_column_villainFtoy_blocks_kidsLtable_lamp_moon_night_ZwZItripod_lamp_modernuA-_Hplanter_box_patioGcactus_seventiesIclock_tall_classicBgift_winterFfloor_lamp_cozyQ9x_Jcoffee_machine_cafeMhalf_wall_castle_stoneGbbq_grill_rusticJgarden_gnome_spring6planksif9n4wood3oak4cozy409AB0000Y18C0e40O800000113Wy1u100000C20q60W3C000000000KD0i20y20000000000W1E000y300003FG00000a1H040u1C000000000e120u60C4000000000m1I0W70u1C000000000y1J0e108C000000000W2K0e50a30000000000a2L0W60e10000000000i2M0C0GC00000111I1.4400000000000002W200000m2N0y20a30000000000q2O0y50e48000000000u2P0m50e18000000000y2Q0q20W1400000111I0.6400000000000001W100000W3R0e10y14000000000a3S0a2044000000000e3T0i3048000000000i3U0e40y28000000000m3V0i104C000000000q3W10y50K4000000000u3X10W30W2C000000000y3Y10i30y1C000000000W4Z10W10m2C000001a14e100000a4b10a60y18000001c13Wh2u100000e4d10m20m14000000000i4e10y20i14000000000m4f10W10i38000000000q4g10a60m3C000000000u4h10e70S4000001i13Wh2u100000y4j10u40u3C000000000W5k10u20e18000000000a5l10u60m30000000000e5m10e10e140000000004434542867842C34542G67842n1o1p11q10000u2r1442W2a13qF000g3lGEHFo9AY1Ec3EbBCa23e48e48t3B_O3HAt3CH9xM4ByE8bBDp13ZA7i62Y1DfDa1Y14e47Y18g5M83wDf2t35X9e20Ce48z6g3e49p1AdCAp1DjF3sSBt36mg1CY19k77c34WH5a25gM3sS9kO7-F1lG7_72g5C2W3q13w7000o1p14t37cu25a21cK9qA6tb1Fgu1BbBMk7Dx54d1Y1BbBL0MfD4dC4i68lX11lG9vc1AY15c3CZA9wn2Fze182e1a13qF000Z3um28p1Cr2Dp16uCEk7Lsj1Be4CqA767HZ1sBK7KH1bB9K5K5301p11a2Dx5f301qAAH35K1H1uCK51H1fD3HIzNDi69cKFbS1aa17pI7a24bSAqADjFDHBr2Ap1FlG7i65hE3c31m8G2e1a13qF000g2hE9Wp1DbBEY17r28lGCfD7H8cKEze13fU5WHFH4qAr406ZAE0M3u1dC9f235fD538Me41m8f2ZA8c3M9yEM-F5uk14v4Boh12WHFkO6iNCm84p10i5e4O0",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 40
+            },
+            "moodBadge": "cozy",
+            "name": "####### lair",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000283,
+          "token": "9gOwvHULPTMDHYo8"
+        },
+        {
+          "endsAt": 1795000307,
+          "isOwn": false,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "Z3js1mk13FjmADZAjCCjjskYUDzwm38G58lbYl7gn3MF6cj5QH5kG4Um5gjxYmzUkwEn6EGOWn28l3MmyEG3IkxEmxQn6Mnvsm0Qm5MzwoR2UmvgmwwG2EQjIFH2GQMinC1o6ki2GNWGIWUxkG6EG68F5Em04Gx8m7MEy8x18lx8G6w1zUGaQWyknnkEzQElMG5kHNa0vIGjymvMH44w1kHlYY6km34GCjmywGz8lUST3Umks3-y1BH4j-FzEW-ekNWmhyWM_l7IW6cVkcZyI0vomUu6Wf1k4a5AWVyyaDnY-xMHc5wYG7YaHmgj55UGh85BX4HSn5UkYP7xwGcubiIn6cmvWGb-FPWdYHm1MU_6GyA40f18c3G-w1iT004HTTzUGj0GH-YsRY0GwxXsduRKlEnRKhWP2Z4GvRbMUBHy1ErkYIHSmASYcV7tWC4cMHpxYAbRWISYlhXpdAlIOGHBN5V0RZdVfx_hWyhbwEslZwfDVbUT4nqZjXlbcEkxbcUoxbgTrnh9GIGSAHCob4VLWNKWpxPyGKBaNHqlASgVmcwSyxbQW0B6pecYM5eFGH5GnxSwQOEENG3X-Rb1BcKUKWacUl1X5SqnXNHCVZAHKIDWGOIEKhh2oJfo1YoWjRRlGQEYJWklZZeAWZ4eklSWE0BaUmqmoRlAVesEL2ulHrWkJZrFYZGVHRQql5dsWt1bVGIxQOYl5kmi6EPZdT5u9YfnGNiRROgHfxtCTooXJaXq8BsB6wSoB3LREN0wCRTnxNHPhU0C4RNIlhlb4lTxcYDrrbsGioZkDuBNcHOEZMDvR6VD_3bQX0AMcD4QOYQwgZEDHRQAD5BB_EJ8EDDLhQADDBMcFyABXQzwQQET8TUEwQbQQmcGTxF0UYEwQYQwxxMgDqcBVGK0BVxpsKnGMsGfDPMBRzlcMgEwQZ8zxsQ_w3cbMDFUHrybcSAD1BBnGc8EHDxwMUHYhWnEatLE0KNMEDTcYIDKhGPzm8MTzlhMsEu8MPFQNFf1MBVXDAtbrymsAVQLhOXQaNX71XhZnwxhM4EUNB3GJONXHygEnH_MMY3TceIDQRJ70hRkH1zQUADpxPL4Z9W31fdYP2Kdo7yzgUADxhNoxY9bPDThG708sSnGzAVY02-VQDZeC30Vxtv0KdMbFGNBxz9NFXHzAiP3UtML05xM41uMBJxCdxnFmdb84weZr6edMA2xgYT2E-ZTDahZXG2OZHXguL_zX9vTD2eew2Z8EamPxgZrqV6caCt4ANYMY2SDEs6QMYwNxqakBz2ub6RxgY2MsHNgCmwuCLEzmErMo9oZhhawZwsFHegxANYCrMUDQDmtrgTTuJ0SD1AfXYw210Uathaga4Ay2UgJsYwaIGQD6gKuaASh5t5ghGk6AAjFa7iZHPDSeoG4GqhfuPm4zGcFJI4AQoBx4JDmBoRcwbIGAHiBtQagMYIkGRjHh6ocUOEDmDxA6gWTCmwyDxA7QirHmClb",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 40
+            },
+            "moodBadge": "moody",
+            "name": "Room ##########",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000295,
+          "token": "LGHWXayz0ETdmR2Y"
+        },
+        {
+          "endsAt": 1795000319,
+          "isOwn": false,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "Z3cq1nj13FjzUDZADYkjCCjYUDzwm38G58lbYl7QDx8GyknnIlWgnaAH2Em04m5smpMH88mpQnbMH6In0AnyMHcMGzcGhMmw0S2UmvgmwwG2EjmMkRY0jOCQAy0InmMnycHRemv0mwMG0IyeOm3QH6EmzUmn8GiMFjImwAxcKH68F2UH8UH5kHjET2ax7wGqexyIH3oEQWH3QG5-lzSyyw21kGyMHkQn0o4vQnHe1vomAfGeikcume2ywI4vMH48S3cmjs12An6QH--F7kmgGS30kx0wxsmvQm0cm0418WGejmHLzN_mwwW5Y1cbbdOn0MGiAn0A638lmPnnPmkIn3gbp6zH-0voYGXEQ6mW33vMdl36hQH0097obZyX6MEL-m1Mnvg2c6GlxRcWBF75bfhyJS31mpcmBbpWPYDSHzROQGyUuVePnYoH5gRIH1xUJHlxYwWW4TtWDRL9G2RPdWdmc9E1RVoGIxzVgfEopeF2bgGjF6peuRhVGWFaUE4Y6xec119G6xcpf8HaUGshZIawhVVG1Ic8QTICucCJRuEcmn5Vh2Y0dpR2ljKRUJYvB99UI3S2VfVZ4hgIC-GBGZcdgGGVEtWYIaIWb9WxVecEu0QSGtRslXj2WOHKRbUHzh85QtRbFGq2XYGhkcZWOEUKlUpYocZXSMHuhbWVB5HRpoB5tYNmYKak5e6i8VekEMkDlWvaa8GBpF1jJhXJG8UmupMqbkGVFbwEtGZgRfRvljvGQVGpXWJETXQ5mLZTeEPKdwGCHb1G7VfZDHJ_lGmRO4G0wd4QkxMccrRNguXUeQDGUQIEIEMMGxwRMEwQZEDwQeMDB8MIDERADDLRRAD1RCfFxQ_GxI0TYESMMkGE0GjQhBBDDhBOADYsGPyIMScyMcYMDpcAHDxwMUHYhNnE2sLIyjcNHxpRMkEwQcUDqMDD0wQbEDKxBfDqsMYwAtFvEfcYID08InHxATUx9bTv0SdTowIdJP2ZtTUxI9YDyywTY0R9SwyFkNPDhxUgxRcbIDQhCnwWcdHxxhMEFfsFP21hMIFGdYPDDeAnHywUoyIdZIDROCdFzAVUx2gCn5IkDXFRsMbFnc_mGKNQXGzwef0g8MQ1wgDrzC9MkFJcZg0J-S3GzgWE4guFT729Nn37dAHH4dC3GgOMs1bcdMDihzH19t0HxL8AXxEE1r9B8VQDkRCnHRd0v0hBNgwyOMMEaeBVG0gZcxg-UY8CNNcGJcaE1ue-Lg1GoBohLGBBHEARIxBawQ7kRQKc5v7WObn1z-ZjtEWArOQDUDmvd3sbpxvWD7u-HkbpdFqBCFHHMA_p-yX7OaW87gVDcDGwDmWLid3SeYQESaoG8GSYrPQ2Ock1G8I9v-1TIBWQOaxhRIgbwJB1ZEtKobzuFxoB0AIXNgGo1sB3AcAXcI4FBjygjgWkLKHiBzhYAdwm57KIZN7AGsOUD0gxN",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 43
+            },
+            "moodBadge": "moody",
+            "name": "####### lair",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000307,
+          "token": "g7hj97mSUBPoa7Nc"
+        },
+        {
+          "endsAt": 1795000331,
+          "isOwn": false,
+          "room": {
+            "blurCanvases": false,
+            "encoded": "Z3pc1YZ1qFjgADYcFZklwAjaYG28m3IH88mpQnbMH6In0AnyMHcMGzcmiAH2EG3QnvAn3USx8G08GhMmwUR2UmvgmwwG2EjmQEqkG3kHQAvPxIcBCyUG3oE3kmzgG6UxRSmvomwAnRqxygE6EGxIzvIn3UH3E1vqS6QE6gmvenvMGUq1zUGi02wSnyIHTGG6km3oERGWyIn88FxAz1UmS2W9knzKnycz0MH8qX-242KnoGywkH7-FyA52ikMTSTiyv0memm2YTn0WS-V2w234m58muan0czw0zioyZr7vYmRq15kHjIn6cGvWmxUSjOH7SHkQ2SLm6QGyI4pTHj8y6wGAL7vEG58S3Umi423oa38F2UH8UnAbk5cS6wml2UTXn5kmxcncoHfxRcGMkYMTiUbAHtXYNeygR8FfRQgWq1gtS81C9G3BnZHw0M1W0xbhVvkh9FPlYViwxF5GnBT0aWUtFbzWtNT0XYMGlRfFGcY7FGJYJWG2xRpXaUQED4hAGS7Ha8FuRdQHjhcYjGmcQEiEcQHvhC2GvhRJHuRRISkkdxewRaEl1VUkDHJRURvRQ-F3Wu1TGXWeg4XJZey2T8FxhAiha4dxhPXFyS2gotG8nZkDuBNcHNEZMDvRYsG1wWyl5BNkQ2wNMQDEVsE4AMgpwQcEDhaniqEUMkDwQYIDwQa8qpKqWGBEBVDwQdMDZ6sOQtRMIEtaMQqxwQ0rDUpasZqryr9adEDERr-qXRxesiaMUEwQZYDt6uatFkRItDkxesu6RArT7watlhMgE5KnGGzg1iuZK1qqkbv2GyQS0q4aeEDN7sGHygSQqhapeq9aeIDLhwCDB8seFzATADtRmeEJ8sGvNRFLvhBEDDxgTMDXBaIDPbqWGebaUvgMqmGzwT0q1rMkxhMUQymMKjqtxMEFwKuGHzA-KwzgUArZatOv66UArcbaouHbeMDUBBJv_LRnqXBNUF5KuCzQcMYFk8bED2Lq-x2LKry2MtSDYxwmGhqu6yDELnFDbPnrzgNHDaBAr08MNEG5NuKzWbcQDixwutX7sGDjRMkzncUPQ1BNQGD7_2x19DTDxgMsr1MoL6DBpTDywRc6yQtaGxwZEDxAaU5EOUPQYqQ3w",
+            "focus": {
+              "reason": "top_tagged",
+              "uid": 15
+            },
+            "moodBadge": "moody",
+            "name": "Tiny 🌸 den",
+            "themeId": "disco_dungeon"
+          },
+          "startsAt": 1795000319,
+          "token": "vsGRksavWUWuzuVC"
+        }
+      ]
+    }
+  },
+  "userId": 9100001,
+  "variant": "classic"
+}

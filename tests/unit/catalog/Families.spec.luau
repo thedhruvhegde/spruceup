@@ -7,16 +7,17 @@ local Procedural = require("../../../src/shared/Catalog/Procedural")
 
 local Families = Procedural.Families
 local TOL = 0.06
-local MAX_PARTS = 110
+local MAX_PARTS = 160 -- the largest WAVE4 budget (hero, high)
 
 local function snap(v: number): number
 	return math.max(0.5, math.round(v * 2) / 2)
 end
 
-local function checkSpec(def: any, spec: any, where: string)
+local function checkSpec(def: any, spec: any, where: string, budget: number?)
 	local w, d, h = def.footprint[1], def.footprint[2], def.height
 	assert(#spec.parts > 0, where .. " has no parts")
-	assert(#spec.parts <= MAX_PARTS, `{where} has {#spec.parts} parts (budget {MAX_PARTS})`)
+	local cap = budget or MAX_PARTS
+	assert(#spec.parts <= cap, `{where} has {#spec.parts} parts (budget {cap})`)
 	local seen = {}
 	for i, p in spec.parts do
 		local sx, sy, sz = p.size[1], p.size[2], p.size[3]
@@ -77,18 +78,50 @@ return function(T)
 			end
 		end)
 
-		it("every family stays in bounds and covers its slots at several sizes", function()
-			for key, fam in Families.families do
-				for _, s in { { 1, 1, 1 }, { 0.75, 0.75, 0.8 }, { 1.3, 1.25, 1.2 }, { 1, 1, 0.85 } } do
-					local w, d = snap(fam.fp[1] * s[1]), snap(fam.fp[2] * s[2])
-					local h = math.max(0.1, math.round(fam.h * s[3] * 4) / 4)
-					if fam.h < 0.5 then
-						h = fam.h
+		it(
+			"every family stays in bounds, covers its slots and fits its budget at every detail level",
+			function()
+				for key, fam in Families.families do
+					for _, s in { { 1, 1, 1 }, { 0.75, 0.75, 0.8 }, { 1.3, 1.25, 1.2 }, { 1, 1, 0.85 } } do
+						local w, d = snap(fam.fp[1] * s[1]), snap(fam.fp[2] * s[2])
+						local h = math.max(0.1, math.round(fam.h * s[3] * 4) / 4)
+						if fam.h < 0.5 then
+							h = fam.h
+						end
+						local def = Families.sampleDef(key, w, d, h)
+						for _, detail in { "low", "med", "high" } do
+							local spec = Shapes.build(def, nil, { detail = detail :: any })
+							expect(spec.fallbackUsed).toBe(false)
+							checkSpec(def, spec, `{key} @ {w}x{d}x{h} {detail}`, Shapes.budget(def, detail))
+							for _, p in spec.parts do
+								assert(p.lod and p.lod >= 1 and p.lod <= 3, key .. " part lod")
+							end
+						end
 					end
-					local def = Families.sampleDef(key, w, d, h)
-					local spec = Shapes.build(def)
-					expect(spec.fallbackUsed).toBe(false)
-					checkSpec(def, spec, `{key} @ {w}x{d}x{h}`)
+				end
+			end
+		)
+
+		it("detail levels grow: low <= med <= high, and low stays lean", function()
+			for key in Families.families do
+				local def = Families.sampleDef(key)
+				local n = {}
+				for _, detail in { "low", "med", "high" } do
+					n[detail] = #Shapes.build(def, nil, { detail = detail :: any }).parts
+				end
+				assert(n.low <= n.med and n.med <= n.high, `{key}: {n.low}/{n.med}/{n.high}`)
+			end
+		end)
+
+		it("every slot gets a material role", function()
+			local mats = require("../../../src/shared/Config").get("materials")
+			for key in Families.families do
+				local spec = Shapes.build(Families.sampleDef(key))
+				for slot, role in spec.roles :: any do
+					assert(
+						mats.materials[role] or (mats.roles and mats.roles[role]),
+						`{key}.{slot}: unknown role {role}`
+					)
 				end
 			end
 		end)

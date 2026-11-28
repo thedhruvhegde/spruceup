@@ -110,6 +110,106 @@ function Root.setHudVisible(visible: boolean, reason: string?)
 	end
 end
 
+-- Size of the safe area every inset layer draws into (notch, home bar and
+-- Roblox's top-bar buttons excluded). Positions inside a layer must be
+-- computed against THIS, never the raw camera viewport.
+-- A transparent full-size Frame in the HUD layer measures the safe area:
+-- GuiObject Absolute* values are reliable everywhere (ScreenGui ones are not
+-- in every runtime).
+local probe: Frame? = nil
+local function safeProbe(): Frame
+	if probe and probe.Parent then
+		return probe
+	end
+	local f = Instance.new("Frame")
+	f.Name = "SafeAreaProbe"
+	f.BackgroundTransparency = 1
+	f.BorderSizePixel = 0
+	f.Size = UDim2.fromScale(1, 1)
+	f.Active = false
+	f.Selectable = false
+	f.ZIndex = 0
+	f.Parent = Root.layer("HUD")
+	probe = f
+	return f
+end
+
+function Root.safeSize(): Vector2
+	local s = safeProbe().AbsoluteSize
+	if s.X > 0 and s.Y > 0 then
+		return s
+	end
+	local cam = workspace.CurrentCamera
+	return if cam then cam.ViewportSize else Vector2.new(360, 640)
+end
+
+-- Converts an AbsolutePosition y into safe-area coordinates.
+function Root.toSafeY(absY: number): number
+	return absY - safeProbe().AbsolutePosition.Y
+end
+
+-- Bottom edge (safe-area y) of the HUD top bar, so floating UI can stay below it.
+function Root.hudBottom(): number
+	local hud = layers["HUD"]
+	local bar = hud and hud:FindFirstChild("TopBar")
+	if bar and bar:IsA("GuiObject") and bar.Visible and hud.Enabled then
+		local origin = safeProbe().AbsolutePosition
+		return bar.AbsolutePosition.Y - origin.Y + bar.AbsoluteSize.Y
+	end
+	return 0
+end
+
+-- Open modal count: Toast queues while a dialog covers the screen.
+Root.modalDepth = 0
+Root.ModalsClosed = Signal.new()
+Root.ModalOpened = Signal.new()
+-- While a dialog is open the HUD, panels and overlays step back (the scrim
+-- dims the scene anyway): nothing can show through or collide with it.
+local overlayHidden = false
+function Root.modalOpened()
+	Root.modalDepth += 1
+	if Root.modalDepth == 1 then
+		Root.setHudVisible(false, "modal")
+		local ov = layers["Overlay"]
+		if ov then
+			overlayHidden = ov.Enabled
+			ov.Enabled = false
+		end
+	end
+	Root.ModalOpened:fire()
+end
+function Root.modalClosed()
+	Root.modalDepth = math.max(0, Root.modalDepth - 1)
+	if Root.modalDepth == 0 then
+		Root.setHudVisible(true, "modal")
+		local ov = layers["Overlay"]
+		if ov and overlayHidden then
+			ov.Enabled = true
+		end
+		Root.ModalsClosed:fire()
+	end
+end
+
+-- Bottom chrome (palette sheet + hotbar) the toast lane must stop above.
+Root.bottomReserve = 0
+Root.LaneChanged = Signal.new() -- the free band between HUD and bottom chrome moved
+-- True while toasts need the hotbar's row (no other room): the hotbar hides.
+Root.toastCovering = false
+Root.ToastCoveringChanged = Signal.new()
+function Root.setToastCovering(on: boolean)
+	if on ~= Root.toastCovering then
+		Root.toastCovering = on
+		Root.ToastCoveringChanged:fire(on)
+	end
+end
+function Root.setBottomReserve(px: number)
+	local v = math.max(0, px)
+	if v ~= Root.bottomReserve then
+		Root.bottomReserve = v
+		Root.LaneChanged:fire()
+	end
+end
+
 function Root.hudVisible(): boolean
 	return hudVisible
 end

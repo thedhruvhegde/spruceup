@@ -1,0 +1,278 @@
+[
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/lobby_theme_vote_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/lobby_theme_vote_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/briefing_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/briefing_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/build_palette_half_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/build_palette_half_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/build_palette_peek_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/build_palette_peek_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/build_palette_full_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/build_palette_full_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/inventory_filters_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/inventory_filters_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/inventory_info_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/inventory_info_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/inventory_empty_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/inventory_empty_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/selection_fine_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/selection_fine_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/pattern_picker_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/pattern_picker_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/room_windows_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/room_windows_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/painting_studio_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/painting_studio_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/pipe_kit_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/pipe_kit_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/twist_dealt_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/twist_dealt_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/photo_mode_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/photo_mode_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/settings_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/settings_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/toasts_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/toasts_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/tour_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/tour_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/results_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/results_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/lobby_next_round_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/lobby_next_round_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/standings_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/standings_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/host_settings_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/host_settings_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 390,
+    "html": "/home/user/spruce-up/docs/uisim/html/tutorial_landscape.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/tutorial_landscape.png",
+    "w": 844
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/lobby_theme_vote_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/lobby_theme_vote_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/briefing_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/briefing_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/build_palette_half_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/build_palette_half_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/build_palette_peek_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/build_palette_peek_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/build_palette_full_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/build_palette_full_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/inventory_filters_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/inventory_filters_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/inventory_info_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/inventory_info_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/inventory_empty_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/inventory_empty_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/selection_fine_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/selection_fine_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/pattern_picker_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/pattern_picker_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/room_windows_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/room_windows_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/painting_studio_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/painting_studio_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/pipe_kit_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/pipe_kit_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/twist_dealt_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/twist_dealt_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/photo_mode_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/photo_mode_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/settings_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/settings_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/toasts_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/toasts_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/tour_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/tour_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/results_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/results_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/lobby_next_round_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/lobby_next_round_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/standings_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/standings_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/host_settings_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/host_settings_portrait.png",
+    "w": 390
+  },
+  {
+    "h": 844,
+    "html": "/home/user/spruce-up/docs/uisim/html/tutorial_portrait.html",
+    "png": "/home/user/spruce-up/docs/uisim/screens/tutorial_portrait.png",
+    "w": 390
+  }
+]

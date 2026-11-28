@@ -13,3 +13,8 @@ art/out/
 
 # Regenerable per-item review sheets (tools/art/render_shapes.py); ~18 MB
 docs/art/review/items/
+# Regenerable review renders (tools/uisim/screens.sh, tools/art/render_shapes.py).
+# Curated sets stay in git: *_icons UI screens, wave4/high sheets, showcase.
+docs/uisim/screens/*.png
+!docs/uisim/screens/*_icons.png
+docs/art/review/wave4/low/

@@ -19,18 +19,65 @@ B.rug_rect = function(k: Kit)
 		0,
 		-D / 2 + inset,
 		W / 2 - inset,
-		H,
+		if k.med then H * 0.85 else H,
 		D / 2 - inset,
 		math.min(0.35, m * 0.1),
 		"y"
 	)
+	-- medium: an inner border band; high: a knotted fringe along both short ends
+	k.at(2, function()
+		local b = inset + math.min(0.5, m * 0.15)
+		if m > 2 then
+			for _, sz in { -1, 1 } do
+				k.box(
+					"border",
+					-W / 2 + b,
+					H * 0.8,
+					sz * (D / 2 - b) - 0.06,
+					W / 2 - b,
+					H,
+					sz * (D / 2 - b) + 0.06
+				)
+			end
+			for _, sx in { -1, 1 } do
+				k.box(
+					"border",
+					sx * (W / 2 - b) - 0.06,
+					H * 0.8,
+					-D / 2 + b,
+					sx * (W / 2 - b) + 0.06,
+					H,
+					D / 2 - b
+				)
+			end
+		end
+	end)
+	k.at(3, function()
+		local n = math.clamp(math.floor((D - 0.4) / 0.25), 3, 18)
+		for _, sx in { -1, 1 } do
+			for i = 0, n - 1 do
+				local z = -D / 2 + 0.2 + (i + 0.5) * (D - 0.4) / n
+				k.cylX("border", sx * (W / 2 - 0.3), sx * (W / 2 - 0.02), H * 0.3, z, 0.06)
+			end
+		end
+	end)
 end
 
 B.rug_round = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
 	local m = math.min(W, D)
 	k.cyl("border", 0, 0, 0, H * 0.6, m)
-	k.cyl("field", 0, 0, 0, H, m - 0.6)
+	k.cyl("field", 0, 0, 0, if k.med then H * 0.85 else H, m - 0.6)
+	-- medium: a medallion; high: a ring of rosettes
+	k.at(2, function()
+		k.cyl("border", 0, 0, H * 0.5, H, math.max(0.3, m * 0.28))
+	end)
+	k.at(3, function()
+		for i = 0, 7 do
+			local a = i * math.pi / 4
+			k.cyl("border", math.cos(a) * (m / 2 - 0.65), math.sin(a) * (m / 2 - 0.65), H * 0.5, H, 0.3)
+		end
+	end)
 end
 
 -- ------------------------------------------------------------------ wall decor
@@ -135,6 +182,24 @@ B.plant_pot = function(k: Kit)
 	if H - potH > b + 0.2 then
 		k.cyl("leaves", 0, 0, potH, H - b * 0.5, 0.12)
 	end
+	-- medium: a saucer; high: a rolled lip ring and pebbles on the soil
+	k.at(2, function()
+		k.cyl("pot", 0, 0, 0, 0.05, m * 0.86)
+	end)
+	k.at(3, function()
+		k.cyl("pot", 0, 0, potH - 0.14, potH - 0.1, m * 0.92)
+		for i = 0, 2 do
+			local a = i * 2.1 + 0.4
+			k.ball(
+				"pot",
+				math.cos(a) * m * 0.22,
+				potH + 0.04,
+				math.sin(a) * m * 0.22,
+				0.09,
+				{ fixed = "#9A8A78" }
+			)
+		end
+	end)
 end
 
 B.plant_tall = function(k: Kit)
@@ -154,6 +219,13 @@ B.plant_tall = function(k: Kit)
 		k.ball("leaves", math.cos(a) * m * 0.25, H - b * 0.75, math.sin(a) * m * 0.25, m * 0.5)
 	end
 	k.ball("leaves", m * 0.2, H * 0.5, 0, m * 0.32)
+	k.at(2, function()
+		k.cyl("pot", 0, 0, 0, 0.06, m * 0.66) -- saucer
+	end)
+	k.at(3, function()
+		k.cyl("pot", 0, 0, ph * 0.5, ph * 0.5 + 0.06, m * 0.63) -- band
+		k.cyl("trunk", 0, 0, H * 0.4, H * 0.42, 0.32) -- a node on the trunk
+	end)
 end
 
 B.tree_cone = function(k: Kit)

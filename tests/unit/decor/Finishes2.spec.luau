@@ -143,21 +143,25 @@ return function(T)
 						rc,
 						F.stamps
 					)
-					assert(#spec.shapes > 0, p .. " drew nothing")
+					-- wave 4: brick_print is the real Brick material, no printed mortar
+					assert(
+						#spec.shapes > 0 or (p == "brick_print" and spec.material == "Brick"),
+						p .. " drew nothing"
+					)
 					assert(#spec.shapes <= rc.wallPatternBudget, `{p} x{scale}: {#spec.shapes} shapes`)
 				end
 			end
 		end)
 
 		T.it("pattern shapes line up across panels and are deterministic", function()
-			local f = wall({ pattern = "brick_print" })
+			local f = wall({ pattern = "plaid" }) -- full-width horizontal bands
 			local W, H = 20, 10
 			local whole = WallSpec.wall(f, W, H, { along = 0, bottom = 0, w = W, h = H }, rc)
 			local again = WallSpec.wall(f, W, H, { along = 0, bottom = 0, w = W, h = H }, rc)
 			T.expect(F.equal(whole, again)).toBe(true)
 			local left = WallSpec.wall(f, W, H, { along = 0, bottom = 0, w = 10, h = H }, rc)
 			local right = WallSpec.wall(f, W, H, { along = 10, bottom = 0, w = 10, h = H }, rc)
-			-- a row-long mortar run appears in both halves at the same height
+			-- a row-long band appears in both halves at the same height
 			local function rows(spec: any): { [string]: boolean }
 				local out: { [string]: boolean } = {}
 				for _, s in spec.shapes do
@@ -167,6 +171,7 @@ return function(T)
 				end
 				return out
 			end
+			assert(next(rows(left)) ~= nil, "no full-width rows to compare")
 			T.expect(F.equal(rows(left), rows(right))).toBe(true)
 			assert(#left.shapes + #right.shapes >= #whole.shapes, "panels cover the wall")
 		end)

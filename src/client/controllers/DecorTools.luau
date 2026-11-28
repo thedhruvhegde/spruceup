@@ -56,6 +56,9 @@
 	≤ decor.canvas.batch.maxPixels), flushed every FLUSH_SECONDS or at stroke
 	end, sequentially. A rejected op triggers RequestResync.
 
+	Decor LOD (wave 4): Render.setDetail("low"|"med"|"high") follows the graphics
+	quality level, rechecked every 5 s; tours and photo mode pass opts.detail.
+
 	Light animation: ONE RunService loop drives every Light tagged
 	Render.ANIM_TAG (set by Decor/Render.lightFor), using the pure LightFx and
 	server time so all clients agree. The step interval rises on low graphics
@@ -857,6 +860,18 @@ local function qualityLevel(): number
 	return 10 -- "Automatic" (0) or unavailable: treat as high
 end
 
+-- Wave 4: decor LOD follows the same quality thresholds as the light step rate
+-- (data/decor.json lighting.fx low/mediumQualityLevel). New renders pick it up.
+local function detailFor(level: number): string
+	local fx = decor.lighting.fx
+	if level <= fx.lowQualityLevel then
+		return "low"
+	elseif level <= fx.mediumQualityLevel then
+		return "med"
+	end
+	return "high"
+end
+
 local function rebuildLightIndex()
 	lightsDirty = false
 	table.clear(lightIndex)
@@ -901,6 +916,7 @@ local function startLightLoop()
 	end)
 	local acc = 0
 	local step = LightFx.stepSeconds(qualityLevel(), fx)
+	Render.setDetail(detailFor(qualityLevel()))
 	local sinceQuality = 0
 	RunService.Heartbeat:Connect(function(dt: number)
 		acc += dt
@@ -908,6 +924,7 @@ local function startLightLoop()
 		if sinceQuality > 5 then
 			sinceQuality = 0
 			step = LightFx.stepSeconds(qualityLevel(), fx)
+			Render.setDetail(detailFor(qualityLevel()))
 		end
 		if acc < step then
 			return

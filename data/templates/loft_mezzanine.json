@@ -60,5 +60,11 @@
   },
   "skylights": [
     [20, 8, 8, 8]
-  ]
+  ],
+  "shell": {
+    "door": "panel",
+    "exterior": "brick",
+    "ceiling": "beams",
+    "heater": "vent"
+  }
 }

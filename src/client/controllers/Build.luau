@@ -269,6 +269,22 @@ local function roomChanged()
 	Build.RoomChanged:fire(room)
 end
 
+local registryRef: any = nil
+-- Room detail follows the client quality tier (World), unless something like
+-- photo mode temporarily forces "high".
+local TIER_DETAIL = { low = "low", medium = "med", high = "high" }
+local detailOverride: string? = nil
+local function roomDetail(): string
+	if detailOverride then
+		return detailOverride
+	end
+	local W = registryRef and registryRef.World
+	local okT, t = pcall(function()
+		return W and W:getTier()
+	end)
+	return TIER_DETAIL[if okT and type(t) == "string" then t else "medium"] or "med"
+end
+
 local function renderAll()
 	if localModel then
 		localModel:Destroy()
@@ -281,7 +297,7 @@ local function renderAll()
 		Renderer.render,
 		room,
 		Workspace,
-		{ origin = plotOrigin, includeCanvases = true, name = "MyRoom" }
+		{ origin = plotOrigin, includeCanvases = true, name = "MyRoom", detail = roomDetail() }
 	)
 	if ok then
 		localModel = m
@@ -389,6 +405,18 @@ local function itemModel(uid: number): Model?
 	local items = m and m:FindFirstChild("Items")
 	local im = items and items:FindFirstChild(tostring(uid))
 	return if im and im:IsA("Model") then im else nil
+end
+
+-- Public: force a room detail level ("low"|"med"|"high"), or nil to follow
+-- the quality tier again. Used by photo mode (always "high").
+function Build:setRoomDetail(level: string?)
+	detailOverride = level
+	if localModel and room then
+		local ok = pcall(Renderer.setModelDetail, localModel, room, roomDetail())
+		if not ok then
+			renderAll()
+		end
+	end
 end
 
 -- Public: the client model of one of your placed items (for Effects/World).
@@ -3165,6 +3193,7 @@ local function onPhase(info: any)
 end
 
 function Build:Init(registry: any)
+	registryRef = registry
 	Input = registry.Input
 	DecorTools = registry.DecorTools
 	ViewCam = registry.ViewCamera

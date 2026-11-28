@@ -159,6 +159,7 @@ local function buildRoom(index: number, snap: any): Model?
 		blurCanvases = blur,
 		includeCanvases = hidden ~= "canvas",
 		name = "TourRoom" .. index,
+		detail = "high", -- the reveal is the product: tours always show full detail
 	})
 	if not ok then
 		warn("[Tour] render failed: " .. tostring(model))
@@ -280,7 +281,7 @@ local function renderCard(snap: any, index: number, total: number)
 	refs.name.Text = if hidden == "room_name" then "A room" else (snap.name ~= "" and snap.name or "A room")
 	refs.meta.Text = `{themeTitle(snap.themeId)}  ·  Room {index} of {total}`
 	refs.mood.Text = if snap.moodBadge and snap.moodBadge ~= ""
-		then "✨ " .. Format.prettyId(snap.moodBadge)
+		then "" .. Format.prettyId(snap.moodBadge)
 		else ""
 	refs.mood.Visible = refs.mood.Text ~= ""
 	refs.reveal.instance.Visible = snap.blurCanvases == true and hidden ~= "canvas"
@@ -305,7 +306,7 @@ local function renderSecret(slot: any)
 		met = slot.secretMet
 	end
 	s.Visible = true
-	refs.secretText.Text = "🤫  Secret challenge…"
+	refs.secretText.Text = "Secret challenge…"
 	local index = currentIndex
 	task.delay(if Theme.reducedMotion() then 0 else 1.2, function()
 		if currentIndex ~= index then
@@ -314,7 +315,7 @@ local function renderSecret(slot: any)
 		Anim.flip(s, function()
 			local who = if slot.isOwn then "Your" else "Their"
 			local suffix = if met == true then `  {Theme.glyph("good")} done!` else ""
-			refs.secretText.Text = `🤫  {who} secret: {card.text}{suffix}`
+			refs.secretText.Text = `{who} secret: {card.text}{suffix}`
 		end)
 		Cues.play("reveal")
 		Fx.play("reveal", nil, { kind = "secret" })
@@ -539,6 +540,7 @@ end
 -- ------------------------------------------------------------------ loop
 
 local function cleanup()
+	Root.setHudVisible(true, "tour")
 	if heartbeat then
 		heartbeat:Disconnect()
 		heartbeat = nil
@@ -618,6 +620,14 @@ local function startTour(list: any)
 		end
 	end)
 	refs.card.Visible = true
+	-- big text on a short screen: if the presenter card reaches the HUD, the
+	-- HUD steps aside for the tour (the card shows the theme and room count)
+	task.defer(function()
+		if refs.card.Visible then
+			local top = Root.toSafeY(refs.card.AbsolutePosition.Y)
+			Root.setHudVisible(top > Root.hudBottom() + 4, "tour")
+		end
+	end)
 end
 
 function Tour:playReel(snapshots: { any }, secondsPerRoom: number, onDone: (() -> ())?)
@@ -708,17 +718,29 @@ local function build()
 
 	local top = Util.create("Frame", {
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 48),
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 1,
 		Parent = card,
 	})
+	Util.create("UISizeConstraint", { MinSize = Vector2.new(0, 48), Parent = top })
+	-- name above meta in a list, so 1.5x text pushes down instead of overlapping
+	local titles = Util.create("Frame", {
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, -56, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		Parent = top,
+	})
+	Util.list(Enum.FillDirection.Vertical, 2).Parent = titles
 	refs.name = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
 		Text = "",
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextTruncate = Enum.TextTruncate.AtEnd,
-		Size = UDim2.new(1, -56, 0, 26),
-		Parent = top,
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = 1,
+		Parent = titles,
 	})
 	Theme.text(refs.name, "title", "ink")
 	refs.meta = Util.create("TextLabel", {
@@ -726,9 +748,10 @@ local function build()
 		Text = "",
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextTruncate = Enum.TextTruncate.AtEnd,
-		Size = UDim2.new(1, -56, 0, 20),
-		Position = UDim2.fromOffset(0, 26),
-		Parent = top,
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = 2,
+		Parent = titles,
 	})
 	Theme.text(refs.meta, "caption", "inkSoft")
 	refs.report = IconButton.new({
@@ -763,7 +786,7 @@ local function build()
 	Util.padding(0, 10).Parent = refs.mood
 	refs.reveal = Button.new({
 		text = "Tap to show drawings",
-		icon = "👁",
+		icon = "eye",
 		role = "caption",
 		height = 44,
 		layoutOrder = 2,

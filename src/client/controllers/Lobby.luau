@@ -89,7 +89,9 @@ local function showVote(list: any, keepChoice: boolean?)
 			Name = "ThemeCard" .. i,
 			Text = "",
 			AutoButtonColor = false,
-			Size = if portrait then UDim2.new(1, 0, 0, 92) else UDim2.new(1 / #list, -8, 0, 118),
+			-- height follows the text: a 2-line title never runs into the blurb
+			Size = if portrait then UDim2.new(1, 0, 0, 0) else UDim2.new(1 / #list, -8, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
 			LayoutOrder = i,
 			SelectionImageObject = Theme.selectionRing(),
 			Parent = holder,
@@ -100,13 +102,23 @@ local function showVote(list: any, keepChoice: boolean?)
 		local stroke = Util.stroke(Theme.color("stroke"), 1)
 		stroke.Parent = btn
 		Util.padding(12, 16).Parent = btn
+		local body = Util.create("Frame", {
+			Name = "Content",
+			BackgroundTransparency = 1,
+			Size = UDim2.new(1, 0, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			Parent = btn,
+		})
+		Util.list(Enum.FillDirection.Vertical, 4).Parent = body
 		local title = Util.create("TextLabel", {
 			BackgroundTransparency = 1,
 			Text = choice.title or Format.prettyId(choice.themeId or "theme"),
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextWrapped = true,
-			Size = UDim2.new(1, -36, 0, 28),
-			Parent = btn,
+			Size = UDim2.new(1, -36, 0, 0), -- leaves room for the check badge
+			AutomaticSize = Enum.AutomaticSize.Y,
+			LayoutOrder = 1,
+			Parent = body,
 		})
 		Theme.text(title, "title", "ink")
 		local blurb = Util.create("TextLabel", {
@@ -115,9 +127,10 @@ local function showVote(list: any, keepChoice: boolean?)
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextYAlignment = Enum.TextYAlignment.Top,
 			TextWrapped = true,
-			Size = UDim2.new(1, 0, 1, -32),
-			Position = UDim2.fromOffset(0, 32),
-			Parent = btn,
+			Size = UDim2.new(1, 0, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			LayoutOrder = 2,
+			Parent = body,
 		})
 		Theme.text(blurb, "body", "inkSoft")
 		local check = Util.create("TextLabel", {
@@ -188,7 +201,7 @@ local function showVariantVote(list: any)
 				local secs = if type(c.buildSeconds) == "number"
 					then ` · {Variants.formatSeconds(c.buildSeconds)}`
 					else ""
-				Toast.show(`{info.icon} {c.blurb or info.short}{secs}`, "info", 2)
+				Toast.show(`{c.blurb or info.short}{secs}`, "info", 2)
 			end,
 		})
 		btns[i] = b
@@ -213,7 +226,7 @@ local function showBriefing(b: any)
 	-- variant badge + rules
 	local variant = Store.variant or b.variant
 	local info = Variants.info(Theme.tokens.variants, variant)
-	refs.bVariant.Text = `{info.icon} {info.label}`
+	refs.bVariant.Text = info.label
 	Theme.paint(refs.bVariant, "BackgroundColor3", info.tone)
 	local secs = b.buildSeconds
 	if type(secs) ~= "number" then
@@ -230,6 +243,8 @@ local function showBriefing(b: any)
 	refs.bRules.Text = table.concat(lines, "\n")
 	refs.bRulesCard.Visible = variant ~= nil and variant ~= "classic" or secs ~= nil
 	card.Visible = Store.phaseName() == "Briefing"
+	-- the card repeats the title: the HUD steps aside so they never collide
+	Root.setHudVisible(not card.Visible, "briefing")
 	if card.Visible then
 		card.GroupTransparency = 1
 		Anim.tween(card, "fade", { GroupTransparency = 0 })
@@ -285,12 +300,18 @@ local function build()
 	local voteList = Util.list(Enum.FillDirection.Vertical, 8)
 	voteList.Parent = vote
 	local function placeVote()
-		local safeH = overlay.AbsoluteSize.Y
+		local safeH = Root.safeSize().Y
 		if safeH <= 0 then
 			return
 		end
 		local hud = Root.layer("HUD"):FindFirstChild("TopBar")
-		local topReserve = (if hud then (hud :: GuiObject).AbsoluteSize.Y + 16 else 0) + 8
+		local topReserve =
+			math.max(Root.hudBottom() + 8, (if hud then (hud :: GuiObject).AbsoluteSize.Y + 16 else 0) + 8)
+		-- the toast lane sits right under the HUD: start below any live toasts
+		local lane = Toast.laneBottom()
+		if lane then
+			topReserve = math.max(topReserve, lane + 8)
+		end
 		local bottomReserve = Theme.tap() + 40
 		local y, h, scrolls =
 			Layout.band(safeH, topReserve, bottomReserve, voteList.AbsoluteContentSize.Y + 4)
@@ -302,6 +323,7 @@ local function build()
 	overlay:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeVote)
 	vote:GetPropertyChangedSignal("Visible"):Connect(placeVote)
 	refs.placeVote = placeVote
+	Toast.Changed:connect(placeVote)
 	local heading = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
 		Text = "Pick the next theme",
@@ -423,7 +445,7 @@ local function build()
 	Util.padding(10, 14).Parent = banner
 	refs.bannerText = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
-		Text = "👀  " .. Theme.tokens.notices.spectating,
+		Text = "" .. Theme.tokens.notices.spectating,
 		TextWrapped = true,
 		Size = UDim2.new(1, 0, 0, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
@@ -445,7 +467,8 @@ local function build()
 	Util.list(Enum.FillDirection.Horizontal, 8, Enum.HorizontalAlignment.Center).Parent = modeRow
 	refs.compBtn = Button.new({
 		text = "Competitive",
-		icon = "🏆",
+		icon = "trophy",
+		width = UDim.new(0.5, -4), -- fixed halves: long labels truncate, never overflow
 		layoutOrder = 1,
 		parent = modeRow,
 		onActivated = function()
@@ -454,7 +477,8 @@ local function build()
 	})
 	refs.freeBtn = Button.new({
 		text = "Freeplay",
-		icon = "🎨",
+		icon = "palette",
+		width = UDim.new(0.5, -4),
 		layoutOrder = 2,
 		parent = modeRow,
 		onActivated = function()
@@ -489,6 +513,9 @@ function Lobby:Start()
 			showVote(Store.themeChoices)
 		end
 		refs.briefing.Visible = phase == "Briefing" and Store.briefing ~= nil
+		if not refs.briefing.Visible then
+			Root.setHudVisible(true, "briefing")
+		end
 		if phase == "Briefing" and Store.briefing then
 			showBriefing(Store.briefing)
 		end

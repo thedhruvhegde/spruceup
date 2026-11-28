@@ -68,5 +68,12 @@
     "ceilingHeight": [44, 56],
     "maxWindows": 4,
     "doorMovable": true
+  },
+  "shell": {
+    "door": "arched_oak",
+    "exterior": "stone",
+    "ceiling": "dome_ribs",
+    "heater": "radiator",
+    "trim": "#5C3A21"
   }
 }
