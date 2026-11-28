@@ -1,0 +1,68 @@
+{
+  "id": "terrarium_japanese",
+  "name": "Moss Garden Tray",
+  "family": "terrarium",
+  "category": "plants",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "glass",
+    "plants",
+    "base"
+  ],
+  "defaultColors": {
+    "glass": "#EFE6D2",
+    "plants": "#5E9B4A",
+    "base": "#3E342C"
+  },
+  "materialOptions": {
+    "glass": [
+      "glass"
+    ],
+    "plants": [
+      "plastic"
+    ],
+    "base": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "plant_small",
+    "decor_small"
+  ],
+  "themeTags": {
+    "japanese": 1.0,
+    "plants": 1.0,
+    "zen": 0.7,
+    "nature": 0.5,
+    "glass": 0.4,
+    "minimal": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "terrarium"
+  }
+}

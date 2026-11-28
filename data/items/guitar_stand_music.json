@@ -1,0 +1,66 @@
+{
+  "id": "guitar_stand_music",
+  "name": "Acoustic Guitar Stand",
+  "family": "guitar_stand",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "body",
+    "neck"
+  ],
+  "defaultColors": {
+    "stand": "#3A2A22",
+    "body": "#B5332E",
+    "neck": "#2A2A2A"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "neck": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "retro": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "guitar_stand"
+  }
+}

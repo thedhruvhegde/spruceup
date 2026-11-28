@@ -1,0 +1,80 @@
+{
+  "id": "sconce_medieval",
+  "name": "Castle Torch Sconce",
+  "family": "sconce",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "plate",
+    "arm",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "plate": "#4A4238",
+    "arm": "#7A2E35",
+    "shade": "#E3DCCB",
+    "bulb": "#FFAA55"
+  },
+  "materialOptions": {
+    "plate": [
+      "metal",
+      "wood"
+    ],
+    "arm": [
+      "metal"
+    ],
+    "shade": [
+      "glass",
+      "fabric",
+      "metal"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "medieval": 1.0,
+    "candlelight": 0.6,
+    "fire": 0.5,
+    "fantasy": 0.4,
+    "stone": 0.4
+  },
+  "light": {
+    "kind": "spot",
+    "defaultColor": "#FFAA55",
+    "defaultBrightness": 1.0,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "sconce"
+  }
+}

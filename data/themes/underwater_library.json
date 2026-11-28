@@ -1,0 +1,51 @@
+{
+  "id": "underwater_library",
+  "title": "An Underwater Library",
+  "blurb": "Books in bubbles, coral shelves and a reading octopus.",
+  "family": "weird",
+  "requiredTags": {
+    "underwater": 1.0,
+    "books": 0.7,
+    "ocean": 0.5
+  },
+  "bonusTags": {
+    "study": 0.3,
+    "plush": 0.3
+  },
+  "offThemeTags": {
+    "fire": -0.5,
+    "winter": -0.3
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        180,
+        220
+      ],
+      [
+        5,
+        25
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.75
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.35,
+      0.7
+    ],
+    "warmth": [
+      0.25,
+      0.6
+    ]
+  },
+  "difficulty": 3,
+  "template": "library_tower",
+  "twists": [
+    "fishy_friends",
+    "bookworm"
+  ]
+}

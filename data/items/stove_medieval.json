@@ -1,0 +1,89 @@
+{
+  "id": "stove_medieval",
+  "name": "Hearth Oven",
+  "family": "stove",
+  "category": "kitchen_bath",
+  "footprint": [
+    3.0,
+    2.5
+  ],
+  "height": 3.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "top",
+    "knobs"
+  ],
+  "defaultColors": {
+    "body": "#8A8478",
+    "top": "#4A4238",
+    "knobs": "#7A2E35"
+  },
+  "materialOptions": {
+    "body": [
+      "metal",
+      "plastic"
+    ],
+    "top": [
+      "metal",
+      "glass"
+    ],
+    "knobs": [
+      "metal",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        3.25,
+        0
+      ],
+      "accepts": [
+        "kitchen_item",
+        "food"
+      ],
+      "maxFootprint": [
+        2.5,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "appliance"
+  ],
+  "themeTags": {
+    "kitchen": 1.0,
+    "medieval": 1.0,
+    "fire": 0.5,
+    "fantasy": 0.4,
+    "stone": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "stove"
+  }
+}

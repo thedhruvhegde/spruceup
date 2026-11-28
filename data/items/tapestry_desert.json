@@ -1,0 +1,64 @@
+{
+  "id": "tapestry_desert",
+  "name": "Woven Desert Hanging",
+  "family": "tapestry",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "pattern",
+    "rod"
+  ],
+  "defaultColors": {
+    "fabric": "#D9A066",
+    "pattern": "#6E9B5A",
+    "rod": "#7A4E2E"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric"
+    ],
+    "pattern": [
+      "fabric"
+    ],
+    "rod": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "summer": 0.7,
+    "rustic": 0.6,
+    "art": 0.5,
+    "nature": 0.5,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "tapestry"
+  }
+}

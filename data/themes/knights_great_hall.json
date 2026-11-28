@@ -1,0 +1,51 @@
+{
+  "id": "knights_great_hall",
+  "title": "A Knight's Great Hall",
+  "blurb": "Banners, a long feast table and a roaring hearth.",
+  "family": "fantasy",
+  "requiredTags": {
+    "medieval": 1.0,
+    "stone": 0.7,
+    "wood": 0.5
+  },
+  "bonusTags": {
+    "candlelight": 0.4,
+    "fire": 0.3
+  },
+  "offThemeTags": {
+    "neon": -0.5,
+    "modern": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        20,
+        50
+      ],
+      [
+        340,
+        360
+      ]
+    ],
+    "saturation": [
+      0.15,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.3,
+      0.6
+    ],
+    "warmth": [
+      0.55,
+      0.9
+    ]
+  },
+  "difficulty": 3,
+  "template": "castle_hall",
+  "twists": [
+    "fireside",
+    "seat_for_four"
+  ]
+}

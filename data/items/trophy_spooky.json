@@ -1,0 +1,62 @@
+{
+  "id": "trophy_spooky",
+  "name": "Haunted Iron Trophy",
+  "family": "trophy",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cup",
+    "base"
+  ],
+  "defaultColors": {
+    "cup": "#8BC34A",
+    "base": "#17131A"
+  },
+  "materialOptions": {
+    "cup": [
+      "metal"
+    ],
+    "base": [
+      "wood",
+      "stone",
+      "marble"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "spooky": 1.0,
+    "metal": 0.8,
+    "sports": 0.8,
+    "gold": 0.5,
+    "halloween": 0.4,
+    "gothic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "trophy"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "sweetheart_bakery",
+  "title": "A Sweetheart Bakery",
+  "blurb": "Heart cakes, pink frosting and kindness notes.",
+  "family": "seasonal",
+  "requiredTags": {
+    "pastry": 1.0,
+    "cute": 0.7,
+    "pastel": 0.5
+  },
+  "bonusTags": {
+    "floral": 0.3,
+    "bakery": 0.3
+  },
+  "offThemeTags": {
+    "spooky": -0.5,
+    "villain": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        330,
+        360
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.65
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.55,
+      0.9
+    ],
+    "warmth": [
+      0.5,
+      0.85
+    ]
+  },
+  "difficulty": 2,
+  "template": "square_small",
+  "availability": {
+    "recurring": {
+      "month": 2,
+      "dayFrom": 1,
+      "dayTo": 21
+    }
+  },
+  "twists": [
+    "think_pink",
+    "bake_sale"
+  ]
+}

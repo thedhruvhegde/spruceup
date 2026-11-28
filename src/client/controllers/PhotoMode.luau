@@ -39,6 +39,11 @@ local Format =
 	require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("UI"):WaitForChild("Format")) :: any
 
 local PhotoMode = { Priority = 80 }
+-- Lifecycle signals for World/Effects (fired after the mode switch completes).
+PhotoMode.Entered =
+	require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Signal")).new()
+PhotoMode.Exited =
+	require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Signal")).new()
 
 local BIND = "SpruceUpPhoto"
 local registry: any = {}
@@ -370,6 +375,7 @@ function PhotoMode:enter()
 	refs.filterTabs:select("none")
 	applyFrame("none")
 	bindInput()
+	PhotoMode.Entered:fire()
 end
 
 function PhotoMode:exit()
@@ -387,6 +393,7 @@ function PhotoMode:exit()
 	if Store.isBuildPhase() then
 		Util.call(registry.Build, "setOrbitCamera", true)
 	end
+	PhotoMode.Exited:fire()
 end
 
 function PhotoMode:toggle()

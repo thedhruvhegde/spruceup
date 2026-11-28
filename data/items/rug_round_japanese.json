@@ -1,0 +1,58 @@
+{
+  "id": "rug_round_japanese",
+  "name": "Woven Zen Mat",
+  "family": "rug_round",
+  "category": "rugs",
+  "footprint": [
+    5.0,
+    5.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#C9A97A",
+    "border": "#B5423B"
+  },
+  "materialOptions": {
+    "field": [
+      "fabric"
+    ],
+    "border": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "japanese": 1.0,
+    "rug": 1.0,
+    "zen": 0.7,
+    "minimal": 0.4,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_round"
+  }
+}

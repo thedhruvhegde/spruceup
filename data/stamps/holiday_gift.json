@@ -1,0 +1,19 @@
+{
+  "id": "holiday_gift",
+  "name": "Gift Box",
+  "set": "holiday",
+  "key": {
+    "R": 3,
+    "Y": 5
+  },
+  "rows": [
+    "..Y...Y..",
+    "...Y.Y...",
+    "RRRRYRRRR",
+    "RRRRYRRRR",
+    "YYYYYYYYY",
+    "RRRRYRRRR",
+    "RRRRYRRRR",
+    "RRRRYRRRR"
+  ]
+}

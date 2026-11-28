@@ -1,0 +1,51 @@
+{
+  "id": "tropical_beach_hut",
+  "title": "A Tropical Beach Hut",
+  "blurb": "Hammocks, palms and a surfboard by the door.",
+  "family": "nature",
+  "requiredTags": {
+    "beach": 1.0,
+    "tropical": 0.7,
+    "ocean": 0.5
+  },
+  "bonusTags": {
+    "summer": 0.3,
+    "plants": 0.3
+  },
+  "offThemeTags": {
+    "gothic": -0.5,
+    "winter": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        160,
+        200
+      ],
+      [
+        30,
+        50
+      ]
+    ],
+    "saturation": [
+      0.25,
+      0.7
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.6,
+      0.95
+    ],
+    "warmth": [
+      0.5,
+      0.85
+    ]
+  },
+  "difficulty": 1,
+  "template": "beach_hut",
+  "twists": [
+    "teal_dream",
+    "three_plants"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "arch_spring",
+  "name": "Blossom Arbor",
+  "family": "arch",
+  "category": "structure",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 10.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pillars",
+    "keystone"
+  ],
+  "defaultColors": {
+    "pillars": "#F2A7B5",
+    "keystone": "#F7D774"
+  },
+  "materialOptions": {
+    "pillars": [
+      "stone",
+      "brick",
+      "wood",
+      "plaster",
+      "marble"
+    ],
+    "keystone": [
+      "stone",
+      "metal",
+      "marble"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "spring": 1.0,
+    "garden": 0.8,
+    "floral": 0.5,
+    "stone": 0.5,
+    "pastel": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "arch"
+  }
+}

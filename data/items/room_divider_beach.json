@@ -1,0 +1,70 @@
+{
+  "id": "room_divider_beach",
+  "name": "Rattan Divider",
+  "family": "room_divider",
+  "category": "structure",
+  "footprint": [
+    5.0,
+    1.0
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "panel",
+    "trim"
+  ],
+  "defaultColors": {
+    "frame": "#F1DDB0",
+    "panel": "#FFF8EA",
+    "trim": "#F28C6B"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "panel": [
+      "fabric",
+      "glass",
+      "plaster",
+      "wood"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "summer": 0.6,
+    "tropical": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "room_divider"
+  }
+}

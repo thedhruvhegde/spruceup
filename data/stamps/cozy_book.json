@@ -1,0 +1,20 @@
+{
+  "id": "cozy_book",
+  "name": "Storybook",
+  "set": "cozy",
+  "key": {
+    "A": 14,
+    "B": 10,
+    "W": 2
+  },
+  "rows": [
+    "BBBBBBBBB.",
+    "BWWWWWWWB.",
+    "BWBBBBBWB.",
+    "BWWWWWWWB.",
+    "BWBBBBWWB.",
+    "BWWWWWWWB.",
+    "BBBBBBBBB.",
+    ".AAAAAAAAA"
+  ]
+}

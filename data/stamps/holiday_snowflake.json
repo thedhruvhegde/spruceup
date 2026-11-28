@@ -1,0 +1,20 @@
+{
+  "id": "holiday_snowflake",
+  "name": "Snowflake",
+  "set": "holiday",
+  "key": {
+    "S": 9,
+    "W": 2
+  },
+  "rows": [
+    "....S....",
+    ".S..S..S.",
+    "..S.S.S..",
+    "...SSS...",
+    "SSSSWSSSS",
+    "...SSS...",
+    "..S.S.S..",
+    ".S..S..S.",
+    "....S...."
+  ]
+}

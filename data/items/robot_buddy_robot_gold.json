@@ -1,0 +1,76 @@
+{
+  "id": "robot_buddy_robot_gold",
+  "name": "Robo Pal (Gold)",
+  "family": "robot_buddy",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "face",
+    "eyes",
+    "accent"
+  ],
+  "defaultColors": {
+    "body": "#1F5C4B",
+    "face": "#1B1E24",
+    "eyes": "#FFD58A",
+    "accent": "#D4A93A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "face": [
+      "metal",
+      "wood"
+    ],
+    "eyes": [
+      "neon",
+      "glass"
+    ],
+    "accent": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy"
+  ],
+  "themeTags": {
+    "robots": 1.0,
+    "scifi": 0.5,
+    "tech": 0.5,
+    "cute": 0.4
+  },
+  "rarity": "epic",
+  "unlock": {
+    "type": "gamepass",
+    "passKey": "vip"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "robot_buddy_robot",
+  "asset": {
+    "status": "procedural",
+    "fallback": "robot_buddy"
+  }
+}

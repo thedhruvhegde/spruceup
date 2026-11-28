@@ -1,0 +1,67 @@
+{
+  "id": "neon_arch_disco",
+  "name": "Roller Rink Arch",
+  "family": "neon_arch",
+  "category": "lighting",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "tube"
+  ],
+  "defaultColors": {
+    "frame": "#1E1730",
+    "tube": "#FF6FD0"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "tube": [
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "disco": 1.0,
+    "neon": 1.0,
+    "glow": 0.7,
+    "festive": 0.5,
+    "seventies": 0.5
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#FF6FD0",
+    "defaultBrightness": 1.5,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "neon_arch"
+  }
+}

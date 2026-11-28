@@ -1,0 +1,74 @@
+{
+  "id": "hologram_table_scifi",
+  "name": "Orbital Holo Table",
+  "family": "hologram_table",
+  "category": "tables",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "colorSlots": [
+    "base",
+    "top",
+    "holo"
+  ],
+  "defaultColors": {
+    "base": "#3B4654",
+    "top": "#E6ECF2",
+    "holo": "#5CE1FF"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "top": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "holo": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "table_surface",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "scifi": 1.0,
+    "tech": 0.6,
+    "glow": 0.4,
+    "chrome": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "hologram_table"
+  }
+}

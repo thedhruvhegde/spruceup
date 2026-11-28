@@ -1,0 +1,58 @@
+{
+  "id": "rug_rect_luxury",
+  "name": "Regal Persian Rug",
+  "family": "rug_rect",
+  "category": "rugs",
+  "footprint": [
+    6.0,
+    4.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#1F5C4B",
+    "border": "#D4A93A"
+  },
+  "materialOptions": {
+    "field": [
+      "fabric"
+    ],
+    "border": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "rug": 1.0,
+    "gold": 0.6,
+    "velvet": 0.4,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_rect"
+  }
+}

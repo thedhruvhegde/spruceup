@@ -1,0 +1,72 @@
+{
+  "id": "ice_cream_cart_beach",
+  "name": "Seaside Ice Cream Cart",
+  "family": "ice_cream_cart",
+  "category": "props",
+  "footprint": [
+    4.0,
+    2.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cart",
+    "umbrella",
+    "wheels",
+    "scoops"
+  ],
+  "defaultColors": {
+    "cart": "#F1DDB0",
+    "umbrella": "#8FD3D8",
+    "wheels": "#8A6B4A",
+    "scoops": "#F28C6B"
+  },
+  "materialOptions": {
+    "cart": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "umbrella": [
+      "fabric"
+    ],
+    "wheels": [
+      "metal",
+      "wood"
+    ],
+    "scoops": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "summer": 0.8,
+    "candy": 0.6,
+    "tropical": 0.4,
+    "pastry": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "ice_cream_cart"
+  }
+}

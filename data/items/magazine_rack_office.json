@@ -1,0 +1,64 @@
+{
+  "id": "magazine_rack_office",
+  "name": "Lobby Magazine Rack",
+  "family": "magazine_rack",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "magazines"
+  ],
+  "defaultColors": {
+    "frame": "#B9C1CA",
+    "magazines": "#3E6FB0"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "magazines": [
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "book"
+  ],
+  "themeTags": {
+    "office": 1.0,
+    "books": 0.6,
+    "study": 0.4,
+    "modern": 0.3,
+    "retro": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "magazine_rack"
+  }
+}

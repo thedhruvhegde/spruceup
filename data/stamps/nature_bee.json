@@ -1,0 +1,17 @@
+{
+  "id": "nature_bee",
+  "name": "Bumblebee",
+  "set": "nature",
+  "key": {
+    "K": 1,
+    "W": 2,
+    "Y": 5
+  },
+  "rows": [
+    "..WW.WW.",
+    "..WW.WW.",
+    ".YKYKYK.",
+    "YYKYKYKK",
+    ".YKYKYK."
+  ]
+}

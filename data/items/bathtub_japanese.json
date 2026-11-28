@@ -1,0 +1,73 @@
+{
+  "id": "bathtub_japanese",
+  "name": "Cedar Soaking Tub",
+  "family": "bathtub",
+  "category": "kitchen_bath",
+  "footprint": [
+    6.0,
+    3.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "tub",
+    "feet",
+    "water"
+  ],
+  "defaultColors": {
+    "tub": "#F7F1E3",
+    "feet": "#B5423B",
+    "water": "#EFE6D2"
+  },
+  "materialOptions": {
+    "tub": [
+      "marble",
+      "metal",
+      "stone",
+      "tile"
+    ],
+    "feet": [
+      "metal"
+    ],
+    "water": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "bath",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "bath": 1.0,
+    "japanese": 1.0,
+    "zen": 0.7,
+    "wood": 0.6,
+    "minimal": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bathtub"
+  }
+}

@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 4,
-  "template": "round_tower"
+  "template": "round_tower",
+  "twists": [
+    "three_plants",
+    "go_green"
+  ]
 }

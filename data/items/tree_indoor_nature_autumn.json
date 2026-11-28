@@ -1,0 +1,68 @@
+{
+  "id": "tree_indoor_nature_autumn",
+  "name": "Mossy Indoor Oak (Autumn)",
+  "family": "tree_indoor",
+  "category": "plants",
+  "footprint": [
+    3.5,
+    3.5
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "trunk",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#8E3B2A",
+    "trunk": "#4E3420",
+    "leaves": "#C4622D"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "wood",
+      "metal",
+      "tile"
+    ],
+    "trunk": [
+      "wood"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "nature": 1.0,
+    "plants": 1.0,
+    "forest": 0.5,
+    "wood": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "greenhouse"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "tree_indoor_nature",
+  "asset": {
+    "status": "procedural",
+    "fallback": "tree_indoor"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "dollhouse_classic",
+  "name": "Victorian Dollhouse",
+  "family": "dollhouse",
+  "category": "props",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "walls",
+    "roof",
+    "trim",
+    "windows"
+  ],
+  "defaultColors": {
+    "walls": "#F5EDE0",
+    "roof": "#7A2E35",
+    "trim": "#C9A15A",
+    "windows": "#E8D9C0"
+  },
+  "materialOptions": {
+    "walls": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "roof": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "windows": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "toys": 1.0,
+    "cute": 0.5,
+    "kids": 0.5,
+    "vintage": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "dollhouse"
+  }
+}

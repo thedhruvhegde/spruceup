@@ -1,0 +1,17 @@
+{
+  "id": "digit_9",
+  "name": "Digit 9",
+  "set": "digits",
+  "key": {
+    "K": 1
+  },
+  "rows": [
+    ".KKK.",
+    "K...K",
+    "K...K",
+    ".KKKK",
+    "....K",
+    "....K",
+    ".KKK."
+  ]
+}

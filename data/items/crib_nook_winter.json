@@ -1,0 +1,101 @@
+{
+  "id": "crib_nook_winter",
+  "name": "Snowflake Snooze Nook",
+  "family": "crib_nook",
+  "category": "beds",
+  "footprint": [
+    3.5,
+    5.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "bars",
+    "mattress",
+    "mobile"
+  ],
+  "defaultColors": {
+    "frame": "#B8322F",
+    "bars": "#FFFFFF",
+    "mattress": "#F4F1EA",
+    "mobile": "#2F7D4A"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bars": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "mattress": [
+      "fabric"
+    ],
+    "mobile": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "pillow",
+      "offset": [
+        0,
+        1.4,
+        1.5
+      ],
+      "accepts": [
+        "pillow",
+        "plush"
+      ]
+    },
+    {
+      "name": "blanket",
+      "offset": [
+        0,
+        1.4,
+        -0.83
+      ],
+      "accepts": [
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "bed"
+  ],
+  "themeTags": {
+    "sleep": 1.0,
+    "winter": 1.0,
+    "holiday": 0.6,
+    "cute": 0.5,
+    "festive": 0.5,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "crib_nook"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "greenhouse_conservatory",
+  "title": "A Greenhouse Conservatory",
+  "blurb": "Ferns, a fountain and sunlight through glass.",
+  "family": "nature",
+  "requiredTags": {
+    "plants": 1.0,
+    "garden": 0.7,
+    "floral": 0.5
+  },
+  "bonusTags": {
+    "nature": 0.3,
+    "glass": 0.3
+  },
+  "offThemeTags": {
+    "neon": -0.4,
+    "office": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        80,
+        150
+      ]
+    ],
+    "saturation": [
+      0.25,
+      0.7
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.6,
+      0.95
+    ],
+    "warmth": [
+      0.4,
+      0.75
+    ]
+  },
+  "difficulty": 2,
+  "template": "greenhouse",
+  "twists": [
+    "three_plants",
+    "fountain_feature"
+  ]
+}

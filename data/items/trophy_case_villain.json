@@ -1,0 +1,161 @@
+{
+  "id": "trophy_case_villain",
+  "name": "Trophy Case of Doom",
+  "family": "trophy_case",
+  "category": "storage",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "cabinet",
+    "glass",
+    "shelves",
+    "trophies"
+  ],
+  "defaultColors": {
+    "cabinet": "#2A2A30",
+    "glass": "#4A4A55",
+    "shelves": "#9A9AA8",
+    "trophies": "#D7263D"
+  },
+  "materialOptions": {
+    "cabinet": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "glass": [
+      "glass"
+    ],
+    "shelves": [
+      "wood",
+      "glass",
+      "metal"
+    ],
+    "trophies": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf_1",
+      "offset": [
+        0,
+        0.3,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    },
+    {
+      "name": "shelf_2",
+      "offset": [
+        0,
+        2.2,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    },
+    {
+      "name": "shelf_3",
+      "offset": [
+        0,
+        4.1,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    },
+    {
+      "name": "top",
+      "offset": [
+        0,
+        6.0,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "storage",
+    "shelf",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "villain": 1.0,
+    "sports": 0.8,
+    "gold": 0.4,
+    "science": 0.3,
+    "tech": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 9
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "trophy_case"
+  }
+}

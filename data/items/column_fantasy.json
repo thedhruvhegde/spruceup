@@ -1,0 +1,70 @@
+{
+  "id": "column_fantasy",
+  "name": "Enchanted Vine Column",
+  "family": "column",
+  "category": "structure",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 10.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "shaft",
+    "capital"
+  ],
+  "defaultColors": {
+    "base": "#3A2A55",
+    "shaft": "#6A4C9C",
+    "capital": "#3A2A55"
+  },
+  "materialOptions": {
+    "base": [
+      "stone",
+      "marble",
+      "wood",
+      "plaster"
+    ],
+    "shaft": [
+      "stone",
+      "marble",
+      "wood",
+      "plaster"
+    ],
+    "capital": [
+      "stone",
+      "marble",
+      "wood",
+      "plaster"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "stone": 0.6,
+    "arcane": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "column"
+  }
+}

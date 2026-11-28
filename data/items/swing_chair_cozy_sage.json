@@ -1,0 +1,88 @@
+{
+  "id": "swing_chair_cozy_sage",
+  "name": "Snuggle Swing Chair (Sage)",
+  "family": "swing_chair",
+  "category": "seating",
+  "footprint": [
+    3.5,
+    3.5
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "stand",
+    "basket",
+    "cushion"
+  ],
+  "defaultColors": {
+    "stand": "#4A3A24",
+    "basket": "#6E8B4E",
+    "cushion": "#A9C47F"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "basket": [
+      "wood",
+      "fabric",
+      "plastic"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        2.2,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "cozy": 1.0,
+    "soft": 0.5,
+    "warm": 0.5
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "reading_nook"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "swing_chair_cozy",
+  "asset": {
+    "status": "procedural",
+    "fallback": "swing_chair"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "coat_rack_rustic",
+  "name": "Antler Coat Rack",
+  "family": "coat_rack",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pole",
+    "hooks",
+    "base"
+  ],
+  "defaultColors": {
+    "pole": "#A0703F",
+    "hooks": "#6E8B4E",
+    "base": "#4A3222"
+  },
+  "materialOptions": {
+    "pole": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "hooks": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "base": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "storage"
+  ],
+  "themeTags": {
+    "rustic": 1.0,
+    "wood": 0.7,
+    "cozy": 0.4,
+    "forest": 0.4,
+    "classic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "coat_rack"
+  }
+}

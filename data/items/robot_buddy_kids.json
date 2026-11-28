@@ -1,0 +1,76 @@
+{
+  "id": "robot_buddy_kids",
+  "name": "Toy Robot Buddy",
+  "family": "robot_buddy",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "face",
+    "eyes",
+    "accent"
+  ],
+  "defaultColors": {
+    "body": "#F25C54",
+    "face": "#2D5D7B",
+    "eyes": "#FFE08A",
+    "accent": "#3FA7D6"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "face": [
+      "metal",
+      "wood"
+    ],
+    "eyes": [
+      "neon",
+      "glass"
+    ],
+    "accent": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "robots": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4,
+    "tech": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 250
+  },
+  "cost": {
+    "coins": 250
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "robot_buddy"
+  }
+}

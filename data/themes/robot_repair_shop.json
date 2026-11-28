@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 3,
-  "template": "l_shape"
+  "template": "l_shape",
+  "twists": [
+    "robot_friend",
+    "tiny_things"
+  ]
 }

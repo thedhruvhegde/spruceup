@@ -45,7 +45,15 @@
   "difficulty": 2,
   "template": "round_tower",
   "availability": {
-    "startsAt": "2027-10-01",
-    "endsAt": "2027-11-01"
-  }
+    "recurring": {
+      "month": 10,
+      "dayFrom": 1,
+      "monthTo": 11,
+      "dayTo": 1
+    }
+  },
+  "twists": [
+    "orange_crush",
+    "candle_glow"
+  ]
 }

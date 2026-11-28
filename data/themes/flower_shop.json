@@ -47,5 +47,9 @@
     ]
   },
   "difficulty": 2,
-  "template": "l_shape"
+  "template": "l_shape",
+  "twists": [
+    "flower_power",
+    "think_pink"
+  ]
 }

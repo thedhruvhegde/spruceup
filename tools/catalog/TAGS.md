@@ -9,92 +9,95 @@ start with a letter.
 
 | Tag | Group | Meaning | Free items | All items | Categories |
 |---|---|---|---|---|---|
-| `cozy` | style | warm, snug, inviting | 36 | 48 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
-| `soft` | style | plump, cushioned, fabric-forward | 47 | 76 | beds, lighting, plants, props, rugs, seating, storage, tables, textiles, wall_decor |
-| `warm` | style | warm palette or warm glow | 16 | 22 | beds, lighting, plants, props, rugs, seating, storage, tables, textiles |
-| `rustic` | style | farmhouse, cabin, rough-hewn | 21 | 25 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
-| `classic` | style | traditional, timeless furniture | 19 | 28 | kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
-| `vintage` | style | old-fashioned, antique, heirloom | 27 | 37 | kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
-| `modern` | style | clean slabs, thin legs, big radii | 17 | 25 | kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
-| `minimal` | style | few parts, calm, uncluttered | 18 | 29 | beds, kitchen_bath, lighting, plants, rugs, seating, storage, structure, tables, textiles, wall_decor |
-| `luxury` | style | rich, opulent, fancy | 12 | 22 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles |
-| `colorful` | style | bright multi-hue | 22 | 33 | beds, lighting, plants, props, rugs, seating, storage, tables, textiles, wall_decor |
-| `cute` | style | adorable, round, friendly | 13 | 22 | beds, lighting, plants, props, rugs, seating, storage, tables, textiles, wall_decor |
-| `pastel` | style | soft light tints | 10 | 14 | kitchen_bath, lighting, plants, props, rugs, seating, tables, textiles |
-| `glow` | style | emits or suggests light | 18 | 25 | lighting, plants, props, rugs, wall_decor |
-| `fantasy` | genre | fairy tale, enchanted | 13 | 21 | beds, lighting, props, seating, storage, structure, tables, textiles, wall_decor |
-| `arcane` | genre | wizardry, spells, magic study | 15 | 20 | beds, lighting, props, seating, storage, structure, tables, textiles, wall_decor |
-| `medieval` | genre | castle, knights, banners | 3 | 7 | lighting, seating, storage, structure, wall_decor |
-| `scifi` | genre | future tech, capsules, panel lines | 15 | 22 | beds, lighting, plants, props, rugs, seating, storage, wall_decor |
-| `space` | genre | planets, stars, astronauts | 3 | 10 | beds, lighting, props, rugs, seating, wall_decor |
-| `tech` | genre | computers, gadgets, screens | 23 | 31 | beds, kitchen_bath, lighting, props, rugs, seating, storage, structure, tables, wall_decor |
-| `science` | genre | labs, experiments | 15 | 20 | kitchen_bath, lighting, props, rugs, seating, structure, tables, wall_decor |
-| `neon` | genre | neon tubes and cyber glow | 14 | 17 | lighting, plants, props, seating, wall_decor |
-| `spooky` | genre | haunted, eerie | 21 | 26 | beds, lighting, plants, props, seating, storage, tables, textiles, wall_decor |
-| `gothic` | genre | dark ornate, cathedral, vampire | 16 | 20 | beds, lighting, plants, props, seating, storage, tables, textiles, wall_decor |
-| `halloween` | genre | pumpkins, trick-or-treat | 9 | 13 | beds, lighting, plants, props, seating, tables, wall_decor |
-| `villain` | genre | evil lair, henchmen, red-and-black | 11 | 15 | kitchen_bath, lighting, props, rugs, seating, structure, tables, wall_decor |
-| `pirate` | genre | ships, maps, treasure | 5 | 6 | beds, lighting, props, storage |
-| `treasure` | genre | chests, gold, loot | 4 | 6 | lighting, props, storage |
-| `kids` | genre | children's room | 14 | 23 | beds, lighting, plants, props, rugs, seating, storage, tables, textiles, wall_decor |
-| `toys` | genre | toys and play things | 11 | 17 | beds, props, seating, storage, wall_decor |
-| `retro` | genre | any past decade revival | 18 | 23 | kitchen_bath, lighting, plants, props, rugs, seating, storage, textiles, wall_decor |
-| `seventies` | genre | 1970s: orange, mustard, shag, lava lamps | 7 | 10 | kitchen_bath, lighting, plants, props, rugs, seating, storage, textiles, wall_decor |
-| `eighties` | genre | 1980s: arcades, teal-and-pink, synth | 13 | 16 | lighting, plants, props, seating, wall_decor |
-| `japanese` | genre | tatami, shoji, paper lanterns | 5 | 10 | beds, lighting, plants, rugs, seating, storage, structure, tables, textiles |
-| `zen` | genre | calm, balanced, meditative | 5 | 11 | beds, lighting, plants, rugs, seating, storage, structure, tables, textiles |
-| `industrial` | genre | factory, loft, exposed metal | 6 | 7 | lighting, seating, storage, structure, tables |
-| `office` | genre | workplace, cubicle, break room | 12 | 18 | kitchen_bath, lighting, props, seating, storage, tables, wall_decor |
-| `bakery` | genre | bakery shop or baking | 7 | 8 | kitchen_bath, lighting, props, seating, tables |
-| `pastry` | genre | cakes, cupcakes, sweets | 7 | 8 | kitchen_bath, lighting, props, seating, tables |
-| `candy` | genre | candy-colored, sugary | 7 | 8 | kitchen_bath, lighting, plants, props, seating, tables |
-| `nature` | nature | outdoorsy, natural materials | 10 | 16 | plants, seating, wall_decor |
-| `forest` | nature | woodland, moss, trees | 3 | 5 | beds, plants, seating |
-| `plants` | nature | potted or living plants | 17 | 23 | plants, wall_decor |
-| `floral` | nature | flowers and floral motifs | 9 | 13 | kitchen_bath, lighting, plants, props, rugs, seating, tables, textiles |
-| `garden` | nature | garden furniture and topiary | 5 | 8 | lighting, plants, props, rugs, seating, tables, textiles |
-| `beach` | nature | sand, surf, seaside | 14 | 18 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, textiles, wall_decor |
-| `tropical` | nature | palms, bright island colors | 7 | 10 | lighting, plants, props, seating, storage, textiles, wall_decor |
-| `ocean` | nature | sea, nautical | 16 | 18 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, wall_decor |
-| `underwater` | nature | under the sea: coral, fish, bubbles | 9 | 10 | beds, kitchen_bath, plants, props, rugs, wall_decor |
-| `winter` | season | snow, frost, cold-weather comfort | 10 | 12 | beds, lighting, plants, props, textiles, wall_decor |
-| `holiday` | season | winter holidays: trees, gifts | 9 | 12 | beds, lighting, plants, props, textiles, wall_decor |
-| `festive` | season | party, celebration, string lights | 12 | 16 | beds, lighting, plants, props, textiles, wall_decor |
-| `autumn` | season | fall leaves, harvest | 3 | 6 | lighting, plants, props, rugs, textiles |
-| `spring` | season | blossoms, fresh greens | 5 | 8 | lighting, plants, props, rugs, seating, tables, textiles |
-| `summer` | season | sunny, vacation | 8 | 11 | lighting, plants, props, seating, storage, textiles, wall_decor |
-| `wood` | material | visible wood | 20 | 27 | beds, kitchen_bath, lighting, plants, seating, storage, structure, tables, wall_decor |
-| `dark_wood` | material | walnut, ebony, dark stained wood | 13 | 17 | beds, lighting, plants, props, seating, storage, tables, textiles, wall_decor |
-| `stone` | material | stone or masonry | 7 | 13 | kitchen_bath, lighting, props, storage, structure, tables, wall_decor |
-| `metal` | material | visible metal | 10 | 14 | kitchen_bath, lighting, props, seating, storage, structure, tables |
-| `chrome` | material | shiny polished metal | 12 | 16 | beds, kitchen_bath, lighting, props, seating, storage |
-| `gold` | material | gold or brass | 12 | 21 | beds, kitchen_bath, lighting, props, seating, storage, tables, textiles, wall_decor |
-| `velvet` | material | plush velvet fabric | 9 | 15 | beds, kitchen_bath, lighting, props, seating, storage, tables, textiles |
-| `glass` | material | glass or crystal-clear | 3 | 4 | tables, wall_decor |
-| `crystal` | material | crystals, gems | 3 | 6 | lighting, props |
-| `pipes` | material | exposed pipes | 6 | 7 | lighting, seating, storage, structure, tables |
+| `cozy` | style | warm, snug, inviting | 72 | 102 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `soft` | style | plump, cushioned, fabric-forward | 99 | 150 | beds, lighting, plants, props, rugs, seating, storage, tables, textiles, wall_decor |
+| `warm` | style | warm palette or warm glow | 21 | 29 | beds, lighting, plants, props, rugs, seating, storage, tables, textiles |
+| `rustic` | style | farmhouse, cabin, rough-hewn | 36 | 46 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `classic` | style | traditional, timeless furniture | 31 | 45 | kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `vintage` | style | old-fashioned, antique, heirloom | 51 | 73 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `modern` | style | clean slabs, thin legs, big radii | 39 | 59 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `minimal` | style | few parts, calm, uncluttered | 40 | 56 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `luxury` | style | rich, opulent, fancy | 36 | 57 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `colorful` | style | bright multi-hue | 47 | 68 | beds, lighting, plants, props, rugs, seating, storage, tables, textiles, wall_decor |
+| `cute` | style | adorable, round, friendly | 59 | 89 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `pastel` | style | soft light tints | 40 | 57 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `glow` | style | emits or suggests light | 54 | 84 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `fantasy` | genre | fairy tale, enchanted | 42 | 62 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `arcane` | genre | wizardry, spells, magic study | 25 | 32 | beds, lighting, plants, props, seating, storage, structure, tables, textiles, wall_decor |
+| `medieval` | genre | castle, knights, banners | 9 | 16 | kitchen_bath, lighting, rugs, seating, storage, structure, tables, wall_decor |
+| `scifi` | genre | future tech, capsules, panel lines | 47 | 73 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, tables, textiles, wall_decor |
+| `space` | genre | planets, stars, astronauts | 17 | 33 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, tables, textiles, wall_decor |
+| `tech` | genre | computers, gadgets, screens | 49 | 76 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, wall_decor |
+| `science` | genre | labs, experiments | 21 | 33 | kitchen_bath, lighting, props, rugs, seating, storage, structure, tables, wall_decor |
+| `neon` | genre | neon tubes and cyber glow | 23 | 33 | lighting, plants, props, seating, tables, wall_decor |
+| `spooky` | genre | haunted, eerie | 38 | 48 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `gothic` | genre | dark ornate, cathedral, vampire | 28 | 37 | beds, kitchen_bath, lighting, plants, props, seating, storage, structure, tables, textiles, wall_decor |
+| `halloween` | genre | pumpkins, trick-or-treat | 22 | 29 | beds, lighting, plants, props, rugs, seating, storage, tables, textiles, wall_decor |
+| `villain` | genre | evil lair, henchmen, red-and-black | 16 | 25 | kitchen_bath, lighting, props, rugs, seating, storage, structure, tables, wall_decor |
+| `pirate` | genre | ships, maps, treasure | 14 | 17 | beds, lighting, props, seating, storage, textiles, wall_decor |
+| `treasure` | genre | chests, gold, loot | 12 | 15 | beds, lighting, props, seating, storage, textiles, wall_decor |
+| `kids` | genre | children's room | 40 | 59 | beds, lighting, plants, props, rugs, seating, storage, tables, textiles, wall_decor |
+| `toys` | genre | toys and play things | 24 | 33 | beds, props, rugs, seating, storage, wall_decor |
+| `retro` | genre | any past decade revival | 37 | 53 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, tables, textiles, wall_decor |
+| `seventies` | genre | 1970s: orange, mustard, shag, lava lamps | 20 | 32 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, textiles, wall_decor |
+| `eighties` | genre | 1980s: arcades, teal-and-pink, synth | 21 | 29 | lighting, plants, props, seating, tables, wall_decor |
+| `japanese` | genre | tatami, shoji, paper lanterns | 11 | 18 | beds, kitchen_bath, lighting, plants, rugs, seating, storage, structure, tables, textiles |
+| `zen` | genre | calm, balanced, meditative | 17 | 25 | beds, kitchen_bath, lighting, plants, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `industrial` | genre | factory, loft, exposed metal | 7 | 9 | lighting, seating, storage, structure, tables, wall_decor |
+| `office` | genre | workplace, cubicle, break room | 14 | 23 | kitchen_bath, lighting, props, seating, storage, structure, tables, wall_decor |
+| `bakery` | genre | bakery shop or baking | 12 | 16 | kitchen_bath, lighting, props, seating, tables |
+| `pastry` | genre | cakes, cupcakes, sweets | 14 | 18 | kitchen_bath, lighting, props, seating, tables |
+| `candy` | genre | candy-colored, sugary | 14 | 18 | kitchen_bath, lighting, plants, props, rugs, seating, tables |
+| `nature` | nature | outdoorsy, natural materials | 43 | 55 | plants, props, rugs, seating, tables, textiles, wall_decor |
+| `forest` | nature | woodland, moss, trees | 28 | 40 | beds, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `plants` | nature | potted or living plants | 40 | 51 | plants, wall_decor |
+| `floral` | nature | flowers and floral motifs | 20 | 30 | beds, kitchen_bath, lighting, plants, props, rugs, seating, structure, tables, textiles |
+| `garden` | nature | garden furniture and topiary | 15 | 20 | lighting, plants, props, rugs, seating, structure, tables, textiles |
+| `beach` | nature | sand, surf, seaside | 27 | 35 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, textiles, wall_decor |
+| `tropical` | nature | palms, bright island colors | 17 | 23 | beds, lighting, plants, props, rugs, seating, storage, structure, textiles, wall_decor |
+| `ocean` | nature | sea, nautical | 30 | 39 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `underwater` | nature | under the sea: coral, fish, bubbles | 15 | 18 | beds, kitchen_bath, plants, props, rugs, storage, wall_decor |
+| `winter` | season | snow, frost, cold-weather comfort | 18 | 25 | beds, lighting, plants, props, rugs, storage, textiles, wall_decor |
+| `holiday` | season | winter holidays: trees, gifts | 17 | 25 | beds, lighting, plants, props, rugs, storage, textiles, wall_decor |
+| `festive` | season | party, celebration, string lights | 33 | 53 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, textiles, wall_decor |
+| `autumn` | season | fall leaves, harvest | 6 | 11 | lighting, plants, props, rugs, textiles |
+| `spring` | season | blossoms, fresh greens | 11 | 15 | lighting, plants, props, rugs, seating, structure, tables, textiles |
+| `summer` | season | sunny, vacation | 30 | 38 | beds, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `wood` | material | visible wood | 34 | 46 | beds, kitchen_bath, lighting, plants, props, seating, storage, structure, tables, wall_decor |
+| `dark_wood` | material | walnut, ebony, dark stained wood | 16 | 23 | beds, kitchen_bath, lighting, plants, props, seating, storage, structure, tables, textiles, wall_decor |
+| `stone` | material | stone or masonry | 22 | 32 | kitchen_bath, lighting, props, rugs, seating, storage, structure, tables, wall_decor |
+| `metal` | material | visible metal | 13 | 18 | kitchen_bath, lighting, props, seating, storage, structure, tables, wall_decor |
+| `chrome` | material | shiny polished metal | 18 | 24 | beds, kitchen_bath, lighting, plants, props, seating, storage, tables, wall_decor |
+| `gold` | material | gold or brass | 26 | 38 | beds, kitchen_bath, lighting, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `velvet` | material | plush velvet fabric | 29 | 41 | beds, kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `glass` | material | glass or crystal-clear | 10 | 13 | kitchen_bath, plants, tables, wall_decor |
+| `crystal` | material | crystals, gems | 7 | 10 | lighting, props, tables |
+| `pipes` | material | exposed pipes | 7 | 9 | lighting, seating, storage, structure, tables, wall_decor |
 | `bones` | material | skulls and bones | 5 | 5 | beds, props, wall_decor |
-| `fire` | material | open flame, hearth | 4 | 4 | kitchen_bath, lighting |
-| `candlelight` | object | candles and candle-style flames | 11 | 14 | lighting, props, storage, tables |
-| `books` | object | books and bookshelves | 10 | 14 | props, seating, storage, tables |
-| `kitchen` | object | kitchen furniture and appliances | 17 | 22 | kitchen_bath, seating, tables, textiles, wall_decor |
-| `bath` | object | bathroom fixtures | 6 | 8 | kitchen_bath, rugs, wall_decor |
-| `sleep` | object | beds and bedtime | 8 | 16 | beds, lighting, storage |
-| `study` | object | desks, reading, learning | 17 | 27 | lighting, props, seating, storage, tables |
-| `art` | object | paintings, posters, easels | 11 | 13 | props, tables, wall_decor |
-| `music` | object | instruments, records | 4 | 5 | props, wall_decor |
-| `sports` | object | balls, trophies, gym gear | 7 | 9 | props, wall_decor |
-| `gaming` | object | arcades and games | 5 | 6 | lighting, props |
-| `plush` | object | stuffed toys, plushy cushions | 10 | 16 | props, seating, textiles |
+| `fire` | material | open flame, hearth | 8 | 9 | kitchen_bath, lighting |
+| `candlelight` | object | candles and candle-style flames | 15 | 20 | lighting, props, storage, tables |
+| `books` | object | books and bookshelves | 18 | 24 | beds, props, seating, storage, tables |
+| `kitchen` | object | kitchen furniture and appliances | 39 | 56 | kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `bath` | object | bathroom fixtures | 16 | 22 | kitchen_bath, plants, rugs, wall_decor |
+| `sleep` | object | beds and bedtime | 25 | 38 | beds, lighting, storage, textiles |
+| `study` | object | desks, reading, learning | 28 | 47 | kitchen_bath, lighting, props, seating, storage, structure, tables, wall_decor |
+| `art` | object | paintings, posters, easels | 20 | 26 | props, tables, wall_decor |
+| `music` | object | instruments, records | 21 | 32 | lighting, plants, props, rugs, seating, tables, textiles, wall_decor |
+| `sports` | object | balls, trophies, gym gear | 11 | 15 | props, storage, wall_decor |
+| `gaming` | object | arcades and games | 15 | 19 | lighting, props, tables |
+| `plush` | object | stuffed toys, plushy cushions | 20 | 30 | props, seating, textiles |
 | `globe` | object | globes and planets | 3 | 4 | lighting, props |
-| `clock` | object | clocks | 4 | 5 | props, wall_decor |
-| `mirror` | object | mirrors | 4 | 5 | storage, wall_decor |
-| `rug` | object | rugs and mats | 8 | 15 | rugs, structure, textiles |
+| `clock` | object | clocks | 5 | 6 | props, wall_decor |
+| `mirror` | object | mirrors | 7 | 9 | kitchen_bath, storage, wall_decor |
+| `rug` | object | rugs and mats | 18 | 31 | rugs, structure, textiles |
+| `robots` | genre | robots, droids, friendly machines | 7 | 16 | beds, kitchen_bath, lighting, props, rugs, seating, tables, wall_decor |
+| `coffee` | object | coffee, cafés, espresso bars | 17 | 26 | kitchen_bath, lighting, plants, props, rugs, seating, storage, structure, tables, textiles, wall_decor |
+| `disco` | genre | mirror balls, dance floors, roller rinks | 6 | 14 | lighting, props, rugs, seating, structure, textiles, wall_decor |
 
 ## Functional tags (`ItemDef.tags`, used by mount points and Craft)
 
-`appliance` (14), `bath` (4), `bed` (12), `book` (10), `candle` (5), `clock` (5), `curtain` (5), `decor_small` (43), `desk` (6), `fireplace` (2), `focal_candidate` (64), `food` (3), `lamp_ceiling` (9), `lamp_floor` (4), `lamp_small` (14), `lamp_wall` (12), `light` (38), `mirror` (3), `music_item` (4), `pillow` (9), `plant` (22), `plant_small` (10), `plush` (6), `rug` (13), `screen` (3), `screen_large` (6), `seat` (34), `shelf` (11), `sign` (4), `sink` (2), `storage` (19), `structure` (12), `table_surface` (29), `throw` (3), `toy` (10), `wall_art` (22)
+`appliance` (28), `bath` (12), `bed` (29), `book` (19), `candle` (6), `clock` (6), `curtain` (9), `decor_small` (65), `desk` (14), `fireplace` (5), `focal_candidate` (171), `food` (6), `kitchen_item` (4), `lamp_ceiling` (21), `lamp_floor` (6), `lamp_small` (23), `lamp_wall` (19), `light` (73), `light_source` (4), `mirror` (7), `music_item` (20), `pillow` (20), `plant` (54), `plant_small` (27), `plush` (12), `rug` (29), `screen` (3), `screen_large` (25), `seat` (71), `shelf` (24), `sign` (6), `sink` (6), `storage` (44), `structure` (28), `table_surface` (63), `throw` (6), `toy` (30), `wall_art` (44)
 
 ## Items per category
 
-beds: 12, kitchen_bath: 18, lighting: 41, plants: 22, props: 62, rugs: 13, seating: 32, storage: 19, structure: 12, tables: 17, textiles: 17, wall_decor: 21 (total 286)
+beds: 29, kitchen_bath: 46, lighting: 77, plants: 54, props: 149, rugs: 29, seating: 66, storage: 40, structure: 28, tables: 37, textiles: 35, wall_decor: 43 (total 633)

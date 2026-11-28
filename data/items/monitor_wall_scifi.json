@@ -1,0 +1,59 @@
+{
+  "id": "monitor_wall_scifi",
+  "name": "Orbital Status Wall",
+  "family": "monitor_wall",
+  "category": "wall_decor",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "screens"
+  ],
+  "defaultColors": {
+    "frame": "#3B4654",
+    "screens": "#5CE1FF"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "screens": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art",
+    "screen_large"
+  ],
+  "themeTags": {
+    "scifi": 1.0,
+    "tech": 1.0,
+    "chrome": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "monitor_wall"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "spooky_cute_witch_hat",
+  "name": "Witch Hat",
+  "set": "spooky_cute",
+  "key": {
+    "P": 11,
+    "Y": 5
+  },
+  "rows": [
+    ".....PP..",
+    "....PPP..",
+    "...PPPP..",
+    "..PPPPP..",
+    "..YYYYY..",
+    "PPPPPPPPP"
+  ]
+}

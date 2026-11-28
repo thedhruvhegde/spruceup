@@ -1,0 +1,74 @@
+{
+  "id": "shower_glass_scifi",
+  "name": "Sonic Shower Pod",
+  "family": "shower_glass",
+  "category": "kitchen_bath",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "tray",
+    "glass",
+    "frame"
+  ],
+  "defaultColors": {
+    "tray": "#F7FAFC",
+    "glass": "#A9C6D9",
+    "frame": "#2EC4E6"
+  },
+  "materialOptions": {
+    "tray": [
+      "tile",
+      "stone",
+      "marble"
+    ],
+    "glass": [
+      "glass"
+    ],
+    "frame": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "bath"
+  ],
+  "themeTags": {
+    "bath": 1.0,
+    "scifi": 1.0,
+    "glass": 0.5,
+    "tech": 0.5,
+    "chrome": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 225
+  },
+  "cost": {
+    "coins": 225
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "shower_glass"
+  }
+}

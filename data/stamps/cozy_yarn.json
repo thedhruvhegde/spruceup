@@ -1,0 +1,19 @@
+{
+  "id": "cozy_yarn",
+  "name": "Yarn Ball",
+  "set": "cozy",
+  "key": {
+    "M": 12,
+    "W": 2
+  },
+  "rows": [
+    "..MMMM....",
+    ".MWMMWM...",
+    "MMMWMMMM..",
+    "MWMMMWMM..",
+    "MMMWMMWM..",
+    ".MWMMMM...",
+    "..MMMM.MM.",
+    ".......M.M"
+  ]
+}

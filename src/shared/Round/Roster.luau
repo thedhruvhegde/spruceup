@@ -96,19 +96,64 @@ function Roster.eligibleCount(r: Roster, maxBuilders: number): number
 	return math.min(#pending(r), maxBuilders)
 end
 
-function Roster.lockIn(r: Roster, maxBuilders: number): ({ number }, { number })
+-- `groupOf` (optional, the party queue): id -> its party members. A party is
+-- placed as a whole, in the join order of its first member: it builds if all
+-- its pending members fit under the cap, otherwise it spectates together
+-- (unless nobody builds yet, then it fills the cap in join order).
+function Roster.lockIn(
+	r: Roster,
+	maxBuilders: number,
+	groupOf: ((id: number) -> { number })?
+): ({ number }, { number })
 	local builders, spectators = {}, {}
-	for _, id in pending(r) do
-		if #builders < maxBuilders then
-			r.builders[id] = true
-			table.insert(builders, id)
-		else
-			r.spectators[id] = true
-			table.insert(spectators, id)
+	local list = pending(r)
+	local isPending: { [number]: boolean } = {}
+	for _, id in list do
+		isPending[id] = true
+	end
+	local done: { [number]: boolean } = {}
+	for _, id in list do
+		if not done[id] then
+			local group = { id }
+			if groupOf ~= nil then
+				local ok, g = pcall(groupOf, id)
+				if ok and type(g) == "table" then
+					group = {}
+					for _, m in list do -- join order
+						if table.find(g, m) and isPending[m] and not done[m] then
+							table.insert(group, m)
+						end
+					end
+					if not table.find(group, id) then
+						table.insert(group, 1, id)
+					end
+				end
+			end
+			local takeAll = #builders + #group <= maxBuilders or #builders == 0
+			for _, m in group do
+				done[m] = true
+				if takeAll and #builders < maxBuilders then
+					r.builders[m] = true
+					table.insert(builders, m)
+				else
+					r.spectators[m] = true
+					table.insert(spectators, m)
+				end
+			end
 		end
 	end
 	r.locked = true
 	return builders, spectators
+end
+
+-- Promote a present spectator to builder (party join during Briefing).
+function Roster.promote(r: Roster, id: number): boolean
+	if not r.present[id] or r.freeplay[id] or r.builders[id] then
+		return false
+	end
+	r.spectators[id] = nil
+	r.builders[id] = true
+	return true
 end
 
 function Roster.leave(

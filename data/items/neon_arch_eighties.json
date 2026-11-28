@@ -1,0 +1,67 @@
+{
+  "id": "neon_arch_eighties",
+  "name": "Synthwave Arch",
+  "family": "neon_arch",
+  "category": "lighting",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "tube"
+  ],
+  "defaultColors": {
+    "frame": "#2A2A4A",
+    "tube": "#FF5FA8"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "tube": [
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "eighties": 1.0,
+    "neon": 1.0,
+    "retro": 0.8,
+    "glow": 0.7,
+    "colorful": 0.5
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#FF5FA8",
+    "defaultBrightness": 1.5,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "neon_arch"
+  }
+}

@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 4,
-  "template": "round_tower"
+  "template": "round_tower",
+  "twists": [
+    "gold_touch",
+    "mirror_mirror"
+  ]
 }

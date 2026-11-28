@@ -1,0 +1,57 @@
+{
+  "id": "spaceship_cabin",
+  "name": "Spaceship Cabin",
+  "sizes": {
+    "S": 0.8,
+    "M": 1.0,
+    "L": 1.25
+  },
+  "floorPolygon": [
+    [8, 0],
+    [48, 0],
+    [56, 8],
+    [56, 32],
+    [48, 40],
+    [8, 40],
+    [0, 32],
+    [0, 8]
+  ],
+  "wallHeight": 20,
+  "ceiling": "vaulted",
+  "vault": {
+    "axis": "x",
+    "rise": 6,
+    "shape": "barrel"
+  },
+  "slots": [
+    {
+      "kind": "door",
+      "wallIndex": 1,
+      "offset": 16,
+      "width": 8,
+      "height": 16
+    },
+    {
+      "kind": "window",
+      "wallIndex": 5,
+      "offset": 10,
+      "width": 16,
+      "height": 6,
+      "sill": 8
+    },
+    {
+      "kind": "window",
+      "wallIndex": 3,
+      "offset": 6,
+      "width": 12,
+      "height": 6,
+      "sill": 8
+    }
+  ],
+  "tweakLimits": {
+    "wallLengthDelta": [0, 2],
+    "ceilingHeight": [18, 26],
+    "maxWindows": 3,
+    "doorMovable": true
+  }
+}

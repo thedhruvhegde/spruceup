@@ -1,0 +1,64 @@
+{
+  "id": "curtain_jazz",
+  "name": "Velvet Stage Curtains",
+  "family": "curtain",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric",
+    "tieback"
+  ],
+  "defaultColors": {
+    "rod": "#1A1218",
+    "fabric": "#5A1F3A",
+    "tieback": "#D4A93A"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "fabric"
+    ],
+    "tieback": [
+      "fabric",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "music": 0.8,
+    "luxury": 0.6,
+    "soft": 0.5,
+    "velvet": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "curtain"
+  }
+}

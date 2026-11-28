@@ -16,7 +16,16 @@
 	  Room:getGeometry(userId), Room:spawnCFrame(userId) -> CFrame?, Room:isLocked(userId).
 
 	Remotes handled: PlaceItem, MoveItem, RemoveItem, DuplicateItem, SetItemSlot,
-	TweakLayout, Undo, Redo, SetRoomName, RequestResync. OpResults carry an extra
+	TweakLayout, Undo, Redo, SetRoomName, RequestResync, and (wave 2)
+	SelectionOp, Paste, SetFineTransform (Ext/Build.luau; pure logic in
+	Room/Group and Room/Commands).
+	Wave 2 perks go through Economy:hasPerk(player, perk) inside a pcall; when
+	the Economy service (or hasPerk) is missing only "multi_select" is allowed.
+	Perk failures answer { ok = false, reason = "perk_required", perk = <key> }.
+	SelectionOp / Paste always queue a RoomSync for the owner (authoritative
+	after a group op, predicted or not); SetFineTransform behaves like the other
+	predicted item ops (RoomSync only on rejection). The copy clipboard is per
+	player, kept across rounds, dropped on PlayerRemoving; Room:getClipboard(userId). OpResults carry an extra
 	`rev` (room revision). The owner gets `RoomSync { rev, encoded, reason }`
 	after anything it did not predict (undo/redo, tweaks, Room:apply from other
 	services, rejected item ops). Rooms are NOT dropped on PlayerRemoving: Round
@@ -43,6 +52,7 @@ local RoomShared = Shared:WaitForChild("Room")
 local State = require(RoomShared:WaitForChild("State")) :: any
 local History = require(RoomShared:WaitForChild("History")) :: any
 local Commands = require(RoomShared:WaitForChild("Commands")) :: any
+local Group = require(RoomShared:WaitForChild("Group")) :: any
 local Codec = require(RoomShared:WaitForChild("Codec")) :: any
 local Geometry = require(RoomShared:WaitForChild("Geometry")) :: any
 local Validate = require(Shared:WaitForChild("Placement"):WaitForChild("Validate")) :: any
@@ -63,9 +73,24 @@ type Rec = {
 	slab: BasePart?,
 	slabTweaks: any,
 	rev: number,
+	members: { any }, -- participants sharing this room (duo); members[1] is the owner
 }
 
 local rooms: { [number]: Rec } = {}
+local aliases: { [number]: number } = {} -- shared-room member userId -> owner userId
+
+-- The room a user builds in: their own, or the shared room they are a member of.
+local function recOf(userId: number?): Rec?
+	if userId == nil then
+		return nil
+	end
+	local rec = rooms[userId :: number]
+	if rec then
+		return rec
+	end
+	local owner = aliases[userId :: number]
+	return if owner then rooms[owner] else nil
+end
 local plotsInUse: { [number]: number } = {} -- plot index -> userId
 local roomsFolder: Folder? = nil
 local snapshotCache: { [string]: any } = {}
@@ -83,6 +108,7 @@ local function snapshotCacheClear(userId: number?)
 	end
 end
 local catalogCache: any = nil
+local clipboards: { [number]: any } = {} -- userId -> Room/Group clip
 
 -- ------------------------------------------------------------ helpers
 
@@ -195,12 +221,12 @@ local function ownsFor(participant: any): (string) -> boolean
 	end
 end
 
-local function depsFor(rec: Rec): any
+local function depsFor(rec: Rec, actor: any?): any
 	return {
 		catalog = catalog(),
 		template = templateOf(rec),
 		limits = limits(),
-		owns = ownsFor(rec.participant),
+		owns = ownsFor(actor or rec.participant),
 		now = now,
 	}
 end
@@ -235,18 +261,39 @@ local function materialAllowed(participant: any, choice: any): boolean
 	return ok and allowed == true
 end
 
+-- Wave 2 perks (data/economy.json). Fails closed, except that "multi_select" is
+-- allowed when the Economy service is absent (Studio / tests without data).
+local function hasPerk(participant: any, perk: string): boolean
+	if not isPlayer(participant) then
+		return false
+	end
+	local economy = tryService("Economy")
+	if economy == nil or type(economy.hasPerk) ~= "function" then
+		return perk == "multi_select"
+	end
+	local ok, has = pcall(economy.hasPerk, economy, participant, perk)
+	return ok and has == true
+end
+
 local function originArray(rec: Rec): { number }
 	local p = rec.origin.Position
 	return { p.X, p.Y, p.Z }
 end
 
 local function sendSync(rec: Rec, reason: string?)
-	if isPlayer(rec.participant) and rec.participant.Parent ~= nil then
-		local ok, encoded = pcall(Codec.encode, rec.state)
-		if ok then
+	local encoded: string? = nil
+	for _, member in rec.members do
+		if isPlayer(member) and member.Parent ~= nil then
+			if encoded == nil then
+				local ok, e = pcall(Codec.encode, rec.state)
+				if not ok then
+					return
+				end
+				encoded = e
+			end
 			Net.fire(
 				"RoomSync",
-				rec.participant,
+				member,
 				{ rev = rec.rev, encoded = encoded, reason = reason, origin = originArray(rec) }
 			)
 		end
@@ -333,7 +380,7 @@ local function spawnLocal(rec: Rec): CFrame
 	local b = geo.bounds
 	local cx, cz = (b.minX + b.maxX) / 2, (b.minZ + b.maxZ) / 2
 	local best, bestD = nil, math.huge
-	for k in geo.cells do
+	for k in (geo.levelIndex and geo.levelIndex[0]) or geo.cells do
 		local x, z = Grid.unkey(k)
 		local d = (x + 0.5 - cx) ^ 2 + (z + 0.5 - cz) ^ 2
 		if d < bestD then
@@ -344,15 +391,43 @@ local function spawnLocal(rec: Rec): CFrame
 	return CFrame.new(p.x * u, 3, p.z * u)
 end
 
-local function teleport(rec: Rec)
-	if not isPlayer(rec.participant) then
+local announce: (Rec, any) -> ()
+
+local function teleport(rec: Rec, who: any?)
+	local target = who or rec.participant
+	if not isPlayer(target) then
 		return
 	end
-	local character = (rec.participant :: Player).Character
+	local character = (target :: Player).Character
 	if character then
 		pcall(function()
 			character:PivotTo(rec.origin * spawnLocal(rec))
 		end)
+	end
+end
+
+-- RoomAssigned + teleport for one member of `rec`.
+announce = function(rec: Rec, participant: any)
+	if isPlayer(participant) then
+		-- Roblox turns non-sequential number keys into strings on the wire, so the
+		-- raw state is sent without them (items as an array `itemList`); clients
+		-- decode `encoded` for the authoritative room.
+		local payload = State.clone(rec.state)
+		local list = {}
+		for _, uid in State.sortedUids(payload) do
+			table.insert(list, payload.items[uid])
+		end
+		payload.items = {}
+		payload.itemList = list
+		if payload.tweaks then
+			payload.tweaks.wallLengthDeltas = nil
+		end
+		local ok, encoded = pcall(Codec.encode, rec.state)
+		payload.encoded = if ok then encoded else nil
+		payload.rev = rec.rev
+		payload.origin = originArray(rec)
+		pcall(Net.fire, "RoomAssigned", participant, payload)
+		teleport(rec, participant)
 	end
 end
 
@@ -368,6 +443,25 @@ local function install(participant: any, state: any, mode: string): Rec?
 		end
 		freePlot(old)
 		snapshotCacheClear(userId)
+		for _, m in old.members do
+			local mid = userIdOf(m)
+			if mid and aliases[mid] == userId then
+				aliases[mid] = nil
+			end
+		end
+	end
+	-- leaving a shared room as a member
+	local sharedOwner = aliases[userId]
+	if sharedOwner then
+		aliases[userId] = nil
+		local shared = rooms[sharedOwner]
+		if shared then
+			for i = #shared.members, 1, -1 do
+				if userIdOf(shared.members[i]) == userId then
+					table.remove(shared.members, i)
+				end
+			end
+		end
 	end
 	local plot, origin = allocPlot(userId)
 	local rec: Rec = {
@@ -382,18 +476,11 @@ local function install(participant: any, state: any, mode: string): Rec?
 		slab = nil,
 		slabTweaks = nil,
 		rev = 1,
+		members = { participant },
 	}
 	rooms[userId] = rec
 	placeSlab(rec)
-	if isPlayer(participant) then
-		local payload = State.clone(state)
-		local ok, encoded = pcall(Codec.encode, state)
-		payload.encoded = if ok then encoded else nil
-		payload.rev = rec.rev
-		payload.origin = originArray(rec)
-		pcall(Net.fire, "RoomAssigned", participant, payload)
-		teleport(rec)
-	end
+	announce(rec, participant)
 	Room.Changed:fire(userId, state)
 	return rec
 end
@@ -417,28 +504,27 @@ function Room:createFreeplayRoom(player: any, templateId: string, size: string)
 end
 
 function Room:getRoom(player: any): any
-	local id = userIdOf(player)
-	local rec = id and rooms[id]
+	local rec = recOf(userIdOf(player))
 	return if rec then rec.state else nil
 end
 
 function Room:getRoomByUserId(userId: number): any
-	local rec = rooms[userId]
+	local rec = recOf(userId)
 	return if rec then rec.state else nil
 end
 
 function Room:getPlotOrigin(userId: number): CFrame?
-	local rec = rooms[userId]
+	local rec = recOf(userId)
 	return if rec then rec.origin else nil
 end
 
 function Room:spawnCFrame(userId: number): CFrame?
-	local rec = rooms[userId]
+	local rec = recOf(userId)
 	return if rec then rec.origin * spawnLocal(rec) else nil
 end
 
 function Room:getGeometry(userId: number): any
-	local rec = rooms[userId]
+	local rec = recOf(userId)
 	local template = rec and templateOf(rec)
 	if template == nil then
 		return nil
@@ -446,15 +532,18 @@ function Room:getGeometry(userId: number): any
 	return Geometry.cached(template, rec.state.size, rec.state.tweaks, limits())
 end
 
+function Room:getClipboard(userId: number): any
+	return clipboards[userId]
+end
+
 function Room:isLocked(userId: number): boolean
-	local rec = rooms[userId]
+	local rec = recOf(userId)
 	return rec ~= nil and rec.locked
 end
 
 -- Shared by Room:apply (which echoes RoomSync) and the predicted item remotes (which don't).
 local function applyCmd(participant: any, cmd: any): (any, Rec?)
-	local userId = userIdOf(participant)
-	local rec = userId and rooms[userId]
+	local rec = recOf(userIdOf(participant))
 	if rec == nil then
 		return result(nil, false, "no_room"), nil
 	end
@@ -494,14 +583,75 @@ local function drop(rec: Rec)
 	end
 	freePlot(rec)
 	rooms[rec.userId] = nil
+	for _, m in rec.members do
+		local mid = userIdOf(m)
+		if mid and aliases[mid] == rec.userId then
+			aliases[mid] = nil
+		end
+	end
 	snapshotCacheClear(rec.userId)
 end
 
+--- Drops a user's room. For a shared room, a leaving member (or owner) only
+--- leaves it; the room (still keyed by the owner's id) is dropped with its
+--- last member.
 function Room:dropRoom(userId: number)
-	local rec = rooms[userId]
-	if rec then
-		drop(rec)
+	local rec = recOf(userId)
+	if rec == nil then
+		return
 	end
+	if #rec.members > 1 then
+		for i = #rec.members, 1, -1 do
+			if userIdOf(rec.members[i]) == userId then
+				table.remove(rec.members, i)
+			end
+		end
+		aliases[userId] = nil
+		if userIdOf(rec.participant) == userId then
+			rec.participant = rec.members[1]
+		end
+		return
+	end
+	drop(rec)
+end
+
+--- Duo: one room for every participant in `players`, keyed by players[1].UserId.
+--- Every member resolves to it (getRoom, apply, snapshot, remotes) and shares
+--- its undo history and plot. Returns the RoomState, or false.
+function Room:createSharedRoom(players: { any }, templateId: string, size: string, mode: string): any
+	local template = Config.templates()[templateId]
+	if template == nil or type(players) ~= "table" or #players == 0 then
+		return false
+	end
+	local ownerId = userIdOf(players[1])
+	if ownerId == nil or template.sizes[size] == nil then
+		return false
+	end
+	for _, p in players do
+		local id = userIdOf(p)
+		if id == nil then
+			return false
+		end
+		if id ~= ownerId then
+			local own = rooms[id]
+			if own then
+				drop(own)
+			end
+		end
+	end
+	local rec = install(players[1], State.new(ownerId, templateId, size, template), mode or "Competitive")
+	if rec == nil then
+		return false
+	end
+	for i = 2, #players do
+		local id = userIdOf(players[i]) :: number
+		if id ~= ownerId then
+			aliases[id] = ownerId
+			table.insert(rec.members, players[i])
+			announce(rec, players[i])
+		end
+	end
+	return rec.state
 end
 
 function Room:clearAll(keepUserIds: { number }?)
@@ -603,6 +753,58 @@ function Room:loadForFreeplay(player: any, room: any): any
 	return result(rec, rec ~= nil, if rec then nil else "bad_room")
 end
 
+--- Replaces a room's contents with a validated copy of `seed` (remix): runs it
+--- through the Codec with limits and Placement (invalid items dropped; any
+--- catalog item is allowed, ownership is not required for a seed), keeps the
+--- room name, clears the undo history, fires Changed and RoomSync. It is not a
+--- player action (no quests, no history entry). False when there is no room,
+--- the room is locked or the seed is unusable.
+function Room:seedRoom(userId: number, seed: any): boolean
+	local rec = recOf(userId)
+	if rec == nil or rec.locked or type(seed) ~= "table" then
+		return false
+	end
+	local template = Config.templates()[seed.templateId]
+	if template == nil or template.sizes[seed.size] == nil then
+		return false
+	end
+	local okDec, state = pcall(function()
+		local copy = State.clone(seed)
+		copy.ownerUserId = rec.userId
+		local cat = catalog()
+		for uid, it in copy.items do
+			if type(it) ~= "table" or cat:get(it.itemId) == nil then
+				copy.items[uid] = nil -- unknown items (mounted children go with sanitizeLoaded)
+			end
+		end
+		State.recount(copy, cat)
+		for uid in copy.items do
+			copy.nextUid = math.max(copy.nextUid or 1, uid + 1)
+		end
+		return Codec.decode(Codec.encode(copy), limits())
+	end)
+	if not okDec or type(state) ~= "table" then
+		warn("[Room] seedRoom: bad seed: " .. tostring(state))
+		return false
+	end
+	state.ownerUserId = rec.userId
+	state.name = rec.state.name
+	state.submittedAt = nil
+	sanitizeLoaded(state, template, function(itemId: string): boolean
+		return catalog():get(itemId) ~= nil
+	end)
+	rec.state = state
+	rec.history = History.new(limits().undoDepth)
+	rec.rev += 1
+	snapshotCacheClear(rec.userId)
+	if state.tweaks ~= rec.slabTweaks then
+		placeSlab(rec)
+	end
+	Room.Changed:fire(rec.userId, state)
+	sendSync(rec, "seeded")
+	return true
+end
+
 -- ------------------------------------------------------------ snapshot
 
 local function themeFromContext(): any
@@ -667,7 +869,7 @@ end
 
 -- viewer: a Player or bot table (per-viewer hides), or a trust number (legacy, cached per tier).
 local function buildSnapshot(userId: number, viewer: any, context: string): any
-	local rec = rooms[userId]
+	local rec = recOf(userId)
 	if rec == nil then
 		return nil
 	end
@@ -762,8 +964,21 @@ end
 
 -- ------------------------------------------------------------ remote handlers
 
+-- The player's room; a rejoined player (new Player instance, same UserId)
+-- replaces the stale instance so ownership checks and RoomSync reach them.
 local function recFor(player: Player): Rec?
-	return rooms[player.UserId]
+	local rec = recOf(player.UserId)
+	if rec then
+		for i, m in rec.members do
+			if m ~= player and userIdOf(m) == player.UserId then
+				rec.members[i] = player
+			end
+		end
+		if rec.participant ~= player and userIdOf(rec.participant) == player.UserId then
+			rec.participant = player
+		end
+	end
+	return rec
 end
 
 local function itemOp(player: Player, makeCmd: (Rec) -> any, after: ((Rec, any) -> ())?): any
@@ -795,7 +1010,7 @@ end
 function Room:Init()
 	Net.handle("PlaceItem", function(player: Player, req: any)
 		return itemOp(player, function(rec)
-			return Commands.place(req, depsFor(rec))
+			return Commands.place(req, depsFor(rec, player))
 		end, function()
 			economyCall(player, "questEvent", "item_placed")
 			economyCall(player, "noteRecent", req.itemId)
@@ -803,20 +1018,24 @@ function Room:Init()
 	end)
 	Net.handle("MoveItem", function(player: Player, req: any)
 		return itemOp(player, function(rec)
-			return Commands.move(req, depsFor(rec))
+			return Commands.move(req, depsFor(rec, player))
 		end)
 	end)
 	Net.handle("RemoveItem", function(player: Player, req: any)
 		return itemOp(player, function(rec)
-			return Commands.remove(req.uid, depsFor(rec))
+			return Commands.remove(req.uid, depsFor(rec, player))
 		end)
 	end)
 	Net.handle("DuplicateItem", function(player: Player, req: any)
+		local cmd: any = nil
 		return itemOp(player, function(rec)
-			return Commands.duplicate(req, depsFor(rec))
+			cmd = Commands.duplicate(req, depsFor(rec, player))
+			return cmd
 		end, function(rec, res)
 			local it = res.uid and rec.state.items[res.uid]
 			if it then
+				-- the copy includes mounted children: tell the client every new uid
+				res.uids = if cmd and cmd.uids then table.clone(cmd.uids) else nil
 				economyCall(player, "questEvent", "item_placed")
 			end
 		end)
@@ -826,14 +1045,82 @@ function Room:Init()
 			return { ok = false, reason = "locked_material" }
 		end
 		return itemOp(player, function(rec)
-			return Commands.setSlot(req, depsFor(rec))
+			return Commands.setSlot(req, depsFor(rec, player))
 		end, function()
 			economyCall(player, "questEvent", "item_recolored")
 		end)
 	end)
+	Net.handle("SelectionOp", function(player: Player, req: any)
+		local rec = recFor(player)
+		if rec == nil then
+			return { ok = false, reason = "no_room" }
+		end
+		if #req.uids > 1 and not hasPerk(player, "multi_select") then
+			return { ok = false, reason = "perk_required", perk = "multi_select", rev = rec.rev }
+		end
+		if req.op == "copy" then
+			local clip, why = Group.capture(rec.state, req.uids, catalog(), limits().gridUnitStuds)
+			if clip == nil then
+				return { ok = false, reason = why, rev = rec.rev }
+			end
+			clipboards[player.UserId] = clip
+			local copied = {}
+			for _, e in clip.entries do
+				table.insert(copied, e.root.uid)
+			end
+			return { ok = true, uids = copied, rev = rec.rev }
+		end
+		if rec.locked then
+			return result(rec, false, "locked")
+		end
+		local cmd, info = Group.selectionOp(req, depsFor(rec, player))
+		local res = applyCmd(player, cmd)
+		if res.ok then
+			res.uids = table.clone(info.uids)
+			if req.op == "duplicate" then
+				economyCall(player, "questEvent", "item_placed")
+			elseif req.op == "recolor" then
+				economyCall(player, "questEvent", "item_recolored")
+			end
+		end
+		queueSync(rec)
+		return res
+	end)
+	Net.handle("Paste", function(player: Player, req: any)
+		local rec = recFor(player)
+		if rec == nil then
+			return { ok = false, reason = "no_room" }
+		end
+		local clip = clipboards[player.UserId]
+		if clip == nil then
+			return { ok = false, reason = "empty_clipboard", rev = rec.rev }
+		end
+		if #clip.entries > 1 and not hasPerk(player, "multi_select") then
+			return { ok = false, reason = "perk_required", perk = "multi_select", rev = rec.rev }
+		end
+		local cmd, info = Group.paste(clip, req, depsFor(rec, player))
+		local res = applyCmd(player, cmd)
+		if res.ok then
+			res.uids = table.clone(info.uids)
+			economyCall(player, "questEvent", "item_placed")
+		end
+		queueSync(rec)
+		return res
+	end)
+	Net.handle("SetFineTransform", function(player: Player, req: any)
+		if (req.angle ~= nil or req.fine ~= nil) and not hasPerk(player, "free_rotate") then
+			return { ok = false, reason = "perk_required", perk = "free_rotate" }
+		end
+		if req.scale ~= nil and not hasPerk(player, "resize") then
+			return { ok = false, reason = "perk_required", perk = "resize" }
+		end
+		return itemOp(player, function(rec)
+			return Commands.fineTransform(req, depsFor(rec, player))
+		end)
+	end)
 	Net.handle("TweakLayout", function(player: Player, tweaks: any)
 		return syncedOp(player, function(rec)
-			return (applyCmd(player, Commands.tweak(tweaks, depsFor(rec))))
+			return (applyCmd(player, Commands.tweak(tweaks, depsFor(rec, player))))
 		end)
 	end)
 	Net.handle("Undo", function(player: Player)
@@ -878,7 +1165,7 @@ function Room:Init()
 		if name == "" or string.match(name, "^[#%s]*$") then
 			name = State.DEFAULT_NAME
 		end
-		if rooms[player.UserId] ~= rec then
+		if recOf(player.UserId) ~= rec then
 			return { ok = false, reason = "no_room" } -- room replaced while the filter yielded
 		end
 		rec.state.name = name
@@ -901,20 +1188,32 @@ function Room:Init()
 end
 
 function Room:Start()
+	Players.PlayerRemoving:Connect(function(player)
+		clipboards[player.UserId] = nil
+	end)
 	-- Re-teleport builders who respawn while their room exists.
 	Players.PlayerAdded:Connect(function(player)
+		-- a builder rejoining into a kept room gets it back (rebound to the new Player)
+		local kept = recFor(player)
+		if kept then
+			task.defer(function()
+				if recOf(player.UserId) == kept and player.Parent ~= nil then
+					announce(kept, player)
+				end
+			end)
+		end
 		player.CharacterAdded:Connect(function()
-			local rec = rooms[player.UserId]
+			local rec = recFor(player)
 			if rec then
-				task.defer(teleport, rec)
+				task.defer(teleport, rec, player)
 			end
 		end)
 	end)
 	for _, player in Players:GetPlayers() do
 		player.CharacterAdded:Connect(function()
-			local rec = rooms[player.UserId]
+			local rec = recFor(player)
 			if rec then
-				task.defer(teleport, rec)
+				task.defer(teleport, rec, player)
 			end
 		end)
 	end

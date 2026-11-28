@@ -1,0 +1,18 @@
+{
+  "id": "ocean_anchor",
+  "name": "Anchor",
+  "set": "ocean",
+  "key": {
+    "D": 16
+  },
+  "rows": [
+    "...DD...",
+    "..D..D..",
+    "...DD...",
+    "DDDDDDDD",
+    "...DD...",
+    "D..DD..D",
+    "DD.DD.DD",
+    ".DDDDDD."
+  ]
+}

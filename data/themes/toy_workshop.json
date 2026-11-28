@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 1,
-  "template": "square_small"
+  "template": "square_small",
+  "twists": [
+    "toy_box",
+    "cuddly_crew"
+  ]
 }

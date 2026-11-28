@@ -15,6 +15,17 @@
 	independently shuffled order. All voters' slot i share the same clock, so
 	the tour stays in sync; only the order differs.
 
+	opts.ownerOf { [voter]: roomOwner }  duo: a voter's own room is the pair's
+	             room, so it is flagged isOwn (not votable) for both members.
+	opts.used    { [token]: true }  tokens already issued this round (kept unique)
+
+	Schedule.late(voter, rooms, now, closesAt, opts) -> { Slot }
+	  A schedule for a voter who joins mid-Tour: every room once, shuffled, in
+	  back-to-back slots starting now, each `perRoom` long squeezed down to
+	  `minPerRoom` so they fit before the vote closes. Rooms that do not fit
+	  even at minPerRoom are left out.
+	  opts = { perRoom, minPerRoom, rng, tokenLength?, tokenRng?, ownerOf?, used? }
+
 	Schedule.index(schedules) -> { [UserId]: { [token]: Slot } }
 	Schedule.endsAt(roomCount, startAt, perRoom, finalWindow) -> number
 ]]
@@ -36,6 +47,18 @@ export type Options = {
 	tokenLength: number?,
 	finalWindow: number?,
 	tokenRng: Rng.Rng?,
+	ownerOf: { [number]: number }?,
+	used: { [string]: boolean }?,
+}
+
+export type LateOptions = {
+	perRoom: number,
+	minPerRoom: number,
+	rng: Rng.Rng,
+	tokenLength: number?,
+	tokenRng: Rng.Rng?,
+	ownerOf: { [number]: number }?,
+	used: { [string]: boolean }?,
 }
 
 local Schedule = {}
@@ -60,7 +83,8 @@ function Schedule.build(
 	local tokenRng = o.tokenRng or rng
 	local closesAt = Schedule.endsAt(#rooms, startAt, perRoom, o.finalWindow or 0)
 
-	local used: { [string]: boolean } = {}
+	local used: { [string]: boolean } = o.used or {}
+	local ownerOf = o.ownerOf or {}
 	local function freshToken(): string
 		while true do
 			local t = Rng.token(tokenRng, len)
@@ -86,13 +110,53 @@ function Schedule.build(
 					startsAt = s,
 					endsAt = s + perRoom,
 					voteClosesAt = closesAt,
-					isOwn = owner == voter,
+					isOwn = owner == (ownerOf[voter] or voter),
 				}
 			end
 			out[voter] = slots
 		end
 	end
 	return out
+end
+
+function Schedule.late(
+	voter: number,
+	rooms: { number },
+	now: number,
+	closesAt: number,
+	opts: LateOptions
+): { Slot }
+	local len = math.clamp(opts.tokenLength or DEFAULT_TOKEN_LENGTH, 8, MAX_TOKEN_LENGTH)
+	local tokenRng = opts.tokenRng or opts.rng
+	local used: { [string]: boolean } = opts.used or {}
+	local ownerOf = opts.ownerOf or {}
+	local remaining = closesAt - now
+	local minPer = math.max(1, opts.minPerRoom)
+	if remaining < minPer or #rooms == 0 then
+		return {}
+	end
+	local fit = math.min(#rooms, math.floor(remaining / minPer))
+	local per = math.max(minPer, math.min(opts.perRoom, remaining / #rooms))
+	local order = Rng.shuffle(table.clone(rooms), opts.rng)
+	local slots: { Slot } = {}
+	for i = 1, fit do
+		local owner = order[i]
+		local t: string
+		repeat
+			t = Rng.token(tokenRng, len)
+		until not used[t]
+		used[t] = true
+		local s = now + (i - 1) * per
+		slots[i] = {
+			token = t,
+			ownerUserId = owner,
+			startsAt = s,
+			endsAt = math.min(s + per, closesAt),
+			voteClosesAt = closesAt,
+			isOwn = owner == (ownerOf[voter] or voter),
+		}
+	end
+	return slots
 end
 
 function Schedule.index(schedules: Schedules): { [number]: { [string]: Slot } }

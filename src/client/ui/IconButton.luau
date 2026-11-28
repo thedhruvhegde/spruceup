@@ -11,6 +11,7 @@ local Theme = require(script.Parent:WaitForChild("Theme")) :: any
 local Util = require(script.Parent:WaitForChild("Util")) :: any
 local Anim = require(script.Parent:WaitForChild("Anim")) :: any
 local Cues = require(script.Parent:WaitForChild("Cues")) :: any
+local Style = require(script.Parent:WaitForChild("Style")) :: any
 
 local IconButton = {}
 
@@ -44,6 +45,8 @@ function IconButton.new(opts: any): any
 	local stroke = Util.stroke(Theme.color("stroke"), Theme.tokens.stroke.thin)
 	Theme.paint(stroke, "Color", "stroke")
 	stroke.Parent = btn
+	Style.gradient(btn, "sheen")
+	Anim.bindPress(btn)
 
 	if opts.showLabel then
 		local cap = Util.create("TextLabel", {
@@ -81,7 +84,6 @@ function IconButton.new(opts: any): any
 			return
 		end
 		Cues.play(opts.cue or "tap")
-		Anim.pop(btn)
 		if onActivated then
 			task.spawn(onActivated)
 		end

@@ -1,0 +1,100 @@
+{
+  "id": "piano_kids",
+  "name": "Toy Piano",
+  "family": "piano",
+  "category": "props",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "keys",
+    "sharps",
+    "trim"
+  ],
+  "defaultColors": {
+    "body": "#F25C54",
+    "keys": "#FFF4E0",
+    "sharps": "#2D5D7B",
+    "trim": "#3FA7D6"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "plastic"
+    ],
+    "keys": [
+      "plastic"
+    ],
+    "sharps": [
+      "plastic"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        2.5,
+        0
+      ],
+      "accepts": [
+        "candle",
+        "decor_small",
+        "plant_small",
+        "lamp_small",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "music_item",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "music": 1.0,
+    "colorful": 0.8,
+    "toys": 0.6,
+    "cute": 0.4,
+    "classic": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "piano"
+  }
+}

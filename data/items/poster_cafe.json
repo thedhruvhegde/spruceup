@@ -1,0 +1,62 @@
+{
+  "id": "poster_cafe",
+  "name": "Café Menu Board",
+  "family": "poster",
+  "category": "wall_decor",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "paper",
+    "print",
+    "accent"
+  ],
+  "defaultColors": {
+    "paper": "#F6EEE2",
+    "print": "#8A5A3C",
+    "accent": "#3F6E5A"
+  },
+  "materialOptions": {
+    "paper": [
+      "plastic"
+    ],
+    "print": [
+      "plastic"
+    ],
+    "accent": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "coffee": 1.0,
+    "art": 0.6,
+    "cozy": 0.5,
+    "kitchen": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "poster"
+  }
+}

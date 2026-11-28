@@ -1,7 +1,11 @@
 {
   "id": "cloud",
   "name": "Cloud",
-  "key": {"W": 2, "G": 15},
+  "set": "nature",
+  "key": {
+    "W": 2,
+    "G": 15
+  },
   "rows": [
     "....WWW.......",
     "..WWWWWW.WWW..",

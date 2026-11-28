@@ -15,9 +15,36 @@
     "paletteNames": [
       "ink", "white", "red", "orange", "yellow", "lime", "green", "teal",
       "sky", "blue", "purple", "pink", "brown", "tan", "grey", "slate"
-    ]
+    ],
+    "sizes": [32, 64],
+    "muralSize": 64,
+    "muralPerk": "mural_canvas",
+    "maxMuralsPerRoom": 2,
+    "defaultPalette": "classic",
+    "paletteSets": [
+      {"id": "classic", "name": "Classic", "colors": ["#1E1E24", "#FFFFFF", "#E5484D", "#F28C28", "#F7D046", "#8BD346", "#2E9E5B", "#2BB3B1", "#5AB4F0", "#3D63DD", "#8E5BD9", "#F07AB8", "#8A5A3B", "#E3C08D", "#8F96A3", "#4A4F5A"]},
+      {"id": "pastel_dream", "name": "Pastel Dream", "colors": ["#5B5470", "#FFFDF8", "#F4A6A6", "#F8C59B", "#FBE7A1", "#CDEBA8", "#9ED9B6", "#A3E1DC", "#B9DFF7", "#A9B8F0", "#C9B3EE", "#F6C1DD", "#C9A38A", "#F1DEC4", "#CFCBD6", "#8C8799"]},
+      {"id": "forest_walk", "name": "Forest Walk", "colors": ["#1F2A1E", "#F4F1E4", "#B5452F", "#D98A3A", "#E8C55A", "#A3C062", "#4E7D3A", "#3E8C7A", "#7FB3C8", "#3F6F8F", "#6E5A8A", "#D98BA0", "#6B4A2F", "#C9A87C", "#8E9483", "#3E4638"]},
+      {"id": "ocean_deep", "name": "Ocean Deep", "colors": ["#0E1C2B", "#F2FBFF", "#F2635B", "#F59E5B", "#F5D67A", "#8FD9A8", "#2E9C8F", "#20B5C4", "#62C8F2", "#2A6FD1", "#6153C9", "#F08FB4", "#7A6250", "#E9D7B5", "#93A7B5", "#3B5163"]},
+      {"id": "sunset_glow", "name": "Sunset Glow", "colors": ["#2A1A2E", "#FFF6EC", "#E0453A", "#F2792B", "#FFC24A", "#B8D35A", "#4F9A5E", "#3BA6A0", "#7EC4E8", "#4F64C9", "#9B4FB8", "#F06A9B", "#8C4A35", "#F0C49A", "#B59AA6", "#5A3E52"]},
+      {"id": "spooky_cute", "name": "Spooky Cute", "colors": ["#191424", "#F7F3FF", "#D7263D", "#F27B2A", "#F6C945", "#9BE15D", "#3F8F4F", "#3BB8A8", "#8CC8F0", "#4B4FC9", "#7E3FBF", "#F48FC0", "#6B4630", "#E8D3B0", "#9A93A8", "#3A3348"]},
+      {"id": "candy_pop", "name": "Candy Pop", "colors": ["#3A2440", "#FFFFFF", "#FF4F79", "#FF9A47", "#FFE156", "#B6F25A", "#43D18A", "#3FE0D0", "#6CCBFF", "#5A7BFF", "#B07CFF", "#FF8FD8", "#A86B4F", "#FFD9B3", "#C7C3D4", "#6B6479"]},
+      {"id": "cosmic_night", "name": "Cosmic Night", "colors": ["#0B0B1A", "#F5F7FF", "#FF5470", "#FF9E4F", "#FFE070", "#A8F07A", "#3FBF8F", "#3FD4E0", "#7FB8FF", "#4A5CFF", "#9B6BFF", "#FF7FD1", "#7A5A6A", "#D9C8E8", "#8A8FB0", "#2E3050"]}
+    ],
+    "batch": {"maxOps": 32, "maxPixels": 4096, "maxPixelsPerOp": 256, "maxRunsPerOp": 128},
+    "tools": {"brushSizes": [1, 2, 3], "sprayRadius": [2, 3, 4], "sprayDensity": 0.3, "historyDepth": 40, "symmetry": ["none", "horizontal", "vertical", "quad"]}
   },
   "lighting": {
+    "fx": {
+      "perk": "light_anim",
+      "anims": ["none", "flicker", "pulse", "chase", "twinkle"],
+      "speed": [0.25, 4],
+      "defaultSpeed": 1,
+      "minFactor": 0.15,
+      "stepSeconds": { "high": 0.033, "medium": 0.066, "low": 0.15 },
+      "lowQualityLevel": 3,
+      "mediumQualityLevel": 6
+    },
     "temperatureStops": [
       { "t": 0.0, "color": "#FF8A2B" },
       { "t": 0.25, "color": "#FFB46B" },
@@ -76,6 +103,22 @@
   },
   "finishes": {
     "recentCap": 12,
+    "wall2": {
+      "patterns": ["plain", "stripes", "damask", "geometric", "floral", "checker", "herringbone", "plaid", "polka", "chevron", "scallop", "terrazzo", "brick_print", "wood_panel"],
+      "treatments": ["solid", "split", "ombre"],
+      "splitHeight": [0.15, 0.85],
+      "defaultSplitHeight": 0.4,
+      "stencilSpacing": [4, 24],
+      "defaultStencilSpacing": 10,
+      "stencilScale": [0.5, 2],
+      "maxAccentWalls": 1
+    },
+    "floor2": {
+      "patterns": ["none", "checker", "plaid", "polka", "chevron", "terrazzo", "brick_print", "wood_panel", "herringbone", "scallop"],
+      "borderWidth": [0.25, 3],
+      "borderInset": [0, 4],
+      "defaultBorder": { "enabled": false, "color": "#6B4A2F", "width": 0.75, "inset": 1 }
+    },
     "defaults": {
       "wall": {
         "paint": "#EDE6DA",
@@ -113,6 +156,7 @@
     ]
   },
   "pipes": {
+    "tool": { "snapRadius": 3, "ghostTransparency": 0.55, "ghostColor": "#7FD1FF", "badColor": "#FF6B6B" },
     "maxSegmentsPerRoom": 48,
     "maxStructuresPerRoom": 8,
     "maxLength": 16,
@@ -120,6 +164,12 @@
     "defaultColor": "#7C7F86"
   },
   "render": {
+    "wallPatternBudget": 160,
+    "floorPatternBudget": 200,
+    "stencilBudget": 220,
+    "stencilPixelStuds": 0.12,
+    "terrazzoChips": 90,
+    "borderHeight": 0.03,
     "wallThickness": 0.2,
     "wallInset": 0.0,
     "baseboardHeight": 0.5,

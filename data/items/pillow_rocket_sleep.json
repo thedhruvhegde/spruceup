@@ -1,0 +1,62 @@
+{
+  "id": "pillow_rocket_sleep",
+  "name": "Rocket Sleep Pillow",
+  "family": "pillow",
+  "category": "textiles",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "trim"
+  ],
+  "defaultColors": {
+    "fabric": "#4C5AA8",
+    "trim": "#FFD25A"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric",
+      "leather"
+    ],
+    "trim": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pillow"
+  ],
+  "themeTags": {
+    "soft": 1.0,
+    "space": 1.0,
+    "sleep": 0.9,
+    "kids": 0.6,
+    "scifi": 0.6,
+    "plush": 0.4,
+    "glow": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pillow"
+  }
+}

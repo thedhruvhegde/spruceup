@@ -1,6 +1,10 @@
 {
   "version": 2,
-  "weights": { "peer": 0.60, "themeMatch": 0.25, "craft": 0.15 },
+  "weights": {
+    "peer": 0.6,
+    "themeMatch": 0.25,
+    "craft": 0.15
+  },
   "peer": {
     "minDwellSeconds": 3,
     "spectatorWeight": 0.5,
@@ -10,10 +14,13 @@
     "flatVoterMaxSd": 0.01,
     "minGlobalSd": 0.5,
     "trimMinVotes": 10,
-    "trimFraction": 0.10,
+    "trimFraction": 0.1,
     "shrinkagePriorK": 3,
     "trust": {
-      "min": 0.4, "max": 1.2, "initial": 1.0, "emaAlpha": 0.15,
+      "min": 0.4,
+      "max": 1.2,
+      "initial": 1.0,
+      "emaAlpha": 0.15,
       "minVotesForUpdate": 3,
       "flatVoterRho": 0.0,
       "rhoForMax": 0.8
@@ -39,7 +46,11 @@
     "moodPoints": 20,
     "offThemeMaxPenalty": 10,
     "perTagItemCap": 3,
-    "diminishing": [1.0, 0.6, 0.35],
+    "diminishing": [
+      1.0,
+      0.6,
+      0.35
+    ],
     "minDistinctCategories": 4,
     "duplicatePenaltyPerExtra": 0.5,
     "duplicateFreeCopies": 2,
@@ -59,15 +70,24 @@
       "satShare": 0.3,
       "goodThreshold": 0.7
     },
-    "mood": { "falloff": 0.3, "goodThreshold": 0.8 },
+    "mood": {
+      "falloff": 0.3,
+      "goodThreshold": 0.8
+    },
     "previewNumeric": false
   },
   "craft": {
     "checks": {
-      "floorTreated": 10, "wallsTreated": 15, "focalPoint": 15, "lighting": 15,
-      "function": 15, "walkable": 10, "overlapFree": 10, "variety": 10
+      "floorTreated": 10,
+      "wallsTreated": 15,
+      "focalPoint": 15,
+      "lighting": 15,
+      "function": 15,
+      "walkable": 10,
+      "overlapFree": 10,
+      "variety": 10
     },
-    "leaveMinCompleteness": 0.40,
+    "leaveMinCompleteness": 0.4,
     "varietyMinCategories": 5,
     "walkableMinPathCells": 4,
     "gridUnitStuds": 0.5,
@@ -76,12 +96,27 @@
     "focalMinVolume": 18,
     "wallsTreatedFraction": 0.5,
     "wallDecorPerWall": 1,
-    "lightTotalBrightness": [0.5, 30],
+    "lightTotalBrightness": [
+      0.5,
+      30
+    ],
     "lightSpreadMinCount": 3,
     "lightSpreadMinQuadrants": 2,
-    "functionCategories": ["seating", "beds", "tables", "kitchen_bath"],
-    "functionTags": ["seat", "bed", "desk", "table"],
-    "nonBlockingCategories": ["rugs"],
+    "functionCategories": [
+      "seating",
+      "beds",
+      "tables",
+      "kitchen_bath"
+    ],
+    "functionTags": [
+      "seat",
+      "bed",
+      "desk",
+      "table"
+    ],
+    "nonBlockingCategories": [
+      "rugs"
+    ],
     "completenessItemTarget": 15,
     "completenessChecksShare": 0.5,
     "defaultFinishes": {
@@ -90,10 +125,19 @@
       "floorColor": "#B08A63"
     }
   },
-  "tieBreak": ["themeMatch", "craft", "submittedAt"],
+  "tieBreak": [
+    "themeMatch",
+    "craft",
+    "submittedAt"
+  ],
   "fairJudge": {
     "maxMultiplier": 2.0,
-    "components": { "dwell": 0.35, "scaleUse": 0.25, "agreement": 0.25, "clean": 0.15 },
+    "components": {
+      "dwell": 0.35,
+      "scaleUse": 0.25,
+      "agreement": 0.25,
+      "clean": 0.15
+    },
     "agreementTarget": 0.5,
     "scaleUseSdTarget": 1.0,
     "minVotesForScale": 3,
@@ -101,10 +145,33 @@
     "baseJudgeXp": 10,
     "baseJudgeCoins": 5,
     "tiers": [
-      { "id": "juror", "minRounds": 0, "minAvgMultiplier": 0.0 },
-      { "id": "fair_judge", "minRounds": 5, "minAvgMultiplier": 1.4, "reward": "badge_fair_judge" },
-      { "id": "gavel", "minRounds": 15, "minAvgMultiplier": 1.6, "reward": "emote_gavel" },
-      { "id": "golden_gavel", "minRounds": 40, "minAvgMultiplier": 1.75, "reward": "nameplate_golden_gavel" }
+      {
+        "id": "juror",
+        "minRounds": 0,
+        "minAvgMultiplier": 0.0
+      },
+      {
+        "id": "fair_judge",
+        "minRounds": 5,
+        "minAvgMultiplier": 1.4,
+        "reward": "badge_fair_judge"
+      },
+      {
+        "id": "gavel",
+        "minRounds": 15,
+        "minAvgMultiplier": 1.6,
+        "reward": "emote_gavel"
+      },
+      {
+        "id": "golden_gavel",
+        "minRounds": 40,
+        "minAvgMultiplier": 1.75,
+        "reward": "nameplate_golden_gavel"
+      }
     ]
+  },
+  "twist": {
+    "bonusPoints": 6,
+    "note": "twist ✓"
   }
 }

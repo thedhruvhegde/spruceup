@@ -1,0 +1,68 @@
+{
+  "id": "tree_indoor_spooky",
+  "name": "Gnarled Dead Tree",
+  "family": "tree_indoor",
+  "category": "plants",
+  "footprint": [
+    3.5,
+    3.5
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "trunk",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#8BC34A",
+    "trunk": "#17131A",
+    "leaves": "#3A2E3F"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "wood",
+      "metal",
+      "tile"
+    ],
+    "trunk": [
+      "wood"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "plants": 1.0,
+    "spooky": 1.0,
+    "nature": 0.6,
+    "forest": 0.4,
+    "halloween": 0.4,
+    "gothic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "tree_indoor"
+  }
+}

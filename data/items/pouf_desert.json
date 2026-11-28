@@ -1,0 +1,59 @@
+{
+  "id": "pouf_desert",
+  "name": "Woven Desert Pouf",
+  "family": "pouf",
+  "category": "seating",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 1.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "band"
+  ],
+  "defaultColors": {
+    "body": "#D9A066",
+    "band": "#6E9B5A"
+  },
+  "materialOptions": {
+    "body": [
+      "fabric",
+      "leather"
+    ],
+    "band": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "soft": 0.7,
+    "summer": 0.7,
+    "rustic": 0.6,
+    "nature": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pouf"
+  }
+}

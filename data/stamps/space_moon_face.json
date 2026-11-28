@@ -1,0 +1,18 @@
+{
+  "id": "space_moon_face",
+  "name": "Smiling Moon",
+  "set": "space",
+  "key": {
+    "K": 1,
+    "Y": 5
+  },
+  "rows": [
+    "..YYY...",
+    ".YY.....",
+    "YY..K...",
+    "YY......",
+    "YY..K...",
+    ".YY.KK..",
+    "..YYY..."
+  ]
+}

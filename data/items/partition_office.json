@@ -1,0 +1,60 @@
+{
+  "id": "partition_office",
+  "name": "Cubicle Wall",
+  "family": "partition",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "panel"
+  ],
+  "defaultColors": {
+    "frame": "#3A3F46",
+    "panel": "#F6F7F9"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal"
+    ],
+    "panel": [
+      "fabric",
+      "glass",
+      "plaster"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "office": 1.0,
+    "study": 0.4,
+    "modern": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 100
+  },
+  "cost": {
+    "coins": 100
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "partition"
+  }
+}

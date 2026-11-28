@@ -1,0 +1,20 @@
+{
+  "id": "food_strawberry",
+  "name": "Strawberry",
+  "set": "food",
+  "key": {
+    "G": 7,
+    "L": 6,
+    "R": 3,
+    "Y": 5
+  },
+  "rows": [
+    "..GLG..",
+    ".RRGRR.",
+    "RRYRRYR",
+    "RRRRRRR",
+    ".RYRRR.",
+    "..RRY..",
+    "...R..."
+  ]
+}

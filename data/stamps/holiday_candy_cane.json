@@ -1,0 +1,19 @@
+{
+  "id": "holiday_candy_cane",
+  "name": "Candy Cane",
+  "set": "holiday",
+  "key": {
+    "R": 3,
+    "W": 2
+  },
+  "rows": [
+    ".RWR.",
+    "W...R",
+    "R...W",
+    "....R",
+    "...W.",
+    "...R.",
+    "...W.",
+    "...R."
+  ]
+}

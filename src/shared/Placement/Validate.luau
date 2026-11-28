@@ -7,7 +7,22 @@
 	Validate.move(room, req, catalog, template, limits, ctx?) -> (ok, reason?)
 	Validate.checkRoom(room, catalog, template, limits, ctx?) -> (ok, reason?, uid?)
 	    re-validates every item in place (used after layout tweaks)
-	Validate.wallRect(def) / Validate.heightGrid(def, limits)
+	Validate.heightGrid(def, limits)
+	Validate.fits(room, itemId, placement, catalog, template, limits, ignoreUid?, ctx?) -> (ok, reason?)
+	Validate.checkTransform(def, placement, limits) / Validate.carryTransform(item, surface, rotation)
+	Validate.shapeOf(placement, def, limits) -> Grid.Shape     floor/ceiling footprint (oriented)
+	Validate.wallSpanOf(placement, def, limits) -> WallSpan    wall extent + protrusion
+
+	Wave 2 transforms: placements may carry `angle` (free yaw, degrees; needs
+	all four rotations; not on walls), `fine` ({dx, dz} in 1/8 grid, |v| <= 3;
+	on walls dx runs along the wall and dz is vertical) and `scale`
+	(0.75..1.25, footprint and height scale about the pivot). Off-grid shapes are
+	rasterised conservatively for bounds and clearance; item-vs-item overlap is
+	an exact separating-axis test between the oriented footprints.
+	3D: wall items protrude footprint[2] into the room and collide with floor
+	items (by height), hanging ceiling items, wall items on other walls, and the
+	room structure (platforms, mezzanine slab, stairs). Floor items collide with
+	hanging ceiling items. Rugs are flat and never collide in 3D.
 
 	ctx (all optional):
 	  owns: (itemId) -> boolean      ownership / unlock check (default: allow)
@@ -28,7 +43,8 @@
 
 	Reason codes: unknown_item, unknown_uid, not_owned, item_cap, light_cap,
 	bad_surface, bad_rotation, bad_cell, bad_template, out_of_bounds, overlap, clearance,
-	too_tall, bad_level, bad_wall, opening, no_parent, no_mount_point,
+	too_tall, bad_level, bad_wall, opening, no_parent, no_ceiling, glass_wall,
+	bad_angle, bad_fine, bad_scale, no_mount_point,
 	mount_incompatible, mount_too_big, mount_occupied, mount_cycle, mount_depth.
 ]]
 
@@ -48,6 +64,9 @@ export type CatalogLike = { get: (self: any, id: string) -> ItemDef? }
 
 export type Limits = {
 	gridUnitStuds: number,
+	fineStepsPerGrid: number?,
+	fineMax: number?,
+	scaleRange: { number }?,
 	itemCap: number,
 	lightCap: number,
 	maxMountDepth: number?,
@@ -71,6 +90,9 @@ export type Placement = {
 	wallIndex: number?,
 	parentUid: number?,
 	mountPoint: string?,
+	angle: number?, -- wave 2 free yaw (degrees), overrides rotation * 90
+	fine: { number }?, -- {dx, dz} in 1/fineStepsPerGrid grid units
+	scale: number?,
 }
 
 local Validate = {}
@@ -111,16 +133,107 @@ local function getGeometry(
 	return Geometry.cached(template, room.size, room.tweaks, limits)
 end
 
-type Occupancy = {
-	floor: { [number]: { [number]: number } }, -- level -> cellKey -> uid
-	rugs: { [number]: { [number]: number } },
-	clearance: { [number]: { [number]: number } }, -- level -> cellKey -> uid (zones of others)
-	ceiling: { [number]: number },
-	wall: { [number]: { { x0: number, x1: number, y0: number, y1: number, uid: number } } },
-	mounts: { [string]: number }, -- "parentUid/point" -> uid
+-- ------------------------------------------------------------ item shapes
+
+local function fineSteps(limits: Limits): number
+	return limits.fineStepsPerGrid or 8
+end
+
+local function scaleOf(p: Placement): number
+	local s = p.scale
+	return if type(s) == "number" then s else 1
+end
+
+--- Oriented floor-plane shape of a floor/ceiling placement (grid units).
+function Validate.shapeOf(p: Placement, def: ItemDef, limits: Limits): Grid.Shape
+	return Grid.itemShape(
+		p.cell.x,
+		p.cell.z,
+		def.footprint,
+		p.rotation,
+		unit(limits),
+		p.angle,
+		p.fine,
+		p.scale,
+		fineSteps(limits)
+	)
+end
+
+export type WallSpan = { x0: number, x1: number, y0: number, y1: number, depth: number }
+
+--- Continuous extent of a wall placement: along [x0, x1], up [y0, y1], and how
+--- far it protrudes into the room (grid). Scale is about the bottom centre.
+function Validate.wallSpanOf(p: Placement, def: ItemDef, limits: Limits): WallSpan
+	local u = unit(limits)
+	local s = scaleOf(p)
+	local steps = fineSteps(limits)
+	local fx = if p.fine then (p.fine :: { number })[1] / steps else 0
+	local fy = if p.fine then (p.fine :: { number })[2] / steps else 0
+	local w0 = Grid.toGridCeil(def.footprint[1], u)
+	local centre = p.cell.x + w0 / 2 + fx
+	local w = w0 * s
+	local y0 = p.cell.y + fy
+	return {
+		x0 = centre - w / 2,
+		x1 = centre + w / 2,
+		y0 = y0,
+		y1 = y0 + Validate.heightGrid(def, limits) * s,
+		depth = def.footprint[2] / u * s,
+	}
+end
+
+local function wallShape(wall: Geometry.Wall, span: WallSpan): Grid.Shape
+	local mid = (span.x0 + span.x1) / 2
+	local pt = Geometry.wallPoint(wall, mid)
+	return {
+		cx = pt.x + wall.normal.x * span.depth / 2,
+		cz = pt.z + wall.normal.z * span.depth / 2,
+		ax = wall.dir.x,
+		az = wall.dir.z,
+		hw = (span.x1 - span.x0) / 2,
+		hd = span.depth / 2,
+	}
+end
+
+-- Min ceiling height over a rect's corners (exact for the concave ceiling profiles).
+local function minCeilingBox(geo: Geo, x0: number, z0: number, x1: number, z1: number): number
+	return math.min(
+		Geometry.ceilingHeightAt(geo, x0, z0),
+		Geometry.ceilingHeightAt(geo, x1, z0),
+		Geometry.ceilingHeightAt(geo, x0, z1),
+		Geometry.ceilingHeightAt(geo, x1, z1)
+	)
+end
+
+local function minCeilingShape(geo: Geo, sh: Grid.Shape): number
+	local x0, z0, x1, z1 = Grid.shapeBounds(sh)
+	return minCeilingBox(geo, x0, z0, x1, z1)
+end
+
+-- ------------------------------------------------------------ occupancy
+
+type Solid = {
+	uid: number,
+	kind: string, -- "floor" | "ceiling" | "wall"
+	shape: Grid.Shape,
+	y0: number,
+	y1: number,
+	level: number?,
+	wallIndex: number?,
 }
 
-local function layer(t: { [number]: { [number]: number } }, level: number): { [number]: number }
+type Occupancy = {
+	floor: { [number]: { [number]: { number } } }, -- level -> cellKey -> uids
+	rugs: { [number]: { [number]: { number } } },
+	clearance: { [number]: { [number]: number } }, -- level -> cellKey -> uid (zones of others)
+	ceiling: { [number]: { number } },
+	wall: { [number]: { { x0: number, x1: number, y0: number, y1: number, uid: number } } },
+	mounts: { [string]: number }, -- "parentUid/point" -> uid
+	shapes: { [number]: Grid.Shape },
+	solids: { Solid },
+}
+
+local function layer(t: { [number]: { [number]: any } }, level: number): { [number]: any }
 	local l = t[level]
 	if l == nil then
 		l = {}
@@ -129,39 +242,75 @@ local function layer(t: { [number]: { [number]: number } }, level: number): { [n
 	return l
 end
 
+local function addCell(t: { [number]: { number } }, k: number, uid: number)
+	local list = t[k]
+	if list == nil then
+		t[k] = { uid }
+	else
+		table.insert(list, uid)
+	end
+end
+
 local function buildOccupancy(
 	room: RoomState,
 	catalog: CatalogLike,
 	limits: Limits,
-	ignore: { [number]: boolean }
+	ignore: { [number]: boolean },
+	geo: Geo
 ): Occupancy
-	local occ: Occupancy = { floor = {}, rugs = {}, clearance = {}, ceiling = {}, wall = {}, mounts = {} }
+	local occ: Occupancy = {
+		floor = {},
+		rugs = {},
+		clearance = {},
+		ceiling = {},
+		wall = {},
+		mounts = {},
+		shapes = {},
+		solids = {},
+	}
 	local u = unit(limits)
 	for uid, it in room.items do
 		if not ignore[uid] then
 			local def = catalog:get(it.itemId)
 			if def then
 				if it.surface == "floor" then
-					local fp = Grid.footprintRect(it.cell.x, it.cell.z, def.footprint, it.rotation, u)
-					local target = if isRug(def)
-						then layer(occ.rugs, it.cell.y)
-						else layer(occ.floor, it.cell.y)
-					for _, k in Grid.rectCells(fp) do
-						target[k] = uid
+					local sh = Validate.shapeOf(it, def, limits)
+					occ.shapes[uid] = sh
+					local rug = isRug(def)
+					local target = if rug then layer(occ.rugs, it.cell.y) else layer(occ.floor, it.cell.y)
+					for _, k in (Grid.shapeCells(sh)) do
+						addCell(target, k, uid)
 					end
-					if not isRug(def) then
+					if not rug then
 						local cl = layer(occ.clearance, it.cell.y)
-						for _, r in Grid.clearanceRects(fp, it.rotation, def.clearance, u) do
-							for _, k in Grid.rectCells(r) do
+						for _, zone in Grid.clearanceShapes(sh, def.clearance, u) do
+							for _, k in (Grid.shapeCells(zone)) do
 								cl[k] = uid
 							end
 						end
+						table.insert(occ.solids, {
+							uid = uid,
+							kind = "floor",
+							shape = sh,
+							y0 = it.cell.y,
+							y1 = it.cell.y + Validate.heightGrid(def, limits) * scaleOf(it),
+							level = it.cell.y,
+						})
 					end
 				elseif it.surface == "ceiling" then
-					local fp = Grid.footprintRect(it.cell.x, it.cell.z, def.footprint, it.rotation, u)
-					for _, k in Grid.rectCells(fp) do
-						occ.ceiling[k] = uid
+					local sh = Validate.shapeOf(it, def, limits)
+					occ.shapes[uid] = sh
+					for _, k in (Grid.shapeCells(sh)) do
+						addCell(occ.ceiling, k, uid)
 					end
+					local top = minCeilingShape(geo, sh)
+					table.insert(occ.solids, {
+						uid = uid,
+						kind = "ceiling",
+						shape = sh,
+						y0 = top - Validate.heightGrid(def, limits) * scaleOf(it),
+						y1 = top,
+					})
 				elseif it.surface == "wall" and it.wallIndex then
 					local wi = it.wallIndex :: number
 					local list = occ.wall[wi]
@@ -169,13 +318,19 @@ local function buildOccupancy(
 						list = {}
 						occ.wall[wi] = list
 					end
-					table.insert(list, {
-						x0 = it.cell.x,
-						x1 = it.cell.x + Grid.toGridCeil(def.footprint[1], u),
-						y0 = it.cell.y,
-						y1 = it.cell.y + Validate.heightGrid(def, limits),
-						uid = uid,
-					})
+					local span = Validate.wallSpanOf(it, def, limits)
+					table.insert(list, { x0 = span.x0, x1 = span.x1, y0 = span.y0, y1 = span.y1, uid = uid })
+					local wall = geo.walls[wi]
+					if wall then
+						table.insert(occ.solids, {
+							uid = uid,
+							kind = "wall",
+							shape = wallShape(wall, span),
+							y0 = span.y0,
+							y1 = span.y1,
+							wallIndex = wi,
+						})
+					end
 				elseif it.surface == "mount" and it.parentUid and it.mountPoint then
 					occ.mounts[`{it.parentUid}/{it.mountPoint}`] = uid
 				end
@@ -185,14 +340,70 @@ local function buildOccupancy(
 	return occ
 end
 
--- Min ceiling height over a rect's corners (exact for planar/shed ceilings).
-local function minCeiling(geo: Geo, r: Rect): number
-	return math.min(
-		Geometry.ceilingHeightAt(geo, r.x, r.z),
-		Geometry.ceilingHeightAt(geo, r.x + r.w, r.z),
-		Geometry.ceilingHeightAt(geo, r.x, r.z + r.d),
-		Geometry.ceilingHeightAt(geo, r.x + r.w, r.z + r.d)
-	)
+local SPAN_EPS = 1e-6
+
+local function spanHit(a0: number, a1: number, b0: number, b1: number): boolean
+	return a0 < b1 - SPAN_EPS and b0 < a1 - SPAN_EPS
+end
+
+-- 3D test of a new solid against every other solid it could intersect
+-- (same-level floor items and same-wall items are handled by the 2D layers).
+local function hits3D(me: Solid, occ: Occupancy): boolean
+	for _, o in occ.solids do
+		local sameLayer = (me.kind == "floor" and o.kind == "floor" and me.level == o.level)
+			or (me.kind == "wall" and o.kind == "wall" and me.wallIndex == o.wallIndex)
+			or (me.kind == "ceiling" and o.kind == "ceiling")
+		if not sameLayer and spanHit(me.y0, me.y1, o.y0, o.y1) and Grid.shapesOverlap(me.shape, o.shape) then
+			return true
+		end
+	end
+	return false
+end
+
+-- Overlap of a shape with the room structure (platform blocks, mezzanine slab, stairs).
+local function hitsStructure(geo: Geo, sh: Grid.Shape, y0: number, y1: number): boolean
+	local solids = Geometry.structureSolids(geo)
+	if #solids == 0 then
+		return false
+	end
+	local keys = Grid.shapeCells(sh)
+	for _, sol in solids do
+		if spanHit(y0, y1, sol.y0, sol.y1) then
+			for _, k in keys do
+				if sol.cells[k] then
+					return true
+				end
+			end
+		end
+	end
+	return false
+end
+
+local function shapeHitsList(
+	sh: Grid.Shape,
+	keys: { number },
+	cellMap: { [number]: { number } }?,
+	occ: Occupancy
+): boolean
+	if cellMap == nil then
+		return false
+	end
+	local seen: { [number]: boolean } = {}
+	for _, k in keys do
+		local list = (cellMap :: { [number]: { number } })[k]
+		if list then
+			for _, other in list do
+				if not seen[other] then
+					seen[other] = true
+					local osh = occ.shapes[other]
+					if osh == nil or Grid.shapesOverlap(sh, osh) then
+						return true
+					end
+				end
+			end
+		end
+	end
+	return false
 end
 
 local function checkFloor(
@@ -205,59 +416,55 @@ local function checkFloor(
 	local u = unit(limits)
 	local level = p.cell.y
 	local mezz = geo.mezzanine
-	if level ~= 0 and not (mezz and level == mezz.height) then
+	local region = Geometry.levelCells(geo, level)
+	if region == nil then
 		return false, "bad_level"
 	end
-	local fp = Grid.footprintRect(p.cell.x, p.cell.z, def.footprint, p.rotation, u)
-	local h = Validate.heightGrid(def, limits)
+	local sh = Validate.shapeOf(p, def, limits)
+	local keys = Grid.shapeCells(sh)
+	local h = Validate.heightGrid(def, limits) * scaleOf(p)
 	local underMezz = false
-	local function inRegion(x: number, z: number): boolean
-		if level == 0 then
-			return Geometry.cellInside(geo, x, z) and not Geometry.cellInStairs(geo, x, z)
+	for _, k in keys do
+		if not (region :: { [number]: boolean })[k] then
+			return false, "out_of_bounds"
 		end
-		return Geometry.cellInMezzanine(geo, x, z)
-	end
-	for x = fp.x, fp.x + fp.w - 1 do
-		for z = fp.z, fp.z + fp.d - 1 do
-			if not inRegion(x, z) then
-				return false, "out_of_bounds"
-			end
-			if level == 0 and Geometry.cellInMezzanine(geo, x, z) then
-				underMezz = true
-			end
+		if level == 0 and mezz and mezz.cells[k] then
+			underMezz = true
 		end
 	end
 	local top = level + h
-	if top > minCeiling(geo, fp) then
+	if top > minCeilingShape(geo, sh) + SPAN_EPS then
 		return false, "too_tall"
 	end
-	if underMezz and mezz and top > mezz.height - mezz.thickness then
+	if underMezz and mezz and top > mezz.height - mezz.thickness + SPAN_EPS then
 		return false, "too_tall"
 	end
 	local rug = isRug(def)
 	local same = if rug then occ.rugs[level] else occ.floor[level]
-	local clearanceOfOthers = occ.clearance[level]
-	for _, k in Grid.rectCells(fp) do
-		if same and same[k] then
+	local clearanceOfOthers = if rug then nil else occ.clearance[level]
+	-- per cell, in order: overlap first, then others' clearance zones (wave-1 reason order)
+	for _, k in keys do
+		if shapeHitsList(sh, { k }, same, occ) then
 			return false, "overlap"
 		end
-		if not rug and clearanceOfOthers and clearanceOfOthers[k] then
+		if clearanceOfOthers and clearanceOfOthers[k] then
 			return false, "clearance"
 		end
 	end
 	if not rug then
 		local furniture = occ.floor[level]
-		for _, r in Grid.clearanceRects(fp, p.rotation, def.clearance, u) do
-			for x = r.x, r.x + r.w - 1 do
-				for z = r.z, r.z + r.d - 1 do
-					if not inRegion(x, z) then
-						return false, "clearance"
-					end
-					if furniture and furniture[Grid.key(x, z)] then
-						return false, "clearance"
-					end
+		for _, zone in Grid.clearanceShapes(sh, def.clearance, u) do
+			for _, k in (Grid.shapeCells(zone)) do
+				if not (region :: { [number]: boolean })[k] then
+					return false, "clearance"
+				end
+				if furniture and furniture[k] then
+					return false, "clearance"
 				end
 			end
+		end
+		if hits3D({ uid = 0, kind = "floor", shape = sh, y0 = level, y1 = top, level = level }, occ) then
+			return false, "overlap"
 		end
 	end
 	return true, nil
@@ -274,37 +481,41 @@ local function checkWall(
 	if wi == nil or geo.walls[wi :: number] == nil then
 		return false, "bad_wall"
 	end
-	if p.rotation ~= 0 then
+	if p.rotation ~= 0 or p.angle ~= nil then
 		return false, "bad_rotation"
 	end
 	local wall = geo.walls[wi :: number]
-	local u = unit(limits)
-	local w = Grid.toGridCeil(def.footprint[1], u)
-	local h = Validate.heightGrid(def, limits)
-	local x0, y0 = p.cell.x, p.cell.y
-	local x1, y1 = x0 + w, y0 + h
-	if x0 < 0 or y0 < 0 or x1 > wall.length + 1e-6 then
+	if wall.glass then
+		return false, "glass_wall"
+	end
+	local span = Validate.wallSpanOf(p, def, limits)
+	local x0, x1, y0, y1 = span.x0, span.x1, span.y0, span.y1
+	if x0 < -SPAN_EPS or y0 < -SPAN_EPS or x1 > wall.length + SPAN_EPS then
 		return false, "out_of_bounds"
 	end
 	local maxH = math.min(Geometry.wallHeightAt(geo, wall, x0), Geometry.wallHeightAt(geo, wall, x1))
-	if y1 > maxH + 1e-6 then
+	if y1 > maxH + SPAN_EPS then
 		return false, "out_of_bounds"
 	end
 	for _, o in wall.openings do
-		if
-			Grid.spanOverlap(x0, x1, o.offset, o.offset + o.width)
-			and Grid.spanOverlap(y0, y1, o.sill, o.sill + o.height)
-		then
+		if spanHit(x0, x1, o.offset, o.offset + o.width) and spanHit(y0, y1, o.sill, o.sill + o.height) then
 			return false, "opening"
 		end
 	end
 	local list = occ.wall[wi :: number]
 	if list then
 		for _, r in list do
-			if Grid.spanOverlap(x0, x1, r.x0, r.x1) and Grid.spanOverlap(y0, y1, r.y0, r.y1) then
+			if spanHit(x0, x1, r.x0, r.x1) and spanHit(y0, y1, r.y0, r.y1) then
 				return false, "overlap"
 			end
 		end
+	end
+	local sh = wallShape(wall, span)
+	if hits3D({ uid = 0, kind = "wall", shape = sh, y0 = y0, y1 = y1, wallIndex = wi }, occ) then
+		return false, "overlap"
+	end
+	if hitsStructure(geo, sh, y0, y1) then
+		return false, "overlap"
 	end
 	return true, nil
 end
@@ -316,33 +527,47 @@ local function checkCeiling(
 	occ: Occupancy,
 	limits: Limits
 ): (boolean, string?)
+	if geo.openAir then
+		return false, "no_ceiling"
+	end
 	if p.cell.y ~= 0 then
 		return false, "bad_level"
 	end
-	local u = unit(limits)
-	local fp = Grid.footprintRect(p.cell.x, p.cell.z, def.footprint, p.rotation, u)
-	local h = Validate.heightGrid(def, limits)
-	local overMezz = false
-	for x = fp.x, fp.x + fp.w - 1 do
-		for z = fp.z, fp.z + fp.d - 1 do
-			if not Geometry.cellInside(geo, x, z) then
-				return false, "out_of_bounds"
-			end
-			if Geometry.cellInMezzanine(geo, x, z) then
-				overMezz = true
+	local sh = Validate.shapeOf(p, def, limits)
+	local keys = Grid.shapeCells(sh)
+	local h = Validate.heightGrid(def, limits) * scaleOf(p)
+	local floorBelow = 0
+	local mezz = geo.mezzanine
+	for _, k in keys do
+		if not geo.cells[k] then
+			return false, "out_of_bounds"
+		end
+		if mezz and mezz.cells[k] then
+			floorBelow = math.max(floorBelow, mezz.height)
+		end
+		local x, z = Grid.unkey(k)
+		floorBelow = math.max(floorBelow, Geometry.supportHeightAt(geo, x, z))
+	end
+	for _, st in geo.stairs do
+		for _, k in Grid.rectCells(st.rect) do
+			if table.find(keys, k) then
+				floorBelow = math.max(floorBelow, st.to)
 			end
 		end
 	end
-	local bottom = minCeiling(geo, fp) - h
-	local mezz = geo.mezzanine
-	local floorBelow = if overMezz and mezz then mezz.height else 0
-	if bottom < floorBelow then
+	local top = minCeilingShape(geo, sh)
+	local bottom = top - h
+	if bottom < floorBelow - SPAN_EPS then
 		return false, "too_tall"
 	end
-	for _, k in Grid.rectCells(fp) do
-		if occ.ceiling[k] then
-			return false, "overlap"
-		end
+	if shapeHitsList(sh, keys, occ.ceiling, occ) then
+		return false, "overlap"
+	end
+	if hits3D({ uid = 0, kind = "ceiling", shape = sh, y0 = bottom, y1 = top }, occ) then
+		return false, "overlap"
+	end
+	if hitsStructure(geo, sh, bottom, top) then
+		return false, "overlap"
 	end
 	return true, nil
 end
@@ -416,7 +641,8 @@ local function checkMount(
 	end
 	if mp.maxFootprint then
 		local mf = mp.maxFootprint :: { number }
-		local a, b = def.footprint[1], def.footprint[2]
+		local sc = scaleOf(p)
+		local a, b = def.footprint[1] * sc, def.footprint[2] * sc
 		local fitsStraight = a <= mf[1] + 1e-9 and b <= mf[2] + 1e-9
 		local fitsTurned = b <= mf[1] + 1e-9 and a <= mf[2] + 1e-9
 		local fits = if p.rotation % 2 == 0 then fitsStraight else fitsTurned
@@ -428,6 +654,59 @@ local function checkMount(
 		return false, "mount_occupied"
 	end
 	return true, nil
+end
+
+--- Structural check of the wave-2 transform fields (angle, fine, scale).
+--- Reasons: bad_angle, bad_fine, bad_scale, bad_rotation (free angle on an item
+--- without all four rotations, or on a wall item).
+function Validate.checkTransform(def: ItemDef, p: Placement, limits: Limits): (boolean, string?)
+	local a: any = p.angle
+	if a ~= nil then
+		if type(a) ~= "number" or a ~= a or a % 1 ~= 0 or a < 0 or a > 359 then
+			return false, "bad_angle"
+		end
+		if p.surface == "wall" or #def.rotations < 4 then
+			return false, "bad_rotation"
+		end
+	end
+	local f: any = p.fine
+	if f ~= nil then
+		local m = limits.fineMax or 3
+		if type(f) ~= "table" or #f ~= 2 then
+			return false, "bad_fine"
+		end
+		for i = 1, 2 do
+			local v = f[i]
+			if type(v) ~= "number" or v ~= v or v % 1 ~= 0 or v < -m or v > m then
+				return false, "bad_fine"
+			end
+		end
+	end
+	local sc: any = p.scale
+	if sc ~= nil then
+		local r = limits.scaleRange or { 0.75, 1.25 }
+		if type(sc) ~= "number" or sc ~= sc or sc < r[1] - 1e-9 or sc > r[2] + 1e-9 then
+			return false, "bad_scale"
+		end
+	end
+	return true, nil
+end
+
+--- The transform an item keeps when it is moved to `surface` with `rotation`:
+--- a free angle turns with the quarter rotation (and is dropped on walls or when
+--- it lands back on the grid); fine nudge and scale are kept.
+function Validate.carryTransform(
+	it: { rotation: number, angle: number?, fine: { number }?, scale: number? },
+	surface: string,
+	rotation: number
+): (number?, { number }?, number?)
+	local angle: number? = nil
+	if it.angle ~= nil and surface ~= "wall" then
+		local a = ((it.angle :: number) + (rotation - it.rotation) * 90) % 360
+		angle = if a == (rotation % 4) * 90 then nil else a
+	end
+	local fine = if it.fine then { (it.fine :: { number })[1], (it.fine :: { number })[2] } else nil
+	return angle, fine, it.scale
 end
 
 -- Shared core: def + placement against the room, ignoring `ignore` uids.
@@ -466,11 +745,15 @@ local function checkPlacement(
 	if not hasValue(def.rotations, p.rotation * 90) then
 		return false, "bad_rotation"
 	end
+	local okT, whyT = Validate.checkTransform(def, p, limits)
+	if not okT then
+		return false, whyT
+	end
 	local ignore: { [number]: boolean } = {}
 	if movingUid then
 		ignore[movingUid :: number] = true
 	end
-	local occ = buildOccupancy(room, catalog, limits, ignore)
+	local occ = buildOccupancy(room, catalog, limits, ignore, geo)
 	if p.surface == "floor" then
 		return checkFloor(geo, def, p, occ, limits)
 	elseif p.surface == "wall" then
@@ -508,7 +791,7 @@ function Validate.place(
 	if geo == nil then
 		return false, "bad_template"
 	end
-	return checkPlacement(room, def, req, catalog, geo, limits, nil)
+	return checkPlacement(room, def, req :: any, catalog, geo, limits, nil)
 end
 
 function Validate.move(
@@ -531,7 +814,43 @@ function Validate.move(
 	if geo == nil then
 		return false, "bad_template"
 	end
-	return checkPlacement(room, def, req, catalog, geo, limits, req.uid)
+	local angle, fine, scale = Validate.carryTransform(it, req.surface, req.rotation)
+	local p: Placement = {
+		surface = req.surface,
+		cell = req.cell,
+		rotation = req.rotation,
+		wallIndex = req.wallIndex,
+		parentUid = req.parentUid,
+		mountPoint = req.mountPoint,
+		angle = angle,
+		fine = fine,
+		scale = scale,
+	}
+	return checkPlacement(room, def, p, catalog, geo, limits, req.uid)
+end
+
+--- Checks one placement (including angle/fine/scale) of `itemId` against the
+--- room, ignoring `ignoreUid` (no caps, no ownership). Used by group ops and
+--- SetFineTransform.
+function Validate.fits(
+	room: RoomState,
+	itemId: string,
+	p: Placement,
+	catalog: CatalogLike,
+	template: TemplateDef,
+	limits: Limits,
+	ignoreUid: number?,
+	ctx: Context?
+): (boolean, string?)
+	local def = catalog:get(itemId)
+	if def == nil then
+		return false, "unknown_item"
+	end
+	local geo = getGeometry(room, template, limits, ctx)
+	if geo == nil then
+		return false, "bad_template"
+	end
+	return checkPlacement(room, def, p, catalog, geo, limits, ignoreUid)
 end
 
 function Validate.checkRoom(

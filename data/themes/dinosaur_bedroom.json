@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 2,
-  "template": "square_small"
+  "template": "square_small",
+  "twists": [
+    "go_green",
+    "cuddly_crew"
+  ]
 }

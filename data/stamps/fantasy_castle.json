@@ -1,0 +1,21 @@
+{
+  "id": "fantasy_castle",
+  "name": "Castle",
+  "set": "fantasy",
+  "key": {
+    "E": 15,
+    "N": 13,
+    "P": 11,
+    "S": 9
+  },
+  "rows": [
+    "E.E.....E.E",
+    "EEE..P..EEE",
+    "EEE.EEE.EEE",
+    "EEEEEEEEEEE",
+    "EESEEEEESEE",
+    "EEEEEEEEEEE",
+    "EEEENNNEEEE",
+    "EEEENNNEEEE"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "aquarium_scifi",
+  "name": "Alien Specimen Tank",
+  "family": "aquarium",
+  "category": "props",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "water",
+    "fish",
+    "sand"
+  ],
+  "defaultColors": {
+    "frame": "#3B4654",
+    "water": "#A9C6D9",
+    "fish": "#2EC4E6",
+    "sand": "#F7FAFC"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "water": [
+      "glass"
+    ],
+    "fish": [
+      "plastic"
+    ],
+    "sand": [
+      "stone"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "scifi": 1.0,
+    "underwater": 1.0,
+    "ocean": 0.7,
+    "science": 0.6,
+    "tech": 0.5,
+    "chrome": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 200
+  },
+  "cost": {
+    "coins": 200
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "aquarium"
+  }
+}

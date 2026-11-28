@@ -1,0 +1,51 @@
+{
+  "id": "corner_coffee_shop",
+  "title": "A Corner Coffee Shop",
+  "blurb": "Espresso, pastries and mismatched chairs.",
+  "family": "cozy",
+  "requiredTags": {
+    "coffee": 1.0,
+    "cozy": 0.7,
+    "pastry": 0.4
+  },
+  "bonusTags": {
+    "books": 0.3,
+    "plants": 0.3
+  },
+  "offThemeTags": {
+    "spooky": -0.5,
+    "villain": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        15,
+        40
+      ],
+      [
+        140,
+        170
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.45,
+      0.75
+    ],
+    "warmth": [
+      0.6,
+      0.95
+    ]
+  },
+  "difficulty": 2,
+  "template": "l_shape",
+  "twists": [
+    "seat_for_four",
+    "bake_sale"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "spooky_cute_candy_corn",
+  "name": "Candy Corn",
+  "set": "spooky_cute",
+  "key": {
+    "O": 4,
+    "W": 2,
+    "Y": 5
+  },
+  "rows": [
+    "...W...",
+    "..WWW..",
+    "..YYY..",
+    ".YYYYY.",
+    ".OOOOO.",
+    "OOOOOOO"
+  ]
+}

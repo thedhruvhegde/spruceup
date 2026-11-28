@@ -1,0 +1,20 @@
+{
+  "id": "spooky_cute_ghost",
+  "name": "Little Ghost",
+  "set": "spooky_cute",
+  "key": {
+    "K": 1,
+    "M": 12,
+    "W": 2
+  },
+  "rows": [
+    "..WWWW..",
+    ".WWWWWW.",
+    "WWKWWKWW",
+    "WWWWWWWW",
+    "WWWMMWWW",
+    "WWWWWWWW",
+    "WWWWWWWW",
+    "W.WW.WW."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "magazine_rack_seventies",
+  "name": "Groovy Magazine Rack",
+  "family": "magazine_rack",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "magazines"
+  ],
+  "defaultColors": {
+    "frame": "#D9822B",
+    "magazines": "#8E5A2E"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "magazines": [
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "book"
+  ],
+  "themeTags": {
+    "retro": 1.0,
+    "seventies": 1.0,
+    "books": 0.6,
+    "vintage": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "magazine_rack"
+  }
+}

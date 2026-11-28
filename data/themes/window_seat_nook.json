@@ -1,0 +1,47 @@
+{
+  "id": "window_seat_nook",
+  "title": "A Window-Seat Nook",
+  "blurb": "Cushions, a blanket and the rain outside.",
+  "family": "cozy",
+  "requiredTags": {
+    "cozy": 1.0,
+    "soft": 0.7,
+    "books": 0.5
+  },
+  "bonusTags": {
+    "warm": 0.3,
+    "plush": 0.3
+  },
+  "offThemeTags": {
+    "industrial": -0.5,
+    "neon": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        20,
+        45
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.35,
+      0.65
+    ],
+    "warmth": [
+      0.6,
+      0.95
+    ]
+  },
+  "difficulty": 1,
+  "template": "cozy_nook",
+  "twists": [
+    "pillow_party",
+    "cozy_reading"
+  ]
+}

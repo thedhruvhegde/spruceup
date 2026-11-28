@@ -1,0 +1,63 @@
+{
+  "id": "magazine_rack_cafe",
+  "name": "Café Newspaper Rack",
+  "family": "magazine_rack",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "magazines"
+  ],
+  "defaultColors": {
+    "frame": "#8A5A3C",
+    "magazines": "#3F6E5A"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "magazines": [
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "book"
+  ],
+  "themeTags": {
+    "coffee": 1.0,
+    "books": 0.6,
+    "cozy": 0.5,
+    "kitchen": 0.3,
+    "retro": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "magazine_rack"
+  }
+}

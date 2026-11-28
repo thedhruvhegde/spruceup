@@ -1,0 +1,148 @@
+{
+  "id": "potion_shelf_villain",
+  "name": "Mad Lab Shelf",
+  "family": "potion_shelf",
+  "category": "storage",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "bottles",
+    "corks"
+  ],
+  "defaultColors": {
+    "frame": "#2A2A30",
+    "bottles": "#FF3B3B",
+    "corks": "#D7263D"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bottles": [
+      "glass",
+      "neon"
+    ],
+    "corks": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf_1",
+      "offset": [
+        0,
+        0.3,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    },
+    {
+      "name": "shelf_2",
+      "offset": [
+        0,
+        1.87,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    },
+    {
+      "name": "shelf_3",
+      "offset": [
+        0,
+        3.43,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    },
+    {
+      "name": "top",
+      "offset": [
+        0,
+        5.0,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "storage",
+    "shelf"
+  ],
+  "themeTags": {
+    "villain": 1.0,
+    "arcane": 0.8,
+    "science": 0.5,
+    "glow": 0.3,
+    "tech": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "potion_shelf"
+  }
+}

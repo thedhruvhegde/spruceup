@@ -1,0 +1,63 @@
+{
+  "id": "back_to_school_study",
+  "title": "A Back-to-School Study",
+  "blurb": "Fresh notebooks, a globe and a good desk lamp.",
+  "family": "seasonal",
+  "requiredTags": {
+    "study": 1.0,
+    "books": 0.7,
+    "kids": 0.4
+  },
+  "bonusTags": {
+    "art": 0.3,
+    "globe": 0.3
+  },
+  "offThemeTags": {
+    "spooky": -0.4,
+    "villain": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        200,
+        230
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        40,
+        60
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.75
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.6,
+      0.9
+    ],
+    "warmth": [
+      0.4,
+      0.75
+    ]
+  },
+  "difficulty": 1,
+  "template": "studio_apartment",
+  "availability": {
+    "recurring": {
+      "month": 8,
+      "dayFrom": 15,
+      "monthTo": 9,
+      "dayTo": 20
+    }
+  },
+  "twists": [
+    "table_talk",
+    "cozy_reading"
+  ]
+}

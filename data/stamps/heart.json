@@ -1,7 +1,11 @@
 {
   "id": "heart",
   "name": "Heart",
-  "key": {"R": 3, "W": 2},
+  "set": "shapes",
+  "key": {
+    "R": 3,
+    "W": 2
+  },
   "rows": [
     "..RR...RR..",
     ".RRRR.RRRR.",

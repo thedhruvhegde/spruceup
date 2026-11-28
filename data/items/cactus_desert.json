@@ -1,0 +1,67 @@
+{
+  "id": "cactus_desert",
+  "name": "Desert Saguaro",
+  "family": "cactus",
+  "category": "plants",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "cactus",
+    "flower"
+  ],
+  "defaultColors": {
+    "pot": "#6E9B5A",
+    "cactus": "#5E9B4A",
+    "flower": "#F0D9B5"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "tile",
+      "plastic"
+    ],
+    "cactus": [
+      "plastic"
+    ],
+    "flower": [
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "plant_small"
+  ],
+  "themeTags": {
+    "plants": 0.8,
+    "summer": 0.7,
+    "rustic": 0.6,
+    "nature": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "cactus"
+  }
+}

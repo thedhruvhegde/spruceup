@@ -1,0 +1,178 @@
+[
+  {
+    "craft": {
+      "checks": {
+        "floorTreated": true,
+        "focalPoint": true,
+        "function": true,
+        "lighting": true,
+        "overlapFree": true,
+        "variety": true,
+        "walkable": true,
+        "wallsTreated": true
+      },
+      "completeness": 1,
+      "total": 100
+    },
+    "id": "cozy_cabin",
+    "items": 41,
+    "lights": 8,
+    "template": "square_small",
+    "theme": "cozy_cabin",
+    "themeMatch": 93.34612995088709
+  },
+  {
+    "craft": {
+      "checks": {
+        "floorTreated": true,
+        "focalPoint": true,
+        "function": true,
+        "lighting": false,
+        "overlapFree": true,
+        "variety": true,
+        "walkable": true,
+        "wallsTreated": true
+      },
+      "completeness": 0.925,
+      "total": 85
+    },
+    "id": "wizard_study",
+    "items": 31,
+    "lights": 6,
+    "template": "castle_hall",
+    "theme": "wizard_study",
+    "themeMatch": 89.28933847865352
+  },
+  {
+    "craft": {
+      "checks": {
+        "floorTreated": true,
+        "focalPoint": true,
+        "function": true,
+        "lighting": true,
+        "overlapFree": true,
+        "variety": true,
+        "walkable": false,
+        "wallsTreated": true
+      },
+      "completeness": 0.95,
+      "total": 90
+    },
+    "id": "starship_cabin",
+    "items": 40,
+    "lights": 8,
+    "template": "spaceship_cabin",
+    "theme": "starship_cabin",
+    "themeMatch": 89.98907610253136
+  },
+  {
+    "craft": {
+      "checks": {
+        "floorTreated": true,
+        "focalPoint": true,
+        "function": true,
+        "lighting": true,
+        "overlapFree": true,
+        "variety": true,
+        "walkable": false,
+        "wallsTreated": true
+      },
+      "completeness": 0.95,
+      "total": 90
+    },
+    "id": "sweetheart_bakery",
+    "items": 47,
+    "lights": 5,
+    "template": "long_rect",
+    "theme": "sweetheart_bakery",
+    "themeMatch": 90.6249471614291
+  },
+  {
+    "craft": {
+      "checks": {
+        "floorTreated": true,
+        "focalPoint": true,
+        "function": true,
+        "lighting": true,
+        "overlapFree": true,
+        "variety": true,
+        "walkable": false,
+        "wallsTreated": true
+      },
+      "completeness": 0.95,
+      "total": 90
+    },
+    "id": "greenhouse_conservatory",
+    "items": 24,
+    "lights": 3,
+    "template": "greenhouse",
+    "theme": "greenhouse_conservatory",
+    "themeMatch": 90.85384562517783
+  },
+  {
+    "craft": {
+      "checks": {
+        "floorTreated": true,
+        "focalPoint": true,
+        "function": true,
+        "lighting": true,
+        "overlapFree": true,
+        "variety": true,
+        "walkable": false,
+        "wallsTreated": true
+      },
+      "completeness": 0.95,
+      "total": 90
+    },
+    "id": "rooftop_terrace",
+    "items": 37,
+    "lights": 5,
+    "template": "rooftop_terrace",
+    "theme": "rooftop_cocktail_terrace",
+    "themeMatch": 92.61804775329608
+  },
+  {
+    "craft": {
+      "checks": {
+        "floorTreated": true,
+        "focalPoint": true,
+        "function": true,
+        "lighting": true,
+        "overlapFree": true,
+        "variety": true,
+        "walkable": false,
+        "wallsTreated": true
+      },
+      "completeness": 0.95,
+      "total": 90
+    },
+    "id": "halloween_attic",
+    "items": 34,
+    "lights": 7,
+    "template": "attic_slanted",
+    "theme": "halloween_party",
+    "themeMatch": 83.52306458390512
+  },
+  {
+    "craft": {
+      "checks": {
+        "floorTreated": true,
+        "focalPoint": true,
+        "function": true,
+        "lighting": true,
+        "overlapFree": true,
+        "variety": true,
+        "walkable": false,
+        "wallsTreated": true
+      },
+      "completeness": 0.95,
+      "total": 90
+    },
+    "id": "beach_hut",
+    "items": 34,
+    "lights": 5,
+    "template": "beach_hut",
+    "theme": "tropical_beach_hut",
+    "themeMatch": 95.80488871545442
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "id": "letter_u",
+  "name": "Letter U",
+  "set": "letters",
+  "key": {
+    "K": 1
+  },
+  "rows": [
+    "K...K",
+    "K...K",
+    "K...K",
+    "K...K",
+    "K...K",
+    "K...K",
+    ".KKK."
+  ]
+}

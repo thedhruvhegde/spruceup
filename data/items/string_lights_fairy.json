@@ -1,0 +1,70 @@
+{
+  "id": "string_lights_fairy",
+  "name": "Firefly String Lights",
+  "family": "string_lights",
+  "category": "lighting",
+  "footprint": [
+    8.0,
+    0.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "wall",
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "wire",
+    "bulbs"
+  ],
+  "defaultColors": {
+    "wire": "#4E6B4A",
+    "bulbs": "#FFE89A"
+  },
+  "materialOptions": {
+    "wire": [
+      "plastic",
+      "metal"
+    ],
+    "bulbs": [
+      "glass",
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "festive": 0.6,
+    "cute": 0.5,
+    "glow": 0.5,
+    "forest": 0.4,
+    "pastel": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE89A",
+    "defaultBrightness": 0.8,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "string_lights"
+  }
+}

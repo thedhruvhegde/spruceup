@@ -19,7 +19,33 @@
 	  slant = { axis = "x" | "z", low = <grid> }   ("slanted" ceilings: the ceiling
 	      rises linearly from `low` at the min side of `axis` to the ceiling height
 	      at the max side)
+	  vault = { axis = "x" | "z", rise = <grid>, shape = "barrel" | "gable" }
+	      ("vaulted" ceilings: the vault RUNS along `axis`; across it the ceiling
+	      rises from the ceiling height at the bounds to +rise at the middle.)
+	  dome = { rise = <grid> }   ("dome" ceilings: spring line at the ceiling
+	      height on every wall, apex +rise at the bounds centre. The profile uses
+	      the polygon gauge s(p) = max_i n_i.(p - c) / d_i, h = H + rise*sqrt(1 - s^2),
+	      so it meets every wall exactly at H. The polygon must be star-shaped
+	      around the bounds centre.) Without `dome`, a dome ceiling is flat (wave 1).
+	  halfWall = <grid>          walls are capped at this height (rooftop, gazebo)
+	  openAir = true             no ceiling at all; the ceiling height is the sky
+	                             limit for tall items; ceiling items are rejected
+	  glassWalls = "all" | { wallIndex }   glass walls (rendered transparent; no wall items)
+	  glassCeiling = true        glass ceiling (rendering only)
 	  mezzanine.stairs = { rect = {x, z, w, d}, ascend = "+x" | "-x" | "+z" | "-z" }
+	  platforms = { { polygon, height, stairs = { rect, ascend }? } }
+	      solid raised floors (split level, decks). Cells under a platform are not
+	      ground cells; items stand on the platform at y = height.
+	All ceiling profiles are concave, so the minimum ceiling height over any
+	rectangle is reached at one of its corners (Validate relies on this).
+
+	Levels (floor placement cell.y):
+	  Geometry.levelCells(geo, y) -> { [cellKey]: true }?    nil = no such level
+	  Geometry.cellOnLevel(geo, y, x, z) -> boolean
+	  geo.levels = { { height, kind = "ground" | "mezzanine" | "platform", cells } }
+	  geo.stairs = { { rect, ascend, from, to } }  every flight (mezzanine and platforms)
+	  Geometry.supportHeightAt(geo, x, z) -> number   top of the solid floor under a cell
+	  Geometry.structureSolids(geo) -> { { cells, y0, y1 } }  platforms, mezzanine slab, stairs
 
 	Layout tweaks (Types.LayoutTweaks):
 	  wallLengthDeltas[i] = d  moves wall i OUTWARD along its normal by d grid
@@ -53,6 +79,7 @@ export type Opening = {
 
 export type Wall = {
 	index: number,
+	glass: boolean,
 	a: Point, -- start vertex
 	b: Point, -- end vertex
 	length: number,
@@ -67,7 +94,7 @@ export type Wall = {
 
 export type Slant = { axis: "x" | "z", low: number, high: number, min: number, max: number }
 
-export type Stairs = { rect: Rect, ascend: string }
+export type Stairs = { rect: Rect, ascend: string, from: number, to: number }
 
 export type Mezzanine = {
 	polygon: { Point },
@@ -76,6 +103,19 @@ export type Mezzanine = {
 	cells: { [number]: boolean },
 	stairs: Stairs?,
 }
+
+export type Platform = {
+	polygon: { Point },
+	height: number,
+	cells: { [number]: boolean },
+	stairs: Stairs?,
+}
+
+export type Level = { height: number, kind: string, cells: { [number]: boolean } }
+
+export type Vault = { axis: "x" | "z", rise: number, shape: string, min: number, max: number }
+
+export type Dome = { rise: number, cx: number, cz: number, edges: { { number } } } -- {nx, nz, d}
 
 export type Geometry = {
 	templateId: string,
@@ -86,7 +126,16 @@ export type Geometry = {
 	ceiling: CeilingType,
 	ceilingHeight: number,
 	slant: Slant?,
+	vault: Vault?,
+	dome: Dome?,
+	openAir: boolean,
+	halfWall: number?,
+	glassCeiling: boolean,
 	mezzanine: Mezzanine?,
+	platforms: { Platform },
+	levels: { Level },
+	levelIndex: { [number]: { [number]: boolean } },
+	stairs: { Stairs },
 	bounds: { minX: number, minZ: number, maxX: number, maxZ: number },
 	cells: { [number]: boolean },
 	cellCount: number,
@@ -236,17 +285,132 @@ local function heightAt(ceilingHeight: number, slant: Slant?, x: number, z: numb
 	return slant.low + (slant.high - slant.low) * t
 end
 
+local function vaultAt(v: Vault, x: number, z: number): number
+	local c = if v.axis == "x" then z else x
+	local t = 2 * (c - v.min) / math.max(v.max - v.min, EPS) - 1
+	t = math.clamp(t, -1, 1)
+	local f = if v.shape == "gable" then 1 - math.abs(t) else math.sqrt(math.max(0, 1 - t * t))
+	return v.rise * f
+end
+
+--- Polygon gauge around the dome centre (1 on the walls, 0 at the centre).
+function Geometry.domeGauge(d: Dome, x: number, z: number): number
+	local s = 0
+	for _, e in d.edges do
+		s = math.max(s, (e[1] * (x - d.cx) + e[2] * (z - d.cz)) / e[3])
+	end
+	return s
+end
+
+local function domeAt(d: Dome, x: number, z: number): number
+	local s = math.clamp(Geometry.domeGauge(d, x, z), 0, 1)
+	return d.rise * math.sqrt(math.max(0, 1 - s * s))
+end
+
+local function profileAt(h: number, slant: Slant?, vault: Vault?, dome: Dome?, x: number, z: number): number
+	if vault then
+		return h + vaultAt(vault, x, z)
+	elseif dome then
+		return h + domeAt(dome, x, z)
+	end
+	return heightAt(h, slant, x, z)
+end
+
 function Geometry.ceilingHeightAt(geo: Geometry, x: number, z: number): number
-	return heightAt(geo.ceilingHeight, geo.slant, x, z)
+	return profileAt(geo.ceilingHeight, geo.slant, geo.vault, geo.dome, x, z)
 end
 
 function Geometry.wallPoint(wall: Wall, along: number): Point
 	return { x = wall.a.x + wall.dir.x * along, z = wall.a.z + wall.dir.z * along }
 end
 
+local function wallTop(
+	h: number,
+	slant: Slant?,
+	vault: Vault?,
+	dome: Dome?,
+	half: number?,
+	x: number,
+	z: number
+): number
+	local top = if dome then h else profileAt(h, slant, vault, nil, x, z)
+	if half then
+		top = math.min(top, half)
+	end
+	return top
+end
+
+--- Height of the physical wall at `along` (the ceiling line, capped by half walls;
+--- the dome's spring line).
 function Geometry.wallHeightAt(geo: Geometry, wall: Wall, along: number): number
 	local p = Geometry.wallPoint(wall, along)
-	return Geometry.ceilingHeightAt(geo, p.x, p.z)
+	return wallTop(geo.ceilingHeight, geo.slant, geo.vault, geo.dome, geo.halfWall, p.x, p.z)
+end
+
+--- True when the wall's top is not a straight line (vault gable ends, chamfers under vaults).
+function Geometry.wallCurved(geo: Geometry, wall: Wall): boolean
+	if geo.vault == nil or geo.halfWall ~= nil then
+		return false
+	end
+	local v = geo.vault :: Vault
+	if v.shape == "gable" then
+		-- piecewise linear: curved only if the ridge crosses the wall
+		local c0 = if v.axis == "x" then wall.a.z else wall.a.x
+		local c1 = if v.axis == "x" then wall.b.z else wall.b.x
+		local mid = (v.min + v.max) / 2
+		return (c0 - mid) * (c1 - mid) < 0
+	end
+	local c0 = if v.axis == "x" then wall.a.z else wall.a.x
+	local c1 = if v.axis == "x" then wall.b.z else wall.b.x
+	return math.abs(c0 - c1) > EPS
+end
+
+function Geometry.levelCells(geo: Geometry, y: number): { [number]: boolean }?
+	return geo.levelIndex[y]
+end
+
+function Geometry.cellOnLevel(geo: Geometry, y: number, x: number, z: number): boolean
+	local set = geo.levelIndex[y]
+	return set ~= nil and set[Grid.key(x, z)] == true
+end
+
+function Geometry.cellInPlatform(geo: Geometry, x: number, z: number): Platform?
+	local k = Grid.key(x, z)
+	for _, p in geo.platforms do
+		if p.cells[k] then
+			return p
+		end
+	end
+	return nil
+end
+
+--- Top of the solid floor under a cell (platform height, else 0). A mezzanine
+--- is not solid underneath.
+function Geometry.supportHeightAt(geo: Geometry, x: number, z: number): number
+	local p = Geometry.cellInPlatform(geo, x, z)
+	return if p then p.height else 0
+end
+
+export type Solid = { cells: { [number]: boolean }, y0: number, y1: number }
+
+--- Solid structure volumes items must not intersect (wall items, ceiling items).
+function Geometry.structureSolids(geo: Geometry): { Solid }
+	local out: { Solid } = {}
+	for _, p in geo.platforms do
+		table.insert(out, { cells = p.cells, y0 = 0, y1 = p.height })
+	end
+	local m = geo.mezzanine
+	if m then
+		table.insert(out, { cells = m.cells, y0 = m.height - m.thickness, y1 = m.height })
+	end
+	for _, st in geo.stairs do
+		local set: { [number]: boolean } = {}
+		for _, k in Grid.rectCells(st.rect) do
+			set[k] = true
+		end
+		table.insert(out, { cells = set, y0 = st.from, y1 = st.to })
+	end
+	return out
 end
 
 function Geometry.cellInside(geo: Geometry, x: number, z: number): boolean
@@ -259,12 +423,13 @@ function Geometry.cellInMezzanine(geo: Geometry, x: number, z: number): boolean
 end
 
 function Geometry.cellInStairs(geo: Geometry, x: number, z: number): boolean
-	local m = geo.mezzanine
-	if m == nil or m.stairs == nil then
-		return false
+	for _, st in geo.stairs do
+		local r = st.rect
+		if x >= r.x and x < r.x + r.w and z >= r.z and z < r.z + r.d then
+			return true
+		end
 	end
-	local r = (m.stairs :: Stairs).rect
-	return x >= r.x and x < r.x + r.w and z >= r.z and z < r.z + r.d
+	return false
 end
 
 function Geometry.floorRects(geo: Geometry): { Rect }
@@ -287,7 +452,7 @@ end
 --- combination is invalid. Reason codes: bad_template, bad_size, bad_wall,
 --- wall_limit, wall_fixed, off_grid, bad_polygon, wall_too_short, too_large,
 --- ceiling_limit, door_fixed, too_many_windows, bad_opening, opening_off_wall,
---- opening_overlap, mezzanine_outside, stairs_outside.
+--- opening_overlap, mezzanine_outside, stairs_outside, platform_outside, platform_overlap.
 function Geometry.build(
 	template: TemplateDef,
 	size: string,
@@ -386,6 +551,60 @@ function Geometry.build(
 	if slantErr then
 		return nil, slantErr
 	end
+	local raw: any = template
+	local vault: Vault? = nil
+	local dome: Dome? = nil
+	if template.ceiling == "vaulted" and type(raw.vault) == "table" then
+		local v = raw.vault
+		if (v.axis ~= "x" and v.axis ~= "z") or type(v.rise) ~= "number" or v.rise <= 0 then
+			return nil, "bad_template"
+		end
+		local axis: "x" | "z" = v.axis
+		vault = {
+			axis = axis,
+			rise = v.rise,
+			shape = if v.shape == "gable" then "gable" else "barrel",
+			min = if axis == "x" then minZ else minX,
+			max = if axis == "x" then maxZ else maxX,
+		}
+	elseif template.ceiling == "dome" and type(raw.dome) == "table" then
+		local rise = raw.dome.rise
+		if type(rise) ~= "number" or rise <= 0 then
+			return nil, "bad_template"
+		end
+		local cx, cz = (minX + maxX) / 2, (minZ + maxZ) / 2
+		local edges: { { number } } = {}
+		local np = #poly
+		for i = 1, np do
+			local a, b = poly[i], poly[(i % np) + 1]
+			local _, inward = wallFrame(a, b)
+			local nx, nz = -inward.x, -inward.z
+			local d = nx * (a.x - cx) + nz * (a.z - cz)
+			if d <= EPS then
+				return nil, "bad_template" -- not star-shaped around the centre
+			end
+			table.insert(edges, { nx, nz, d })
+		end
+		dome = { rise = rise, cx = cx, cz = cz, edges = edges }
+	end
+	local openAir = raw.openAir == true
+	local halfWall: number? = if type(raw.halfWall) == "number" then raw.halfWall else nil
+	if halfWall ~= nil and (halfWall <= 0 or halfWall > ceilingHeight) then
+		return nil, "bad_template"
+	end
+	local glassSet: { [number]: boolean } = {}
+	if raw.glassWalls == "all" then
+		for i = 1, n do
+			glassSet[i] = true
+		end
+	elseif type(raw.glassWalls) == "table" then
+		for _, i in raw.glassWalls do
+			glassSet[i] = true
+		end
+	end
+	local function topAt(x: number, z: number): number
+		return wallTop(ceilingHeight, slant, vault, dome, halfWall, x, z)
+	end
 
 	-- 4. walls
 	local walls: { Wall } = {}
@@ -397,14 +616,15 @@ function Geometry.build(
 		end
 		walls[i] = {
 			index = i,
+			glass = glassSet[i] == true,
 			a = a,
 			b = b,
 			length = l,
 			dir = dir,
 			normal = inward,
 			outward = { x = -inward.x, z = -inward.z },
-			height = heightAt(ceilingHeight, slant, a.x, a.z),
-			heightEnd = heightAt(ceilingHeight, slant, b.x, b.z),
+			height = topAt(a.x, a.z),
+			heightEnd = topAt(b.x, b.z),
 			axisAligned = a.x == b.x or a.z == b.z,
 			openings = {},
 		}
@@ -450,12 +670,15 @@ function Geometry.build(
 		if offset < margin or offset + slot.width > math.floor(wall.length + EPS) - margin then
 			return "opening_off_wall"
 		end
-		local top = sill + slot.height
+		local height = slot.height
 		local p0 = Geometry.wallPoint(wall, offset)
 		local p1 = Geometry.wallPoint(wall, offset + slot.width)
-		local h0 = heightAt(ceilingHeight, slant, p0.x, p0.z)
-		local h1 = heightAt(ceilingHeight, slant, p1.x, p1.z)
-		if top > math.min(h0, h1) - margin + EPS then
+		local h0 = topAt(p0.x, p0.z)
+		local h1 = topAt(p1.x, p1.z)
+		if halfWall ~= nil and slot.kind == "door" then
+			-- a door in a half wall is a gap through the full wall height
+			height = math.min(height, math.min(h0, h1))
+		elseif sill + height > math.min(h0, h1) - margin + EPS then
 			return "opening_off_wall"
 		end
 		for _, o in wall.openings do
@@ -469,7 +692,7 @@ function Geometry.build(
 			kind = slot.kind,
 			offset = offset,
 			width = slot.width,
-			height = slot.height,
+			height = height,
 			sill = sill,
 		})
 		return nil
@@ -535,12 +758,10 @@ function Geometry.build(
 	-- 6. floor cells
 	local cells, count = Grid.rasterizePolygon(poly)
 
-	-- 7. mezzanine (vertices lying on a moved wall follow it)
-	local mezz: Mezzanine? = nil
-	if template.mezzanine then
-		local rawM: any = template.mezzanine
-		local mpoly = toPoints(rawM.polygon, scale)
-		for _, v in mpoly do
+	-- 7. mezzanine and platforms (vertices lying on a moved wall follow it)
+	local function follow(rawPoly: { { number } }): { Point }
+		local out = toPoints(rawPoly, scale)
+		for _, v in out do
 			local dx, dz = 0, 0
 			for wi, d in moves do
 				local a, b = base[wi], base[(wi % n) + 1]
@@ -553,6 +774,38 @@ function Geometry.build(
 			v.x = round(v.x + dx)
 			v.z = round(v.z + dz)
 		end
+		return out
+	end
+	local headroom = limit(limits, "mezzanineHeadroomGrid", 16)
+	local claimed: { [number]: boolean } = {} -- cells used by raised levels or stairs
+	local allStairs: { Stairs } = {}
+	local function stairsOf(rawSt: any, to: number, own: { [number]: boolean }): (Stairs?, string?)
+		if type(rawSt) ~= "table" or type(rawSt.rect) ~= "table" then
+			return nil, nil
+		end
+		local r = rawSt.rect
+		local rect = {
+			x = round(r[1] * scale),
+			z = round(r[2] * scale),
+			w = math.max(1, round(r[3] * scale)),
+			d = math.max(1, round(r[4] * scale)),
+		}
+		local ascend = tostring(rawSt.ascend or "+z")
+		if ascend ~= "+x" and ascend ~= "-x" and ascend ~= "+z" and ascend ~= "-z" then
+			return nil, "bad_template"
+		end
+		for _, k in Grid.rectCells(rect) do
+			if not cells[k] or own[k] or claimed[k] then
+				return nil, "stairs_outside"
+			end
+		end
+		return { rect = rect, ascend = ascend, from = 0, to = to }, nil
+	end
+
+	local mezz: Mezzanine? = nil
+	if template.mezzanine then
+		local rawM: any = template.mezzanine
+		local mpoly = follow(rawM.polygon)
 		if signedArea2(mpoly) <= 0 or not isSimple(mpoly) then
 			return nil, "bad_template"
 		end
@@ -562,25 +815,12 @@ function Geometry.build(
 				return nil, "mezzanine_outside"
 			end
 		end
-		local headroom = limit(limits, "mezzanineHeadroomGrid", 16)
 		if ceilingHeight - rawM.height < headroom then
 			return nil, "ceiling_limit"
 		end
-		local stairs: Stairs? = nil
-		if type(rawM.stairs) == "table" and type(rawM.stairs.rect) == "table" then
-			local r = rawM.stairs.rect
-			local rect = {
-				x = round(r[1] * scale),
-				z = round(r[2] * scale),
-				w = math.max(1, round(r[3] * scale)),
-				d = math.max(1, round(r[4] * scale)),
-			}
-			for _, k in Grid.rectCells(rect) do
-				if not cells[k] or mcells[k] then
-					return nil, "stairs_outside"
-				end
-			end
-			stairs = { rect = rect, ascend = tostring(rawM.stairs.ascend or "+z") }
+		local stairs, stErr = stairsOf(rawM.stairs, rawM.height, mcells)
+		if stErr then
+			return nil, stErr
 		end
 		mezz = {
 			polygon = mpoly,
@@ -589,6 +829,79 @@ function Geometry.build(
 			cells = mcells,
 			stairs = stairs,
 		}
+		if stairs then
+			table.insert(allStairs, stairs)
+			for _, k in Grid.rectCells(stairs.rect) do
+				claimed[k] = true
+			end
+		end
+	end
+
+	local platforms: { Platform } = {}
+	if type(raw.platforms) == "table" then
+		for _, rp in raw.platforms do
+			if type(rp) ~= "table" or type(rp.polygon) ~= "table" or type(rp.height) ~= "number" then
+				return nil, "bad_template"
+			end
+			if rp.height <= 0 or rp.height % 1 ~= 0 or ceilingHeight - rp.height < headroom then
+				return nil, "ceiling_limit"
+			end
+			local ppoly = follow(rp.polygon)
+			if signedArea2(ppoly) <= 0 or not isSimple(ppoly) then
+				return nil, "bad_template"
+			end
+			local pcells = Grid.rasterizePolygon(ppoly)
+			for k in pcells do
+				if not cells[k] then
+					return nil, "platform_outside"
+				end
+				if claimed[k] or (mezz and (mezz :: Mezzanine).cells[k]) then
+					return nil, "platform_overlap"
+				end
+			end
+			local stairs, stErr = stairsOf(rp.stairs, rp.height, pcells)
+			if stErr then
+				return nil, stErr
+			end
+			for k in pcells do
+				claimed[k] = true
+			end
+			if stairs then
+				table.insert(allStairs, stairs)
+				for _, k in Grid.rectCells(stairs.rect) do
+					claimed[k] = true
+				end
+			end
+			table.insert(platforms, { polygon = ppoly, height = rp.height, cells = pcells, stairs = stairs })
+		end
+	end
+
+	-- 8. levels
+	local ground: { [number]: boolean } = {}
+	for k in cells do
+		if not claimed[k] then
+			ground[k] = true
+		end
+	end
+	local levels: { Level } = { { height = 0, kind = "ground", cells = ground } }
+	if mezz then
+		table.insert(levels, { height = mezz.height, kind = "mezzanine", cells = mezz.cells })
+	end
+	for _, p in platforms do
+		table.insert(levels, { height = p.height, kind = "platform", cells = p.cells })
+	end
+	local levelIndex: { [number]: { [number]: boolean } } = {}
+	for _, l in levels do
+		local set = levelIndex[l.height]
+		if set == nil then
+			levelIndex[l.height] = l.cells
+		else
+			local merged = table.clone(set)
+			for k in l.cells do
+				merged[k] = true
+			end
+			levelIndex[l.height] = merged
+		end
 	end
 	local _ = windowCount
 
@@ -601,7 +914,16 @@ function Geometry.build(
 		ceiling = template.ceiling,
 		ceilingHeight = ceilingHeight,
 		slant = slant,
+		vault = vault,
+		dome = dome,
+		openAir = openAir,
+		halfWall = halfWall,
+		glassCeiling = raw.glassCeiling == true,
 		mezzanine = mezz,
+		platforms = platforms,
+		levels = levels,
+		levelIndex = levelIndex,
+		stairs = allStairs,
 		bounds = { minX = minX, minZ = minZ, maxX = maxX, maxZ = maxZ },
 		cells = cells,
 		cellCount = count,

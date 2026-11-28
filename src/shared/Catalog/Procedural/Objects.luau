@@ -14,23 +14,33 @@ local GLOWY: Kit.Opts = { emissive = true }
 B.counter = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
 	k.box("base", -W / 2 + 0.1, 0, -D / 2 + 0.35, W / 2 - 0.1, 0.25, D / 2) -- toe kick
-	k.box("base", -W / 2, 0.25, -D / 2 + 0.15, W / 2, H - 0.25, D / 2)
-	k.box("top", -W / 2, H - 0.25, -D / 2, W / 2, H, D / 2)
+	k.box("base", -W / 2, 0.25, -D / 2 + 0.2, W / 2, H - 0.25, D / 2)
+	k.rbox("top", -W / 2, H - 0.25, -D / 2, W / 2, H, D / 2, 0.12, "x")
 	local doors = math.max(1, math.floor(W / 2))
 	local dw = W / doors
 	for i = 0, doors - 1 do
-		local x = -W / 2 + dw * (i + 0.5)
-		k.cbox("handles", x, H - 0.6, -D / 2 + 0.075, math.min(0.8, dw * 0.5), 0.12, 0.15)
+		local x0 = -W / 2 + i * dw
+		k.rbox("base", x0 + 0.08, 0.35, -D / 2 + 0.1, x0 + dw - 0.08, H - 0.95, -D / 2 + 0.2, 0.12, "z")
+		k.rbox("base", x0 + 0.08, H - 0.85, -D / 2 + 0.1, x0 + dw - 0.08, H - 0.35, -D / 2 + 0.2, 0.1, "z")
+		k.cylX("handles", x0 + dw * 0.3, x0 + dw * 0.7, H - 0.6, -D / 2 + 0.06, 0.12)
+		k.ball("handles", x0 + dw * 0.5, H - 1.3, -D / 2 + 0.1, 0.2)
 	end
 end
 
 B.fridge = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
-	local split = H * 0.68
-	k.box("body", -W / 2, 0, -D / 2 + 0.15, W / 2, split - 0.03, D / 2)
-	k.box("body", -W / 2, split + 0.03, -D / 2 + 0.15, W / 2, H, D / 2)
-	k.box("handle", W / 2 - 0.45, split - 1.8, -D / 2, W / 2 - 0.3, split - 0.3, -D / 2 + 0.15)
-	k.box("handle", W / 2 - 0.45, split + 0.3, -D / 2, W / 2 - 0.3, split + 1.2, -D / 2 + 0.15)
+	local split = H * 0.66
+	-- a retro fridge: rounded top, two doors, chunky chrome handles, little feet
+	for _, sx in { -1, 1 } do
+		k.bun("handle", sx * (W / 2 - 0.35), -D / 2 + 0.5, 0, 0.2, 0.3)
+	end
+	k.box("body", -W / 2 + 0.05, 0.15, -D / 2 + 0.2, W / 2 - 0.05, H - 0.6, D / 2)
+	k.rbox("body", -W / 2 + 0.05, H - 1.0, -D / 2 + 0.2, W / 2 - 0.05, H, D / 2, 0.55, "x", nil, true)
+	k.rbox("body", -W / 2, 0.2, -D / 2 + 0.05, W / 2, split - 0.04, -D / 2 + 0.22, 0.2, "z")
+	k.rbox("body", -W / 2, split + 0.04, -D / 2 + 0.05, W / 2, H - 0.3, -D / 2 + 0.22, 0.2, "z")
+	k.cyl("handle", W / 2 - 0.4, -D / 2 + 0.05, split - 1.6, split - 0.3, 0.16)
+	k.cyl("handle", W / 2 - 0.4, -D / 2 + 0.05, split + 0.3, split + 1.0, 0.16)
+	k.box("handle", -W / 2 + 0.3, split - 0.04, -D / 2 + 0.03, W / 2 - 0.3, split + 0.04, -D / 2 + 0.2)
 end
 
 B.stove = function(k: Kit)
@@ -80,24 +90,22 @@ B.bathtub = function(k: Kit)
 			k.ball("feet", sx * (W / 2 - 0.5), 0.2, sz * (D / 2 - 0.4), 0.4)
 		end
 	end
-	local t = 0.3
-	k.box("tub", -W / 2 + 0.2, fh, -D / 2 + 0.2, W / 2 - 0.2, fh + t, D / 2 - 0.2)
-	k.box("tub", -W / 2, fh, -D / 2, W / 2, H, -D / 2 + t)
-	k.box("tub", -W / 2, fh, D / 2 - t, W / 2, H, D / 2)
-	k.box("tub", -W / 2, fh, -D / 2 + t, -W / 2 + t, H, D / 2 - t)
-	k.box("tub", W / 2 - t, fh, -D / 2 + t, W / 2, H, D / 2 - t)
-	k.box(
+	local r = math.min(0.8, D / 3)
+	k.rbox("tub", -W / 2 + 0.1, fh - 0.05, -D / 2 + 0.1, W / 2 - 0.1, H - 0.3, D / 2 - 0.1, r, "y")
+	k.rbox("tub", -W / 2, H - 0.32, -D / 2, W / 2, H - 0.04, D / 2, r + 0.1, "y")
+	k.rbox(
 		"water",
-		-W / 2 + t,
-		fh + t,
-		-D / 2 + t,
-		W / 2 - t,
-		H - 0.35,
-		D / 2 - t,
-		{ mat = "glass", alpha = 0.35 }
+		-W / 2 + 0.3,
+		H - 0.3,
+		-D / 2 + 0.3,
+		W / 2 - 0.3,
+		H,
+		D / 2 - 0.3,
+		math.max(0.1, r - 0.2),
+		"y"
 	)
-	k.ball("water", -W / 4, H - 0.35, 0, 0.5, { fixed = "#FFFFFF" })
-	k.ball("water", W / 5, H - 0.35, 0.2, 0.4, { fixed = "#FFFFFF" })
+	k.ball("water", -W / 4, H - 0.15, 0, 0.3, { fixed = "#FFFFFF" })
+	k.ball("water", W / 5, H - 0.15, 0.2, 0.3, { fixed = "#FFFFFF" })
 end
 
 -- ------------------------------------------------------------------ props
@@ -299,12 +307,17 @@ end
 B.trophy = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
 	local m = math.min(W, D)
-	k.box("base", -m * 0.4, 0, -m * 0.4, m * 0.4, 0.3, m * 0.4)
-	k.cyl("cup", 0, 0, 0.3, 0.7, 0.15)
+	k.rbox("base", -m * 0.4, 0, -m * 0.4, m * 0.4, 0.3, m * 0.4, 0.08, "y")
 	k.cyl("cup", 0, 0, 0.3, 0.4, m * 0.45)
-	k.cyl("cup", 0, 0, 0.7, H, m * 0.6)
-	k.box("cup", -m / 2, H - 0.5, -0.05, -m * 0.3, H - 0.2, 0.05)
-	k.box("cup", m * 0.3, H - 0.5, -0.05, m / 2, H - 0.2, 0.05)
+	k.cyl("cup", 0, 0, 0.4, 0.75, 0.15)
+	k.ball("cup", 0, 0.6, 0, 0.26)
+	local cd = m * 0.58
+	k.cyl("cup", 0, 0, 0.75, 0.9, cd * 0.5)
+	k.cyl("cup", 0, 0, 0.9, H - 0.08, cd)
+	k.cyl("cup", 0, 0, H - 0.08, H, cd + 0.06)
+	local hy = 0.9 + (H - 0.9) * 0.55
+	k.arcZ("cup", -cd / 2, hy, (H - 0.9) * 0.22, math.pi * 0.5, math.pi * 1.5, 7, 0.1, -0.05, 0.05)
+	k.arcZ("cup", cd / 2, hy, (H - 0.9) * 0.22, -math.pi * 0.5, math.pi * 0.5, 7, 0.1, -0.05, 0.05)
 end
 
 B.easel = function(k: Kit)
@@ -485,34 +498,16 @@ end
 
 B.arch = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
-	local pw = math.min(1.2, W * 0.2)
-	k.box("pillars", -W / 2, 0, -D / 2, -W / 2 + pw, H - 1.0, D / 2)
-	k.box("pillars", W / 2 - pw, 0, -D / 2, W / 2, H - 1.0, D / 2)
-	k.box("pillars", -W / 2, H - 1.0, -D / 2, W / 2, H, D / 2)
-	-- stepped inner curve
-	local inner = W - 2 * pw
-	for i = 1, 3 do
-		local inset = inner * (0.5 - i * 0.12)
-		k.box(
-			"pillars",
-			-W / 2 + pw,
-			H - 1.0 - i * 0.35,
-			-D / 2 + 0.1,
-			-inset,
-			H - 1.0 - (i - 1) * 0.35,
-			D / 2 - 0.1
-		)
-		k.box(
-			"pillars",
-			inset,
-			H - 1.0 - i * 0.35,
-			-D / 2 + 0.1,
-			W / 2 - pw,
-			H - 1.0 - (i - 1) * 0.35,
-			D / 2 - 0.1
-		)
+	local pw = math.min(1.0, W * 0.18)
+	local r = W / 2 - pw / 2
+	local cy = H - pw / 2 - r
+	for _, sx in { -1, 1 } do
+		local x0 = if sx < 0 then -W / 2 else W / 2 - pw
+		k.box("pillars", x0 - 0, 0, -D / 2, x0 + pw, 0.4, D / 2)
+		k.box("pillars", x0 + 0.05, 0.4, -D / 2 + 0.1, x0 + pw - 0.05, cy, D / 2 - 0.1)
 	end
-	k.box("keystone", -0.4, H - 1.3, -D / 2, 0.4, H - 0.1, D / 2)
+	k.arcZ("pillars", 0, cy, r, 0, math.pi, 22, pw, -D / 2 + 0.1, D / 2 - 0.1)
+	k.rbox("keystone", -0.4, H - pw - 0.25, -D / 2, 0.4, H, D / 2, 0.15, "z")
 end
 
 B.railing = function(k: Kit)
@@ -533,7 +528,7 @@ B.pipe_column = function(k: Kit)
 		k.cyl("pipes", x, 0, 0, H, dd)
 		for j = 0, 2 do
 			local y = 0.5 + j * (H - 1) / 2
-			k.cyl("joints", x, 0, y - 0.15, y + 0.15, math.min(D, dd + 0.25))
+			k.cyl("joints", x, 0, y - 0.15, y + 0.15, math.min(D, dd + 0.25, W / 2))
 		end
 	end
 	k.box("pipes", -W / 4, H * 0.45 - dd / 2, -dd / 2, W / 4, H * 0.45 + dd / 2, dd / 2)

@@ -1,0 +1,51 @@
+{
+  "id": "yacht_suite",
+  "title": "A Yacht Owner's Suite",
+  "blurb": "Navy, brass and a captain's wheel.",
+  "family": "luxury",
+  "requiredTags": {
+    "luxury": 1.0,
+    "ocean": 0.7,
+    "gold": 0.4
+  },
+  "bonusTags": {
+    "modern": 0.3,
+    "chrome": 0.3
+  },
+  "offThemeTags": {
+    "rustic": -0.4,
+    "spooky": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        200,
+        230
+      ],
+      [
+        35,
+        50
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.75
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.55,
+      0.9
+    ],
+    "warmth": [
+      0.4,
+      0.7
+    ]
+  },
+  "difficulty": 3,
+  "template": "split_level",
+  "twists": [
+    "something_blue",
+    "gold_touch"
+  ]
+}

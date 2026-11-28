@@ -11,6 +11,18 @@
 	  Render.lightFor(model, placed, def) -> Light?
 	  Render.ambient(settings)                       sets game.Lighting (call on the CLIENT for the viewed room)
 	  Render.setPatternTextures({ [pattern] = { texture = "rbxassetid://..", studsPerTile = n } })
+	  Render.ANIM_TAG                                CollectionService tag on animated Lights
+
+	Wave 2: wall treatments (split / ombre / accent), the 8 new patterns and
+	stencils come from the pure Decor/WallSpec: ONE SurfaceGui per wall panel
+	(a panel = wall rect left after cutting doors/windows), shapes laid out in
+	whole-wall space so they line up across panels, ombre as a single UIGradient
+	Frame. Floors: the same patterns as one SurfaceGui per merged FloorBase band
+	(Top face; GUI x = +X, y = +Z) replacing plank/tile detail parts, plus one
+	FloorBorder part per polygon edge for an inlay border. Canvases honour
+	canvas.size (32 | 64, else inferred from the runs) and canvas.palette.
+	Animated lights get attributes Anim/AnimSpeed/AnimSeed/BaseBrightness and
+	the ANIM_TAG tag; nothing here animates.
 
 	Space: positions are room-local and multiplied by the parent's pivot
 	(Model:GetPivot(), BasePart.CFrame, else identity). Grid (x, z) maps to
@@ -45,8 +57,26 @@ local Finishes = require(DecorFolder:WaitForChild("Finishes")) :: any
 local Lighting = require(DecorFolder:WaitForChild("Lighting")) :: any
 local Pipes = require(DecorFolder:WaitForChild("Pipes")) :: any
 local Walls = require(DecorFolder:WaitForChild("Walls")) :: any
+local WallSpec = require(DecorFolder:WaitForChild("WallSpec")) :: any
+
+local CollectionService = game:GetService("CollectionService")
 
 local Render = {}
+
+-- Tag on every Light with an animation; the client light loop (DecorTools) drives them.
+Render.ANIM_TAG = "DecorAnimLight"
+
+local stampCache: { [string]: any }? = nil
+local function stampDefs(): { [string]: any }
+	if stampCache == nil then
+		local ok, loaded = pcall(function()
+			local dc, lim = Config.get("decor"), Config.get("limits")
+			return (Canvas.loadStamps(Config.stamps(), dc.canvas.stampMaxSize, lim.canvasPaletteSize))
+		end)
+		stampCache = if ok then loaded else {}
+	end
+	return stampCache :: { [string]: any }
+end
 
 local patternTextures: { [string]: { texture: string, studsPerTile: number } } = {}
 
@@ -182,75 +212,65 @@ local function frame(parent: Instance, color: Color3, x: number, y: number, w: n
 	return f
 end
 
-local function applyPattern(panel: BasePart, finish: any, rc: any)
-	if finish.pattern == "plain" then
+-- One SurfaceGui per face from a pure WallSpec.Spec: a Frame per shape
+-- (UICorner for circles) plus at most one UIGradient Frame (ombre).
+local function specGui(part: BasePart, face: Enum.NormalId, spec: any, rc: any, name: string)
+	local old = part:FindFirstChild(name)
+	if old then
+		old:Destroy()
+	end
+	if #spec.shapes == 0 and spec.gradient == nil then
 		return
 	end
+	local gui = Instance.new("SurfaceGui")
+	gui.Name = name
+	gui.Face = face
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = rc.patternPixelsPerStud
+	gui.LightInfluence = 1
+	gui.ClipsDescendants = true
+	if spec.gradient then
+		local g = frame(gui, Color3.new(1, 1, 1), 0.5, 0.5, 1, 1)
+		g.ZIndex = 0
+		local grad = Instance.new("UIGradient")
+		grad.Rotation = 90 -- keypoint 0 at the top
+		grad.Color =
+			ColorSequence.new(hex3(spec.gradient.top, "#FFFFFF"), hex3(spec.gradient.bottom, "#FFFFFF"))
+		grad.Parent = g
+	end
+	for _, sh in spec.shapes do
+		local f = frame(gui, hex3(sh.color, "#FFFFFF"), sh.x, sh.y, sh.w, sh.h)
+		f.ZIndex = 1 + (sh.z or 0)
+		if sh.rotation then
+			f.Rotation = sh.rotation
+		end
+		if sh.transparency then
+			f.BackgroundTransparency = sh.transparency
+		end
+		if sh.kind == "circle" then
+			local corner = Instance.new("UICorner")
+			corner.CornerRadius = UDim.new(0.5, 0)
+			corner.Parent = f
+		end
+	end
+	gui.Parent = part
+end
+
+-- panelRect = { along, bottom, w, h } studs; W, H = whole wall face in studs.
+local function applyPattern(panel: BasePart, finish: any, rc: any, W: number, H: number, panelRect: any)
 	local tex = patternTextures[finish.pattern]
-	local pc = hex3(finish.patternColor, "#FFFFFF")
-	if tex then
+	if tex and finish.treatment == nil and finish.stencil == nil then
 		local t = Instance.new("Texture")
 		t.Texture = tex.texture
 		t.Face = Enum.NormalId.Front
 		t.StudsPerTileU = tex.studsPerTile * finish.patternScale
 		t.StudsPerTileV = tex.studsPerTile * finish.patternScale
-		t.Color3 = pc
+		t.Color3 = hex3(finish.patternColor, "#FFFFFF")
 		t.Parent = panel
 		return
 	end
-	local W, H = panel.Size.X, panel.Size.Y
-	local tile = rc.patternBaseStuds * finish.patternScale
-	local function counts(): (number, number)
-		return math.max(1, math.floor(W / tile + 0.5)), math.max(1, math.floor(H / tile + 0.5))
-	end
-	local nx, ny = counts()
-	local perMotif = if finish.pattern == "floral" or finish.pattern == "damask" then 2 else 1
-	while nx * ny * perMotif > rc.maxPatternFrames do
-		tile *= 1.25
-		nx, ny = counts()
-	end
-	local gui = Instance.new("SurfaceGui")
-	gui.Name = "Pattern"
-	gui.Face = Enum.NormalId.Front
-	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-	gui.PixelsPerStud = rc.patternPixelsPerStud
-	gui.LightInfluence = 1
-	gui.ClipsDescendants = true
-	local cw, ch = 1 / nx, 1 / ny
-	local aspect = W / H
-	if finish.pattern == "stripes" then
-		for i = 0, nx - 1 do
-			frame(gui, pc, (i + 0.5) * cw, 0.5, cw * 0.4, 1)
-		end
-	else
-		for j = 0, ny - 1 do
-			for i = 0, nx - 1 do
-				local cx, cy = (i + 0.5) * cw, (j + 0.5) * ch
-				if finish.pattern == "checker" then
-					if (i + j) % 2 == 0 then
-						frame(gui, pc, cx, cy, cw, ch)
-					end
-				elseif finish.pattern == "geometric" then
-					-- diamonds: a square rotated 45°, kept square in studs
-					local s = math.min(cw, ch * aspect) * 0.5
-					local f = frame(gui, pc, cx, cy, s, s * aspect)
-					f.Rotation = 45
-				else
-					-- damask / floral: rounded motifs on an offset (half-drop) grid
-					local ox = if j % 2 == 1 then cw * 0.5 else 0
-					if cx + ox < 1 then
-						local sx = cw * (if finish.pattern == "damask" then 0.35 else 0.28)
-						local sy = sx * aspect * (if finish.pattern == "damask" then 1.6 else 1)
-						local f = frame(gui, pc, cx + ox, cy, sx, sy)
-						local corner = Instance.new("UICorner")
-						corner.CornerRadius = UDim.new(0.5, 0)
-						corner.Parent = f
-					end
-				end
-			end
-		end
-	end
-	gui.Parent = panel
+	local spec = WallSpec.wall(finish, W, H, panelRect, rc, stampDefs())
+	specGui(panel, Enum.NormalId.Front, spec, rc, "Pattern")
 end
 
 -- ------------------------------------------------------------ walls
@@ -280,7 +300,17 @@ function Render.walls(room: any, geometry: any, parent: Instance): { [number]: {
 			panel:SetAttribute("AlongStart", along)
 			panel:SetAttribute("Bottom", bottom)
 			panel:SetAttribute("DecorOwner", room.ownerUserId)
-			applyPattern(panel, finish, rc)
+			applyPattern(
+				panel,
+				finish,
+				rc,
+				wall.length * gu,
+				wall.height * gu,
+				{ along = along, bottom = bottom, w = w, h = h }
+			)
+			if finish.accent then
+				panel:SetAttribute("DecorAccent", true)
+			end
 			table.insert(panels, panel)
 
 			local function trimPart(name: string, y0: number, y1: number, d: number, color: Color3)
@@ -424,6 +454,15 @@ function Render.floor(room: any, geometry: any, parent: Instance): Folder
 	elseif style == "planks" or style == "herringbone" then
 		baseMat = enumMaterial("WoodPlanks", Enum.Material.Wood)
 	end
+	local hasPattern = finish.pattern ~= nil and finish.pattern ~= "none"
+	if hasPattern then
+		baseColor = finish.color -- the pattern replaces grout/plank detail
+	end
+	local bbox = { x0 = math.huge, z0 = math.huge, x1 = -math.huge, z1 = -math.huge }
+	for _, v in poly do
+		bbox.x0, bbox.x1 = math.min(bbox.x0, v[1]), math.max(bbox.x1, v[1])
+		bbox.z0, bbox.z1 = math.min(bbox.z0, v[2]), math.max(bbox.z1, v[2])
+	end
 	for _, r in bandRects(poly, rc.floorBandStuds) do
 		local w, d = r[3] - r[1], r[4] - r[2]
 		local cf = root * CFrame.new((r[1] + r[3]) / 2, topY - ft / 2, (r[2] + r[4]) / 2)
@@ -431,6 +470,32 @@ function Render.floor(room: any, geometry: any, parent: Instance): Folder
 		p.Material = baseMat
 		p.CanQuery = true
 		p.CastShadow = false
+		if hasPattern then
+			-- one SurfaceGui per merged band part, aligned in room space
+			local spec = WallSpec.floor(finish, bbox, { x0 = r[1], z0 = r[2], x1 = r[3], z1 = r[4] }, rc)
+			specGui(p, Enum.NormalId.Top, spec, rc, "Pattern")
+		end
+	end
+	if finish.border then
+		local bh = rc.borderHeight or 0.03
+		for _, strip in WallSpec.border(poly, finish.border) do
+			local cf = root
+				* CFrame.new(strip.cx, topY + 0.04 + bh / 2, strip.cz)
+				* CFrame.Angles(0, strip.angle, 0)
+			local p = newPart(
+				folder,
+				"FloorBorder",
+				Vector3.new(strip.length, bh, strip.width),
+				cf,
+				hex3(finish.border.color, "#6B4A2F")
+			)
+			p.Material = materialFor(finish.material and finish.material.material)
+			p.CastShadow = false
+			p.CanQuery = false
+		end
+	end
+	if hasPattern then
+		return folder
 	end
 
 	-- detail layer (slightly above the base)
@@ -514,7 +579,8 @@ end
 
 local function buildCanvasGui(part: BasePart, packed: string, blurred: boolean)
 	local dc, lim = decorCfg(), limits()
-	local palette: { string } = dc.canvas.palette
+	local palette: { string } = Canvas.paletteSet(dc.canvas, part:GetAttribute("CanvasPalette") :: string?)
+	local size = (part:GetAttribute("CanvasSize") :: number?) or lim.canvasSize
 	local old = part:FindFirstChild("CanvasGui")
 	if old then
 		old:Destroy()
@@ -523,8 +589,8 @@ local function buildCanvasGui(part: BasePart, packed: string, blurred: boolean)
 	if cd then
 		cd:Destroy()
 	end
-	local rle = Canvas.unpack(packed, lim.canvasSize * lim.canvasSize)
-	local grid = rle and Canvas.decode(rle, lim.canvasSize, lim.canvasPaletteSize)
+	local rle = Canvas.unpack(packed, size * size)
+	local grid = rle and Canvas.decode(rle, size, lim.canvasPaletteSize)
 	if not grid then
 		return
 	end
@@ -590,7 +656,8 @@ function Render.canvas(canvas: any, wallPart: BasePart, blurred: boolean?): Base
 	if canvas.hidden then
 		return nil
 	end
-	local side = lim.canvasSize * canvas.scale
+	local cells = Canvas.sizeOf(canvas, dc.canvas.sizes or { lim.canvasSize }, lim.canvasSize)
+	local side = cells * canvas.scale
 	local alongStart = (wallPart:GetAttribute("AlongStart") :: number?) or 0
 	local bottom = (wallPart:GetAttribute("Bottom") :: number?) or 0
 	local A = canvas.origin[1] * gu + side / 2
@@ -611,6 +678,8 @@ function Render.canvas(canvas: any, wallPart: BasePart, blurred: boolean?): Base
 	part.CastShadow = false
 	part.CanQuery = true
 	part:SetAttribute("DecorWallIndex", canvas.wallIndex)
+	part:SetAttribute("CanvasSize", cells)
+	part:SetAttribute("CanvasPalette", canvas.palette)
 	local packed = Canvas.pack(canvas.pixels)
 	part:SetAttribute("CanvasData", packed)
 	buildCanvasGui(part, packed, blurred == true)
@@ -819,6 +888,19 @@ function Render.lightFor(model: Instance, placed: any, def: any): Light?
 	end
 	local roomRoot: Instance = model:FindFirstAncestorWhichIsA("Model") or model.Parent or model
 	L.Shadows = def.light.castsShadows == true and shadowCount(roomRoot, L) < lim.shadowLightCap
+	-- wave 2: animation is client-rendered; the light loop scales Brightness
+	local anim = placed.light and placed.light.anim
+	L:SetAttribute("BaseBrightness", s.brightness)
+	if anim and anim ~= "none" then
+		L:SetAttribute("Anim", anim)
+		L:SetAttribute("AnimSpeed", placed.light.animSpeed or 1)
+		L:SetAttribute("AnimSeed", placed.uid or 0)
+		CollectionService:AddTag(L, Render.ANIM_TAG)
+	else
+		L:SetAttribute("Anim", nil)
+		L:SetAttribute("AnimSpeed", nil)
+		CollectionService:RemoveTag(L, Render.ANIM_TAG)
+	end
 	return L
 end
 

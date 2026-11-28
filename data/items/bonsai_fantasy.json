@@ -1,0 +1,67 @@
+{
+  "id": "bonsai_fantasy",
+  "name": "Enchanted Bonsai",
+  "family": "bonsai",
+  "category": "plants",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "trunk",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#E8C25A",
+    "trunk": "#3A2A55",
+    "leaves": "#4E8F44"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "tile",
+      "plastic"
+    ],
+    "trunk": [
+      "wood"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "plant_small"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "plants": 0.8,
+    "zen": 0.7,
+    "japanese": 0.5,
+    "arcane": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bonsai"
+  }
+}

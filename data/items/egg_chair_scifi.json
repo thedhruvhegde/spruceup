@@ -1,0 +1,90 @@
+{
+  "id": "egg_chair_scifi",
+  "name": "Orbital Egg Pod",
+  "family": "egg_chair",
+  "category": "seating",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 4.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "shell",
+    "cushion",
+    "base"
+  ],
+  "defaultColors": {
+    "shell": "#E6ECF2",
+    "cushion": "#A9C6D9",
+    "base": "#3B4654"
+  },
+  "materialOptions": {
+    "shell": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ],
+    "base": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.8,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "scifi": 1.0,
+    "space": 0.5,
+    "tech": 0.5,
+    "chrome": 0.4,
+    "modern": 0.4,
+    "soft": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "egg_chair"
+  }
+}

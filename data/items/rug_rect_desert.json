@@ -1,0 +1,58 @@
+{
+  "id": "rug_rect_desert",
+  "name": "Kilim Rug",
+  "family": "rug_rect",
+  "category": "rugs",
+  "footprint": [
+    6.0,
+    4.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#D9A066",
+    "border": "#6E9B5A"
+  },
+  "materialOptions": {
+    "field": [
+      "fabric"
+    ],
+    "border": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "rug": 1.0,
+    "summer": 0.7,
+    "rustic": 0.6,
+    "nature": 0.5,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_rect"
+  }
+}

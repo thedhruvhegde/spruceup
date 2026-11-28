@@ -1,0 +1,59 @@
+{
+  "id": "rug_rect_cafe",
+  "name": "Café Runner",
+  "family": "rug_rect",
+  "category": "rugs",
+  "footprint": [
+    6.0,
+    4.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#8A5A3C",
+    "border": "#3F6E5A"
+  },
+  "materialOptions": {
+    "field": [
+      "fabric"
+    ],
+    "border": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "coffee": 1.0,
+    "rug": 1.0,
+    "cozy": 0.5,
+    "kitchen": 0.3,
+    "soft": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 15
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_rect"
+  }
+}

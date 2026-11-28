@@ -1,0 +1,68 @@
+{
+  "id": "bonsai_minimal",
+  "name": "Simple Bonsai",
+  "family": "bonsai",
+  "category": "plants",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "trunk",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#9AA59A",
+    "trunk": "#3A3A3A",
+    "leaves": "#4E8F44"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "tile",
+      "plastic"
+    ],
+    "trunk": [
+      "wood"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "plant_small"
+  ],
+  "themeTags": {
+    "minimal": 1.0,
+    "plants": 0.8,
+    "zen": 0.7,
+    "japanese": 0.5,
+    "modern": 0.5
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bonsai"
+  }
+}

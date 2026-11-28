@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 3,
-  "template": "attic_slanted"
+  "template": "attic_slanted",
+  "twists": [
+    "candle_glow",
+    "red_alert"
+  ]
 }

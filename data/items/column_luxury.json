@@ -1,0 +1,71 @@
+{
+  "id": "column_luxury",
+  "name": "Gilded Column",
+  "family": "column",
+  "category": "structure",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 10.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "shaft",
+    "capital"
+  ],
+  "defaultColors": {
+    "base": "#1B1E24",
+    "shaft": "#1F5C4B",
+    "capital": "#1B1E24"
+  },
+  "materialOptions": {
+    "base": [
+      "stone",
+      "marble",
+      "wood",
+      "plaster"
+    ],
+    "shaft": [
+      "stone",
+      "marble",
+      "wood",
+      "plaster"
+    ],
+    "capital": [
+      "stone",
+      "marble",
+      "wood",
+      "plaster"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "gold": 0.6,
+    "stone": 0.6,
+    "velvet": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "column"
+  }
+}

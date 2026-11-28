@@ -1,1 +1,338 @@
-{ "version": 1, "items": {} }
+{
+  "version": 1,
+  "items": {
+    "a0_sofa_cozy": {
+      "family": "sofa",
+      "fallback": "sofa_box",
+      "generator": "art/blender/generators/sofa.py",
+      "params": {
+        "w": 7.0,
+        "d": 3.5,
+        "h": 3.0,
+        "arm": 0.7,
+        "back": 0.7,
+        "cushions": 0,
+        "puff": 0.28,
+        "legs": "bun"
+      },
+      "seed": 7,
+      "flavor": "cozy",
+      "files": [
+        "art/out/a0/a0_sofa_cozy.glb"
+      ],
+      "unit": "m",
+      "tris": 1264,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    },
+    "a0_sofa_modern": {
+      "family": "sofa",
+      "fallback": "sofa_box",
+      "generator": "art/blender/generators/sofa.py",
+      "params": {
+        "w": 7.0,
+        "d": 3.5,
+        "h": 3.0,
+        "arm": 0.55,
+        "back": 0.7,
+        "cushions": 0,
+        "puff": 0.18,
+        "legs": "tapered"
+      },
+      "seed": 7,
+      "flavor": "modern",
+      "files": [
+        "art/out/a0/a0_sofa_modern.glb"
+      ],
+      "unit": "m",
+      "tris": 1232,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    },
+    "a0_sofa_seventies": {
+      "family": "sofa",
+      "fallback": "sofa_box",
+      "generator": "art/blender/generators/sofa.py",
+      "params": {
+        "w": 7.0,
+        "d": 3.5,
+        "h": 3.0,
+        "arm": 0.85,
+        "back": 0.7,
+        "cushions": 0,
+        "puff": 0.34,
+        "legs": "bun"
+      },
+      "seed": 7,
+      "flavor": "seventies",
+      "files": [
+        "art/out/a0/a0_sofa_seventies.glb"
+      ],
+      "unit": "m",
+      "tris": 1264,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    },
+    "a0_bed_cozy": {
+      "family": "bed",
+      "fallback": "bed",
+      "generator": "art/blender/generators/bed.py",
+      "params": {
+        "w": 6.0,
+        "d": 7.5,
+        "h": 3.5,
+        "headboard": "round",
+        "pillows": 0
+      },
+      "seed": 7,
+      "flavor": "cozy",
+      "files": [
+        "art/out/a0/a0_bed_cozy.glb"
+      ],
+      "unit": "m",
+      "tris": 1252,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    },
+    "a0_bed_kids": {
+      "family": "bed",
+      "fallback": "bed",
+      "generator": "art/blender/generators/bed.py",
+      "params": {
+        "w": 4.0,
+        "d": 7.5,
+        "h": 3.5,
+        "headboard": "arch",
+        "pillows": 0
+      },
+      "seed": 7,
+      "flavor": "kids",
+      "files": [
+        "art/out/a0/a0_bed_kids.glb"
+      ],
+      "unit": "m",
+      "tris": 1144,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    },
+    "a0_bed_japanese": {
+      "family": "bed",
+      "fallback": "bed",
+      "generator": "art/blender/generators/bed.py",
+      "params": {
+        "w": 6.0,
+        "d": 7.5,
+        "h": 2.5,
+        "headboard": "low",
+        "pillows": 0
+      },
+      "seed": 7,
+      "flavor": "japanese",
+      "files": [
+        "art/out/a0/a0_bed_japanese.glb"
+      ],
+      "unit": "m",
+      "tris": 1252,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    },
+    "a0_desk_office": {
+      "family": "desk",
+      "fallback": "desk",
+      "generator": "art/blender/generators/desk.py",
+      "params": {
+        "w": 4.5,
+        "d": 2.5,
+        "h": 2.75,
+        "drawers": 2,
+        "side": 1
+      },
+      "seed": 7,
+      "flavor": "office",
+      "files": [
+        "art/out/a0/a0_desk_office.glb"
+      ],
+      "unit": "m",
+      "tris": 788,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    },
+    "a0_desk_rustic": {
+      "family": "desk",
+      "fallback": "desk",
+      "generator": "art/blender/generators/desk.py",
+      "params": {
+        "w": 4.5,
+        "d": 2.5,
+        "h": 2.75,
+        "drawers": 3,
+        "side": 1
+      },
+      "seed": 7,
+      "flavor": "rustic",
+      "files": [
+        "art/out/a0/a0_desk_rustic.glb"
+      ],
+      "unit": "m",
+      "tris": 912,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    },
+    "a0_desk_kids": {
+      "family": "desk",
+      "fallback": "desk",
+      "generator": "art/blender/generators/desk.py",
+      "params": {
+        "w": 3.5,
+        "d": 2.5,
+        "h": 2.75,
+        "drawers": 2,
+        "side": -1
+      },
+      "seed": 7,
+      "flavor": "kids",
+      "files": [
+        "art/out/a0/a0_desk_kids.glb"
+      ],
+      "unit": "m",
+      "tris": 788,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    },
+    "a0_lamp_cozy": {
+      "family": "lamp",
+      "fallback": "floor_lamp",
+      "generator": "art/blender/generators/lamp.py",
+      "params": {
+        "w": 1.5,
+        "d": 1.5,
+        "h": 6.0,
+        "taper": 0.75
+      },
+      "seed": 7,
+      "flavor": "cozy",
+      "files": [
+        "art/out/a0/a0_lamp_cozy.glb"
+      ],
+      "unit": "m",
+      "tris": 492,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    },
+    "a0_lamp_modern": {
+      "family": "lamp",
+      "fallback": "floor_lamp",
+      "generator": "art/blender/generators/lamp.py",
+      "params": {
+        "w": 1.5,
+        "d": 1.5,
+        "h": 6.0,
+        "taper": 1.0
+      },
+      "seed": 7,
+      "flavor": "modern",
+      "files": [
+        "art/out/a0/a0_lamp_modern.glb"
+      ],
+      "unit": "m",
+      "tris": 492,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    },
+    "a0_lamp_luxury": {
+      "family": "lamp",
+      "fallback": "floor_lamp",
+      "generator": "art/blender/generators/lamp.py",
+      "params": {
+        "w": 1.5,
+        "d": 1.5,
+        "h": 6.0,
+        "taper": 0.6
+      },
+      "seed": 7,
+      "flavor": "luxury",
+      "files": [
+        "art/out/a0/a0_lamp_luxury.glb"
+      ],
+      "unit": "m",
+      "tris": 492,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    },
+    "a0_bookshelf_cozy": {
+      "family": "bookshelf",
+      "fallback": "bookshelf",
+      "generator": "art/blender/generators/bookshelf.py",
+      "params": {
+        "w": 3.0,
+        "d": 1.5,
+        "h": 6.5,
+        "fill": 0.8
+      },
+      "seed": 7,
+      "flavor": "cozy",
+      "files": [
+        "art/out/a0/a0_bookshelf_cozy.glb"
+      ],
+      "unit": "m",
+      "tris": 1384,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    },
+    "a0_bookshelf_arcane": {
+      "family": "bookshelf",
+      "fallback": "bookshelf",
+      "generator": "art/blender/generators/bookshelf.py",
+      "params": {
+        "w": 3.0,
+        "d": 1.5,
+        "h": 6.5,
+        "fill": 0.9
+      },
+      "seed": 7,
+      "flavor": "arcane",
+      "files": [
+        "art/out/a0/a0_bookshelf_arcane.glb"
+      ],
+      "unit": "m",
+      "tris": 1384,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    },
+    "a0_bookshelf_modern": {
+      "family": "bookshelf",
+      "fallback": "bookshelf",
+      "generator": "art/blender/generators/bookshelf.py",
+      "params": {
+        "w": 3.0,
+        "d": 1.5,
+        "h": 6.5,
+        "fill": 0.6
+      },
+      "seed": 7,
+      "flavor": "modern",
+      "files": [
+        "art/out/a0/a0_bookshelf_modern.glb"
+      ],
+      "unit": "m",
+      "tris": 1120,
+      "checks": "pass",
+      "status": "pending",
+      "assetId": null
+    }
+  }
+}

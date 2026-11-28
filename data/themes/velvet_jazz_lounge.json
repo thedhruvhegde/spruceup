@@ -1,0 +1,51 @@
+{
+  "id": "velvet_jazz_lounge",
+  "title": "A Velvet Jazz Lounge",
+  "blurb": "A baby grand, low light and plum velvet.",
+  "family": "luxury",
+  "requiredTags": {
+    "music": 1.0,
+    "velvet": 0.7,
+    "luxury": 0.5
+  },
+  "bonusTags": {
+    "gold": 0.3,
+    "candlelight": 0.3
+  },
+  "offThemeTags": {
+    "kids": -0.5,
+    "sports": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        320,
+        350
+      ],
+      [
+        35,
+        50
+      ]
+    ],
+    "saturation": [
+      0.4,
+      0.8
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.2,
+      0.5
+    ],
+    "warmth": [
+      0.55,
+      0.9
+    ]
+  },
+  "difficulty": 3,
+  "template": "long_rect",
+  "twists": [
+    "piano_player",
+    "music_corner"
+  ]
+}

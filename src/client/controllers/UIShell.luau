@@ -8,6 +8,10 @@
 	  PhaseChanged, ThemeChoices, Briefing, RoomAssigned, TourSchedule, Results,
 	  WalletChanged, Notice (base); RoundRewardSummary (Economy);
 	  ContentHidden, ChatPolicy (Moderation).
+	Wave 2 (Round, all optional): VariantChoices, TwistDealt (the twist card,
+	or this builder's secret card), SeriesStandings, HostSettings, plus
+	PhaseInfo.variant/.series and duo partner hints (PhaseInfo.partner,
+	Briefing.partner, RoomState.coOwners).
 	Client -> server: GetRoundState (Round) on start and when the role is
 	unknown at Build start; GetProfileView (Economy) for settings/favourites.
 ]]
@@ -22,12 +26,117 @@ local Theme = require(UI:WaitForChild("Theme")) :: any
 local Root = require(UI:WaitForChild("Root")) :: any
 local Toast = require(UI:WaitForChild("Toast")) :: any
 local SafeNet = require(UI:WaitForChild("SafeNet")) :: any
+local Fx = require(UI:WaitForChild("Fx")) :: any
 
 local SharedUI = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("UI")
 local Format = require(SharedUI:WaitForChild("Format")) :: any
 local Settings = require(SharedUI:WaitForChild("Settings")) :: any
 
 local UIShell = { Priority = 1 }
+
+local Players = game:GetService("Players")
+
+-- Duo partner from any of the shapes Rounds/Rooms may send.
+local function setPartner(p: any)
+	local partner = nil
+	if type(p) == "table" then
+		local uid = p.userId or p.partnerUserId
+		if type(uid) == "number" then
+			local name = p.name or p.displayName
+			if type(name) ~= "string" then
+				local plr = Players:GetPlayerByUserId(uid)
+				name = if plr then plr.DisplayName else nil
+			end
+			partner = { userId = uid, name = name }
+		end
+	elseif type(p) == "number" then
+		local plr = Players:GetPlayerByUserId(p)
+		partner = { userId = p, name = if plr then plr.DisplayName else nil }
+	end
+	local prev = Store.partner
+	if (prev and prev.userId) ~= (partner and partner.userId) then
+		Store.partner = partner
+		Store.PartnerChanged:fire(partner)
+	end
+end
+
+local function partnerFromRoom(room: any)
+	if type(room) ~= "table" then
+		return
+	end
+	local me = Players.LocalPlayer and Players.LocalPlayer.UserId
+	local owners = room.coOwners or room.owners
+	if type(owners) == "table" then
+		for _, uid in owners do
+			if type(uid) == "number" and uid ~= me then
+				setPartner(uid)
+				return
+			end
+		end
+	end
+	if type(room.ownerUserId) == "number" and room.ownerUserId ~= me and me ~= nil then
+		setPartner(room.ownerUserId) -- we are the duo partner; the lead owns the room
+	end
+end
+
+-- VariantChoices: { roundId, choices, pinned, series? } (or a bare list).
+local function setVariantChoices(p: any)
+	if type(p) ~= "table" then
+		return
+	end
+	local list = if type(p.choices) == "table" then p.choices else p
+	Store.variantChoices = list
+	Store.variantPinned = p.pinned == true
+	if type(p.series) == "table" then
+		Store.series = p.series
+	end
+	Store.VariantChoices:fire(list)
+end
+
+local function setVariant(v: any, series: any)
+	if type(series) == "table" then
+		Store.series = series
+	end
+	if type(v) == "string" and v ~= Store.variant then
+		Store.variant = v
+		Store.VariantChanged:fire(v)
+	end
+end
+
+-- TwistDealt: the round's twist card, or (variant "secret") this builder's own
+-- hidden card. Accepts { card, kind } or the card itself.
+local function onTwist(p: any)
+	if type(p) ~= "table" then
+		return
+	end
+	local card = if type(p.card) == "table" then p.card else p
+	if type(card.text) ~= "string" then
+		return
+	end
+	local kind = p.kind
+		or (if p.secret == true or card.secret == true then "secret" else nil)
+		or (if Store.variant == "secret" then "secret" else "twist")
+	if kind == "secret" then
+		Store.secret = card
+		Store.SecretAssigned:fire(card)
+	else
+		Store.twist = card
+		Store.TwistDealt:fire(card)
+	end
+end
+
+local function onHost(p: any)
+	if type(p) ~= "table" then
+		return
+	end
+	local settings = if type(p.settings) == "table" then p.settings else p
+	local isHost = p.isHost
+	if type(isHost) ~= "boolean" then
+		isHost = Store.host.isHost
+	end
+	Store.host = { settings = settings, isHost = isHost }
+	Store.HostChanged:fire(Store.host)
+end
 
 local function setPhase(info: any)
 	if type(info) ~= "table" or type(info.phase) ~= "string" then
@@ -43,6 +152,18 @@ local function setPhase(info: any)
 		Store.briefing = nil
 		Store.theme = nil
 		Store.walletAtRoundStart = Store.wallet
+		Store.twist = nil
+		Store.secret = nil
+		Store.variantChoices = nil
+		Store.variantPinned = false
+		if Store.partner then
+			Store.partner = nil
+			Store.PartnerChanged:fire(nil)
+		end
+	end
+	setVariant(info.variant, info.series)
+	if info.partner ~= nil then
+		setPartner(info.partner)
 	end
 	if type(info.role) == "string" and info.role ~= Store.role then
 		Store.role = info.role
@@ -79,6 +200,17 @@ local function resync()
 	if res.tour and #res.tour > 0 then
 		Store.tour = res.tour
 		Store.Tour:fire(res.tour)
+	end
+	setVariantChoices(res.variantChoices)
+	if res.twist then
+		onTwist(res.twist)
+	end
+	if type(res.series) == "table" then
+		Store.standings = res.series
+		Store.SeriesStandings:fire(res.series)
+	end
+	if type(res.host) == "table" then
+		onHost({ settings = res.host, isHost = res.isHost })
 	end
 end
 
@@ -120,7 +252,8 @@ local function applyChat(enabled: boolean)
 	end)
 end
 
-function UIShell:Init(_registry: any)
+function UIShell:Init(registry: any)
+	Fx.setRegistry(registry)
 	Theme.apply(Store.settings)
 	-- create layers up front so DisplayOrder is stable
 	for _, n in { "HUD", "Panels", "Overlay", "Fade", "Modal", "Toast" } do
@@ -147,6 +280,15 @@ function UIShell:Start()
 	Net.on("Briefing", function(b)
 		Store.briefing = b
 		Store.theme = b and b.theme
+		if type(b) == "table" then
+			setVariant(b.variant, b.series)
+			if b.partner ~= nil then
+				setPartner(b.partner)
+			end
+			if type(b.secret) == "table" then
+				onTwist({ card = b.secret, kind = "secret" })
+			end
+		end
 		Store.Briefing:fire(b)
 	end)
 	Net.on("RoomAssigned", function(room)
@@ -159,6 +301,7 @@ function UIShell:Start()
 		if Store.phase and Store.phase.phase ~= "Freeplay" then
 			setRole("builder")
 		end
+		partnerFromRoom(room)
 		Store.RoomChanged:fire(room)
 	end)
 	Net.on("TourSchedule", function(slots)
@@ -189,6 +332,13 @@ function UIShell:Start()
 		Store.rewardSummary = s
 		Store.RewardSummary:fire(s)
 	end)
+	SafeNet.on("VariantChoices", setVariantChoices)
+	SafeNet.on("TwistDealt", onTwist)
+	SafeNet.on("SeriesStandings", function(p)
+		Store.standings = p
+		Store.SeriesStandings:fire(p)
+	end)
+	SafeNet.on("HostSettings", onHost)
 	SafeNet.on("ContentHidden", function(info)
 		Store.ContentHidden:fire(info)
 	end)

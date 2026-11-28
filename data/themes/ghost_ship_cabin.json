@@ -1,0 +1,51 @@
+{
+  "id": "ghost_ship_cabin",
+  "title": "A Ghost Ship Cabin",
+  "blurb": "Creaky planks, a spectral captain and lost treasure.",
+  "family": "spooky",
+  "requiredTags": {
+    "pirate": 1.0,
+    "spooky": 0.7,
+    "treasure": 0.5
+  },
+  "bonusTags": {
+    "ocean": 0.3,
+    "candlelight": 0.3
+  },
+  "offThemeTags": {
+    "modern": -0.4,
+    "candy": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        25,
+        45
+      ],
+      [
+        90,
+        130
+      ]
+    ],
+    "saturation": [
+      0.25,
+      0.65
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.1,
+      0.35
+    ],
+    "warmth": [
+      0.4,
+      0.8
+    ]
+  },
+  "difficulty": 3,
+  "template": "long_rect",
+  "twists": [
+    "treasure_hunt",
+    "candle_glow"
+  ]
+}

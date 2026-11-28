@@ -22,6 +22,30 @@ return function(T: any)
 			T.expect(((Defs.GetRoundState.schema :: any)(nil, "p"))).toBe(true)
 		end)
 
+		T.it("wave-2 remotes: VoteVariantChoice / HostSettings schemas, server events registered", function()
+			for _, name in { "VoteVariantChoice", "HostSettings" } do
+				local d = Defs[name]
+				assert(d ~= nil and d.schema and d.rate and d.phases, name .. " incomplete")
+				T.expect(d.direction).toBe("ClientToServer")
+			end
+			T.expect(table.concat(Defs.VoteVariantChoice.phases, ",")).toBe("Intermission")
+			local v = Defs.VoteVariantChoice.schema :: any
+			T.expect((v({ choice = 2 }, "p"))).toBe(true)
+			T.expect((v({ choice = 0 }, "p"))).toBe(false)
+			T.expect((v({ choice = 1.5 }, "p"))).toBe(false)
+			local h = Defs.HostSettings.schema :: any
+			T.expect((h({ buildSeconds = 300, variant = "duo", themeId = "cozy_cabin" }, "p"))).toBe(true)
+			T.expect((h({ variant = "auto", clear = true }, "p"))).toBe(true)
+			T.expect((h({}, "p"))).toBe(true)
+			T.expect((h({ variant = "hack" }, "p"))).toBe(false)
+			T.expect((h({ buildSeconds = 99999 }, "p"))).toBe(false)
+			T.expect((h({ themeId = "../x" }, "p"))).toBe(false)
+			T.expect((h({ score = 100 }, "p"))).toBe(false)
+			for _, name in { "VariantChoices", "TwistDealt", "SeriesStandings" } do
+				T.expect(Defs[name].direction).toBe("ServerToClient")
+			end
+		end)
+
 		T.it("the real theme library offers 3 choices on any day of the year", function()
 			local themes = Config.themes()
 			local templates = Config.templates()

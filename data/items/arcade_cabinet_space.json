@@ -1,0 +1,82 @@
+{
+  "id": "arcade_cabinet_space",
+  "name": "Space Blasters Cabinet",
+  "family": "arcade_cabinet",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.5
+  ],
+  "height": 6.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "cabinet",
+    "trim",
+    "screen",
+    "buttons"
+  ],
+  "defaultColors": {
+    "cabinet": "#232B5A",
+    "trim": "#12162E",
+    "screen": "#8FA8FF",
+    "buttons": "#FFD25A"
+  },
+  "materialOptions": {
+    "cabinet": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "trim": [
+      "metal",
+      "wood"
+    ],
+    "screen": [
+      "neon",
+      "glass"
+    ],
+    "buttons": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate",
+    "screen_large"
+  ],
+  "themeTags": {
+    "gaming": 1.0,
+    "space": 1.0,
+    "scifi": 0.6,
+    "retro": 0.4,
+    "glow": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "arcade_cabinet"
+  }
+}

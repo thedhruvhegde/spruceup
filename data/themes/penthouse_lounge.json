@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 2,
-  "template": "l_shape"
+  "template": "l_shape",
+  "twists": [
+    "gold_touch",
+    "light_trio"
+  ]
 }

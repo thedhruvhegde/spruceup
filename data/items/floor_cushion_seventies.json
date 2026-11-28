@@ -1,0 +1,61 @@
+{
+  "id": "floor_cushion_seventies",
+  "name": "Groovy Floor Cushion",
+  "family": "floor_cushion",
+  "category": "textiles",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "tuft"
+  ],
+  "defaultColors": {
+    "fabric": "#E8B04B",
+    "tuft": "#8E5A2E"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric",
+      "leather"
+    ],
+    "tuft": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat",
+    "pillow"
+  ],
+  "themeTags": {
+    "retro": 1.0,
+    "seventies": 1.0,
+    "soft": 1.0,
+    "vintage": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 100
+  },
+  "cost": {
+    "coins": 100
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "floor_cushion"
+  }
+}

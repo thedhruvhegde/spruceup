@@ -1,0 +1,83 @@
+{
+  "id": "wall_shelf_floating_fairy",
+  "name": "Mushroom Ledge",
+  "family": "wall_shelf_floating",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    1.0
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "edge"
+  ],
+  "defaultColors": {
+    "board": "#8FC9A0",
+    "edge": "#F2B84B"
+  },
+  "materialOptions": {
+    "board": [
+      "wood",
+      "glass",
+      "metal",
+      "stone"
+    ],
+    "edge": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf",
+      "offset": [
+        0,
+        0.5,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "shelf"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "cute": 0.5,
+    "forest": 0.4,
+    "minimal": 0.3,
+    "pastel": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_shelf_floating"
+  }
+}

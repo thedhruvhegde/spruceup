@@ -1,0 +1,18 @@
+{
+  "id": "ocean_fish",
+  "name": "Fish",
+  "set": "ocean",
+  "key": {
+    "K": 1,
+    "O": 4,
+    "W": 2
+  },
+  "rows": [
+    "...OOOO...",
+    "O.OOOOOO..",
+    "OOOOOOWKO.",
+    "OOOOOOOOOO",
+    "O.OOOOOO..",
+    "...OOOO..."
+  ]
+}

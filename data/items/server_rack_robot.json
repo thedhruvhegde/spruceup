@@ -1,0 +1,67 @@
+{
+  "id": "server_rack_robot",
+  "name": "Robo Brain Rack",
+  "family": "server_rack",
+  "category": "props",
+  "footprint": [
+    2.0,
+    2.5
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "cabinet",
+    "panels",
+    "leds"
+  ],
+  "defaultColors": {
+    "cabinet": "#2E3742",
+    "panels": "#C9D3DC",
+    "leds": "#6FE8FF"
+  },
+  "materialOptions": {
+    "cabinet": [
+      "metal"
+    ],
+    "panels": [
+      "metal",
+      "plastic"
+    ],
+    "leds": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [],
+  "themeTags": {
+    "robots": 1.0,
+    "tech": 1.0,
+    "scifi": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "server_rack"
+  }
+}

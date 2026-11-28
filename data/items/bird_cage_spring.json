@@ -1,0 +1,67 @@
+{
+  "id": "bird_cage_spring",
+  "name": "Songbird Cage",
+  "family": "bird_cage",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cage",
+    "base",
+    "bird"
+  ],
+  "defaultColors": {
+    "cage": "#F7D774",
+    "base": "#6E8B4E",
+    "bird": "#F2A7B5"
+  },
+  "materialOptions": {
+    "cage": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "bird": [
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [],
+  "themeTags": {
+    "spring": 1.0,
+    "floral": 0.5,
+    "vintage": 0.5,
+    "garden": 0.4,
+    "pastel": 0.4,
+    "nature": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 225
+  },
+  "cost": {
+    "coins": 225
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bird_cage"
+  }
+}

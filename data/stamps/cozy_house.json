@@ -1,0 +1,23 @@
+{
+  "id": "cozy_house",
+  "name": "Little House",
+  "set": "cozy",
+  "key": {
+    "A": 14,
+    "N": 13,
+    "R": 3,
+    "S": 9
+  },
+  "rows": [
+    ".....RR.....",
+    "....RRRR....",
+    "...RRRRRR...",
+    "..RRRRRRRR..",
+    ".RRRRRRRRRR.",
+    "..AAAAAAAA..",
+    "..ASSAAASA..",
+    "..ASSAANNA..",
+    "..AAAAANNA..",
+    "..AAAAANNA.."
+  ]
+}

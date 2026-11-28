@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 3,
-  "template": "round_tower"
+  "template": "round_tower",
+  "twists": [
+    "treasure_hunt",
+    "red_alert"
+  ]
 }

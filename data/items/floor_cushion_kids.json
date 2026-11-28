@@ -1,0 +1,60 @@
+{
+  "id": "floor_cushion_kids",
+  "name": "Playful Floor Cushion",
+  "family": "floor_cushion",
+  "category": "textiles",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "tuft"
+  ],
+  "defaultColors": {
+    "fabric": "#FFD166",
+    "tuft": "#3FA7D6"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric",
+      "leather"
+    ],
+    "tuft": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat",
+    "pillow"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "soft": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "floor_cushion"
+  }
+}

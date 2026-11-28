@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 4,
-  "template": "attic_slanted"
+  "template": "attic_slanted",
+  "twists": [
+    "shelf_life",
+    "sparkle_glow"
+  ]
 }

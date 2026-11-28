@@ -1,0 +1,78 @@
+{
+  "id": "disco_ball_winter",
+  "name": "Snowglobe Mirror Ball",
+  "family": "disco_ball",
+  "category": "lighting",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "ball",
+    "cord",
+    "cap"
+  ],
+  "defaultColors": {
+    "ball": "#FFFFFF",
+    "cord": "#3B2A22",
+    "cap": "#2F7D4A"
+  },
+  "materialOptions": {
+    "ball": [
+      "glass",
+      "metal"
+    ],
+    "cord": [
+      "metal",
+      "wood"
+    ],
+    "cap": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "disco": 1.0,
+    "winter": 1.0,
+    "festive": 0.6,
+    "holiday": 0.6,
+    "glow": 0.5,
+    "cozy": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFD08A",
+    "defaultBrightness": 1.5,
+    "defaultRange": 18,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "disco_ball"
+  }
+}

@@ -3,6 +3,11 @@
 	Round/ThemePicker — choose the Intermission theme vote and tally it (pure).
 
 	ThemePicker.isAvailable(theme, today)          today = "YYYY-MM-DD" (UTC)
+	  one-off window startsAt..endsAt (inclusive) AND, when present, the yearly
+	  `recurring` window {month, dayFrom, monthTo?, dayTo} (inclusive, UTC). A
+	  recurring window whose end is before its start wraps over New Year
+	  (e.g. Dec 20 -> Jan 6).
+	ThemePicker.inRecurring(rec, today) -> boolean
 	ThemePicker.pick(themes, opts)    -> { ThemeDef }  up to opts.count choices
 	  * only themes whose `availability` window contains today (inclusive);
 	  * themes among the last `recentWindow` entries of opts.recent are avoided,
@@ -47,6 +52,23 @@ local function datePart(s: string?): string?
 	return string.sub(s, 1, 10)
 end
 
+export type Recurring = { month: number, dayFrom: number, dayTo: number, monthTo: number? }
+
+function ThemePicker.inRecurring(rec: Recurring, today: string): boolean
+	local m = tonumber(string.sub(today, 6, 7))
+	local d = tonumber(string.sub(today, 9, 10))
+	if m == nil or d == nil or type(rec.month) ~= "number" then
+		return false
+	end
+	local startKey = rec.month * 100 + (rec.dayFrom or 1)
+	local endKey = (rec.monthTo or rec.month) * 100 + (rec.dayTo or 31)
+	local key = (m :: number) * 100 + (d :: number)
+	if startKey <= endKey then
+		return key >= startKey and key <= endKey
+	end
+	return key >= startKey or key <= endKey -- wraps over New Year
+end
+
 function ThemePicker.isAvailable(theme: ThemeDef, today: string): boolean
 	local a = theme.availability
 	if a == nil then
@@ -59,6 +81,9 @@ function ThemePicker.isAvailable(theme: ThemeDef, today: string): boolean
 		return false
 	end
 	if to and d > to then
+		return false
+	end
+	if a.recurring ~= nil and not ThemePicker.inRecurring(a.recurring :: Recurring, d) then
 		return false
 	end
 	return true

@@ -1,0 +1,146 @@
+{
+  "id": "potion_shelf_arcane",
+  "name": "Apothecary Shelf",
+  "family": "potion_shelf",
+  "category": "storage",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "bottles",
+    "corks"
+  ],
+  "defaultColors": {
+    "frame": "#3E4A8C",
+    "bottles": "#7FE6FF",
+    "corks": "#5FD3C7"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bottles": [
+      "glass",
+      "neon"
+    ],
+    "corks": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf_1",
+      "offset": [
+        0,
+        0.3,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    },
+    {
+      "name": "shelf_2",
+      "offset": [
+        0,
+        1.87,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    },
+    {
+      "name": "shelf_3",
+      "offset": [
+        0,
+        3.43,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    },
+    {
+      "name": "top",
+      "offset": [
+        0,
+        5.0,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "storage",
+    "shelf"
+  ],
+  "themeTags": {
+    "arcane": 1.0,
+    "fantasy": 0.5,
+    "science": 0.5,
+    "glow": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "potion_shelf"
+  }
+}

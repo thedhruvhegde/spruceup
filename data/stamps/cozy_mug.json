@@ -1,0 +1,22 @@
+{
+  "id": "cozy_mug",
+  "name": "Cozy Mug",
+  "set": "cozy",
+  "key": {
+    "E": 15,
+    "R": 3,
+    "W": 2
+  },
+  "rows": [
+    "..E.E.....",
+    ".E.E......",
+    "..........",
+    "RRRRRRR...",
+    "RWRRRRRRR.",
+    "RWRRRRR.R.",
+    "RRRRRRR.R.",
+    "RRRRRRRRR.",
+    "RRRRRRR...",
+    ".RRRRR...."
+  ]
+}

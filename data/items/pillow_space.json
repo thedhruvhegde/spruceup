@@ -1,0 +1,62 @@
+{
+  "id": "pillow_space",
+  "name": "Planet Pillow",
+  "family": "pillow",
+  "category": "textiles",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "trim"
+  ],
+  "defaultColors": {
+    "fabric": "#4C5AA8",
+    "trim": "#FFD25A"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric",
+      "leather"
+    ],
+    "trim": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pillow"
+  ],
+  "themeTags": {
+    "soft": 1.0,
+    "space": 1.0,
+    "scifi": 0.6,
+    "plush": 0.4,
+    "glow": 0.3,
+    "kids": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pillow"
+  }
+}

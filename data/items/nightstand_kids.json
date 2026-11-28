@@ -1,0 +1,91 @@
+{
+  "id": "nightstand_kids",
+  "name": "Playful Bedside Box",
+  "family": "nightstand",
+  "category": "storage",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 2.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "drawer",
+    "handle"
+  ],
+  "defaultColors": {
+    "body": "#F25C54",
+    "drawer": "#FFF4E0",
+    "handle": "#3FA7D6"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "drawer": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "handle": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        2.25,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "storage",
+    "table_surface"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4,
+    "sleep": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "nightstand"
+  }
+}

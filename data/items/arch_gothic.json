@@ -1,0 +1,65 @@
+{
+  "id": "arch_gothic",
+  "name": "Gothic Archway",
+  "family": "arch",
+  "category": "structure",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 10.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pillars",
+    "keystone"
+  ],
+  "defaultColors": {
+    "pillars": "#4A1F2E",
+    "keystone": "#B89B5E"
+  },
+  "materialOptions": {
+    "pillars": [
+      "stone",
+      "brick",
+      "wood",
+      "plaster",
+      "marble"
+    ],
+    "keystone": [
+      "stone",
+      "metal",
+      "marble"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "gothic": 1.0,
+    "stone": 0.6,
+    "dark_wood": 0.5,
+    "spooky": 0.5
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 225
+  },
+  "cost": {
+    "coins": 225
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "arch"
+  }
+}

@@ -28,6 +28,9 @@ local Modal = require(UI:WaitForChild("Modal")) :: any
 local Toast = require(UI:WaitForChild("Toast")) :: any
 local SafeNet = require(UI:WaitForChild("SafeNet")) :: any
 local Cues = require(UI:WaitForChild("Cues")) :: any
+local Fx = require(UI:WaitForChild("Fx")) :: any
+local Anim = require(UI:WaitForChild("Anim")) :: any
+local Style = require(UI:WaitForChild("Style")) :: any
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any
@@ -266,6 +269,7 @@ local function build()
 		Parent = layer,
 	})
 	Util.list(Enum.FillDirection.Vertical, 6).Parent = bar
+	refs.bar = bar
 
 	local row1 = Util.create("Frame", {
 		Name = "Row1",
@@ -287,6 +291,9 @@ local function build()
 	})
 	Theme.paint(card, "BackgroundColor3", "surface")
 	Util.corner(Theme.radius("medium")).Parent = card
+	Style.stroke(card, "stroke")
+	Style.gradient(card, "sheen")
+	Anim.bindPress(card)
 	Util.padding(6, 12).Parent = card
 	refs.phase = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
@@ -417,6 +424,16 @@ function HUD:Init(reg: any)
 	registry = reg
 end
 
+-- Extra rows under the top bar (RoundsUI's variant strip). Returns true when added.
+function HUD:addRow(frame: GuiObject, order: number): boolean
+	if refs.bar == nil then
+		return false
+	end
+	frame.LayoutOrder = 2 + order
+	frame.Parent = refs.bar
+	return true
+end
+
 function HUD:Start()
 	build()
 	render()
@@ -433,8 +450,12 @@ function HUD:Start()
 			if type(a) == "table" then
 				items, lights = a.items or a.itemCount or 0, a.lights or a.lightCount or 0
 			end
+			local before = Store.counts.items
 			Store.counts = { items = items or 0, lights = lights or 0 }
 			Store.CountsChanged:fire(Store.counts.items, Store.counts.lights)
+			if (items or 0) > before then
+				Fx.play("place", nil, { items = items })
+			end
 		end)
 	end)
 

@@ -1,0 +1,51 @@
+{
+  "id": "robot_workshop",
+  "title": "A Friendly Robot Workshop",
+  "blurb": "Pegboards, spare parts and a very helpful robot pal.",
+  "family": "scifi",
+  "requiredTags": {
+    "robots": 1.0,
+    "tech": 0.7,
+    "industrial": 0.4
+  },
+  "bonusTags": {
+    "metal": 0.3,
+    "toys": 0.3
+  },
+  "offThemeTags": {
+    "velvet": -0.4,
+    "floral": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        190,
+        220
+      ],
+      [
+        25,
+        45
+      ]
+    ],
+    "saturation": [
+      0.15,
+      0.7
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.45,
+      0.8
+    ],
+    "warmth": [
+      0.25,
+      0.6
+    ]
+  },
+  "difficulty": 2,
+  "template": "studio_apartment",
+  "twists": [
+    "orange_crush",
+    "tiny_things"
+  ]
+}

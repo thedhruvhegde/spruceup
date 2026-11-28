@@ -1,0 +1,84 @@
+{
+  "id": "jukebox_disco",
+  "name": "Disco Jukebox",
+  "family": "jukebox",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "cabinet",
+    "glow",
+    "grille",
+    "trim"
+  ],
+  "defaultColors": {
+    "cabinet": "#B9B6C9",
+    "glow": "#FF6FD0",
+    "grille": "#1E1730",
+    "trim": "#F2C14E"
+  },
+  "materialOptions": {
+    "cabinet": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "glow": [
+      "neon",
+      "glass"
+    ],
+    "grille": [
+      "metal",
+      "wood"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "disco": 1.0,
+    "music": 1.0,
+    "retro": 0.6,
+    "festive": 0.5,
+    "seventies": 0.5,
+    "glow": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 100
+  },
+  "cost": {
+    "coins": 100
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "jukebox"
+  }
+}

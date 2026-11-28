@@ -1,0 +1,57 @@
+{
+  "id": "treehouse",
+  "name": "Treehouse Hideout",
+  "sizes": {
+    "S": 0.85,
+    "M": 1.0,
+    "L": 1.2
+  },
+  "floorPolygon": [
+    [12, 0],
+    [30, 0],
+    [40, 8],
+    [44, 22],
+    [38, 36],
+    [24, 42],
+    [10, 40],
+    [2, 30],
+    [0, 16],
+    [4, 6]
+  ],
+  "wallHeight": 24,
+  "ceiling": "dome",
+  "dome": {
+    "rise": 10
+  },
+  "slots": [
+    {
+      "kind": "door",
+      "wallIndex": 1,
+      "offset": 5,
+      "width": 8,
+      "height": 16
+    },
+    {
+      "kind": "window",
+      "wallIndex": 3,
+      "offset": 3,
+      "width": 8,
+      "height": 8,
+      "sill": 8
+    },
+    {
+      "kind": "window",
+      "wallIndex": 6,
+      "offset": 3,
+      "width": 8,
+      "height": 8,
+      "sill": 8
+    }
+  ],
+  "tweakLimits": {
+    "wallLengthDelta": [0, 0],
+    "ceilingHeight": [22, 30],
+    "maxWindows": 3,
+    "doorMovable": true
+  }
+}

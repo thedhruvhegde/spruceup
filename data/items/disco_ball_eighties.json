@@ -1,0 +1,79 @@
+{
+  "id": "disco_ball_eighties",
+  "name": "Radical Mirror Ball",
+  "family": "disco_ball",
+  "category": "lighting",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "ball",
+    "cord",
+    "cap"
+  ],
+  "defaultColors": {
+    "ball": "#F4F0FF",
+    "cord": "#2A2A4A",
+    "cap": "#FFDE59"
+  },
+  "materialOptions": {
+    "ball": [
+      "glass",
+      "metal"
+    ],
+    "cord": [
+      "metal",
+      "wood"
+    ],
+    "cap": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "disco": 1.0,
+    "eighties": 1.0,
+    "retro": 0.8,
+    "festive": 0.6,
+    "colorful": 0.5,
+    "glow": 0.5,
+    "neon": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FF5FA8",
+    "defaultBrightness": 1.5,
+    "defaultRange": 18,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 125
+  },
+  "cost": {
+    "coins": 125
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "disco_ball"
+  }
+}

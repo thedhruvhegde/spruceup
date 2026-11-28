@@ -1,0 +1,70 @@
+{
+  "id": "fountain_fairy",
+  "name": "Fairy Wishing Well",
+  "family": "fountain",
+  "category": "props",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "basin",
+    "water",
+    "spout"
+  ],
+  "defaultColors": {
+    "basin": "#8FC9A0",
+    "water": "#F6D6E8",
+    "spout": "#F2B84B"
+  },
+  "materialOptions": {
+    "basin": [
+      "stone",
+      "marble",
+      "tile",
+      "metal"
+    ],
+    "water": [
+      "glass"
+    ],
+    "spout": [
+      "stone",
+      "metal",
+      "marble"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "garden": 0.8,
+    "cute": 0.5,
+    "stone": 0.5,
+    "forest": 0.4,
+    "nature": 0.3,
+    "pastel": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "fountain"
+  }
+}

@@ -1,7 +1,12 @@
 {
   "id": "leaf",
   "name": "Leaf",
-  "key": {"G": 7, "L": 6, "B": 13},
+  "set": "nature",
+  "key": {
+    "G": 7,
+    "L": 6,
+    "B": 13
+  },
   "rows": [
     "......GGG.",
     "....GGGGGG",

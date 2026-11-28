@@ -1,0 +1,74 @@
+{
+  "id": "lava_lamp_disco",
+  "name": "Disco Lava Lamp",
+  "family": "lava_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "glass",
+    "blobs"
+  ],
+  "defaultColors": {
+    "base": "#1E1730",
+    "glass": "#6A3FA0",
+    "blobs": "#FF6FD0"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "plastic"
+    ],
+    "glass": [
+      "glass"
+    ],
+    "blobs": [
+      "neon",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "disco": 1.0,
+    "festive": 0.5,
+    "glow": 0.5,
+    "seventies": 0.5
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FF6FD0",
+    "defaultBrightness": 0.8,
+    "defaultRange": 8,
+    "castsShadows": false
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 10
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "lava_lamp"
+  }
+}

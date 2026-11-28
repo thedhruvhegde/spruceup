@@ -24,6 +24,15 @@
 	  Machine.toPhaseInfo(state)               -> PhaseInfo (endsAt = 0 means "no timer")
 
 	`cfg` is data/round.json (only `phases` and `minBuildersCompetitive` are read).
+
+	Variants (wave 2)
+	  A round carries `variant` (Types.RoundVariant, default "classic") and an
+	  optional `overrides` table of phase durations (same keys as `phases`:
+	  variant timings from data/round.json `variants.defs.<v>.phases`, plus a
+	  VIP host's build time). Both are chosen at Intermission end (ctx.variant,
+	  ctx.overrides), then carried unchanged through the round, and reset at the
+	  next Intermission. The phase sequence is the same for every variant; a
+	  tournament is three ordinary rounds tied together by the Controller.
 ]]
 
 local Types = require("../Types")
@@ -56,7 +65,11 @@ export type State = {
 	startedAt: number,
 	endsAt: number,
 	roomCount: number, -- rooms in this round's tour (set when the Tour starts)
+	variant: string, -- Types.RoundVariant
+	overrides: Overrides?,
 }
+
+export type Overrides = { [string]: number }
 
 export type Ctx = {
 	now: number,
@@ -66,6 +79,8 @@ export type Ctx = {
 	force: boolean?, -- advance now even if the timer has not run out
 	abort: boolean?, -- end the round now and go to the next Intermission
 	leaveFreeplay: boolean?, -- leave a Freeplay state (back to Intermission)
+	variant: string?, -- read at Intermission end
+	overrides: Overrides?, -- read at Intermission end
 }
 
 local Machine = {}
@@ -84,8 +99,25 @@ function Machine.modeFor(builderCount: number, cfg: Config): RoundMode
 	return if builderCount >= cfg.minBuildersCompetitive then "Competitive" else "Practice"
 end
 
-function Machine.duration(phase: RoundPhase, cfg: Config, roomCount: number?): number
-	local p = cfg.phases
+local function positive(v: any): number?
+	return if type(v) == "number" and v > 0 and v == v and v < math.huge then v else nil
+end
+
+function Machine.duration(phase: RoundPhase, cfg: Config, roomCount: number?, overrides: Overrides?): number
+	local base = cfg.phases
+	local p: PhaseDurations = base
+	if overrides ~= nil then
+		local o = overrides :: Overrides
+		p = {
+			Intermission = positive(o.Intermission) or base.Intermission,
+			Briefing = positive(o.Briefing) or base.Briefing,
+			Build = positive(o.Build) or base.Build,
+			Lockout = positive(o.Lockout) or base.Lockout,
+			TourPerRoom = positive(o.TourPerRoom) or base.TourPerRoom,
+			FinalVoteWindow = positive(o.FinalVoteWindow) or base.FinalVoteWindow,
+			Results = positive(o.Results) or base.Results,
+		}
+	end
 	if phase == "Intermission" then
 		return p.Intermission
 	elseif phase == "Briefing" then
@@ -113,8 +145,12 @@ local function enter(
 	now: number,
 	cfg: Config,
 	roomCount: number,
-	roundNumber: number
+	roundNumber: number,
+	variant: string?,
+	overrides: Overrides?
 ): State
+	local v = variant or prev.variant or "classic"
+	local o = if variant ~= nil then overrides else prev.overrides
 	return {
 		phase = phase,
 		mode = mode,
@@ -122,8 +158,10 @@ local function enter(
 		roundId = roundIdFor(prev.idPrefix, roundNumber),
 		idPrefix = prev.idPrefix,
 		startedAt = now,
-		endsAt = now + Machine.duration(phase, cfg, roomCount),
+		endsAt = now + Machine.duration(phase, cfg, roomCount, o),
 		roomCount = roomCount,
+		variant = v,
+		overrides = o,
 	}
 end
 
@@ -138,6 +176,8 @@ function Machine.initial(cfg: Config, now: number, idPrefix: string?): State
 		startedAt = now,
 		endsAt = now + cfg.phases.Intermission,
 		roomCount = 0,
+		variant = "classic",
+		overrides = nil,
 	}
 end
 
@@ -151,11 +191,13 @@ function Machine.freeplay(now: number, roundId: string): State
 		startedAt = now,
 		endsAt = math.huge,
 		roomCount = 0,
+		variant = "classic",
+		overrides = nil,
 	}
 end
 
 local function nextIntermission(state: State, cfg: Config, now: number): State
-	return enter(state, "Intermission", "Competitive", now, cfg, 0, state.roundNumber + 1)
+	return enter(state, "Intermission", "Competitive", now, cfg, 0, state.roundNumber + 1, "classic", nil)
 end
 
 function Machine.next(state: State, ctx: Ctx, cfg: Config): State
@@ -181,9 +223,19 @@ function Machine.next(state: State, ctx: Ctx, cfg: Config): State
 		local builders = ctx.builderCount or 0
 		if builders <= 0 or ctx.canStart == false then
 			-- Nobody to play with (or no themes): run another Intermission, same round.
-			return enter(state, "Intermission", "Competitive", now, cfg, 0, state.roundNumber)
+			return enter(state, "Intermission", "Competitive", now, cfg, 0, state.roundNumber, "classic", nil)
 		end
-		return enter(state, "Briefing", Machine.modeFor(builders, cfg), now, cfg, 0, state.roundNumber)
+		return enter(
+			state,
+			"Briefing",
+			Machine.modeFor(builders, cfg),
+			now,
+			cfg,
+			0,
+			state.roundNumber,
+			ctx.variant or "classic",
+			ctx.overrides
+		)
 	elseif phase == "Briefing" then
 		local buildPhase: RoundPhase = if state.mode == "Practice" then "Practice" else "Build"
 		return enter(state, buildPhase, state.mode, now, cfg, 0, state.roundNumber)
@@ -218,6 +270,20 @@ function Machine.toPhaseInfo(state: State): PhaseInfo
 		startedAt = state.startedAt,
 		endsAt = if state.endsAt == math.huge then 0 else state.endsAt,
 	}
+end
+
+-- Every legal (from, to) phase pair, for property tests and telemetry checks.
+function Machine.isLegal(from: string, to: string): boolean
+	if from == to then
+		return from == "Intermission" -- restart of an empty Intermission
+	end
+	if to == "Intermission" then
+		return true -- abort / Results end / leaving Freeplay
+	end
+	if from == "Briefing" then
+		return to == "Build" or to == "Practice"
+	end
+	return Machine.TRANSITIONS[from] == to
 end
 
 return Machine

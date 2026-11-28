@@ -1,0 +1,62 @@
+{
+  "id": "platform_disco",
+  "name": "Light-Up Dance Floor",
+  "family": "platform",
+  "category": "structure",
+  "footprint": [
+    6.0,
+    6.0
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "deck",
+    "edge"
+  ],
+  "defaultColors": {
+    "deck": "#B9B6C9",
+    "edge": "#1E1730"
+  },
+  "materialOptions": {
+    "deck": [
+      "wood",
+      "stone",
+      "tile",
+      "metal"
+    ],
+    "edge": [
+      "wood",
+      "metal",
+      "stone"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "disco": 1.0,
+    "festive": 0.5,
+    "seventies": 0.5,
+    "glow": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "platform"
+  }
+}

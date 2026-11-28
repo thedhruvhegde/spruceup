@@ -83,6 +83,7 @@ function Toggle.new(opts: any): any
 	end
 	row.Activated:Connect(function()
 		Cues.play("tap")
+		Anim.pop(track)
 		self:set(not value)
 	end)
 	knob.Position = if value then UDim2.new(1, -27, 0.5, 0) else UDim2.new(0, 3, 0.5, 0)

@@ -1,0 +1,62 @@
+{
+  "id": "monitor_wall_office",
+  "name": "Dashboard Wall",
+  "family": "monitor_wall",
+  "category": "wall_decor",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "screens"
+  ],
+  "defaultColors": {
+    "frame": "#3A3F46",
+    "screens": "#F4F8FF"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "screens": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art",
+    "screen_large"
+  ],
+  "themeTags": {
+    "office": 1.0,
+    "tech": 1.0,
+    "study": 0.4,
+    "modern": 0.3,
+    "scifi": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 200
+  },
+  "cost": {
+    "coins": 200
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "monitor_wall"
+  }
+}

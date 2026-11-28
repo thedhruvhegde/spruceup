@@ -1,0 +1,60 @@
+{
+  "id": "dumbbell_spooky",
+  "name": "Spectral Kettlebells",
+  "family": "dumbbell",
+  "category": "props",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bar",
+    "plates"
+  ],
+  "defaultColors": {
+    "bar": "#17131A",
+    "plates": "#3A2E3F"
+  },
+  "materialOptions": {
+    "bar": [
+      "metal"
+    ],
+    "plates": [
+      "metal",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "spooky": 1.0,
+    "sports": 1.0,
+    "metal": 0.9,
+    "halloween": 0.4,
+    "gothic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "dumbbell"
+  }
+}

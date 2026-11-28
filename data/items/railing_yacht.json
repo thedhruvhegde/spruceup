@@ -1,0 +1,58 @@
+{
+  "id": "railing_yacht",
+  "name": "Deck Railing",
+  "family": "railing",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "posts",
+    "rail"
+  ],
+  "defaultColors": {
+    "posts": "#1E2E44",
+    "rail": "#F4F4F0"
+  },
+  "materialOptions": {
+    "posts": [
+      "metal",
+      "wood"
+    ],
+    "rail": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "ocean": 0.8,
+    "luxury": 0.6,
+    "modern": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "railing"
+  }
+}

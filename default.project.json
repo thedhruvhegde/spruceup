@@ -21,6 +21,66 @@
           "$path": "src/client"
         }
       }
+    },
+    "Lighting": {
+      "$properties": {
+        "Technology": "Future",
+        "Ambient": [
+          0.27,
+          0.25,
+          0.29
+        ],
+        "OutdoorAmbient": [
+          0.55,
+          0.52,
+          0.58
+        ],
+        "Brightness": 2.2,
+        "ClockTime": 14.5,
+        "GeographicLatitude": 35,
+        "EnvironmentDiffuseScale": 0.6,
+        "EnvironmentSpecularScale": 0.5,
+        "ShadowSoftness": 0.25,
+        "GlobalShadows": true,
+        "ExposureCompensation": 0.1,
+        "ColorShift_Top": [
+          1.0,
+          0.96,
+          0.9
+        ],
+        "ColorShift_Bottom": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "Atmosphere": {
+        "$className": "Atmosphere",
+        "$properties": {
+          "Density": 0.28,
+          "Offset": 0.2,
+          "Color": [
+            0.78,
+            0.73,
+            0.82
+          ],
+          "Decay": [
+            0.42,
+            0.38,
+            0.52
+          ],
+          "Glare": 0.15,
+          "Haze": 1.2
+        }
+      },
+      "Sky": {
+        "$className": "Sky",
+        "$properties": {
+          "SunAngularSize": 14,
+          "MoonAngularSize": 9,
+          "StarCount": 2500
+        }
+      }
     }
   }
 }

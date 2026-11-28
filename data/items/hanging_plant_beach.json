@@ -1,0 +1,67 @@
+{
+  "id": "hanging_plant_beach",
+  "name": "Hanging Fern",
+  "family": "hanging_plant",
+  "category": "plants",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cord",
+    "pot",
+    "leaves"
+  ],
+  "defaultColors": {
+    "cord": "#8A6B4A",
+    "pot": "#F28C6B",
+    "leaves": "#5E9B4A"
+  },
+  "materialOptions": {
+    "cord": [
+      "fabric",
+      "metal"
+    ],
+    "pot": [
+      "stone",
+      "plastic",
+      "metal"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "plants": 1.0,
+    "summer": 0.6,
+    "tropical": 0.5,
+    "nature": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "hanging_plant"
+  }
+}

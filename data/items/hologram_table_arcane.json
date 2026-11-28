@@ -1,0 +1,76 @@
+{
+  "id": "hologram_table_arcane",
+  "name": "Scrying Table",
+  "family": "hologram_table",
+  "category": "tables",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "colorSlots": [
+    "base",
+    "top",
+    "holo"
+  ],
+  "defaultColors": {
+    "base": "#22284A",
+    "top": "#3E4A8C",
+    "holo": "#7FE6FF"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "top": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "holo": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "table_surface",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "arcane": 1.0,
+    "scifi": 0.8,
+    "tech": 0.6,
+    "fantasy": 0.5,
+    "crystal": 0.4,
+    "glow": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "hologram_table"
+  }
+}

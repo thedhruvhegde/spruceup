@@ -1,0 +1,62 @@
+{
+  "id": "ship_wheel_yacht",
+  "name": "Yacht Helm Wheel",
+  "family": "ship_wheel",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "wheel",
+    "hub"
+  ],
+  "defaultColors": {
+    "wheel": "#F4F4F0",
+    "hub": "#C9A15A"
+  },
+  "materialOptions": {
+    "wheel": [
+      "wood",
+      "metal"
+    ],
+    "hub": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "pirate": 1.0,
+    "ocean": 0.8,
+    "luxury": 0.6,
+    "modern": 0.3,
+    "wood": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "ship_wheel"
+  }
+}

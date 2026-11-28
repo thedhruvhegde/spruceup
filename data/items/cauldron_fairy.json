@@ -1,0 +1,65 @@
+{
+  "id": "cauldron_fairy",
+  "name": "Fairy Punch Cauldron",
+  "family": "cauldron",
+  "category": "props",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "brew",
+    "legs"
+  ],
+  "defaultColors": {
+    "pot": "#4E6B4A",
+    "brew": "#FFE89A",
+    "legs": "#4E6B4A"
+  },
+  "materialOptions": {
+    "pot": [
+      "metal"
+    ],
+    "brew": [
+      "neon",
+      "glass"
+    ],
+    "legs": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "arcane": 0.7,
+    "cute": 0.5,
+    "spooky": 0.5,
+    "forest": 0.4,
+    "pastel": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "cauldron"
+  }
+}

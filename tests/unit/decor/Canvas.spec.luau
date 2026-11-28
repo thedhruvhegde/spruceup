@@ -170,8 +170,10 @@ return function(T)
 				assert(Canvas.stamp(g, s, 16, 16, opts()))
 				T.expect(Canvas.count(g)).toBe(#s.cells)
 				-- clipped at a corner, still ok
+				-- (diagonal art may have nothing in that quadrant: "no_pixels" is fine)
 				local c = Canvas.new(SIZE)
-				assert(Canvas.stamp(c, s, 0, 0, opts()))
+				local okC, why = Canvas.stamp(c, s, 0, 0, opts())
+				assert(okC or why == "no_pixels", id .. ": " .. tostring(why))
 				assert(Canvas.count(c) < #s.cells, id .. " should clip")
 			end
 			assert(n >= 10, "need 10+ stamps, got " .. n)

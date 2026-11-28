@@ -1,0 +1,59 @@
+{
+  "id": "rug_rect_medieval",
+  "name": "Great Hall Runner",
+  "family": "rug_rect",
+  "category": "rugs",
+  "footprint": [
+    3.0,
+    8.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#8A8478",
+    "border": "#7A2E35"
+  },
+  "materialOptions": {
+    "field": [
+      "fabric"
+    ],
+    "border": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "medieval": 1.0,
+    "rug": 1.0,
+    "fantasy": 0.4,
+    "stone": 0.4,
+    "soft": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_rect"
+  }
+}

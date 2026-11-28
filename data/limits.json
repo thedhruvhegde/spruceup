@@ -25,5 +25,10 @@
   "plotSpacingStuds": 260,
   "plotOriginStuds": [2000, 0, 0],
   "wallThicknessStuds": 1,
-  "floorThicknessStuds": 1
+  "floorThicknessStuds": 1,
+  "fineStepsPerGrid": 8,
+  "fineMax": 3,
+  "scaleRange": [0.75, 1.25],
+  "lightAnimSpeed": [0.25, 4],
+  "selectionMax": 50
 }

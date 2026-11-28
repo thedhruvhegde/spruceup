@@ -1,0 +1,69 @@
+{
+  "id": "fountain_luxury",
+  "name": "Regal Marble Fountain",
+  "family": "fountain",
+  "category": "props",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "basin",
+    "water",
+    "spout"
+  ],
+  "defaultColors": {
+    "basin": "#1F5C4B",
+    "water": "#2E7D66",
+    "spout": "#D4A93A"
+  },
+  "materialOptions": {
+    "basin": [
+      "stone",
+      "marble",
+      "tile",
+      "metal"
+    ],
+    "water": [
+      "glass"
+    ],
+    "spout": [
+      "stone",
+      "metal",
+      "marble"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "garden": 0.8,
+    "gold": 0.6,
+    "stone": 0.5,
+    "velvet": 0.4,
+    "nature": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "fountain"
+  }
+}

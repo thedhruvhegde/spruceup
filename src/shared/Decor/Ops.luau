@@ -11,10 +11,20 @@
 	  Ops.canvas(room, p, ctx)         -> (ok, reason?, undo?)
 	  Ops.pipe(room, p, ctx)           -> (ok, reason?, undo?, uid?)
 	  Ops.pipeBounds(geometry, limits) -> Pipes.Bounds
+	Wave 2
+	  Ops.canvasBatch(room, p, ctx)      -> (ok, reason?, undo?)   CanvasBatch (atomic, budgeted)
+	  Ops.canvasSetPalette(room, p, ctx) -> (ok, reason?, undo?)   CanvasSetPalette
+	  Ops.setLightFx(room, p, ctx)       -> (ok, reason?, undo?, uid?)  SetLightFx (perk light_anim)
+	  Ops.setWallFinish2(room, p, ctx)   -> (ok, reason?, undo?)   SetWallFinish2 (patch + scope)
+	  Ops.setFloorFinish2(room, p, ctx)  -> (ok, reason?, undo?)   SetFloorFinish2 (patch)
+	  Ops.muralCount(room, ctx) -> number
 
 	ctx = { decor = data/decor.json, limits = data/limits.json,
 	        stamps = { [id]: Canvas.Stamp }, catalog = Catalog | {[id]: ItemDef},
-	        geometry = Walls.Geometry? }
+	        geometry = Walls.Geometry?, perks = { [perk]: boolean }? }
+	`perks` is filled by the service (Economy:hasPerk); missing = no perks.
+	Canvas sizes: decor.canvas.sizes (32 | 64); 64 ("mural") needs perk
+	decor.canvas.muralPerk and at most decor.canvas.maxMuralsPerRoom exist.
 
 	Canvas rules: one canvas per wall (keyed by wallIndex), created by the first
 	paint/fill/stamp and auto-placed clear of doors/windows (largest scale that
@@ -23,6 +33,7 @@
 ]]
 
 local Canvas = require("./Canvas")
+local LightFx = require("./LightFx")
 local Finishes = require("./Finishes")
 local Lighting = require("./Lighting")
 local Pipes = require("./Pipes")
@@ -34,6 +45,7 @@ export type Ctx = {
 	stamps: { [string]: Canvas.Stamp },
 	catalog: any,
 	geometry: Walls.Geometry?,
+	perks: { [string]: boolean }?,
 }
 export type Undo = (room: any) -> ()
 
@@ -76,8 +88,10 @@ function Ops.setLight(room: any, p: any, ctx: Ctx): (boolean, string?, Undo?, nu
 		return false, "light_cap", nil, nil
 	end
 	local old = item.light
-	item.light =
+	item.light = LightFx.carry(
+		old,
 		Lighting.clampSettings({ color = p.color, brightness = p.brightness, range = p.range }, ctx.limits)
+	)
 	local uid = p.uid
 	return true,
 		nil,
@@ -134,7 +148,7 @@ function Ops.setAmbient(room: any, p: any, ctx: Ctx): (boolean, string?, Undo?)
 		for uid, s in Lighting.presetLights(room, ambient.preset, ctx.catalog, ctx.decor, ctx.limits) do
 			local item = room.items[uid]
 			oldLights[uid] = item.light or false
-			item.light = s
+			item.light = LightFx.carry(item.light, s)
 		end
 	end
 	return true,
@@ -150,29 +164,162 @@ function Ops.setAmbient(room: any, p: any, ctx: Ctx): (boolean, string?, Undo?)
 		end
 end
 
+-- SetLightFx: p = { uid, anim, animSpeed? }. Any anim but "none" needs the
+-- light_anim perk (ctx.perks). Keeps colour/brightness/range.
+function Ops.setLightFx(room: any, p: any, ctx: Ctx): (boolean, string?, Undo?, number?)
+	local item = room.items[p.uid]
+	if item == nil then
+		return false, "no_item", nil, nil
+	end
+	local def = catalogGet(ctx.catalog, item.itemId)
+	if def == nil or def.light == nil then
+		return false, "not_a_light", nil, nil
+	end
+	local fxCfg = ctx.decor.lighting.fx
+	local anim, speed, reason = LightFx.validate(p, fxCfg)
+	if anim == nil then
+		return false, reason, nil, nil
+	end
+	if anim ~= "none" and (ctx.perks or {})[fxCfg.perk or "light_anim"] ~= true then
+		return false, "perk_required", nil, nil
+	end
+	local base = Lighting.settingsFor(item, def) :: Lighting.LightSettings
+	local s: any = Lighting.clampSettings(base, ctx.limits)
+	if anim ~= "none" then
+		s.anim = anim
+		s.animSpeed = speed
+	end
+	local old = item.light
+	item.light = s
+	local uid = p.uid
+	return true,
+		nil,
+		function(r: any)
+			local it = r.items[uid]
+			if it then
+				it.light = old
+			end
+		end,
+		uid
+end
+
+-- SetWallFinish2: p = { wallIndex, finish = partial WallFinish2, scope = "one"|"all"? }.
+-- The patch is merged onto the wall's current finish (or the default) and
+-- validated by Finishes.validateWall2. "all" applies the merged finish to
+-- every wall (accent is never copied). An accent wall clears the flag on the
+-- others (at most finishes.wall2.maxAccentWalls = 1). One undo step.
+function Ops.setWallFinish2(room: any, p: any, ctx: Ctx): (boolean, string?, Undo?)
+	local cfg = ctx.decor.finishes
+	if findWall(ctx.geometry, p.wallIndex) == nil then
+		return false, "no_wall", nil
+	end
+	local current = Finishes.wallFor(room, p.wallIndex, cfg)
+	local finish, reason = Finishes.validateWall2(Finishes.mergeWall(current, p.finish, cfg), cfg, ctx.stamps)
+	if not finish then
+		return false, reason, nil
+	end
+	local old = room.walls or {}
+	local walls = table.clone(old)
+	if p.scope == "all" then
+		local geo = ctx.geometry :: Walls.Geometry
+		for _, w in geo.walls do
+			local copy = table.clone(finish)
+			copy.accent = nil
+			if w.index == p.wallIndex then
+				copy.accent = finish.accent
+			end
+			walls[w.index] = copy
+		end
+	else
+		walls[p.wallIndex] = finish
+	end
+	if finish.accent then
+		for k, f in walls do
+			if k ~= p.wallIndex and f.accent then
+				local copy = table.clone(f)
+				copy.accent = nil
+				walls[k] = copy
+			end
+		end
+	end
+	room.walls = walls
+	return true, nil, function(r: any)
+		r.walls = old
+	end
+end
+
+-- SetFloorFinish2: p = { finish = partial FloorFinish2 } merged onto the current floor.
+function Ops.setFloorFinish2(room: any, p: any, ctx: Ctx): (boolean, string?, Undo?)
+	local cfg = ctx.decor.finishes
+	local current = room.floor or Finishes.defaultFloor(cfg)
+	local finish, reason = Finishes.validateFloor2(Finishes.mergeFloor(current, p.finish, cfg), cfg)
+	if not finish then
+		return false, reason, nil
+	end
+	local old = room.floor
+	room.floor = finish
+	return true, nil, function(r: any)
+		r.floor = old
+	end
+end
+
 -- --------------------------------------------------------------- canvas
 
-function Ops.canvas(room: any, p: any, ctx: Ctx): (boolean, string?, Undo?)
+type Open = {
+	slot: number?,
+	existing: any,
+	grid: Canvas.Grid,
+	size: number,
+	origin: { number },
+	scale: number,
+	palette: string?,
+}
+
+local function canvasSizes(ctx: Ctx): { number }
+	return ctx.decor.canvas.sizes or { ctx.limits.canvasSize }
+end
+
+local function isMural(c: any, ctx: Ctx): boolean
+	local muralSize = ctx.decor.canvas.muralSize or 64
+	return Canvas.sizeOf(c, canvasSizes(ctx), ctx.limits.canvasSize) >= muralSize
+end
+
+-- Finds (or plans) the canvas on p.wallIndex. `create` allows a new one;
+-- `wantSize` (32 | 64, optional) picks the size of a NEW canvas and must
+-- match an existing one.
+local function openCanvas(
+	room: any,
+	wallIndex: any,
+	ctx: Ctx,
+	create: boolean,
+	wantSize: any
+): (Open?, string?)
 	local decor, limits = ctx.decor, ctx.limits
-	local wall = findWall(ctx.geometry, p.wallIndex)
+	local wall = findWall(ctx.geometry, wallIndex)
 	if wall == nil then
-		return false, "no_wall", nil
+		return nil, "no_wall"
+	end
+	local sizes = canvasSizes(ctx)
+	if wantSize ~= nil and not table.find(sizes, wantSize) then
+		return nil, "bad_size"
 	end
 	local canvases: { any } = room.canvases or {}
 	local slot: number? = nil
 	for i, c in canvases do
-		if c.wallIndex == p.wallIndex then
+		if c.wallIndex == wallIndex then
 			slot = i
 			break
 		end
 	end
 	local existing = if slot then canvases[slot] else nil
-	local size, gu, pal = limits.canvasSize, limits.gridUnitStuds, limits.canvasPaletteSize
-	local grid: Canvas.Grid
+	local gu, pal = limits.gridUnitStuds, limits.canvasPaletteSize
+	local size: number
 	local origin: { number }?, scale: number?
+	local grid: Canvas.Grid
 	if existing then
-		if existing.hidden and p.op ~= "clear" then
-			return false, "canvas_hidden", nil
+		size = Canvas.sizeOf(existing, sizes, limits.canvasSize)
+		if wantSize ~= nil and wantSize ~= size then
+			return nil, "size_mismatch"
 		end
 		grid = Canvas.decode(existing.pixels, size, pal) or Canvas.new(size) -- corrupt: start fresh
 		origin, scale = existing.origin, existing.scale
@@ -182,21 +329,96 @@ function Ops.canvas(room: any, p: any, ctx: Ctx): (boolean, string?, Undo?)
 			origin, scale = Walls.fitCanvas(wall, limits.canvasScales, size, gu, decor.canvas)
 		end
 	else
-		if p.op == "clear" then
-			return false, "no_canvas", nil
+		if not create then
+			return nil, "no_canvas"
 		end
 		if #canvases >= limits.maxCanvasesPerRoom then
-			return false, "canvas_cap", nil
+			return nil, "canvas_cap"
+		end
+		size = wantSize or limits.canvasSize
+		if size >= (decor.canvas.muralSize or 64) then
+			local perks = ctx.perks or {}
+			if perks[decor.canvas.muralPerk or "mural_canvas"] ~= true then
+				return nil, "perk_required"
+			end
+			local murals = 0
+			for _, c in canvases do
+				if isMural(c, ctx) then
+					murals += 1
+				end
+			end
+			if murals >= (decor.canvas.maxMuralsPerRoom or 0) then
+				return nil, "mural_cap"
+			end
 		end
 		origin, scale = Walls.fitCanvas(wall, limits.canvasScales, size, gu, decor.canvas)
 		grid = Canvas.new(size)
 	end
 	if origin == nil or scale == nil then
-		return false, "no_wall_space", nil
+		return nil, "no_wall_space"
 	end
+	return {
+		slot = slot,
+		existing = existing,
+		grid = grid,
+		size = size,
+		origin = origin :: { number },
+		scale = scale :: number,
+		palette = if existing then existing.palette else nil,
+	},
+		nil
+end
 
-	local opts: Canvas.PaintOpts =
-		{ mirror = p.mirror == true, maxPixels = decor.canvas.maxPixelsPerOp, paletteSize = pal }
+-- Writes the (possibly emptied) grid back as a new canvases list; returns undo.
+local function commitCanvas(room: any, wallIndex: number, o: Open, ctx: Ctx): Undo
+	local canvases: { any } = room.canvases or {}
+	local out = table.clone(canvases)
+	if Canvas.isEmpty(o.grid) then
+		if o.slot then
+			table.remove(out, o.slot)
+		end
+	else
+		local entry: any = {
+			wallIndex = wallIndex,
+			origin = { o.origin[1], o.origin[2] },
+			scale = o.scale,
+			pixels = Canvas.encode(o.grid),
+			hidden = if o.existing then o.existing.hidden == true else false,
+		}
+		if o.size ~= ctx.limits.canvasSize then
+			entry.size = o.size
+		end
+		if o.palette ~= nil and o.palette ~= ctx.decor.canvas.defaultPalette then
+			entry.palette = o.palette
+		end
+		if o.slot then
+			out[o.slot] = entry
+		else
+			table.insert(out, entry)
+		end
+	end
+	local old = room.canvases
+	room.canvases = out
+	return function(r: any)
+		r.canvases = old
+	end
+end
+
+function Ops.canvas(room: any, p: any, ctx: Ctx): (boolean, string?, Undo?)
+	local decor, limits = ctx.decor, ctx.limits
+	local o, why = openCanvas(room, p.wallIndex, ctx, p.op ~= "clear", nil)
+	if o == nil then
+		return false, why, nil
+	end
+	if o.existing and o.existing.hidden and p.op ~= "clear" then
+		return false, "canvas_hidden", nil
+	end
+	local grid = o.grid
+	local opts: Canvas.PaintOpts = {
+		mirror = p.mirror == true,
+		maxPixels = decor.canvas.maxPixelsPerOp,
+		paletteSize = limits.canvasPaletteSize,
+	}
 	local ok, reason
 	if p.op == "paint" then
 		ok, reason = Canvas.paint(grid, p.pixels, opts)
@@ -223,32 +445,122 @@ function Ops.canvas(room: any, p: any, ctx: Ctx): (boolean, string?, Undo?)
 	if not ok then
 		return false, reason, nil
 	end
+	return true, nil, commitCanvas(room, p.wallIndex, o, ctx)
+end
 
-	local out = table.clone(canvases)
-	if Canvas.isEmpty(grid) then
-		if slot then
-			table.remove(out, slot)
+-- Applies one CanvasBatch sub-op to `grid`; returns (ok, reason?, pixelsSpent).
+local function batchOp(grid: Canvas.Grid, op: any, ctx: Ctx): (boolean, string?, number)
+	local b = ctx.decor.canvas.batch
+	local pal = ctx.limits.canvasPaletteSize
+	if type(op) ~= "table" then
+		return false, "bad_request", 0
+	end
+	local kind = op.op
+	if kind == "paint" then
+		local ok, reason = Canvas.paint(grid, op.pixels, { maxPixels = b.maxPixelsPerOp, paletteSize = pal })
+		return ok, reason, if ok then #op.pixels else 0
+	elseif kind == "runs" then
+		if type(op.runs) == "table" and #op.runs > b.maxRunsPerOp then
+			return false, "too_many_runs", 0
 		end
-	else
-		local o = origin :: { number }
-		local entry = {
-			wallIndex = p.wallIndex,
-			origin = { o[1], o[2] },
-			scale = scale,
-			pixels = Canvas.encode(grid),
-			hidden = if existing then existing.hidden == true else false,
-		}
-		if slot then
-			out[slot] = entry
-		else
-			table.insert(out, entry)
+		local ok, reason, n = Canvas.applyRuns(grid, op.runs, { paletteSize = pal })
+		return ok, reason, n or 0
+	elseif kind == "fill" then
+		if type(op.at) ~= "table" or op.paletteIndex == nil then
+			return false, "bad_request", 0
+		end
+		local ok, reason, n = Canvas.fill(grid, op.at[1], op.at[2], op.paletteIndex, { paletteSize = pal })
+		return ok, reason, n or 0
+	elseif kind == "stamp" then
+		local stamp = if type(op.stampId) == "string" then ctx.stamps[op.stampId] else nil
+		if stamp == nil then
+			return false, "no_stamp", 0
+		end
+		if type(op.at) ~= "table" then
+			return false, "bad_request", 0
+		end
+		local ok, reason = Canvas.stamp(grid, stamp, op.at[1], op.at[2], { paletteSize = pal })
+		return ok, reason, if ok then #stamp.cells else 0
+	elseif kind == "clear" then
+		Canvas.clear(grid)
+		return true, nil, 0
+	end
+	return false, "bad_request", 0
+end
+
+-- CanvasBatch: p = { wallIndex, ops = { op }, size?: 32|64, palette?: setId }.
+-- Every op is applied to a copy in order; any failure or exceeding
+-- decor.canvas.batch (maxOps, maxPixels summed over ops) rejects the whole batch.
+-- One call = one Room:apply = one undo step.
+function Ops.canvasBatch(room: any, p: any, ctx: Ctx): (boolean, string?, Undo?)
+	local b = ctx.decor.canvas.batch
+	local ops = p.ops
+	if type(ops) ~= "table" or #ops == 0 then
+		return false, "no_ops", nil
+	end
+	if #ops > b.maxOps then
+		return false, "too_many_ops", nil
+	end
+	if p.palette ~= nil and not Canvas.hasPaletteSet(ctx.decor.canvas, p.palette) then
+		return false, "bad_palette", nil
+	end
+	local onlyClear = true
+	for _, op in ops do
+		if type(op) ~= "table" or op.op ~= "clear" then
+			onlyClear = false
 		end
 	end
-	local old = room.canvases
-	room.canvases = out
-	return true, nil, function(r: any)
-		r.canvases = old
+	local o, why = openCanvas(room, p.wallIndex, ctx, not onlyClear, p.size)
+	if o == nil then
+		return false, why, nil
 	end
+	if o.existing and o.existing.hidden and not onlyClear then
+		return false, "canvas_hidden", nil
+	end
+	local grid = Canvas.clone(o.grid)
+	local spent = 0
+	for _, op in ops do
+		local ok, reason, n = batchOp(grid, op, ctx)
+		if not ok then
+			return false, reason, nil
+		end
+		spent += n
+		if spent > b.maxPixels then
+			return false, "batch_budget", nil
+		end
+	end
+	o.grid = grid
+	if p.palette ~= nil then
+		o.palette = p.palette
+	end
+	return true, nil, commitCanvas(room, p.wallIndex, o, ctx)
+end
+
+-- CanvasSetPalette: p = { wallIndex, palette }. The canvas must exist.
+function Ops.canvasSetPalette(room: any, p: any, ctx: Ctx): (boolean, string?, Undo?)
+	if not Canvas.hasPaletteSet(ctx.decor.canvas, p.palette) then
+		return false, "bad_palette", nil
+	end
+	local o, why = openCanvas(room, p.wallIndex, ctx, false, nil)
+	if o == nil then
+		return false, why, nil
+	end
+	if o.existing.hidden then
+		return false, "canvas_hidden", nil
+	end
+	o.palette = p.palette
+	return true, nil, commitCanvas(room, p.wallIndex, o, ctx)
+end
+
+-- Number of mural-size canvases in the room (data cap: decor.canvas.maxMuralsPerRoom).
+function Ops.muralCount(room: any, ctx: Ctx): number
+	local n = 0
+	for _, c in room.canvases or {} do
+		if isMural(c, ctx) then
+			n += 1
+		end
+	end
+	return n
 end
 
 -- --------------------------------------------------------------- pipes

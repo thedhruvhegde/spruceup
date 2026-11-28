@@ -1,0 +1,77 @@
+{
+  "id": "robot_buddy_space",
+  "name": "Astro Droid",
+  "family": "robot_buddy",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "face",
+    "eyes",
+    "accent"
+  ],
+  "defaultColors": {
+    "body": "#232B5A",
+    "face": "#12162E",
+    "eyes": "#8FA8FF",
+    "accent": "#FFD25A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "face": [
+      "metal",
+      "wood"
+    ],
+    "eyes": [
+      "neon",
+      "glass"
+    ],
+    "accent": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy"
+  ],
+  "themeTags": {
+    "robots": 1.0,
+    "space": 1.0,
+    "scifi": 0.6,
+    "cute": 0.4,
+    "tech": 0.4,
+    "glow": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "robot_buddy"
+  }
+}

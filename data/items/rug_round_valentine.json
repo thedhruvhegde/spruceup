@@ -1,0 +1,59 @@
+{
+  "id": "rug_round_valentine",
+  "name": "Heart Rug",
+  "family": "rug_round",
+  "category": "rugs",
+  "footprint": [
+    5.0,
+    5.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#E86A8A",
+    "border": "#C23B5A"
+  },
+  "materialOptions": {
+    "field": [
+      "fabric"
+    ],
+    "border": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "rug": 1.0,
+    "cute": 0.7,
+    "pastel": 0.6,
+    "festive": 0.5,
+    "floral": 0.3,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_round"
+  }
+}

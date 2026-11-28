@@ -1,0 +1,19 @@
+{
+  "id": "spooky_cute_spider",
+  "name": "Tiny Spider",
+  "set": "spooky_cute",
+  "key": {
+    "E": 15,
+    "K": 1,
+    "W": 2
+  },
+  "rows": [
+    "....E....",
+    "....E....",
+    "K..KKK..K",
+    ".KKKKKKK.",
+    "K.KWKWK.K",
+    ".K.KKK.K.",
+    "K.......K"
+  ]
+}

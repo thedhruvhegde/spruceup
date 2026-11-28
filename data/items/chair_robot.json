@@ -1,0 +1,74 @@
+{
+  "id": "chair_robot",
+  "name": "Robo Workshop Chair",
+  "family": "chair",
+  "category": "seating",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "seat",
+    "legs"
+  ],
+  "defaultColors": {
+    "frame": "#C9D3DC",
+    "seat": "#7FA3BF",
+    "legs": "#2E3742"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "seat": [
+      "fabric",
+      "leather",
+      "wood",
+      "plastic"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "robots": 1.0,
+    "scifi": 0.5,
+    "tech": 0.5
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "chair"
+  }
+}

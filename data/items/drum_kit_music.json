@@ -1,0 +1,78 @@
+{
+  "id": "drum_kit_music",
+  "name": "Rockin' Drum Kit",
+  "family": "drum_kit",
+  "category": "props",
+  "footprint": [
+    4.5,
+    3.5
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "shells",
+    "heads",
+    "cymbals",
+    "stands"
+  ],
+  "defaultColors": {
+    "shells": "#B5332E",
+    "heads": "#F4E8D8",
+    "cymbals": "#2A2A2A",
+    "stands": "#3A2A22"
+  },
+  "materialOptions": {
+    "shells": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "heads": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "cymbals": [
+      "metal"
+    ],
+    "stands": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "retro": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "drum_kit"
+  }
+}

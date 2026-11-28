@@ -1,0 +1,60 @@
+{
+  "id": "gift_valentine",
+  "name": "Sweetheart Gift Box",
+  "family": "gift",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "box",
+    "ribbon"
+  ],
+  "defaultColors": {
+    "box": "#E86A8A",
+    "ribbon": "#C23B5A"
+  },
+  "materialOptions": {
+    "box": [
+      "plastic",
+      "fabric"
+    ],
+    "ribbon": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "festive": 0.8,
+    "cute": 0.7,
+    "holiday": 0.6,
+    "pastel": 0.6,
+    "floral": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "gift"
+  }
+}

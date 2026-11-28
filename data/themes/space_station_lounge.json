@@ -39,5 +39,9 @@
     ]
   },
   "difficulty": 2,
-  "template": "long_rect"
+  "template": "long_rect",
+  "twists": [
+    "starry_night",
+    "something_blue"
+  ]
 }

@@ -1,0 +1,77 @@
+{
+  "id": "dollhouse_spooky",
+  "name": "Haunted Dollhouse",
+  "family": "dollhouse",
+  "category": "props",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "walls",
+    "roof",
+    "trim",
+    "windows"
+  ],
+  "defaultColors": {
+    "walls": "#CFC3D6",
+    "roof": "#3A2E3F",
+    "trim": "#8BC34A",
+    "windows": "#6B5878"
+  },
+  "materialOptions": {
+    "walls": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "roof": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "windows": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy"
+  ],
+  "themeTags": {
+    "spooky": 1.0,
+    "toys": 1.0,
+    "cute": 0.5,
+    "kids": 0.5,
+    "halloween": 0.4,
+    "gothic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "dollhouse"
+  }
+}

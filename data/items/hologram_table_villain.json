@@ -1,0 +1,76 @@
+{
+  "id": "hologram_table_villain",
+  "name": "Doom Plan Table",
+  "family": "hologram_table",
+  "category": "tables",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "colorSlots": [
+    "base",
+    "top",
+    "holo"
+  ],
+  "defaultColors": {
+    "base": "#121216",
+    "top": "#2A2A30",
+    "holo": "#FF3B3B"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "top": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "holo": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "table_surface",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "villain": 1.0,
+    "scifi": 0.8,
+    "tech": 0.6,
+    "glow": 0.4,
+    "science": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 5
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "hologram_table"
+  }
+}

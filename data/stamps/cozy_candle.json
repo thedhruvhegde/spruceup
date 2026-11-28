@@ -1,0 +1,24 @@
+{
+  "id": "cozy_candle",
+  "name": "Candle",
+  "set": "cozy",
+  "key": {
+    "K": 1,
+    "N": 13,
+    "O": 4,
+    "W": 2,
+    "Y": 5
+  },
+  "rows": [
+    "...Y...",
+    "..YOY..",
+    "..YOY..",
+    "...K...",
+    ".WWWWW.",
+    ".WWWWW.",
+    ".WWWWW.",
+    ".WWWWW.",
+    ".WWWWW.",
+    "NNNNNNN"
+  ]
+}

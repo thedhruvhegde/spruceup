@@ -1,0 +1,16 @@
+{
+  "id": "space_comet",
+  "name": "Comet",
+  "set": "space",
+  "key": {
+    "O": 4,
+    "Y": 5
+  },
+  "rows": [
+    "........YY",
+    "......OYYY",
+    "....OO.YY.",
+    "..OO......",
+    "OO........"
+  ]
+}

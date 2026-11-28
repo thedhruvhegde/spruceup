@@ -1,0 +1,17 @@
+{
+  "id": "space_planet",
+  "name": "Ringed Planet",
+  "set": "space",
+  "key": {
+    "O": 4,
+    "Y": 5
+  },
+  "rows": [
+    "....OOOO....",
+    "...OOOOOO...",
+    "YYYYYYYYYYYY",
+    "..OOOOOOOO..",
+    "...OOOOOO...",
+    "....OOOO...."
+  ]
+}

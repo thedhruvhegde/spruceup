@@ -1,0 +1,65 @@
+{
+  "id": "plant_tall_desert",
+  "name": "Potted Yucca",
+  "family": "plant_tall",
+  "category": "plants",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "trunk",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#6E9B5A",
+    "trunk": "#7A4E2E",
+    "leaves": "#4E8F44"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "plastic",
+      "metal",
+      "tile"
+    ],
+    "trunk": [
+      "wood"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "plants": 1.0,
+    "summer": 0.7,
+    "rustic": 0.6,
+    "nature": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "plant_tall"
+  }
+}

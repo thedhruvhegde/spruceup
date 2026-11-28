@@ -3,7 +3,10 @@
 	Decor service — server authority for lights, wall/floor finishes, ambient,
 	wall canvases and pipe structures (brief §8, §16).
 
-	Handles SetLight, SetWallFinish, SetFloorFinish, SetAmbient, CanvasOp, PipeOp.
+	Handles SetLight, SetWallFinish, SetFloorFinish, SetAmbient, CanvasOp, PipeOp,
+	and (wave 2, Remotes/Ext/Decor) CanvasBatch, CanvasSetPalette, SetWallFinish2,
+	SetFloorFinish2, SetLightFx. Perks (mural_canvas, light_anim) come from
+	Economy:hasPerk inside a pcall and are passed to the pure ops as ctx.perks.
 	Net has already applied phase gate, rate limit (CanvasOp 20 burst / 10 per s)
 	and Guard schema. Every mutation goes through Room:apply(player, cmd) so it
 	is ownership-checked, lock-checked and undoable. The rules live in the pure
@@ -21,6 +24,7 @@
 	  Decor:geometry(room) -> Walls.Geometry?
 	  Decor:estimateMood(room) -> { brightness, warmth }
 	  Decor:stamps() -> { [id]: Stamp }
+	  Decor:perksFor(player) -> { mural_canvas: boolean, light_anim: boolean }
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -70,13 +74,33 @@ function Decor:stamps(): { [string]: any }
 	return stamps
 end
 
-local function ctxFor(room: any): any
+-- Wave-2 perks the pure ops need. Economy is pcall'd: no Economy = no perks.
+local PERKS = { "mural_canvas", "light_anim" }
+
+function Decor:perksFor(player: Player?): { [string]: boolean }
+	local out: { [string]: boolean } = {}
+	if player == nil then
+		return out
+	end
+	local okGet, economy = pcall(Services.get, "Economy")
+	if not okGet or economy == nil or type(economy.hasPerk) ~= "function" then
+		return out
+	end
+	for _, perk in PERKS do
+		local ok, has = pcall(economy.hasPerk, economy, player, perk)
+		out[perk] = ok and has == true
+	end
+	return out
+end
+
+local function ctxFor(room: any, perks: { [string]: boolean }?): any
 	return {
 		decor = decor,
 		limits = limits,
 		stamps = stamps,
 		catalog = getCatalog(),
 		geometry = Decor:geometry(room),
+		perks = perks or {},
 	}
 end
 
@@ -97,10 +121,11 @@ local function run(player: Player, name: string, payload: any, op: any, quest: s
 		return { ok = false, reason = "room_unavailable" }
 	end
 	local undo: any = nil
+	local perks = Decor:perksFor(player) -- resolved once, outside Room's mutation
 	local cmd = {
 		name = name,
 		apply = function(room: any): (boolean, string?, number?)
-			local ok, reason, u, uid = op(room, payload, ctxFor(room))
+			local ok, reason, u, uid = op(room, payload, ctxFor(room, perks))
 			if ok then
 				undo = u
 			end
@@ -162,6 +187,31 @@ function Decor:Init()
 	Net.handle("CanvasOp", function(player: Player, p: any)
 		local quest = if p.op == "clear" then nil else "canvas_painted"
 		return run(player, "CanvasOp", p, Ops.canvas, quest)
+	end)
+	-- wave 2 (Remotes/Ext/Decor.luau)
+	Net.handle("CanvasBatch", function(player: Player, p: any)
+		local painted = false
+		for _, op in p.ops or {} do
+			if op.op ~= "clear" then
+				painted = true
+			end
+		end
+		return run(player, "CanvasBatch", p, Ops.canvasBatch, if painted then "canvas_painted" else nil)
+	end)
+	Net.handle("CanvasSetPalette", function(player: Player, p: any)
+		return run(player, "CanvasSetPalette", p, Ops.canvasSetPalette, nil)
+	end)
+	Net.handle("SetWallFinish2", function(player: Player, p: any)
+		return run(player, "SetWallFinish2", p, Ops.setWallFinish2, nil)
+	end)
+	Net.handle("SetFloorFinish2", function(player: Player, p: any)
+		if not materialAllowed(player, p.finish and p.finish.material) then
+			return { ok = false, reason = "locked_material" }
+		end
+		return run(player, "SetFloorFinish2", p, Ops.setFloorFinish2, nil)
+	end)
+	Net.handle("SetLightFx", function(player: Player, p: any)
+		return run(player, "SetLightFx", p, Ops.setLightFx, "light_set")
 	end)
 	Net.handle("PipeOp", function(player: Player, p: any)
 		if not materialAllowed(player, p.finish) then

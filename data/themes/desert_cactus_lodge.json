@@ -1,0 +1,51 @@
+{
+  "id": "desert_cactus_lodge",
+  "title": "A Desert Cactus Lodge",
+  "blurb": "Terracotta, kilim rugs and a saguaro or three.",
+  "family": "nature",
+  "requiredTags": {
+    "summer": 0.8,
+    "rustic": 0.8,
+    "plants": 0.6
+  },
+  "bonusTags": {
+    "nature": 0.3,
+    "warm": 0.3
+  },
+  "offThemeTags": {
+    "winter": -0.5,
+    "neon": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        15,
+        45
+      ],
+      [
+        90,
+        120
+      ]
+    ],
+    "saturation": [
+      0.25,
+      0.7
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.55,
+      0.9
+    ],
+    "warmth": [
+      0.6,
+      0.95
+    ]
+  },
+  "difficulty": 2,
+  "template": "square_small",
+  "twists": [
+    "orange_crush",
+    "rug_layers"
+  ]
+}

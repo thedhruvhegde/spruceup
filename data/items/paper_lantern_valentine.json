@@ -1,0 +1,74 @@
+{
+  "id": "paper_lantern_valentine",
+  "name": "Heart Paper Lantern",
+  "family": "paper_lantern",
+  "category": "lighting",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "shade",
+    "ribs",
+    "cord"
+  ],
+  "defaultColors": {
+    "shade": "#FFF0F3",
+    "ribs": "#C23B5A",
+    "cord": "#6B2A3A"
+  },
+  "materialOptions": {
+    "shade": [
+      "fabric",
+      "plastic"
+    ],
+    "ribs": [
+      "wood",
+      "metal"
+    ],
+    "cord": [
+      "fabric",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "cute": 0.7,
+    "pastel": 0.6,
+    "festive": 0.5,
+    "floral": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FF9AB8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 5
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "paper_lantern"
+  }
+}

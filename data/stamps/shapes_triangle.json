@@ -1,0 +1,15 @@
+{
+  "id": "shapes_triangle",
+  "name": "Triangle",
+  "set": "shapes",
+  "key": {
+    "K": 1
+  },
+  "rows": [
+    "....K....",
+    "...KKK...",
+    "..KKKKK..",
+    ".KKKKKKK.",
+    "KKKKKKKKK"
+  ]
+}

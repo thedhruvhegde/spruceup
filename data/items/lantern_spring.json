@@ -1,0 +1,75 @@
+{
+  "id": "lantern_spring",
+  "name": "Garden Glow Lantern",
+  "family": "lantern",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "glass",
+    "handle"
+  ],
+  "defaultColors": {
+    "frame": "#6E8B4E",
+    "glass": "#FFF0B8",
+    "handle": "#6E8B4E"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "glass": [
+      "glass",
+      "fabric"
+    ],
+    "handle": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "spring": 1.0,
+    "garden": 0.8,
+    "glow": 0.8,
+    "candlelight": 0.6,
+    "floral": 0.5,
+    "pastel": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.0,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "lantern"
+  }
+}

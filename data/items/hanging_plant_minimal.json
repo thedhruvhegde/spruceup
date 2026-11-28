@@ -1,0 +1,67 @@
+{
+  "id": "hanging_plant_minimal",
+  "name": "Spa Hanging Fern",
+  "family": "hanging_plant",
+  "category": "plants",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cord",
+    "pot",
+    "leaves"
+  ],
+  "defaultColors": {
+    "cord": "#3A3A3A",
+    "pot": "#9AA59A",
+    "leaves": "#5E9B4A"
+  },
+  "materialOptions": {
+    "cord": [
+      "fabric",
+      "metal"
+    ],
+    "pot": [
+      "stone",
+      "plastic",
+      "metal"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "minimal": 1.0,
+    "plants": 1.0,
+    "zen": 0.6,
+    "bath": 0.5,
+    "modern": 0.5,
+    "nature": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "hanging_plant"
+  }
+}

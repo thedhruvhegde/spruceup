@@ -1,0 +1,97 @@
+{
+  "id": "tv_retro_seventies",
+  "name": "Groovy Console TV",
+  "family": "tv_retro",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cabinet",
+    "screen",
+    "knobs",
+    "legs"
+  ],
+  "defaultColors": {
+    "cabinet": "#D9822B",
+    "screen": "#FFB04A",
+    "knobs": "#8E5A2E",
+    "legs": "#4E3420"
+  },
+  "materialOptions": {
+    "cabinet": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "screen": [
+      "neon",
+      "glass"
+    ],
+    "knobs": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "legs": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        3.0,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        1.5
+      ]
+    }
+  ],
+  "tags": [
+    "screen_large"
+  ],
+  "themeTags": {
+    "retro": 1.0,
+    "seventies": 1.0,
+    "vintage": 0.5,
+    "tech": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "tv_retro"
+  }
+}

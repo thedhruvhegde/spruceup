@@ -1,0 +1,62 @@
+{
+  "id": "pillow_pirate_sleep",
+  "name": "Pirate Hammock Pillow",
+  "family": "pillow",
+  "category": "textiles",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "trim"
+  ],
+  "defaultColors": {
+    "fabric": "#D9C08A",
+    "trim": "#B8322F"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric",
+      "leather"
+    ],
+    "trim": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pillow"
+  ],
+  "themeTags": {
+    "pirate": 1.0,
+    "soft": 1.0,
+    "sleep": 0.9,
+    "kids": 0.6,
+    "treasure": 0.5,
+    "plush": 0.4,
+    "ocean": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pillow"
+  }
+}

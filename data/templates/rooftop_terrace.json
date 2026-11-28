@@ -1,0 +1,34 @@
+{
+  "id": "rooftop_terrace",
+  "name": "Rooftop Terrace",
+  "sizes": {
+    "S": 0.8,
+    "M": 1.0,
+    "L": 1.25
+  },
+  "floorPolygon": [
+    [0, 0],
+    [56, 0],
+    [56, 48],
+    [0, 48]
+  ],
+  "wallHeight": 60,
+  "ceiling": "flat",
+  "openAir": true,
+  "halfWall": 6,
+  "slots": [
+    {
+      "kind": "door",
+      "wallIndex": 4,
+      "offset": 20,
+      "width": 8,
+      "height": 16
+    }
+  ],
+  "tweakLimits": {
+    "wallLengthDelta": [-8, 8],
+    "ceilingHeight": [56, 64],
+    "maxWindows": 0,
+    "doorMovable": true
+  }
+}

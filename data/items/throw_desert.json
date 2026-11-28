@@ -1,0 +1,59 @@
+{
+  "id": "throw_desert",
+  "name": "Woven Desert Throw",
+  "family": "throw",
+  "category": "textiles",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "stripe"
+  ],
+  "defaultColors": {
+    "fabric": "#D9A066",
+    "stripe": "#FBF1E0"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric"
+    ],
+    "stripe": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "throw"
+  ],
+  "themeTags": {
+    "soft": 1.0,
+    "summer": 0.7,
+    "rustic": 0.6,
+    "cozy": 0.5,
+    "nature": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "throw"
+  }
+}

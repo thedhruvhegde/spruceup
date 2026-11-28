@@ -1,0 +1,68 @@
+{
+  "id": "pegboard_industrial",
+  "name": "Tool Pegboard",
+  "family": "pegboard",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "pegs",
+    "tools"
+  ],
+  "defaultColors": {
+    "board": "#D9D6D0",
+    "pegs": "#2F3236",
+    "tools": "#B5652E"
+  },
+  "materialOptions": {
+    "board": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "pegs": [
+      "metal",
+      "wood"
+    ],
+    "tools": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "industrial": 1.0,
+    "metal": 0.6,
+    "art": 0.3,
+    "pipes": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 200
+  },
+  "cost": {
+    "coins": 200
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pegboard"
+  }
+}

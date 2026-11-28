@@ -1,0 +1,61 @@
+{
+  "id": "platform_medieval",
+  "name": "Great Hall Dais",
+  "family": "platform",
+  "category": "structure",
+  "footprint": [
+    6.0,
+    6.0
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "deck",
+    "edge"
+  ],
+  "defaultColors": {
+    "deck": "#8A8478",
+    "edge": "#4A4238"
+  },
+  "materialOptions": {
+    "deck": [
+      "wood",
+      "stone",
+      "tile",
+      "metal"
+    ],
+    "edge": [
+      "wood",
+      "metal",
+      "stone"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "medieval": 1.0,
+    "fantasy": 0.4,
+    "stone": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "platform"
+  }
+}

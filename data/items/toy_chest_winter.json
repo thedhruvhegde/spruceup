@@ -1,0 +1,91 @@
+{
+  "id": "toy_chest_winter",
+  "name": "Holiday Toy Chest",
+  "family": "toy_chest",
+  "category": "storage",
+  "footprint": [
+    3.0,
+    2.0
+  ],
+  "height": 2.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "lid",
+    "trim"
+  ],
+  "defaultColors": {
+    "body": "#B8322F",
+    "lid": "#F4F1EA",
+    "trim": "#2F7D4A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "lid": [
+      "fabric",
+      "leather"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "lid",
+      "offset": [
+        0,
+        2.25,
+        0
+      ],
+      "accepts": [
+        "decor_small",
+        "candle",
+        "plant_small",
+        "book",
+        "plush"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.5
+      ]
+    }
+  ],
+  "tags": [
+    "storage",
+    "toy"
+  ],
+  "themeTags": {
+    "toys": 1.0,
+    "winter": 1.0,
+    "holiday": 0.6,
+    "festive": 0.5,
+    "kids": 0.5,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "toy_chest"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ocean_octopus",
+  "name": "Octopus",
+  "set": "ocean",
+  "key": {
+    "K": 1,
+    "P": 11,
+    "W": 2
+  },
+  "rows": [
+    "..PPPP..",
+    ".PPPPPP.",
+    "PPWKPWKP",
+    "PPPPPPPP",
+    ".PPPPPP.",
+    "P.P.P.P.",
+    "P.P.P.P."
+  ]
+}

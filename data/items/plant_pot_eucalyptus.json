@@ -1,0 +1,65 @@
+{
+  "id": "plant_pot_eucalyptus",
+  "name": "Bathroom Eucalyptus",
+  "family": "plant_pot",
+  "category": "plants",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#F2866B",
+    "leaves": "#5E9B4A"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "plastic",
+      "metal",
+      "tile"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "plant_small"
+  ],
+  "themeTags": {
+    "ocean": 1.0,
+    "plants": 1.0,
+    "bath": 0.7,
+    "underwater": 0.6,
+    "zen": 0.6,
+    "nature": 0.4,
+    "beach": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "plant_pot"
+  }
+}

@@ -38,6 +38,8 @@ local Modal = require(UI:WaitForChild("Modal")) :: any
 local Toast = require(UI:WaitForChild("Toast")) :: any
 local SafeNet = require(UI:WaitForChild("SafeNet")) :: any
 local Cues = require(UI:WaitForChild("Cues")) :: any
+local Fx = require(UI:WaitForChild("Fx")) :: any
+local Style = require(UI:WaitForChild("Style")) :: any
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any
@@ -284,6 +286,41 @@ local function renderCard(snap: any, index: number, total: number)
 	refs.reveal.instance.Visible = snap.blurCanvases == true and hidden ~= "canvas"
 end
 
+-- Variant "secret": each room's hidden challenge (slot.secret, or
+-- slot.room.secret) is revealed on its presenter card with a short flip.
+local function renderSecret(slot: any)
+	local s = refs.secret
+	if s == nil then
+		return
+	end
+	local card = (type(slot.secret) == "table" and slot.secret)
+		or (type(slot.room) == "table" and type(slot.room.secret) == "table" and slot.room.secret)
+		or nil
+	if card == nil or type(card.text) ~= "string" then
+		s.Visible = false
+		return
+	end
+	local met = card.met
+	if met == nil then
+		met = slot.secretMet
+	end
+	s.Visible = true
+	refs.secretText.Text = "🤫  Secret challenge…"
+	local index = currentIndex
+	task.delay(if Theme.reducedMotion() then 0 else 1.2, function()
+		if currentIndex ~= index then
+			return
+		end
+		Anim.flip(s, function()
+			local who = if slot.isOwn then "Your" else "Their"
+			local suffix = if met == true then `  {Theme.glyph("good")} done!` else ""
+			refs.secretText.Text = `🤫  {who} secret: {card.text}{suffix}`
+		end)
+		Cues.play("reveal")
+		Fx.play("reveal", nil, { kind = "secret" })
+	end)
+end
+
 local function updateVoteUI(slot: any)
 	local stars = refs.stars
 	if slot.isOwn then
@@ -481,6 +518,7 @@ local function showFinalWindow()
 				parent = row,
 				onRated = function(n)
 					rated[s.token] = n
+					Fx.play("vote", nil, { stars = n })
 					local res = Net.invoke("SubmitVote", { token = s.token, stars = n })
 					if type(res) == "table" and res.ok == false then
 						Toast.show("That vote didn't go through. Try again.", "warn")
@@ -527,6 +565,7 @@ local function onSlotChanged(index: number)
 	local slot = slots[index]
 	currentToken = slot.token
 	renderCard(slot.room or {}, index, #slots)
+	renderSecret(slot)
 	refs.stars:setValue(rated[slot.token])
 	refs.stars.enabled = true -- force a refresh in updateVoteUI
 	updateVoteUI(slot)
@@ -549,6 +588,9 @@ local function startTour(list: any)
 	cleanup()
 	slots = TourClock.sorted(list)
 	rated = {}
+	local theme = Store.theme
+	local first = slots[1] and slots[1].room
+	Fx.preset((theme and (theme.id or theme.themeId)) or (first and first.themeId), "tour")
 	refs.overlay.Visible = true
 	local cam = cameraController()
 	if cam then
@@ -735,9 +777,25 @@ local function build()
 		end,
 	})
 
+	-- secret challenge strip (variant "secret")
+	local secret = Util.create("Frame", {
+		Name = "Secret",
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = 3,
+		Visible = false,
+		Parent = card,
+	})
+	Theme.paint(secret, "BackgroundColor3", "surfaceAlt")
+	Style.corner(secret, "medium")
+	Style.stroke(secret, "info", Theme.tokens.stroke.thick)
+	Util.padding(8, 12).Parent = secret
+	refs.secretText = Style.label(secret, "", "body", "ink", 1)
+	refs.secret = secret
+
 	refs.stars = StarRating.new({
 		size = 54,
-		layoutOrder = 3,
+		layoutOrder = 4,
 		parent = card,
 		onRated = function(n)
 			local token = currentToken
@@ -746,6 +804,7 @@ local function build()
 			end
 			rated[token] = n
 			Store.emit("tutorial", "rate")
+			Fx.play("vote", nil, { stars = n })
 			local res = Net.invoke("SubmitVote", { token = token, stars = n })
 			if type(res) == "table" and res.ok == false then
 				Toast.show(
@@ -759,7 +818,7 @@ local function build()
 	local reactRow = Util.create("Frame", {
 		BackgroundTransparency = 1,
 		Size = UDim2.new(1, 0, 0, 48),
-		LayoutOrder = 4,
+		LayoutOrder = 5,
 		Parent = card,
 	})
 	Util.list(Enum.FillDirection.Horizontal, 10, Enum.HorizontalAlignment.Center).Parent = reactRow

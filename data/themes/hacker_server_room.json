@@ -1,0 +1,51 @@
+{
+  "id": "hacker_server_room",
+  "title": "A Hacker's Server Room",
+  "blurb": "Blinking racks, monitor walls and neon cables.",
+  "family": "scifi",
+  "requiredTags": {
+    "tech": 1.0,
+    "neon": 0.7,
+    "scifi": 0.5
+  },
+  "bonusTags": {
+    "gaming": 0.3,
+    "glow": 0.3
+  },
+  "offThemeTags": {
+    "floral": -0.5,
+    "rustic": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        170,
+        210
+      ],
+      [
+        280,
+        320
+      ]
+    ],
+    "saturation": [
+      0.4,
+      0.85
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.15,
+      0.45
+    ],
+    "warmth": [
+      0.1,
+      0.4
+    ]
+  },
+  "difficulty": 3,
+  "template": "basement_den",
+  "twists": [
+    "screen_time",
+    "teal_dream"
+  ]
+}

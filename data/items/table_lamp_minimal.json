@@ -1,0 +1,76 @@
+{
+  "id": "table_lamp_minimal",
+  "name": "Simple Paper Lamp",
+  "family": "table_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "base": "#F2F0EC",
+    "shade": "#FFFFFF",
+    "bulb": "#FFF1DA"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood",
+      "glass",
+      "stone",
+      "plastic"
+    ],
+    "shade": [
+      "fabric",
+      "glass"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "minimal": 1.0,
+    "cozy": 0.6,
+    "modern": 0.5,
+    "zen": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFF1DA",
+    "defaultBrightness": 1.0,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "table_lamp"
+  }
+}

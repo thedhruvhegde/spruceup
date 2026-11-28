@@ -1,0 +1,86 @@
+{
+  "id": "ottoman_round_luxury",
+  "name": "Regal Drum Ottoman",
+  "family": "ottoman_round",
+  "category": "seating",
+  "footprint": [
+    2.5,
+    2.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "top",
+    "base",
+    "legs"
+  ],
+  "defaultColors": {
+    "top": "#2E7D66",
+    "base": "#1F5C4B",
+    "legs": "#1B1E24"
+  },
+  "materialOptions": {
+    "top": [
+      "fabric",
+      "leather"
+    ],
+    "base": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "legs": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        1.5,
+        0
+      ],
+      "accepts": [
+        "throw",
+        "pillow",
+        "decor_small",
+        "book"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "gold": 0.6,
+    "soft": 0.6,
+    "velvet": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "ottoman_round"
+  }
+}

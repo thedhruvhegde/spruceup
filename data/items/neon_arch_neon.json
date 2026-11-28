@@ -1,0 +1,66 @@
+{
+  "id": "neon_arch_neon",
+  "name": "Neon Portal Arch",
+  "family": "neon_arch",
+  "category": "lighting",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "tube"
+  ],
+  "defaultColors": {
+    "frame": "#15101F",
+    "tube": "#FF4FD8"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "tube": [
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "neon": 1.0,
+    "glow": 0.7,
+    "scifi": 0.4,
+    "eighties": 0.3
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#FF4FD8",
+    "defaultBrightness": 1.5,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "neon_arch"
+  }
+}

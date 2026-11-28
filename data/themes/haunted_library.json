@@ -1,0 +1,51 @@
+{
+  "id": "haunted_library",
+  "title": "A Haunted Library",
+  "blurb": "Floating books and whispering shelves.",
+  "family": "spooky",
+  "requiredTags": {
+    "spooky": 1.0,
+    "books": 0.8,
+    "gothic": 0.5
+  },
+  "bonusTags": {
+    "candlelight": 0.3,
+    "clock": 0.3
+  },
+  "offThemeTags": {
+    "beach": -0.5,
+    "toys": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        260,
+        300
+      ],
+      [
+        80,
+        110
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.1,
+      0.35
+    ],
+    "warmth": [
+      0.3,
+      0.7
+    ]
+  },
+  "difficulty": 3,
+  "template": "library_tower",
+  "twists": [
+    "bookworm",
+    "candle_glow"
+  ]
+}

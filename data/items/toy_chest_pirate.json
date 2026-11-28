@@ -1,0 +1,91 @@
+{
+  "id": "toy_chest_pirate",
+  "name": "Pirate Toy Chest",
+  "family": "toy_chest",
+  "category": "storage",
+  "footprint": [
+    3.0,
+    2.0
+  ],
+  "height": 2.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "lid",
+    "trim"
+  ],
+  "defaultColors": {
+    "body": "#7A4E2A",
+    "lid": "#D9C08A",
+    "trim": "#B8322F"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "lid": [
+      "fabric",
+      "leather"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "lid",
+      "offset": [
+        0,
+        2.25,
+        0
+      ],
+      "accepts": [
+        "decor_small",
+        "candle",
+        "plant_small",
+        "book",
+        "plush"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.5
+      ]
+    }
+  ],
+  "tags": [
+    "storage",
+    "toy"
+  ],
+  "themeTags": {
+    "pirate": 1.0,
+    "toys": 1.0,
+    "kids": 0.5,
+    "treasure": 0.5,
+    "ocean": 0.3,
+    "rustic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "toy_chest"
+  }
+}

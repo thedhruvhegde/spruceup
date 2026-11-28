@@ -6,6 +6,11 @@
 
 	Cards stack vertically in portrait and sit side by side in landscape.
 	The chosen card shows a check glyph and a thick outline (not colour alone).
+
+	Wave 2: a variant vote row under the theme cards (Round's VariantChoices
+	{variant, title, blurb, buildSeconds}; vote via "VoteVariantChoice" {choice}; hidden when pinned),
+	and the Briefing card leads with the variant badge and its rules
+	(Shared/UI/Variants). Effects "vote" plays on every vote.
 ]]
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -25,12 +30,18 @@ local Cues = require(UI:WaitForChild("Cues")) :: any
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any
 local Format = require(Shared:WaitForChild("UI"):WaitForChild("Format")) :: any
+local Variants = require(Shared:WaitForChild("UI"):WaitForChild("Variants")) :: any
+local Fx = require(UI:WaitForChild("Fx")) :: any
+local Style = require(UI:WaitForChild("Style")) :: any
+local IconButton = require(UI:WaitForChild("IconButton")) :: any
 
 local Lobby = { Priority = 30 }
 
 local refs: any = {}
 local voted: number? = nil
+local variantVoted: number? = nil
 local maid = Util.maid()
+local variantMaid = Util.maid()
 
 local function itemName(id: string): string
 	local ok, items = pcall(Config.items)
@@ -124,6 +135,7 @@ local function showVote(list: any, keepChoice: boolean?)
 			styleCards()
 			Cues.play("vote")
 			Anim.pop(btn)
+			Fx.play("vote", nil, { kind = "theme", choice = i })
 			Net.send("VoteThemeChoice", { choice = i })
 		end)
 		refs.cards[i] = { button = btn, stroke = stroke, check = check }
@@ -134,6 +146,54 @@ local function showVote(list: any, keepChoice: boolean?)
 			game:GetService("GuiService"):Select(holder)
 		end)
 	end)
+end
+
+local function showVariantVote(list: any)
+	variantMaid:clean()
+	local holder = refs.variantRow
+	if holder == nil then
+		return
+	end
+	local valid = type(list) == "table"
+		and #list > 1
+		and not Store.variantPinned
+		and Store.phaseName() == "Intermission"
+	refs.variantHeading.Visible = valid
+	holder.Visible = valid
+	if not valid then
+		return
+	end
+	local btns = {}
+	for i, c in list do
+		local info = Variants.info(Theme.tokens.variants, c.variant)
+		local b = IconButton.new({
+			glyph = info.icon,
+			label = c.title or info.label,
+			showLabel = true,
+			size = 52,
+			layoutOrder = i,
+			parent = holder,
+			onActivated = function()
+				variantVoted = i
+				for k, bb in btns do
+					bb:setSelected(k == i)
+					bb:setBadge(if k == i then Theme.glyph("good") else nil)
+				end
+				Cues.play("vote")
+				Fx.play("vote", nil, { kind = "variant", choice = i })
+				if not SafeNet.send("VoteVariantChoice", { choice = i }) then
+					Toast.show(Theme.tokens.notices.unavailable, "info", 2)
+				end
+				local secs = if type(c.buildSeconds) == "number"
+					then ` · {Variants.formatSeconds(c.buildSeconds)}`
+					else ""
+				Toast.show(`{info.icon} {c.blurb or info.short}{secs}`, "info", 2)
+			end,
+		})
+		btns[i] = b
+		b:setSelected(variantVoted == i)
+		variantMaid:give(b.instance)
+	end
 end
 
 local function showBriefing(b: any)
@@ -149,6 +209,25 @@ local function showBriefing(b: any)
 		table.insert(names, "• " .. itemName(id))
 	end
 	refs.bMood.Text = if #names > 0 then "Mood board\n" .. table.concat(names, "\n") else ""
+	-- variant badge + rules
+	local variant = Store.variant or b.variant
+	local info = Variants.info(Theme.tokens.variants, variant)
+	refs.bVariant.Text = `{info.icon} {info.label}`
+	Theme.paint(refs.bVariant, "BackgroundColor3", info.tone)
+	local secs = b.buildSeconds
+	if type(secs) ~= "number" then
+		for _, c in Store.variantChoices or {} do
+			if c.variant == variant then
+				secs = c.buildSeconds
+			end
+		end
+	end
+	local lines = {}
+	for _, l in Variants.rules(info, secs) do
+		table.insert(lines, `{Theme.glyph("good")}  {l}`)
+	end
+	refs.bRules.Text = table.concat(lines, "\n")
+	refs.bRulesCard.Visible = variant ~= nil and variant ~= "classic" or secs ~= nil
 	card.Visible = Store.phaseName() == "Briefing"
 	if card.Visible then
 		card.GroupTransparency = 1
@@ -215,6 +294,37 @@ local function build()
 	})
 	Util.list(Enum.FillDirection.Vertical, 8, Enum.HorizontalAlignment.Center).Parent = cards
 	refs.vote, refs.voteCards = vote, cards
+	refs.variantHeading = Util.create("TextLabel", {
+		BackgroundTransparency = 1,
+		Text = "…and how to play",
+		Size = UDim2.new(1, 0, 0, 26),
+		LayoutOrder = 2,
+		Visible = false,
+		Parent = vote,
+	})
+	Theme.text(refs.variantHeading, "title", "ink")
+	local vrow = Util.create("ScrollingFrame", {
+		Name = "VariantVote",
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		Size = UDim2.new(1, 0, 0, 52 + 22),
+		CanvasSize = UDim2.new(),
+		AutomaticCanvasSize = Enum.AutomaticSize.X,
+		ScrollingDirection = Enum.ScrollingDirection.X,
+		ScrollBarThickness = 0,
+		LayoutOrder = 3,
+		Visible = false,
+		SelectionGroup = true,
+		Parent = vote,
+	})
+	Util.list(
+		Enum.FillDirection.Horizontal,
+		8,
+		Enum.HorizontalAlignment.Center,
+		Enum.VerticalAlignment.Center
+	).Parent =
+		vrow
+	refs.variantRow = vrow
 
 	-- Briefing card
 	local brief = Util.create("CanvasGroup", {
@@ -252,9 +362,23 @@ local function build()
 		Theme.text(l, role, color)
 		return l
 	end
+	refs.bVariant = Style.pill(brief, "", "secondary", 1)
 	refs.bTitle = wrapLabel(2, "display", "ink")
 	refs.bBlurb = wrapLabel(3, "body", "inkSoft")
 	refs.bMood = wrapLabel(4, "body", "ink")
+	local rulesCard = Util.create("Frame", {
+		Name = "Rules",
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = 5,
+		Visible = false,
+		Parent = brief,
+	})
+	Theme.paint(rulesCard, "BackgroundColor3", "surfaceAlt")
+	Style.corner(rulesCard, "medium")
+	Util.padding(Theme.space("m")).Parent = rulesCard
+	refs.bRules = Style.label(rulesCard, "", "body", "ink", 1)
+	refs.bRulesCard = rulesCard
 	refs.briefing = brief
 
 	-- Spectator banner
@@ -318,12 +442,22 @@ function Lobby:Init(_registry: any) end
 function Lobby:Start()
 	build()
 	Store.ThemeChoices:connect(showVote)
+	Store.VariantChoices:connect(function(list)
+		variantVoted = nil
+		showVariantVote(list)
+	end)
+	Store.VariantChanged:connect(function()
+		if Store.briefing and Store.phaseName() == "Briefing" then
+			showBriefing(Store.briefing)
+		end
+	end)
 	Store.Briefing:connect(showBriefing)
 	Store.RoleChanged:connect(renderMode)
 	Store.PhaseChanged:connect(function(info)
 		local phase = info.phase
 		if phase ~= "Intermission" then
 			clearVote()
+			showVariantVote(nil)
 		elseif Store.themeChoices and not refs.vote.Visible then -- resync path
 			showVote(Store.themeChoices)
 		end

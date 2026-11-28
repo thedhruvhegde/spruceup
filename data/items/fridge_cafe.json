@@ -1,0 +1,63 @@
+{
+  "id": "fridge_cafe",
+  "name": "Café Milk Fridge",
+  "family": "fridge",
+  "category": "kitchen_bath",
+  "footprint": [
+    3.0,
+    2.5
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    2.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "handle"
+  ],
+  "defaultColors": {
+    "body": "#8A5A3C",
+    "handle": "#3F6E5A"
+  },
+  "materialOptions": {
+    "body": [
+      "metal",
+      "plastic"
+    ],
+    "handle": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "appliance"
+  ],
+  "themeTags": {
+    "coffee": 1.0,
+    "kitchen": 1.0,
+    "cozy": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "fridge"
+  }
+}

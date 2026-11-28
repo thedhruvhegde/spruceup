@@ -1,0 +1,66 @@
+{
+  "id": "umbrella_stand_cafe",
+  "name": "Café Umbrella Stand",
+  "family": "umbrella_stand",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "umbrellas",
+    "handles"
+  ],
+  "defaultColors": {
+    "stand": "#8A5A3C",
+    "umbrellas": "#3F6E5A",
+    "handles": "#3B2A20"
+  },
+  "materialOptions": {
+    "stand": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "umbrellas": [
+      "fabric"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "storage"
+  ],
+  "themeTags": {
+    "coffee": 1.0,
+    "cozy": 0.5,
+    "kitchen": 0.3,
+    "vintage": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "umbrella_stand"
+  }
+}

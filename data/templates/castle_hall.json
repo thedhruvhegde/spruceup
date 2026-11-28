@@ -1,0 +1,61 @@
+{
+  "id": "castle_hall",
+  "name": "Castle Great Hall",
+  "sizes": {
+    "S": 0.8,
+    "M": 1.0,
+    "L": 1.25
+  },
+  "floorPolygon": [
+    [0, 0],
+    [72, 0],
+    [72, 36],
+    [0, 36]
+  ],
+  "wallHeight": 32,
+  "ceiling": "vaulted",
+  "vault": {
+    "axis": "x",
+    "rise": 14,
+    "shape": "barrel"
+  },
+  "slots": [
+    {
+      "kind": "door",
+      "wallIndex": 1,
+      "offset": 32,
+      "width": 10,
+      "height": 20
+    },
+    {
+      "kind": "window",
+      "wallIndex": 3,
+      "offset": 10,
+      "width": 8,
+      "height": 14,
+      "sill": 14
+    },
+    {
+      "kind": "window",
+      "wallIndex": 3,
+      "offset": 32,
+      "width": 8,
+      "height": 14,
+      "sill": 14
+    },
+    {
+      "kind": "window",
+      "wallIndex": 3,
+      "offset": 54,
+      "width": 8,
+      "height": 14,
+      "sill": 14
+    }
+  ],
+  "tweakLimits": {
+    "wallLengthDelta": [-8, 8],
+    "ceilingHeight": [30, 40],
+    "maxWindows": 5,
+    "doorMovable": true
+  }
+}

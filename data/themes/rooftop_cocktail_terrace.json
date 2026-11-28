@@ -1,0 +1,51 @@
+{
+  "id": "rooftop_cocktail_terrace",
+  "title": "A Rooftop Garden Terrace",
+  "blurb": "City lights, string bulbs and potted olives.",
+  "family": "luxury",
+  "requiredTags": {
+    "luxury": 0.8,
+    "garden": 0.8,
+    "glow": 0.5
+  },
+  "bonusTags": {
+    "plants": 0.3,
+    "modern": 0.3
+  },
+  "offThemeTags": {
+    "spooky": -0.5,
+    "office": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        90,
+        150
+      ],
+      [
+        35,
+        55
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.65
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.3,
+      0.65
+    ],
+    "warmth": [
+      0.55,
+      0.9
+    ]
+  },
+  "difficulty": 3,
+  "template": "rooftop_terrace",
+  "twists": [
+    "three_plants",
+    "light_trio"
+  ]
+}

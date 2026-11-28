@@ -1,0 +1,82 @@
+{
+  "id": "clawfoot_tub_classic_blush",
+  "name": "Heirloom Clawfoot Tub (Blush)",
+  "family": "clawfoot_tub",
+  "category": "kitchen_bath",
+  "footprint": [
+    5.5,
+    3.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "tub",
+    "shell",
+    "feet",
+    "water"
+  ],
+  "defaultColors": {
+    "tub": "#FFF0F3",
+    "shell": "#E86A8A",
+    "feet": "#C23B5A",
+    "water": "#F8C8D4"
+  },
+  "materialOptions": {
+    "tub": [
+      "marble",
+      "metal",
+      "stone"
+    ],
+    "shell": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "feet": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "water": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "bath",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "bath": 1.0,
+    "classic": 1.0,
+    "vintage": 0.5
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "spa_day"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "clawfoot_tub_classic",
+  "asset": {
+    "status": "procedural",
+    "fallback": "clawfoot_tub"
+  }
+}

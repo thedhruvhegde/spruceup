@@ -1,0 +1,17 @@
+{
+  "id": "shapes_square",
+  "name": "Square",
+  "set": "shapes",
+  "key": {
+    "K": 1
+  },
+  "rows": [
+    "KKKKKKK",
+    "K.....K",
+    "K.....K",
+    "K.....K",
+    "K.....K",
+    "K.....K",
+    "KKKKKKK"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "swing_chair_spring",
+  "name": "Blossom Swing Seat",
+  "family": "swing_chair",
+  "category": "seating",
+  "footprint": [
+    3.5,
+    3.5
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "stand",
+    "basket",
+    "cushion"
+  ],
+  "defaultColors": {
+    "stand": "#6E8B4E",
+    "basket": "#F2A7B5",
+    "cushion": "#CDE8B8"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "basket": [
+      "wood",
+      "fabric",
+      "plastic"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        2.2,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "spring": 1.0,
+    "garden": 0.6,
+    "floral": 0.5,
+    "cozy": 0.4,
+    "pastel": 0.4,
+    "soft": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "swing_chair"
+  }
+}

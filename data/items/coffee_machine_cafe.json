@@ -1,0 +1,76 @@
+{
+  "id": "coffee_machine_cafe",
+  "name": "Espresso Machine",
+  "family": "coffee_machine",
+  "category": "kitchen_bath",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "trim",
+    "cup",
+    "accent"
+  ],
+  "defaultColors": {
+    "body": "#8A5A3C",
+    "trim": "#3B2A20",
+    "cup": "#F6EEE2",
+    "accent": "#3F6E5A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "trim": [
+      "metal",
+      "wood"
+    ],
+    "cup": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "accent": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "appliance",
+    "kitchen_item"
+  ],
+  "themeTags": {
+    "coffee": 1.0,
+    "kitchen": 0.7,
+    "cozy": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "coffee_machine"
+  }
+}

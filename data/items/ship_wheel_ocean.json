@@ -1,0 +1,61 @@
+{
+  "id": "ship_wheel_ocean",
+  "name": "Nautical Wheel",
+  "family": "ship_wheel",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "wheel",
+    "hub"
+  ],
+  "defaultColors": {
+    "wheel": "#2F7FB5",
+    "hub": "#F2866B"
+  },
+  "materialOptions": {
+    "wheel": [
+      "wood",
+      "metal"
+    ],
+    "hub": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "ocean": 1.0,
+    "pirate": 1.0,
+    "underwater": 0.6,
+    "beach": 0.4,
+    "wood": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "ship_wheel"
+  }
+}

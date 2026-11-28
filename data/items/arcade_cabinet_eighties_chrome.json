@@ -1,0 +1,84 @@
+{
+  "id": "arcade_cabinet_eighties_chrome",
+  "name": "Radical Arcade Machine (Chrome)",
+  "family": "arcade_cabinet",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.5
+  ],
+  "height": 6.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "cabinet",
+    "trim",
+    "screen",
+    "buttons"
+  ],
+  "defaultColors": {
+    "cabinet": "#E6ECF2",
+    "trim": "#3B4654",
+    "screen": "#5CE1FF",
+    "buttons": "#2EC4E6"
+  },
+  "materialOptions": {
+    "cabinet": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "trim": [
+      "metal",
+      "wood"
+    ],
+    "screen": [
+      "neon",
+      "glass"
+    ],
+    "buttons": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate",
+    "screen_large"
+  ],
+  "themeTags": {
+    "eighties": 1.0,
+    "gaming": 1.0,
+    "retro": 0.8,
+    "colorful": 0.5,
+    "neon": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "arcade_night"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "arcade_cabinet_eighties",
+  "asset": {
+    "status": "procedural",
+    "fallback": "arcade_cabinet"
+  }
+}

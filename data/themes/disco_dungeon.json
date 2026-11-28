@@ -1,0 +1,51 @@
+{
+  "id": "disco_dungeon",
+  "title": "A Disco Dungeon",
+  "blurb": "Castle stones, a mirror ball and dancing knights.",
+  "family": "weird",
+  "requiredTags": {
+    "medieval": 1.0,
+    "disco": 0.8,
+    "stone": 0.4
+  },
+  "bonusTags": {
+    "glow": 0.3,
+    "festive": 0.3
+  },
+  "offThemeTags": {
+    "office": -0.4,
+    "beach": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        260,
+        310
+      ],
+      [
+        30,
+        50
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.8
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.25,
+      0.6
+    ],
+    "warmth": [
+      0.35,
+      0.75
+    ]
+  },
+  "difficulty": 4,
+  "template": "castle_hall",
+  "twists": [
+    "disco_fever",
+    "light_trio"
+  ]
+}

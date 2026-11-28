@@ -1,0 +1,18 @@
+{
+  "id": "ocean_shell",
+  "name": "Seashell",
+  "set": "ocean",
+  "key": {
+    "A": 14,
+    "M": 12
+  },
+  "rows": [
+    "...MMM...",
+    "..MAMAM..",
+    ".MAMAMAM.",
+    "MAMAMAMAM",
+    "MAMAMAMAM",
+    ".MMMMMMM.",
+    "...MMM..."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "crystal_ball_spooky",
+  "name": "Fortune Teller's Orb",
+  "family": "crystal_ball",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "orb",
+    "trim"
+  ],
+  "defaultColors": {
+    "stand": "#17131A",
+    "orb": "#9CFF6A",
+    "trim": "#8BC34A"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "orb": [
+      "glass",
+      "neon"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "spooky": 1.0,
+    "crystal": 0.8,
+    "arcane": 0.7,
+    "halloween": 0.4,
+    "glow": 0.3,
+    "gothic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "crystal_ball"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "spooky_cute_pumpkin",
+  "name": "Pumpkin",
+  "set": "spooky_cute",
+  "key": {
+    "G": 7,
+    "K": 1,
+    "N": 13,
+    "O": 4
+  },
+  "rows": [
+    "....G.....",
+    "...GN.....",
+    ".OOOOOOOO.",
+    "OOKOOOOKOO",
+    "OOOOOOOOOO",
+    "OOKOKOKOOO",
+    "OOOKOKOOOO",
+    ".OOOOOOOO."
+  ]
+}

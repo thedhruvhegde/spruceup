@@ -1,0 +1,69 @@
+{
+  "id": "tree_indoor_fairy",
+  "name": "Fairy Blossom Tree",
+  "family": "tree_indoor",
+  "category": "plants",
+  "footprint": [
+    3.5,
+    3.5
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "trunk",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#F2B84B",
+    "trunk": "#4E6B4A",
+    "leaves": "#4E8F44"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "wood",
+      "metal",
+      "tile"
+    ],
+    "trunk": [
+      "wood"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "plants": 1.0,
+    "nature": 0.6,
+    "cute": 0.5,
+    "forest": 0.4,
+    "spring": 0.4,
+    "pastel": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "tree_indoor"
+  }
+}

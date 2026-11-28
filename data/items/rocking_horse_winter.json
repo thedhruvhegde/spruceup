@@ -1,0 +1,77 @@
+{
+  "id": "rocking_horse_winter",
+  "name": "Holiday Rocking Horse",
+  "family": "rocking_horse",
+  "category": "props",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "mane",
+    "rockers",
+    "saddle"
+  ],
+  "defaultColors": {
+    "body": "#B8322F",
+    "mane": "#3B2A22",
+    "rockers": "#2F7D4A",
+    "saddle": "#F4F1EA"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "mane": [
+      "metal",
+      "wood"
+    ],
+    "rockers": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "saddle": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy"
+  ],
+  "themeTags": {
+    "toys": 1.0,
+    "winter": 1.0,
+    "holiday": 0.6,
+    "festive": 0.5,
+    "kids": 0.5,
+    "cozy": 0.3,
+    "vintage": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "rocking_horse"
+  }
+}

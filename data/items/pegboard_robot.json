@@ -1,0 +1,67 @@
+{
+  "id": "pegboard_robot",
+  "name": "Robo Parts Pegboard",
+  "family": "pegboard",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "pegs",
+    "tools"
+  ],
+  "defaultColors": {
+    "board": "#EEF3F7",
+    "pegs": "#2E3742",
+    "tools": "#F2A33A"
+  },
+  "materialOptions": {
+    "board": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "pegs": [
+      "metal",
+      "wood"
+    ],
+    "tools": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "robots": 1.0,
+    "scifi": 0.5,
+    "tech": 0.5,
+    "art": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pegboard"
+  }
+}

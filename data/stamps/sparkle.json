@@ -1,7 +1,11 @@
 {
   "id": "sparkle",
   "name": "Sparkle",
-  "key": {"Y": 5, "W": 2},
+  "set": "fantasy",
+  "key": {
+    "Y": 5,
+    "W": 2
+  },
   "rows": [
     "....Y....",
     "....Y....",

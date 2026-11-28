@@ -1,0 +1,63 @@
+{
+  "id": "bean_bag_space",
+  "name": "Cosmic Bean Bag",
+  "family": "bean_bag",
+  "category": "seating",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bag",
+    "patch"
+  ],
+  "defaultColors": {
+    "bag": "#232B5A",
+    "patch": "#FFD25A"
+  },
+  "materialOptions": {
+    "bag": [
+      "fabric",
+      "leather"
+    ],
+    "patch": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat",
+    "plush"
+  ],
+  "themeTags": {
+    "space": 1.0,
+    "soft": 0.8,
+    "scifi": 0.6,
+    "plush": 0.5,
+    "glow": 0.3,
+    "kids": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bean_bag"
+  }
+}

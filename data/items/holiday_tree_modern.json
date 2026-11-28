@@ -1,0 +1,84 @@
+{
+  "id": "holiday_tree_modern",
+  "name": "Sleek Holiday Tree",
+  "family": "holiday_tree",
+  "category": "plants",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "tree",
+    "ornaments",
+    "star"
+  ],
+  "defaultColors": {
+    "pot": "#2F6F73",
+    "tree": "#2F7D4A",
+    "ornaments": "#FFE2B8",
+    "star": "#F6F4F0"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "wood",
+      "metal",
+      "fabric"
+    ],
+    "tree": [
+      "plastic"
+    ],
+    "ornaments": [
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "star": [
+      "metal",
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "focal_candidate",
+    "light_source"
+  ],
+  "themeTags": {
+    "holiday": 1.0,
+    "modern": 1.0,
+    "festive": 0.8,
+    "minimal": 0.5,
+    "winter": 0.5
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.0,
+    "defaultRange": 12,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 200
+  },
+  "cost": {
+    "coins": 200
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "holiday_tree"
+  }
+}

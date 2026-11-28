@@ -1,0 +1,72 @@
+{
+  "id": "library_tower",
+  "name": "Library Tower",
+  "sizes": {
+    "S": 0.8,
+    "M": 1.0,
+    "L": 1.25
+  },
+  "floorPolygon": [
+    [0, 0],
+    [48, 0],
+    [48, 48],
+    [0, 48]
+  ],
+  "wallHeight": 48,
+  "ceiling": "dome",
+  "dome": {
+    "rise": 10
+  },
+  "mezzanine": {
+    "polygon": [
+      [0, 0],
+      [48, 0],
+      [48, 48],
+      [28, 48],
+      [28, 38],
+      [38, 38],
+      [38, 10],
+      [10, 10],
+      [10, 38],
+      [20, 38],
+      [20, 48],
+      [0, 48]
+    ],
+    "height": 22,
+    "stairs": {
+      "rect": [20, 10, 8, 12],
+      "ascend": "-z"
+    }
+  },
+  "slots": [
+    {
+      "kind": "door",
+      "wallIndex": 1,
+      "offset": 6,
+      "width": 8,
+      "height": 16
+    },
+    {
+      "kind": "window",
+      "wallIndex": 2,
+      "offset": 18,
+      "width": 12,
+      "height": 10,
+      "sill": 6
+    },
+    {
+      "kind": "window",
+      "wallIndex": 3,
+      "offset": 18,
+      "width": 12,
+      "height": 10,
+      "sill": 30
+    }
+  ],
+  "tweakLimits": {
+    "wallLengthDelta": [0, 0],
+    "ceilingHeight": [44, 56],
+    "maxWindows": 4,
+    "doorMovable": true
+  }
+}

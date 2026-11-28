@@ -1,0 +1,422 @@
+{
+  "a0_sofa_cozy": {
+    "budget": {
+      "ok": true,
+      "detail": "1264 tris / 1500 (hero)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/12 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/2608 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -3.50..3.50 y -1.75..1.75 z 0.01..3.00 for 7.0x3.5x3.0"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['cushion', 'frame', 'legs'] vs colorSlots ['cushion', 'frame', 'legs']"
+    },
+    "tris": 1264,
+    "pass": true
+  },
+  "a0_sofa_modern": {
+    "budget": {
+      "ok": true,
+      "detail": "1232 tris / 1500 (hero)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/12 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/2432 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -3.50..3.50 y -1.75..1.75 z 0.00..3.00 for 7.0x3.5x3.0"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['cushion', 'frame', 'legs'] vs colorSlots ['cushion', 'frame', 'legs']"
+    },
+    "tris": 1232,
+    "pass": true
+  },
+  "a0_sofa_seventies": {
+    "budget": {
+      "ok": true,
+      "detail": "1264 tris / 1500 (hero)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/12 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/2608 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -3.50..3.50 y -1.75..1.75 z 0.01..3.00 for 7.0x3.5x3.0"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['cushion', 'frame', 'legs'] vs colorSlots ['cushion', 'frame', 'legs']"
+    },
+    "tris": 1264,
+    "pass": true
+  },
+  "a0_bed_cozy": {
+    "budget": {
+      "ok": true,
+      "detail": "1252 tris / 1500 (hero)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/11 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/2440 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -3.00..3.00 y -3.75..3.75 z 0.00..3.50 for 6.0x7.5x3.5"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['blanket', 'frame', 'mattress', 'pillow'] vs colorSlots ['blanket', 'frame', 'mattress', 'pillow']"
+    },
+    "tris": 1252,
+    "pass": true
+  },
+  "a0_bed_kids": {
+    "budget": {
+      "ok": true,
+      "detail": "1144 tris / 1500 (hero)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/10 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/2224 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -2.00..2.00 y -3.75..3.75 z 0.00..3.50 for 4.0x7.5x3.5"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['blanket', 'frame', 'mattress', 'pillow'] vs colorSlots ['blanket', 'frame', 'mattress', 'pillow']"
+    },
+    "tris": 1144,
+    "pass": true
+  },
+  "a0_bed_japanese": {
+    "budget": {
+      "ok": true,
+      "detail": "1252 tris / 1500 (hero)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/11 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/2440 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -3.00..3.00 y -3.75..3.75 z 0.00..2.50 for 6.0x7.5x2.5"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['blanket', 'frame', 'mattress', 'pillow'] vs colorSlots ['blanket', 'frame', 'mattress', 'pillow']"
+    },
+    "tris": 1252,
+    "pass": true
+  },
+  "a0_desk_office": {
+    "budget": {
+      "ok": true,
+      "detail": "788 tris / 1000 (standard)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/9 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/1592 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -2.25..2.25 y -1.25..1.25 z 0.00..2.75 for 4.5x2.5x2.75"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['body', 'handles', 'legs', 'top'] vs colorSlots ['body', 'handles', 'legs', 'top']"
+    },
+    "tris": 788,
+    "pass": true
+  },
+  "a0_desk_rustic": {
+    "budget": {
+      "ok": true,
+      "detail": "912 tris / 1000 (standard)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/11 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/1864 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -2.25..2.25 y -1.25..1.25 z 0.00..2.75 for 4.5x2.5x2.75"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['body', 'handles', 'legs', 'top'] vs colorSlots ['body', 'handles', 'legs', 'top']"
+    },
+    "tris": 912,
+    "pass": true
+  },
+  "a0_desk_kids": {
+    "budget": {
+      "ok": true,
+      "detail": "788 tris / 1000 (standard)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/9 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/1592 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -1.75..1.75 y -1.25..1.25 z 0.00..2.75 for 3.5x2.5x2.75"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['body', 'handles', 'legs', 'top'] vs colorSlots ['body', 'handles', 'legs', 'top']"
+    },
+    "tris": 788,
+    "pass": true
+  },
+  "a0_lamp_cozy": {
+    "budget": {
+      "ok": true,
+      "detail": "492 tris / 500 (small)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/6 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/956 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -0.75..0.75 y -0.75..0.75 z 0.00..5.90 for 1.5x1.5x6.0"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['base', 'bulb', 'pole', 'shade'] vs colorSlots ['base', 'bulb', 'pole', 'shade']"
+    },
+    "tris": 492,
+    "pass": true
+  },
+  "a0_lamp_modern": {
+    "budget": {
+      "ok": true,
+      "detail": "492 tris / 500 (small)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/6 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/956 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -0.75..0.75 y -0.75..0.75 z 0.00..5.90 for 1.5x1.5x6.0"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['base', 'bulb', 'pole', 'shade'] vs colorSlots ['base', 'bulb', 'pole', 'shade']"
+    },
+    "tris": 492,
+    "pass": true
+  },
+  "a0_lamp_luxury": {
+    "budget": {
+      "ok": true,
+      "detail": "492 tris / 500 (small)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/6 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/956 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -0.74..0.74 y -0.74..0.74 z 0.00..5.90 for 1.5x1.5x6.0"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['base', 'bulb', 'pole', 'shade'] vs colorSlots ['base', 'bulb', 'pole', 'shade']"
+    },
+    "tris": 492,
+    "pass": true
+  },
+  "a0_bookshelf_cozy": {
+    "budget": {
+      "ok": true,
+      "detail": "1384 tris / 1500 (hero)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/30 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/3000 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -1.50..1.50 y -0.75..0.75 z 0.00..6.50 for 3.0x1.5x6.5"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['books', 'frame', 'shelves'] vs colorSlots ['books', 'frame', 'shelves']"
+    },
+    "tris": 1384,
+    "pass": true
+  },
+  "a0_bookshelf_arcane": {
+    "budget": {
+      "ok": true,
+      "detail": "1384 tris / 1500 (hero)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/30 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/3000 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -1.50..1.50 y -0.75..0.75 z 0.00..6.50 for 3.0x1.5x6.5"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['books', 'frame', 'shelves'] vs colorSlots ['books', 'frame', 'shelves']"
+    },
+    "tris": 1384,
+    "pass": true
+  },
+  "a0_bookshelf_modern": {
+    "budget": {
+      "ok": true,
+      "detail": "1120 tris / 1500 (hero)"
+    },
+    "manifold": {
+      "ok": true,
+      "detail": "0 non-manifold edges/verts"
+    },
+    "normals": {
+      "ok": true,
+      "detail": "0/24 shells inverted"
+    },
+    "uvs": {
+      "ok": true,
+      "detail": "0 objects without UVs, 0/2424 UVs outside 0..1"
+    },
+    "pivot": {
+      "ok": true,
+      "detail": "bbox x -1.50..1.50 y -0.75..0.75 z 0.00..6.50 for 3.0x1.5x6.5"
+    },
+    "slots": {
+      "ok": true,
+      "detail": "objects ['books', 'frame', 'shelves'] vs colorSlots ['books', 'frame', 'shelves']"
+    },
+    "tris": 1120,
+    "pass": true
+  }
+}

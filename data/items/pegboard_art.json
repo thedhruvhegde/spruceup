@@ -1,0 +1,65 @@
+{
+  "id": "pegboard_art",
+  "name": "Craft Pegboard",
+  "family": "pegboard",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "pegs",
+    "tools"
+  ],
+  "defaultColors": {
+    "board": "#FFFFFF",
+    "pegs": "#5A4632",
+    "tools": "#3E7CB1"
+  },
+  "materialOptions": {
+    "board": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "pegs": [
+      "metal",
+      "wood"
+    ],
+    "tools": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "art": 1.0,
+    "colorful": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pegboard"
+  }
+}

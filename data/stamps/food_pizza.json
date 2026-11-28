@@ -1,0 +1,20 @@
+{
+  "id": "food_pizza",
+  "name": "Pizza Slice",
+  "set": "food",
+  "key": {
+    "N": 13,
+    "R": 3,
+    "Y": 5
+  },
+  "rows": [
+    "NNNNNNNNN",
+    ".YYRYYYY.",
+    ".YYYYYRY.",
+    "..YRYYY..",
+    "..YYYYY..",
+    "...YYR...",
+    "...YY....",
+    "....Y...."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "bird_cage_pirate",
+  "name": "Parrot Perch Cage",
+  "family": "bird_cage",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cage",
+    "base",
+    "bird"
+  ],
+  "defaultColors": {
+    "cage": "#B8322F",
+    "base": "#3A2414",
+    "bird": "#7A4E2A"
+  },
+  "materialOptions": {
+    "cage": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "bird": [
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [],
+  "themeTags": {
+    "pirate": 1.0,
+    "treasure": 0.5,
+    "vintage": 0.5,
+    "garden": 0.4,
+    "tropical": 0.4,
+    "nature": 0.3,
+    "ocean": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bird_cage"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "rocking_horse_kids",
+  "name": "Playful Rocking Horse",
+  "family": "rocking_horse",
+  "category": "props",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "mane",
+    "rockers",
+    "saddle"
+  ],
+  "defaultColors": {
+    "body": "#F25C54",
+    "mane": "#2D5D7B",
+    "rockers": "#3FA7D6",
+    "saddle": "#FFD166"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "mane": [
+      "metal",
+      "wood"
+    ],
+    "rockers": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "saddle": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "toys": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4,
+    "vintage": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "rocking_horse"
+  }
+}

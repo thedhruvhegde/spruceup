@@ -1,0 +1,117 @@
+{
+  "id": "kitchen_island_modern",
+  "name": "Sleek Waterfall Island",
+  "family": "kitchen_island",
+  "category": "kitchen_bath",
+  "footprint": [
+    6.0,
+    3.0
+  ],
+  "height": 3.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    1.5,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "base",
+    "top",
+    "handles"
+  ],
+  "defaultColors": {
+    "base": "#E8E4DE",
+    "top": "#F6F4F0",
+    "handles": "#2F6F73"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "top": [
+      "marble",
+      "stone",
+      "wood",
+      "tile"
+    ],
+    "handles": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.5,
+        3.25,
+        0
+      ],
+      "accepts": [
+        "food",
+        "kitchen_item",
+        "plant_small",
+        "decor_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        2.5
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.5,
+        3.25,
+        0
+      ],
+      "accepts": [
+        "food",
+        "kitchen_item",
+        "plant_small",
+        "decor_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        2.5
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "appliance"
+  ],
+  "themeTags": {
+    "kitchen": 1.0,
+    "modern": 1.0,
+    "minimal": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "kitchen_island"
+  }
+}

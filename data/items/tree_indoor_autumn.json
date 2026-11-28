@@ -1,0 +1,69 @@
+{
+  "id": "tree_indoor_autumn",
+  "name": "Maple Tree",
+  "family": "tree_indoor",
+  "category": "plants",
+  "footprint": [
+    3.5,
+    3.5
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "trunk",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#8E3B2A",
+    "trunk": "#4E3420",
+    "leaves": "#C4622D"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "wood",
+      "metal",
+      "tile"
+    ],
+    "trunk": [
+      "wood"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "autumn": 1.0,
+    "plants": 1.0,
+    "nature": 0.6,
+    "cozy": 0.5,
+    "forest": 0.4,
+    "rustic": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 50
+  },
+  "cost": {
+    "coins": 50
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "tree_indoor"
+  }
+}

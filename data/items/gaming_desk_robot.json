@@ -1,0 +1,129 @@
+{
+  "id": "gaming_desk_robot",
+  "name": "Robo Tinker Desk",
+  "family": "gaming_desk",
+  "category": "tables",
+  "footprint": [
+    5.5,
+    2.5
+  ],
+  "height": 4.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "top",
+    "frame",
+    "screen",
+    "accent"
+  ],
+  "defaultColors": {
+    "top": "#C9D3DC",
+    "frame": "#2E3742",
+    "screen": "#6FE8FF",
+    "accent": "#F2A33A"
+  },
+  "materialOptions": {
+    "top": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "screen": [
+      "neon",
+      "glass"
+    ],
+    "accent": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.38,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.38,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "desk",
+    "screen_large"
+  ],
+  "themeTags": {
+    "gaming": 1.0,
+    "robots": 1.0,
+    "tech": 0.6,
+    "scifi": 0.5,
+    "study": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "gaming_desk"
+  }
+}

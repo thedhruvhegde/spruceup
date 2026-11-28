@@ -1,0 +1,122 @@
+{
+  "id": "bakery_display_bakery",
+  "name": "Pastry Display Case",
+  "family": "bakery_display",
+  "category": "kitchen_bath",
+  "footprint": [
+    5.0,
+    2.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "case",
+    "glass",
+    "treats",
+    "trim"
+  ],
+  "defaultColors": {
+    "case": "#F6C9D0",
+    "glass": "#FFF0DA",
+    "treats": "#A86A4A",
+    "trim": "#FFFFFF"
+  },
+  "materialOptions": {
+    "case": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "glass": [
+      "glass"
+    ],
+    "treats": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "trim": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.25,
+        4.0,
+        0
+      ],
+      "accepts": [
+        "food",
+        "kitchen_item",
+        "plant_small",
+        "decor_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.25,
+        4.0,
+        0
+      ],
+      "accepts": [
+        "food",
+        "kitchen_item",
+        "plant_small",
+        "decor_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "bakery": 1.0,
+    "pastry": 0.8,
+    "pastel": 0.5,
+    "candy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bakery_display"
+  }
+}

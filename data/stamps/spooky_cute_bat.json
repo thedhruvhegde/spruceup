@@ -1,0 +1,16 @@
+{
+  "id": "spooky_cute_bat",
+  "name": "Bat Buddy",
+  "set": "spooky_cute",
+  "key": {
+    "P": 11,
+    "W": 2
+  },
+  "rows": [
+    "P...PP...P",
+    "PP.PPPP.PP",
+    "PPPPWPWPPP",
+    ".PPPPPPPP.",
+    "..P.PP.P.."
+  ]
+}

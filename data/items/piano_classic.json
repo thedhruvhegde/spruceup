@@ -1,0 +1,96 @@
+{
+  "id": "piano_classic",
+  "name": "Classic Upright Piano",
+  "family": "piano",
+  "category": "props",
+  "footprint": [
+    5.0,
+    2.5
+  ],
+  "height": 4.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "keys",
+    "sharps",
+    "trim"
+  ],
+  "defaultColors": {
+    "body": "#7A2E35",
+    "keys": "#F5EDE0",
+    "sharps": "#3D2A22",
+    "trim": "#C9A15A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "plastic"
+    ],
+    "keys": [
+      "plastic"
+    ],
+    "sharps": [
+      "plastic"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        4.5,
+        0
+      ],
+      "accepts": [
+        "candle",
+        "decor_small",
+        "plant_small",
+        "lamp_small",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        4.5,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "music_item",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "music": 1.0,
+    "vintage": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "piano"
+  }
+}

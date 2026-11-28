@@ -1,0 +1,19 @@
+{
+  "id": "nature_sprout",
+  "name": "Sprout",
+  "set": "nature",
+  "key": {
+    "G": 7,
+    "L": 6,
+    "N": 13
+  },
+  "rows": [
+    "LL...LL",
+    "LLL.LLL",
+    ".LLGLL.",
+    "...G...",
+    "...G...",
+    ".NNNNN.",
+    "..NNN.."
+  ]
+}

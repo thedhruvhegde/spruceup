@@ -1,0 +1,82 @@
+{
+  "id": "pinball_eighties",
+  "name": "Radical Pinball",
+  "family": "pinball",
+  "category": "props",
+  "footprint": [
+    2.5,
+    5.0
+  ],
+  "height": 4.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "cabinet",
+    "legs",
+    "playfield",
+    "backglass"
+  ],
+  "defaultColors": {
+    "cabinet": "#2BC4B6",
+    "legs": "#2A2A4A",
+    "playfield": "#FFDE59",
+    "backglass": "#FF5FA8"
+  },
+  "materialOptions": {
+    "cabinet": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "legs": [
+      "metal",
+      "wood"
+    ],
+    "playfield": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "backglass": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "eighties": 1.0,
+    "gaming": 1.0,
+    "retro": 0.8,
+    "colorful": 0.5,
+    "glow": 0.3,
+    "neon": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pinball"
+  }
+}

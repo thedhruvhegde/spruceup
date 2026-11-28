@@ -1,0 +1,48 @@
+{
+  "id": "basement_den",
+  "name": "Basement Den",
+  "sizes": {
+    "S": 0.8,
+    "M": 1.0,
+    "L": 1.25
+  },
+  "floorPolygon": [
+    [0, 0],
+    [48, 0],
+    [48, 40],
+    [0, 40]
+  ],
+  "wallHeight": 18,
+  "ceiling": "flat",
+  "slots": [
+    {
+      "kind": "door",
+      "wallIndex": 4,
+      "offset": 16,
+      "width": 8,
+      "height": 14
+    },
+    {
+      "kind": "window",
+      "wallIndex": 1,
+      "offset": 8,
+      "width": 12,
+      "height": 4,
+      "sill": 12
+    },
+    {
+      "kind": "window",
+      "wallIndex": 3,
+      "offset": 24,
+      "width": 12,
+      "height": 4,
+      "sill": 12
+    }
+  ],
+  "tweakLimits": {
+    "wallLengthDelta": [-8, 8],
+    "ceilingHeight": [17, 22],
+    "maxWindows": 4,
+    "doorMovable": true
+  }
+}

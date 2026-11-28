@@ -1,0 +1,18 @@
+{
+  "id": "ocean_wave",
+  "name": "Wave",
+  "set": "ocean",
+  "key": {
+    "B": 10,
+    "S": 9,
+    "W": 2
+  },
+  "rows": [
+    "....SSSS..",
+    "..SSWWSSS.",
+    ".SSW...SS.",
+    "SSW....S..",
+    "SBBBBBBBBB",
+    "BBBBBBBBBB"
+  ]
+}

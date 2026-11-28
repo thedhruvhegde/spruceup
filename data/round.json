@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "phases": {
     "Intermission": 20, "Briefing": 8, "Build": 240, "Lockout": 3,
     "TourPerRoom": 12, "FinalVoteWindow": 10, "Results": 20
@@ -8,6 +8,7 @@
   "maxBuilders": 12,
   "themeChoicesOffered": 3,
   "lateJoin": "spectate",
+  "lateTour": { "minPerRoom": 5, "maxPerRoom": 12 },
   "leaveKeepsRoomIfCompleteness": 0.40,
   "themeRecentWindow": 6,
   "tokenLength": 16,
@@ -15,5 +16,42 @@
   "defaultSize": "M",
   "freeplay": { "templateId": "square_small", "size": "M" },
   "tickSeconds": 0.25,
+  "practiceWeights": { "themeMatch": 0.625, "craft": 0.375 },
+  "party": { "enabled": true, "joinDuringBriefing": true },
+  "variants": {
+    "mode": "vote",
+    "pinned": null,
+    "sequence": ["classic", "twist", "speed", "duo", "classic", "remix", "secret", "tournament"],
+    "offered": 3,
+    "alwaysOffer": "classic",
+    "defs": {
+      "classic": { "title": "Classic", "blurb": "One prompt, full build time.", "weight": 4, "minPlayers": 1 },
+      "speed": { "title": "Speed Build", "blurb": "A 90-second sprint!", "weight": 2, "minPlayers": 1,
+        "phases": { "Build": 90, "TourPerRoom": 9 } },
+      "twist": { "title": "Twist", "blurb": "A surprise card is dealt mid-build.", "weight": 2, "minPlayers": 1,
+        "dealAtFraction": 0.4 },
+      "duo": { "title": "Duo", "blurb": "Team up with a partner on one room.", "weight": 1, "minPlayers": 4,
+        "phases": { "Build": 270 } },
+      "remix": { "title": "Remix", "blurb": "Everyone starts from the same furnished room.", "weight": 1,
+        "minPlayers": 1, "seedItems": 8, "seedTries": 40 },
+      "secret": { "title": "Secret Mission", "blurb": "Each builder gets a hidden challenge.", "weight": 1,
+        "minPlayers": 1 },
+      "tournament": { "title": "Tournament", "blurb": "Three rounds, one champion.", "weight": 1, "minPlayers": 3,
+        "rounds": 3, "maxAttempts": 5, "pointsByRank": [10, 8, 6, 5, 4, 3, 2, 1], "participationPoints": 1,
+        "phases": { "Build": 180 } }
+    }
+  },
+  "twist": {
+    "_note": "fallback cards when data/twists.json is missing; evaluated per docs/twists.md",
+    "fallback": [
+      { "id": "fb_add_plant", "text": "Add some greenery: at least 2 plants!", "check": { "type": "category", "category": "plants", "min": 2 } },
+      { "id": "fb_cozy_light", "text": "Light it up: at least 3 lights.", "check": { "type": "category", "category": "lighting", "min": 3 } },
+      { "id": "fb_purple", "text": "Add something purple!", "check": { "type": "color_hue", "hueFrom": 260, "hueTo": 310, "minArea": 0.1 } },
+      { "id": "fb_seat_friends", "text": "Make room for friends: 3 places to sit.", "check": { "type": "tag", "tag": "seat", "min": 3 } },
+      { "id": "fb_rug", "text": "Every room needs a rug.", "check": { "type": "category", "category": "rugs", "min": 1 } },
+      { "id": "fb_twelve", "text": "Go big: place at least 12 things.", "check": { "type": "count", "min": 12 } }
+    ]
+  },
+  "hostSettings": { "buildSeconds": [60, 600] },
   "bots": { "count": 7, "leaveDuringBuild": 1, "lateJoinDuringBuild": 1, "placementsPerBot": 12 }
 }

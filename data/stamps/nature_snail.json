@@ -1,0 +1,18 @@
+{
+  "id": "nature_snail",
+  "name": "Snail",
+  "set": "nature",
+  "key": {
+    "A": 14,
+    "L": 6,
+    "N": 13
+  },
+  "rows": [
+    "...NNN....",
+    "..NANAN...",
+    ".NAN.NAN..",
+    ".NANNNAN.L",
+    "..NAAAN.LL",
+    "LLLLLLLLL."
+  ]
+}

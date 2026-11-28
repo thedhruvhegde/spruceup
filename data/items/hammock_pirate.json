@@ -1,0 +1,86 @@
+{
+  "id": "hammock_pirate",
+  "name": "Deck Hammock",
+  "family": "hammock",
+  "category": "seating",
+  "footprint": [
+    7.0,
+    2.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "stand",
+    "net",
+    "pillow"
+  ],
+  "defaultColors": {
+    "stand": "#3A2414",
+    "net": "#7A4E2A",
+    "pillow": "#D9C08A"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "net": [
+      "fabric"
+    ],
+    "pillow": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        2.0,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "pirate": 1.0,
+    "summer": 0.5,
+    "treasure": 0.5,
+    "ocean": 0.4,
+    "soft": 0.4,
+    "rustic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "hammock"
+  }
+}

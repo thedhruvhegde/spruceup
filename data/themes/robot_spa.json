@@ -1,0 +1,47 @@
+{
+  "id": "robot_spa",
+  "title": "A Spa Day for Robots",
+  "blurb": "Oil baths, polishing towels and calm beeps.",
+  "family": "weird",
+  "requiredTags": {
+    "robots": 1.0,
+    "bath": 0.7,
+    "zen": 0.5
+  },
+  "bonusTags": {
+    "plants": 0.3,
+    "chrome": 0.3
+  },
+  "offThemeTags": {
+    "spooky": -0.4,
+    "gaming": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        170,
+        210
+      ]
+    ],
+    "saturation": [
+      0.1,
+      0.5
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.5,
+      0.85
+    ],
+    "warmth": [
+      0.3,
+      0.65
+    ]
+  },
+  "difficulty": 3,
+  "template": "square_small",
+  "twists": [
+    "teal_dream",
+    "three_plants"
+  ]
+}

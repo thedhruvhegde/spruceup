@@ -1,0 +1,66 @@
+{
+  "id": "clock_wall_cafe",
+  "name": "Café Clock",
+  "family": "clock_wall",
+  "category": "wall_decor",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rim",
+    "face",
+    "hands"
+  ],
+  "defaultColors": {
+    "rim": "#3F6E5A",
+    "face": "#F6EEE2",
+    "hands": "#3B2A20"
+  },
+  "materialOptions": {
+    "rim": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "face": [
+      "plastic",
+      "glass"
+    ],
+    "hands": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "clock",
+    "wall_art"
+  ],
+  "themeTags": {
+    "clock": 1.0,
+    "coffee": 1.0,
+    "cozy": 0.5,
+    "kitchen": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "clock_wall"
+  }
+}

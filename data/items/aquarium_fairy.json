@@ -1,0 +1,71 @@
+{
+  "id": "aquarium_fairy",
+  "name": "Glowfish Aquarium",
+  "family": "aquarium",
+  "category": "props",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "water",
+    "fish",
+    "sand"
+  ],
+  "defaultColors": {
+    "frame": "#4E6B4A",
+    "water": "#F6D6E8",
+    "fish": "#F2B84B",
+    "sand": "#FFF6FA"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "water": [
+      "glass"
+    ],
+    "fish": [
+      "plastic"
+    ],
+    "sand": [
+      "stone"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "underwater": 1.0,
+    "ocean": 0.7,
+    "cute": 0.5,
+    "forest": 0.4,
+    "pastel": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "aquarium"
+  }
+}

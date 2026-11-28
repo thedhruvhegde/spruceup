@@ -1,0 +1,23 @@
+{
+  "id": "space_rocket",
+  "name": "Rocket",
+  "set": "space",
+  "key": {
+    "O": 4,
+    "R": 3,
+    "S": 9,
+    "W": 2,
+    "Y": 5
+  },
+  "rows": [
+    "....R....",
+    "...WWW...",
+    "...WWW...",
+    "..WWSWW..",
+    "..WWWWW..",
+    "..WWWWW..",
+    ".RWWWWWR.",
+    "RR.OOO.RR",
+    "....Y...."
+  ]
+}

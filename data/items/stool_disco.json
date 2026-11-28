@@ -1,0 +1,61 @@
+{
+  "id": "stool_disco",
+  "name": "Roller Rink Stool",
+  "family": "stool",
+  "category": "seating",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "seat",
+    "legs"
+  ],
+  "defaultColors": {
+    "seat": "#B9B6C9",
+    "legs": "#1E1730"
+  },
+  "materialOptions": {
+    "seat": [
+      "wood",
+      "leather",
+      "plastic",
+      "metal"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "disco": 1.0,
+    "festive": 0.5,
+    "seventies": 0.5,
+    "glow": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "stool"
+  }
+}

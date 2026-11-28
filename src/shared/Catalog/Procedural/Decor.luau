@@ -10,9 +10,20 @@ local B: { [string]: Kit.Builder } = {}
 
 B.rug_rect = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
-	k.box("border", -W / 2, 0, -D / 2, W / 2, H * 0.6, D / 2)
-	local inset = math.min(0.35, math.min(W, D) * 0.12)
-	k.box("field", -W / 2 + inset, 0, -D / 2 + inset, W / 2 - inset, H, D / 2 - inset)
+	local m = math.min(W, D)
+	k.rbox("border", -W / 2, 0, -D / 2, W / 2, H * 0.6, D / 2, math.min(0.5, m * 0.15), "y")
+	local inset = math.min(0.35, m * 0.12)
+	k.rbox(
+		"field",
+		-W / 2 + inset,
+		0,
+		-D / 2 + inset,
+		W / 2 - inset,
+		H,
+		D / 2 - inset,
+		math.min(0.35, m * 0.1),
+		"y"
+	)
 end
 
 B.rug_round = function(k: Kit)
@@ -111,31 +122,38 @@ B.plant_pot = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
 	local m = math.min(W, D)
 	local potH = math.min(0.6, H * 0.4)
-	k.cyl("pot", 0, 0, 0, potH, m * 0.8)
-	k.cyl("pot", 0, 0, potH - 0.1, potH, m * 0.9)
-	k.cyl("pot", 0, 0, potH, potH + 0.04, m * 0.7, SOIL)
-	local b = math.min(m, (H - potH) * 0.9)
+	k.cyl("pot", 0, 0, 0, 0.1, m * 0.62)
+	k.cyl("pot", 0, 0, 0.08, potH - 0.1, m * 0.76)
+	k.cyl("pot", 0, 0, potH - 0.12, potH, m * 0.88)
+	k.cyl("pot", 0, 0, potH, potH + 0.04, m * 0.72, SOIL)
+	local b = math.min(m * 0.8, (H - potH) * 0.85)
 	k.ball("leaves", 0, H - b / 2, 0, b)
+	local s = math.min(b * 0.62, m * 0.45)
+	k.ball("leaves", -m / 2 + s / 2, potH + s * 0.55, 0.05, s)
+	k.ball("leaves", m / 2 - s / 2, potH + s * 0.6, -0.05, s)
+	k.ball("leaves", 0, potH + s * 0.5, -m / 2 + s / 2, s * 0.9)
 	if H - potH > b + 0.2 then
-		for i = -1, 1 do
-			k.box("leaves", i * m * 0.22 - 0.07, potH, -0.07, i * m * 0.22 + 0.07, H - b * 0.4, 0.07)
-		end
+		k.cyl("leaves", 0, 0, potH, H - b * 0.5, 0.12)
 	end
-	local s = math.min(b * 0.6, m * 0.45)
-	k.ball("leaves", -m / 2 + s / 2, H - b * 0.7, 0, s)
-	k.ball("leaves", m / 2 - s / 2, H - b * 0.75, 0, s)
 end
 
 B.plant_tall = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
 	local m = math.min(W, D)
-	k.cyl("pot", 0, 0, 0, 1.2, m * 0.6)
-	k.cyl("pot", 0, 0, 1.1, 1.25, m * 0.68)
-	k.cyl("trunk", 0, 0, 1.2, H * 0.75, 0.25)
-	local b = m * 0.85
+	local ph = math.min(1.2, H * 0.25)
+	k.cyl("pot", 0, 0, 0, 0.12, m * 0.5)
+	k.cyl("pot", 0, 0, 0.1, ph - 0.12, m * 0.6)
+	k.cyl("pot", 0, 0, ph - 0.15, ph, m * 0.7)
+	k.cyl("pot", 0, 0, ph, ph + 0.04, m * 0.58, SOIL)
+	k.cyl("trunk", 0, 0, ph, H * 0.72, 0.25)
+	-- bushy crown: one big ball and a ring of smaller ones
+	local b = m * 0.8
 	k.ball("leaves", 0, H - b / 2, 0, b)
-	k.ball("leaves", -m * 0.22, H * 0.62, -m * 0.05, m * 0.55)
-	k.ball("leaves", m * 0.22, H * 0.55, m * 0.08, m * 0.55)
+	for i = 0, 3 do
+		local a = i * math.pi / 2 + 0.4
+		k.ball("leaves", math.cos(a) * m * 0.25, H - b * 0.75, math.sin(a) * m * 0.25, m * 0.5)
+	end
+	k.ball("leaves", m * 0.2, H * 0.5, 0, m * 0.32)
 end
 
 B.tree_cone = function(k: Kit)
@@ -158,12 +176,29 @@ end
 B.hanging_plant = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
 	local m = math.min(W, D)
-	k.cyl("cord", 0, 0, 1.5, H, 0.08)
-	k.cyl("pot", 0, 0, 0.8, 1.5, m * 0.6)
-	k.ball("leaves", 0, 1.5, 0, m * 0.7)
-	for _, sx in { -1, 1 } do
-		k.box("leaves", sx * m * 0.35 - 0.08, 0, -0.08, sx * m * 0.35 + 0.08, 1.2, 0.08)
-		k.ball("leaves", sx * m * 0.35, 0.15, 0, 0.3)
+	local py = math.max(0.9, H * 0.4)
+	local ph = math.min(0.7, H * 0.25)
+	-- three hanger cords meeting at a hook, a round pot, trailing vines
+	k.cyl("cord", 0, 0, py + ph + 0.4, H, 0.08)
+	k.ball("cord", 0, py + ph + 0.4, 0, 0.16)
+	for i = 0, 2 do
+		local a = i * 2 * math.pi / 3
+		k.cyl("cord", math.cos(a) * m * 0.22, math.sin(a) * m * 0.22, py + ph, py + ph + 0.4, 0.05)
+	end
+	k.cyl("pot", 0, 0, py + 0.12, py + ph, m * 0.55)
+	k.cyl("pot", 0, 0, py, py + 0.14, m * 0.4)
+	k.cyl("pot", 0, 0, py + ph - 0.12, py + ph, m * 0.6)
+	k.ball("leaves", 0, py + ph + 0.05, 0, m * 0.55)
+	local vines = { { -0.32, 0.0, 0.0 }, { 0.3, 0.1, 0.35 }, { 0.05, -0.32, 0.6 }, { 0.0, 0.3, 0.2 } }
+	for _, v in vines do
+		local x, z = v[1] * m, v[2] * m
+		local y = py + ph * 0.6
+		local bottom = 0.18 + v[3] * py
+		local n = math.max(2, math.floor((y - bottom) / 0.3))
+		for j = 0, n do
+			local t = j / n
+			k.ball("leaves", x * (1 + 0.15 * t), y - (y - bottom) * t, z * (1 + 0.15 * t), 0.32 - 0.1 * t)
+		end
 	end
 end
 
@@ -194,12 +229,14 @@ end
 
 B.pillow = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
-	k.box("fabric", -W / 2 + 0.1, 0.05, -D / 2 + 0.15, W / 2 - 0.1, H - 0.05, D / 2 - 0.15)
-	k.cylX("fabric", -W / 2 + 0.1, W / 2 - 0.1, H / 2, -D / 2 + 0.3, math.min(H - 0.1, 0.5))
+	-- a plump square cushion standing up, rounded on every long edge, with a tuft
+	local d = math.min(D - 0.2, H * 0.55)
+	k.rbox("fabric", -W / 2 + 0.05, 0, -d / 2, W / 2 - 0.05, H - 0.05, d / 2, d / 2 * 0.9, "z")
+	k.rbox("fabric", -W / 2 + 0.2, 0.15, -d / 2 - 0.05, W / 2 - 0.2, H - 0.2, d / 2 + 0.05, 0.3, "z")
+	k.cylZ("trim", -d / 2 - 0.1, -d / 2 - 0.02, 0, H / 2, 0.22)
 	for _, sx in { -1, 1 } do
-		for _, sy in { 0, 1 } do
-			k.ball("trim", sx * (W / 2 - 0.1), 0.1 + sy * (H - 0.2), 0, 0.2)
-		end
+		k.ball("trim", sx * (W / 2 - 0.12), H - 0.15, 0, 0.2)
+		k.ball("trim", sx * (W / 2 - 0.12), 0.12, 0, 0.2)
 	end
 end
 
@@ -241,9 +278,25 @@ end
 
 B.floor_cushion = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
-	k.box("fabric", -W / 2, 0, -D / 2, W / 2, H * 0.8, D / 2)
-	k.cylX("fabric", -W / 2 + 0.15, W / 2 - 0.15, H * 0.4, -D / 2 + 0.15, math.min(0.3, H * 0.8))
-	k.cyl("tuft", 0, 0, H * 0.8, H, 0.3)
+	local m = math.min(W, D)
+	k.rbox("fabric", -W / 2, 0, -D / 2, W / 2, H * 0.55, D / 2, math.min(0.5, m * 0.25), "y")
+	k.rbox(
+		"fabric",
+		-W / 2 + 0.12,
+		H * 0.45,
+		-D / 2 + 0.12,
+		W / 2 - 0.12,
+		H * 0.9,
+		D / 2 - 0.12,
+		math.min(0.45, m * 0.22),
+		"y"
+	)
+	k.cyl("tuft", 0, 0, H * 0.85, H, 0.3)
+	for _, sx in { -1, 1 } do
+		for _, sz in { -1, 1 } do
+			k.ball("tuft", sx * (W / 2 - 0.15), H * 0.3, sz * (D / 2 - 0.15), math.min(0.25, H * 0.5))
+		end
+	end
 end
 
 return B

@@ -1,0 +1,70 @@
+{
+  "id": "books_fairy",
+  "name": "Storybook Stack",
+  "family": "books",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cover_a",
+    "cover_b",
+    "cover_c"
+  ],
+  "defaultColors": {
+    "cover_a": "#8FC9A0",
+    "cover_b": "#F2B84B",
+    "cover_c": "#F6D6E8"
+  },
+  "materialOptions": {
+    "cover_a": [
+      "leather",
+      "fabric"
+    ],
+    "cover_b": [
+      "leather",
+      "fabric"
+    ],
+    "cover_c": [
+      "leather",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "book",
+    "decor_small"
+  ],
+  "themeTags": {
+    "books": 1.0,
+    "fantasy": 1.0,
+    "cute": 0.5,
+    "forest": 0.4,
+    "study": 0.4,
+    "pastel": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "books"
+  }
+}

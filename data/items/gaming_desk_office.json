@@ -1,0 +1,128 @@
+{
+  "id": "gaming_desk_office",
+  "name": "Streamer Desk",
+  "family": "gaming_desk",
+  "category": "tables",
+  "footprint": [
+    5.5,
+    2.5
+  ],
+  "height": 4.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "top",
+    "frame",
+    "screen",
+    "accent"
+  ],
+  "defaultColors": {
+    "top": "#B9C1CA",
+    "frame": "#3A3F46",
+    "screen": "#F4F8FF",
+    "accent": "#3E6FB0"
+  },
+  "materialOptions": {
+    "top": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "screen": [
+      "neon",
+      "glass"
+    ],
+    "accent": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.38,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.38,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "desk",
+    "screen_large"
+  ],
+  "themeTags": {
+    "gaming": 1.0,
+    "office": 1.0,
+    "tech": 0.6,
+    "study": 0.4,
+    "modern": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "gaming_desk"
+  }
+}

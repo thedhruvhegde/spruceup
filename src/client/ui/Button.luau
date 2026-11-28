@@ -17,6 +17,7 @@ local Theme = require(script.Parent:WaitForChild("Theme")) :: any
 local Util = require(script.Parent:WaitForChild("Util")) :: any
 local Anim = require(script.Parent:WaitForChild("Anim")) :: any
 local Cues = require(script.Parent:WaitForChild("Cues")) :: any
+local Style = require(script.Parent:WaitForChild("Style")) :: any
 
 local Button = {}
 
@@ -58,6 +59,7 @@ function Button.new(opts: any): any
 	).Parent =
 		btn
 	Util.minSize(height, height).Parent = btn
+	Style.gradient(btn, "sheen")
 
 	local check = Util.create("TextLabel", {
 		Name = "Check",

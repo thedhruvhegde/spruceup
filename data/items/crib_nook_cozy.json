@@ -1,0 +1,101 @@
+{
+  "id": "crib_nook_cozy",
+  "name": "Cozy Reading Nook Bed",
+  "family": "crib_nook",
+  "category": "beds",
+  "footprint": [
+    3.5,
+    5.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "bars",
+    "mattress",
+    "mobile"
+  ],
+  "defaultColors": {
+    "frame": "#C98B5A",
+    "bars": "#F3E6C8",
+    "mattress": "#E9D3B4",
+    "mobile": "#B5523B"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bars": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "mattress": [
+      "fabric"
+    ],
+    "mobile": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "pillow",
+      "offset": [
+        0,
+        1.4,
+        1.5
+      ],
+      "accepts": [
+        "pillow",
+        "plush"
+      ]
+    },
+    {
+      "name": "blanket",
+      "offset": [
+        0,
+        1.4,
+        -0.83
+      ],
+      "accepts": [
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "bed"
+  ],
+  "themeTags": {
+    "cozy": 1.0,
+    "sleep": 1.0,
+    "cute": 0.5,
+    "soft": 0.5,
+    "warm": 0.5,
+    "books": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "crib_nook"
+  }
+}

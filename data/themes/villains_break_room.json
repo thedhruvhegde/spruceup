@@ -48,5 +48,9 @@
     ]
   },
   "difficulty": 3,
-  "template": "l_shape"
+  "template": "l_shape",
+  "twists": [
+    "kitchen_crew",
+    "seat_for_four"
+  ]
 }

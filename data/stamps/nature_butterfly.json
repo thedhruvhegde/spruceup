@@ -1,0 +1,20 @@
+{
+  "id": "nature_butterfly",
+  "name": "Butterfly",
+  "set": "nature",
+  "key": {
+    "K": 1,
+    "M": 12,
+    "S": 9,
+    "Y": 5
+  },
+  "rows": [
+    "MM.....MM",
+    "MMM.K.MMM",
+    "MYMMKMMYM",
+    ".MMMKMMM.",
+    ".SSMKMSS.",
+    "SSS.K.SSS",
+    ".S.....S."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "pendant_cluster_cafe",
+  "name": "Café Pendant Trio",
+  "family": "pendant_cluster",
+  "category": "lighting",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "canopy",
+    "cord",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "canopy": "#3B2A20",
+    "cord": "#3B2A20",
+    "shade": "#8A5A3C",
+    "bulb": "#FFC98A"
+  },
+  "materialOptions": {
+    "canopy": [
+      "metal"
+    ],
+    "cord": [
+      "metal",
+      "fabric"
+    ],
+    "shade": [
+      "glass",
+      "metal",
+      "fabric"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "coffee": 1.0,
+    "cozy": 0.5,
+    "kitchen": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFC98A",
+    "defaultBrightness": 1.6,
+    "defaultRange": 18,
+    "castsShadows": true
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pendant_cluster"
+  }
+}

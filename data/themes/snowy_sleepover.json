@@ -1,0 +1,59 @@
+{
+  "id": "snowy_sleepover",
+  "title": "A Snowy Sleepover",
+  "blurb": "Blanket forts, cocoa and snowmen outside.",
+  "family": "seasonal",
+  "requiredTags": {
+    "winter": 1.0,
+    "soft": 0.7,
+    "sleep": 0.5
+  },
+  "bonusTags": {
+    "plush": 0.3,
+    "holiday": 0.3
+  },
+  "offThemeTags": {
+    "beach": -0.5,
+    "summer": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        190,
+        230
+      ],
+      [
+        350,
+        10
+      ]
+    ],
+    "saturation": [
+      0.15,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.4,
+      0.75
+    ],
+    "warmth": [
+      0.5,
+      0.85
+    ]
+  },
+  "difficulty": 2,
+  "template": "cozy_nook",
+  "availability": {
+    "recurring": {
+      "month": 12,
+      "dayFrom": 15,
+      "monthTo": 2,
+      "dayTo": 28
+    }
+  },
+  "twists": [
+    "sleepover",
+    "snow_day"
+  ]
+}

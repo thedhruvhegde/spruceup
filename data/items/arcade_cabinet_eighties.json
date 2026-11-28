@@ -1,0 +1,82 @@
+{
+  "id": "arcade_cabinet_eighties",
+  "name": "Radical Arcade Machine",
+  "family": "arcade_cabinet",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.5
+  ],
+  "height": 6.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "cabinet",
+    "trim",
+    "screen",
+    "buttons"
+  ],
+  "defaultColors": {
+    "cabinet": "#2BC4B6",
+    "trim": "#2A2A4A",
+    "screen": "#FF5FA8",
+    "buttons": "#FFDE59"
+  },
+  "materialOptions": {
+    "cabinet": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "trim": [
+      "metal",
+      "wood"
+    ],
+    "screen": [
+      "neon",
+      "glass"
+    ],
+    "buttons": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate",
+    "screen_large"
+  ],
+  "themeTags": {
+    "eighties": 1.0,
+    "gaming": 1.0,
+    "retro": 0.8,
+    "colorful": 0.5,
+    "neon": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "arcade_cabinet"
+  }
+}

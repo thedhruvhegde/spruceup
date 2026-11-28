@@ -1,0 +1,21 @@
+{
+  "id": "cozy_teapot",
+  "name": "Teapot",
+  "set": "cozy",
+  "key": {
+    "N": 13,
+    "S": 9,
+    "W": 2
+  },
+  "rows": [
+    "....NN......",
+    "...SSSS.....",
+    ".SSSSSSSS.S.",
+    "SSWSSSSSSSS.",
+    "S.SSSSSSSS..",
+    "S.SSSSSSSS..",
+    ".SSSSSSSSS..",
+    "..SSSSSSS...",
+    "...NNNNN...."
+  ]
+}

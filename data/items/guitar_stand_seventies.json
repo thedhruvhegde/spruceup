@@ -1,0 +1,69 @@
+{
+  "id": "guitar_stand_seventies",
+  "name": "Groovy Guitar Stand",
+  "family": "guitar_stand",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "body",
+    "neck"
+  ],
+  "defaultColors": {
+    "stand": "#4E3420",
+    "body": "#D9822B",
+    "neck": "#8E5A2E"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "neck": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "retro": 1.0,
+    "seventies": 1.0,
+    "vintage": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 225
+  },
+  "cost": {
+    "coins": 225
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "guitar_stand"
+  }
+}

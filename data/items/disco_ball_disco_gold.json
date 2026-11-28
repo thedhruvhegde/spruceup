@@ -1,0 +1,77 @@
+{
+  "id": "disco_ball_disco_gold",
+  "name": "Mirror Disco Ball (Gold)",
+  "family": "disco_ball",
+  "category": "lighting",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "ball",
+    "cord",
+    "cap"
+  ],
+  "defaultColors": {
+    "ball": "#F2E6C7",
+    "cord": "#1B1E24",
+    "cap": "#D4A93A"
+  },
+  "materialOptions": {
+    "ball": [
+      "glass",
+      "metal"
+    ],
+    "cord": [
+      "metal",
+      "wood"
+    ],
+    "cap": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "disco": 1.0,
+    "festive": 0.6,
+    "glow": 0.5,
+    "seventies": 0.5
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFD58A",
+    "defaultBrightness": 1.5,
+    "defaultRange": 18,
+    "castsShadows": false
+  },
+  "rarity": "epic",
+  "unlock": {
+    "type": "gamepass",
+    "passKey": "vip"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "disco_ball_disco",
+  "asset": {
+    "status": "procedural",
+    "fallback": "disco_ball"
+  }
+}

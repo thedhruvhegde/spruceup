@@ -12,6 +12,7 @@ local ContextActionService = game:GetService("ContextActionService")
 local Theme = require(script.Parent:WaitForChild("Theme")) :: any
 local Util = require(script.Parent:WaitForChild("Util")) :: any
 local Cues = require(script.Parent:WaitForChild("Cues")) :: any
+local Anim = require(script.Parent:WaitForChild("Anim")) :: any
 
 local Tabs = {}
 
@@ -117,6 +118,7 @@ function Tabs.new(opts: any): any
 			})
 			Theme.paint(bar, "BackgroundColor3", "accent")
 			Util.corner(2).Parent = bar
+			Anim.bindPress(btn)
 			btn.Activated:Connect(function()
 				Cues.play("select")
 				self:select(t.id)

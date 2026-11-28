@@ -74,6 +74,36 @@ local function loadCommands(): any
 	return if m then (require :: any)(m) else nil
 end
 
+-- Item ids that would help with a twist card (empty = no preference).
+local function idsForCard(card: any, items: { [string]: any }): { string }
+	local check = card and card.check
+	local out = {}
+	if type(check) ~= "table" then
+		return out
+	end
+	for id, def in items do
+		if table.find(def.surfaces, "floor") then
+			local hit = false
+			if check.type == "tag" then
+				hit = table.find(def.tags or {}, check.tag) ~= nil
+					or ((def.themeTags or {})[check.tag] or 0) > 0
+			elseif check.type == "category" then
+				hit = def.category == check.category
+			elseif check.type == "count" then
+				hit = (check.itemId == nil or id == check.itemId)
+					and (check.family == nil or def.family == check.family)
+			end
+			if hit then
+				table.insert(out, id)
+			end
+		end
+	end
+	table.sort(out)
+	return out
+end
+
+local cardFor: { [number]: any } = {}
+
 local function placeRandomItem(bot: any)
 	local room = tryService("Room")
 	local Commands = loadCommands()
@@ -86,9 +116,15 @@ local function placeRandomItem(bot: any)
 	end
 	local items = Config.items()
 	local ids = {}
-	for id, def in items do
-		if table.find(def.surfaces, "floor") then
-			table.insert(ids, id)
+	local card = cardFor[bot.UserId]
+	if card ~= nil and random:NextInteger(1, 2) == 1 then
+		ids = idsForCard(card, items)
+	end
+	if #ids == 0 then
+		for id, def in items do
+			if table.find(def.surfaces, "floor") then
+				table.insert(ids, id)
+			end
 		end
 	end
 	if #ids == 0 then
@@ -111,7 +147,38 @@ local function placeRandomItem(bot: any)
 		limits = Config.get("limits"),
 		now = os.clock,
 	})
-	room:apply(bot, cmd)
+	local res = room:apply(bot, cmd)
+	local check = card and card.check
+	if
+		type(res) == "table"
+		and res.ok
+		and res.uid
+		and type(check) == "table"
+		and check.type == "color_hue"
+	then
+		local def = items[(state.items[res.uid] or {}).itemId or ""]
+		local slot = def and def.colorSlots and def.colorSlots[1]
+		if slot and type(Commands.setSlot) == "function" then
+			local from, to = check.hueFrom % 360, check.hueTo % 360
+			if to < from then
+				to += 360 -- band wraps over red
+			end
+			local hue = ((from + to) / 2) % 360
+			local c = Color3.fromHSV(hue / 360, 0.7, 0.8)
+			room:apply(
+				bot,
+				Commands.setSlot({ uid = res.uid, slot = slot, color = "#" .. string.upper(c:ToHex()) }, {
+					catalog = {
+						get = function(_: any, id: string): any
+							return items[id]
+						end,
+					},
+					template = template,
+					limits = Config.get("limits"),
+				})
+			)
+		end
+	end
 end
 
 local function onPhase(_round: any, info: any)
@@ -120,6 +187,7 @@ local function onPhase(_round: any, info: any)
 	if info.phase == "Intermission" then
 		table.clear(themeVoted)
 		table.clear(placed)
+		table.clear(cardFor)
 	elseif info.phase == "Build" or info.phase == "Practice" then
 		buildPlan = { leaveAt = {}, joinAt = {} }
 		local list = {}
@@ -154,6 +222,9 @@ local function step(round: any, now: number)
 			if not themeVoted[id] or random:NextInteger(1, 30) == 1 then
 				themeVoted[id] = true
 				round:voteTheme(bot, random:NextInteger(1, 3))
+				if type(round.voteVariant) == "function" then
+					round:voteVariant(bot, random:NextInteger(1, 3))
+				end
 			end
 		end
 	elseif phase == "Build" or phase == "Practice" then
@@ -167,6 +238,13 @@ local function step(round: any, now: number)
 			if now >= buildPlan.joinAt[i] then
 				table.remove(buildPlan.joinAt, i)
 				addBot(round)
+			end
+		end
+		if type(round.getTwistCardFor) == "function" then
+			for id in bots do
+				if cardFor[id] == nil then
+					cardFor[id] = round:getTwistCardFor(id) -- full card (server only)
+				end
 			end
 		end
 		for id, bot in bots do

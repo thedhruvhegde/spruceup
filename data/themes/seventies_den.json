@@ -39,5 +39,9 @@
     ]
   },
   "difficulty": 2,
-  "template": "square_small"
+  "template": "square_small",
+  "twists": [
+    "orange_crush",
+    "rug_layers"
+  ]
 }

@@ -1,0 +1,92 @@
+{
+  "id": "table_round_candy",
+  "name": "Lollipop Table",
+  "family": "table_round",
+  "category": "tables",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 2.75,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "colorSlots": [
+    "top",
+    "pedestal"
+  ],
+  "defaultColors": {
+    "top": "#FF7EB6",
+    "pedestal": "#7A4E9A"
+  },
+  "materialOptions": {
+    "top": [
+      "wood",
+      "marble",
+      "glass",
+      "metal",
+      "stone"
+    ],
+    "pedestal": [
+      "wood",
+      "metal",
+      "stone"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        2.5
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface"
+  ],
+  "themeTags": {
+    "candy": 1.0,
+    "colorful": 0.6,
+    "cute": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 6
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "table_round"
+  }
+}

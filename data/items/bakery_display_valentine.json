@@ -1,0 +1,125 @@
+{
+  "id": "bakery_display_valentine",
+  "name": "Sweetheart Bake Case",
+  "family": "bakery_display",
+  "category": "kitchen_bath",
+  "footprint": [
+    5.0,
+    2.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "case",
+    "glass",
+    "treats",
+    "trim"
+  ],
+  "defaultColors": {
+    "case": "#E86A8A",
+    "glass": "#F8C8D4",
+    "treats": "#C23B5A",
+    "trim": "#FFF0F3"
+  },
+  "materialOptions": {
+    "case": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "glass": [
+      "glass"
+    ],
+    "treats": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "trim": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.25,
+        4.0,
+        0
+      ],
+      "accepts": [
+        "food",
+        "kitchen_item",
+        "plant_small",
+        "decor_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.25,
+        4.0,
+        0
+      ],
+      "accepts": [
+        "food",
+        "kitchen_item",
+        "plant_small",
+        "decor_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "bakery": 1.0,
+    "pastry": 0.8,
+    "cute": 0.7,
+    "pastel": 0.6,
+    "festive": 0.5,
+    "floral": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 9
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "bakery_display"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "control_console_robot",
+  "name": "Robo Control Desk",
+  "family": "control_console",
+  "category": "props",
+  "footprint": [
+    5.0,
+    2.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "panel",
+    "screens",
+    "buttons"
+  ],
+  "defaultColors": {
+    "body": "#C9D3DC",
+    "panel": "#2E3742",
+    "screens": "#6FE8FF",
+    "buttons": "#F2A33A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "panel": [
+      "metal",
+      "wood"
+    ],
+    "screens": [
+      "neon",
+      "glass"
+    ],
+    "buttons": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate",
+    "screen_large"
+  ],
+  "themeTags": {
+    "robots": 1.0,
+    "tech": 0.8,
+    "scifi": 0.6
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "control_console"
+  }
+}

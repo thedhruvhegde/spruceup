@@ -1,0 +1,47 @@
+{
+  "id": "crystal_cavern",
+  "title": "A Crystal Cavern Hideout",
+  "blurb": "Glowing geodes and a seer's crystal ball.",
+  "family": "fantasy",
+  "requiredTags": {
+    "crystal": 1.0,
+    "arcane": 0.7,
+    "glow": 0.5
+  },
+  "bonusTags": {
+    "stone": 0.3,
+    "fantasy": 0.3
+  },
+  "offThemeTags": {
+    "kitchen": -0.4,
+    "sports": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        200,
+        290
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.75
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.15,
+      0.5
+    ],
+    "warmth": [
+      0.2,
+      0.55
+    ]
+  },
+  "difficulty": 3,
+  "template": "round_tower",
+  "twists": [
+    "purple_reign",
+    "sparkle_glow"
+  ]
+}

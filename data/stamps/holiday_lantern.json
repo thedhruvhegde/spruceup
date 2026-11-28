@@ -1,0 +1,19 @@
+{
+  "id": "holiday_lantern",
+  "name": "Paper Lantern",
+  "set": "holiday",
+  "key": {
+    "N": 13,
+    "R": 3,
+    "Y": 5
+  },
+  "rows": [
+    "...N...",
+    "..RRR..",
+    ".RYRYR.",
+    "RRYRYRR",
+    ".RYRYR.",
+    "..RRR..",
+    "...Y..."
+  ]
+}

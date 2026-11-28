@@ -1,0 +1,74 @@
+{
+  "id": "robot_buddy_robot",
+  "name": "Robo Pal",
+  "family": "robot_buddy",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "face",
+    "eyes",
+    "accent"
+  ],
+  "defaultColors": {
+    "body": "#C9D3DC",
+    "face": "#2E3742",
+    "eyes": "#6FE8FF",
+    "accent": "#F2A33A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "face": [
+      "metal",
+      "wood"
+    ],
+    "eyes": [
+      "neon",
+      "glass"
+    ],
+    "accent": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy"
+  ],
+  "themeTags": {
+    "robots": 1.0,
+    "scifi": 0.5,
+    "tech": 0.5,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "robot_buddy"
+  }
+}

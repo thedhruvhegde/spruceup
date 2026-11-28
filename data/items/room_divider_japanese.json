@@ -1,0 +1,69 @@
+{
+  "id": "room_divider_japanese",
+  "name": "Shoji Room Divider",
+  "family": "room_divider",
+  "category": "structure",
+  "footprint": [
+    5.0,
+    1.0
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "panel",
+    "trim"
+  ],
+  "defaultColors": {
+    "frame": "#C9A97A",
+    "panel": "#F7F1E3",
+    "trim": "#B5423B"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "panel": [
+      "fabric",
+      "glass",
+      "plaster",
+      "wood"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "japanese": 1.0,
+    "zen": 0.7,
+    "minimal": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "room_divider"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "shapes_circle",
+  "name": "Circle",
+  "set": "shapes",
+  "key": {
+    "K": 1
+  },
+  "rows": [
+    "..KKKK..",
+    ".KKKKKK.",
+    "KKKKKKKK",
+    "KKKKKKKK",
+    "KKKKKKKK",
+    "KKKKKKKK",
+    ".KKKKKK.",
+    "..KKKK.."
+  ]
+}

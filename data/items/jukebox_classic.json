@@ -1,0 +1,83 @@
+{
+  "id": "jukebox_classic",
+  "name": "Classic Diner Jukebox",
+  "family": "jukebox",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "cabinet",
+    "glow",
+    "grille",
+    "trim"
+  ],
+  "defaultColors": {
+    "cabinet": "#7A2E35",
+    "glow": "#FFC57A",
+    "grille": "#3D2A22",
+    "trim": "#C9A15A"
+  },
+  "materialOptions": {
+    "cabinet": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "glow": [
+      "neon",
+      "glass"
+    ],
+    "grille": [
+      "metal",
+      "wood"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "music": 1.0,
+    "retro": 0.6,
+    "vintage": 0.5,
+    "glow": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 50
+  },
+  "cost": {
+    "coins": 50
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "jukebox"
+  }
+}

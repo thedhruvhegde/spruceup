@@ -15,6 +15,13 @@
 	Results(result), RewardSummary(summary), WalletChanged(wallet, prev),
 	ProfileChanged(profile), SettingsChanged(settings), ContentHidden(info),
 	Bus(name, ...) — a loose UI event bus (e.g. "tutorial", "recolor").
+
+	Wave 2 (Rounds): variant (RoundVariant?), series ({round, of}?),
+	variantChoices, twist (public card {id, text}?), secret (own hidden card?),
+	partner ({userId, name}?), standings (SeriesStandings payload?),
+	host ({settings, isHost}). Signals: VariantChanged(variant),
+	VariantChoices(list), TwistDealt(card), SecretAssigned(card),
+	PartnerChanged(partner?), SeriesStandings(payload), HostChanged(host).
 ]]
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -43,6 +50,15 @@ local Store = {
 	},
 	settings = Settings.defaults(),
 	counts = { items = 0, lights = 0 },
+	variant = nil :: string?,
+	series = nil :: any,
+	variantChoices = nil :: any, -- { {variant, title, blurb, buildSeconds} }
+	variantPinned = false,
+	twist = nil :: any,
+	secret = nil :: any,
+	partner = nil :: any,
+	standings = nil :: any,
+	host = { settings = {}, isHost = false } :: any,
 }
 
 Store.PhaseChanged = Signal.new()
@@ -59,6 +75,13 @@ Store.SettingsChanged = Signal.new()
 Store.ContentHidden = Signal.new()
 Store.CountsChanged = Signal.new()
 Store.Bus = Signal.new()
+Store.VariantChanged = Signal.new()
+Store.VariantChoices = Signal.new()
+Store.TwistDealt = Signal.new()
+Store.SecretAssigned = Signal.new()
+Store.PartnerChanged = Signal.new()
+Store.SeriesStandings = Signal.new()
+Store.HostChanged = Signal.new()
 
 function Store.now(): number
 	return workspace:GetServerTimeNow()

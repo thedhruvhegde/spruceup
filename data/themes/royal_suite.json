@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 3,
-  "template": "long_rect"
+  "template": "long_rect",
+  "twists": [
+    "gold_touch",
+    "curtain_call"
+  ]
 }

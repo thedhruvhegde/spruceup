@@ -1,7 +1,13 @@
 {
   "id": "flower",
   "name": "Flower",
-  "key": {"P": 12, "Y": 5, "G": 7, "L": 6},
+  "set": "nature",
+  "key": {
+    "P": 12,
+    "Y": 5,
+    "G": 7,
+    "L": 6
+  },
   "rows": [
     "...PP.PP...",
     "..PPPPPPP..",

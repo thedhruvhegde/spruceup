@@ -47,5 +47,9 @@
     ]
   },
   "difficulty": 2,
-  "template": "round_tower"
+  "template": "round_tower",
+  "twists": [
+    "think_pink",
+    "toy_box"
+  ]
 }

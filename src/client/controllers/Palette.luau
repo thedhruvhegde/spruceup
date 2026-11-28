@@ -16,7 +16,12 @@
 	  Room    per-wall paint, wallpaper pattern/colour/scale, wainscoting,
 	          baseboard, crown molding; floor style/colour/wood.
 	  Mood    mood presets + time of day (SetAmbient).
-	  Draw    DecorTools toolbar (tool, colour, mirror, stamp, wall, clear).
+	  Draw    the painting studio (Studio controller mounts its full canvas
+	          toolbar here; the old compact toolbar is the fallback).
+	Wave 2: Room view adds wall styles (accent, two-tone, ombré, stencil), the
+	new patterns, floor patterns + inlay borders and a Pipe kit button
+	(PipeKit controller); light items get FX (anim + speed, perk light_anim).
+	Palette.CollapsedChanged(collapsed), Palette:isCollapsed(), Palette:wallCount().
 	Floating column (thumb side): undo, redo, rotate room view, room name.
 	Gamepad: Y (via Input/Build.RadialRequested) opens the radial menu;
 	View/Select button jumps into the palette. LB/RB stay with Input (view turn).
@@ -68,6 +73,11 @@ local Format = require(SharedUI:WaitForChild("Format")) :: any
 local Radial = require(SharedUI:WaitForChild("Radial")) :: any
 
 local Palette = { Priority = 40 }
+local Signal = require(Shared:WaitForChild("Signal")) :: any
+local Perks = require(SharedUI:WaitForChild("Perks")) :: any
+local Style = require(UI:WaitForChild("Style")) :: any
+local EmptyState = require(UI:WaitForChild("EmptyState")) :: any
+Palette.CollapsedChanged = Signal.new()
 
 local registry: any = {}
 local refs: any = {}
@@ -987,7 +997,13 @@ function Palette:showContext(uid: number?)
 				brightness = def.light.defaultBrightness,
 				range = def.light.defaultRange,
 			}
-		local settings = { color = cur.color, brightness = cur.brightness, range = cur.range }
+		local settings = {
+			color = cur.color,
+			brightness = cur.brightness,
+			range = cur.range,
+			anim = cur.anim,
+			animSpeed = cur.animSpeed,
+		}
 		add(sectionLabel(view, "Light", 20))
 		local tempSlider: any
 		local lightGrid = ColorSwatchGrid.new({
@@ -1071,6 +1087,73 @@ function Palette:showContext(uid: number?)
 				end
 			end,
 		}).instance)
+
+		-- wave 2 light FX (perk light_anim)
+		local okE, eco = pcall(Config.get, "economy")
+		local fx = Perks.gate(
+			if okE and type(eco) == "table" then eco.perks else nil,
+			"light_anim",
+			Store.wallet and Store.wallet.level or 1,
+			nil,
+			tokens().perkLabels
+		)
+		add(sectionLabel(view, "Light effect", 25))
+		local fxRow = add(hScroll(view, 26, 64))
+		local fxBtns = {}
+		local speedSlider: any = nil
+		for i, a in tokens().lightAnims or {} do
+			fxBtns[a.id] = IconButton.new({
+				glyph = a.icon,
+				label = a.label,
+				showLabel = true,
+				layoutOrder = i,
+				parent = fxRow,
+				onActivated = function()
+					if fx.locked and a.id ~= "none" then
+						Toast.show(`{fx.label}: {fx.text}`, "info")
+						return
+					end
+					for k, b in fxBtns do
+						b:setSelected(k == a.id)
+					end
+					settings.anim = if a.id == "none" then nil else a.id
+					if speedSlider then
+						speedSlider:setEnabled(settings.anim ~= nil)
+					end
+					task.spawn(viaDecor, "setLightFx", { uid, a.id, settings.animSpeed or 1 })
+				end,
+			})
+			fxBtns[a.id]:setSelected(a.id == (settings.anim or "none"))
+			if fx.locked and a.id ~= "none" then
+				fxBtns[a.id]:setBadge(Theme.glyph("lock"))
+			end
+		end
+		local sp = tokens().lightAnimSpeed or { 0.25, 4, 0.25 }
+		speedSlider = Slider.new({
+			label = "Effect speed",
+			min = sp[1],
+			max = sp[2],
+			step = sp[3],
+			value = math.clamp(settings.animSpeed or 1, sp[1], sp[2]),
+			leftLabel = "Slow",
+			rightLabel = "Fast",
+			format = function(v: number): string
+				return string.format("×%.2g", v)
+			end,
+			layoutOrder = 27,
+			parent = view,
+			onChanged = function(v, final)
+				settings.animSpeed = v
+				if final and settings.anim then
+					task.spawn(viaDecor, "setLightFx", { uid, settings.anim, v })
+				end
+			end,
+		})
+		add(speedSlider.instance)
+		speedSlider:setEnabled(settings.anim ~= nil and not fx.locked)
+		if fx.locked then
+			add(sectionLabel(view, `{Theme.glyph("lock")} {fx.label}: {fx.text}`, 28))
+		end
 	end
 	view.CanvasPosition = Vector2.zero
 end
@@ -1159,6 +1242,70 @@ local function applyFloor(change: (any) -> ())
 	end)
 end
 
+-- Wave 2 finishes go through DecorTools' patch API (SetWallFinish2 /
+-- SetFloorFinish2, Decor/Finishes WallFinish2 / FloorFinish2): a patch only
+-- carries the fields that change; "" clears a field.
+local function finishes2(): any
+	local d = decorCfg()
+	return (d and d.finishes) or {}
+end
+
+local function applyWall2(patch: any): boolean
+	local d = decorTools()
+	if not (d and type(d.setWallFinish2) == "function") then
+		Toast.show(tokens().notices.not_implemented, "info", 2)
+		return false
+	end
+	local targets = {}
+	if state.wall == 0 then
+		for i = 1, wallCount() do
+			table.insert(targets, i)
+		end
+	else
+		targets = { state.wall }
+	end
+	for _, i in targets do
+		local f = wallLocal[i] or wallFinish(i)
+		for k, v in patch do
+			f[k] = if v == "" then nil else v
+		end
+		wallLocal[i] = f
+	end
+	local idx = if state.wall == 0 then 1 else state.wall
+	local scope = if state.wall == 0 then "all" else "one"
+	task.spawn(viaDecor, "setWallFinish2", { idx, patch, scope })
+	return true
+end
+
+local function applyFloor2(patch: any): boolean
+	local d = decorTools()
+	if not (d and type(d.setFloorFinish2) == "function") then
+		Toast.show(tokens().notices.not_implemented, "info", 2)
+		return false
+	end
+	local r = room()
+	local f = floorLocal or table.clone((r and r.floor) or tokens().palette.defaultFloorFinish)
+	for k, v in patch do
+		f[k] = if v == "" then nil else v
+	end
+	floorLocal = f
+	task.spawn(viaDecor, "setFloorFinish2", { patch })
+	return true
+end
+
+local function wallStyleOf(f: any): string
+	if f.stencil then
+		return "stencil"
+	elseif f.treatment == "split" then
+		return "two_tone"
+	elseif f.treatment == "ombre" then
+		return "ombre"
+	elseif f.accent then
+		return "accent"
+	end
+	return "plain"
+end
+
 function Palette:renderRoomView()
 	roomMaid:clean()
 	local view = refs.roomView
@@ -1211,11 +1358,21 @@ function Palette:renderRoomView()
 			end,
 		}).instance)
 		add(sectionLabel(view, "Wallpaper", 4))
-		add(choiceRow(view, 5, tokens().palette.patterns, cur.pattern, function(pat)
-			applyWall(function(f)
-				f.pattern = pat
-			end)
-		end).instance)
+		add(
+			choiceRow(
+				view,
+				5,
+				(finishes2().wall2 or {}).patterns or tokens().palette.patterns,
+				cur.pattern,
+				function(pat)
+					if not applyWall2({ pattern = pat }) then
+						applyWall(function(f)
+							f.pattern = pat
+						end)
+					end
+				end
+			).instance
+		)
 		add(ColorSwatchGrid.new({
 			title = "Pattern colour",
 			colors = swatches,
@@ -1264,6 +1421,136 @@ function Palette:renderRoomView()
 					end)
 				end,
 			}).instance)
+		end
+		-- wave 2 wall styles: accent, two-tone, ombré, stencil (WallFinish2)
+		local w2 = finishes2().wall2 or {}
+		add(sectionLabel(view, "Wall style", 20))
+		local styleRow = hScroll(view, 21, 64)
+		add(styleRow)
+		local styleBtns = {}
+		local curStyle = wallStyleOf(cur)
+		local second = cur.secondColor or swatches[10]
+		local function stampIds(): { string }
+			local ids = {}
+			local okT, list = Util.call(decorTools(), "stamps")
+			for _, st in (if okT and type(list) == "table" then list else {}) do
+				table.insert(ids, st.id)
+			end
+			return ids
+		end
+		local PATCH = {
+			plain = function()
+				return { treatment = "", accent = false, stencil = "" }
+			end,
+			accent = function()
+				return { accent = true }
+			end,
+			two_tone = function()
+				return {
+					treatment = "split",
+					secondColor = second,
+					splitHeight = cur.splitHeight or w2.defaultSplitHeight,
+				}
+			end,
+			ombre = function()
+				return { treatment = "ombre", secondColor = second }
+			end,
+			stencil = function()
+				local ids = stampIds()
+				return { stencil = cur.stencil or ids[1] or "", patternColor = cur.patternColor }
+			end,
+		}
+		for i, st in tokens().finishes.wallStyles or {} do
+			styleBtns[st.id] = IconButton.new({
+				glyph = st.icon,
+				label = st.label,
+				showLabel = true,
+				layoutOrder = i,
+				parent = styleRow,
+				onActivated = function()
+					if st.id == "accent" and state.wall == 0 then
+						Toast.show("Pick one wall above to make it the accent wall.", "info")
+						return
+					end
+					local mk = PATCH[st.id]
+					if mk and applyWall2(mk()) then
+						for k, b in styleBtns do
+							b:setSelected(k == st.id)
+						end
+						task.delay(0.1, function()
+							self:renderRoomView()
+						end)
+					end
+				end,
+			})
+			styleBtns[st.id]:setSelected(st.id == curStyle)
+		end
+		if curStyle == "accent" then
+			add(sectionLabel(view, "The accent wall stands out: give it a bold paint colour above.", 22))
+		elseif curStyle == "two_tone" or curStyle == "ombre" then
+			add(ColorSwatchGrid.new({
+				title = if curStyle == "ombre" then "Fade to (top)" else "Upper colour",
+				colors = swatches,
+				selected = cur.secondColor,
+				layoutOrder = 22,
+				parent = view,
+				onPicked = function(hex)
+					rememberColor(hex)
+					applyWall2({ secondColor = hex })
+				end,
+			}).instance)
+		end
+		if curStyle == "two_tone" then
+			local range = w2.splitHeight or tokens().finishes.splitRange or { 0.2, 0.8 }
+			add(Slider.new({
+				label = "Split height",
+				min = range[1],
+				max = range[2],
+				step = 0.05,
+				value = math.clamp(cur.splitHeight or w2.defaultSplitHeight or 0.4, range[1], range[2]),
+				leftLabel = "Low",
+				rightLabel = "High",
+				format = function(v: number): string
+					return `{math.floor(v * 100 + 0.5)}%`
+				end,
+				layoutOrder = 23,
+				parent = view,
+				onChanged = function(v, final)
+					if final then
+						applyWall2({ splitHeight = v })
+					end
+				end,
+			}).instance)
+		elseif curStyle == "stencil" then
+			local ids = stampIds()
+			if #ids == 0 then
+				add(EmptyState.new("stamps", { parent = view, layoutOrder = 23 }))
+			else
+				add(sectionLabel(view, "Stencil shape (uses the pattern colour)", 23))
+				add(choiceRow(view, 24, ids, cur.stencil, function(id)
+					applyWall2({ stencil = id })
+				end).instance)
+				local sp = w2.stencilSpacing or { 4, 24 }
+				add(Slider.new({
+					label = "Stencil spacing",
+					min = sp[1],
+					max = sp[2],
+					step = 1,
+					value = math.clamp(cur.stencilSpacing or w2.defaultStencilSpacing or 10, sp[1], sp[2]),
+					leftLabel = "Tight",
+					rightLabel = "Airy",
+					format = function(v: number): string
+						return tostring(math.floor(v + 0.5))
+					end,
+					layoutOrder = 25,
+					parent = view,
+					onChanged = function(v, final)
+						if final then
+							applyWall2({ stencilSpacing = math.floor(v + 0.5) })
+						end
+					end,
+				}).instance)
+			end
 		end
 	else
 		local r = room()
@@ -1315,6 +1602,89 @@ function Palette:renderRoomView()
 				).instance
 			)
 		end
+		-- wave 2 floors: patterns + inlay border (FloorFinish2)
+		local f2 = finishes2().floor2 or {}
+		add(sectionLabel(view, "Floor pattern", 7))
+		add(choiceRow(view, 8, f2.patterns or { "none" }, fl.pattern or "none", function(p)
+			applyFloor2({
+				pattern = if p == "none" then "" else p,
+				patternColor = fl.patternColor or swatches[3],
+			})
+		end).instance)
+		if fl.pattern and fl.pattern ~= "none" then
+			add(ColorSwatchGrid.new({
+				title = "Pattern colour",
+				colors = swatches,
+				selected = fl.patternColor,
+				layoutOrder = 9,
+				parent = view,
+				onPicked = function(hex)
+					applyFloor2({ patternColor = hex })
+				end,
+			}).instance)
+		end
+		local border = table.clone(
+			fl.border or f2.defaultBorder or { enabled = false, color = "#6B4A2F", width = 0.75, inset = 1 }
+		)
+		border.enabled = fl.border ~= nil and fl.border.enabled ~= false
+		add(Toggle.new({
+			label = "Inlay border",
+			value = border.enabled,
+			layoutOrder = 10,
+			parent = view,
+			onChanged = function(v)
+				border.enabled = v
+				applyFloor2({ border = table.clone(border) })
+				task.delay(0.1, function()
+					self:renderRoomView()
+				end)
+			end,
+		}).instance)
+		if border.enabled then
+			add(ColorSwatchGrid.new({
+				title = "Border colour",
+				colors = swatches,
+				selected = border.color,
+				layoutOrder = 11,
+				parent = view,
+				onPicked = function(hex)
+					border.color = hex
+					applyFloor2({ border = table.clone(border) })
+				end,
+			}).instance)
+			local bw = f2.borderWidth or { 0.25, 3 }
+			add(Slider.new({
+				label = "Border width",
+				min = bw[1],
+				max = bw[2],
+				step = 0.25,
+				value = math.clamp(border.width or 0.75, bw[1], bw[2]),
+				format = function(v: number): string
+					return string.format("%.2g studs", v)
+				end,
+				layoutOrder = 12,
+				parent = view,
+				onChanged = function(v, final)
+					if final then
+						border.width = v
+						applyFloor2({ border = table.clone(border) })
+					end
+				end,
+			}).instance)
+		end
+	end
+	-- pipe kit lives with the room's structure
+	if registry.PipeKit then
+		add(Button.new({
+			text = "Pipe kit",
+			icon = "🔧",
+			width = UDim.new(1, 0),
+			layoutOrder = 90,
+			parent = view,
+			onActivated = function()
+				Util.call(registry.PipeKit, "open")
+			end,
+		}).instance)
 	end
 end
 
@@ -1546,7 +1916,13 @@ function Palette:setMode(mode: string)
 		self:renderRoomView()
 	end
 	if prev ~= mode then
-		if mode == "draw" then
+		local studio = registry.Studio
+		if mode == "draw" and studio and type(studio.onEnter) == "function" then
+			pcall(studio.mount, studio, refs.drawView)
+			pcall(studio.onEnter, studio, state.drawWall)
+		elseif prev == "draw" and studio and type(studio.onExit) == "function" then
+			pcall(studio.onExit, studio)
+		elseif mode == "draw" then
 			local d = decorTools()
 			if d and type(d.enterCanvas) == "function" then
 				local okE, ok, reason = pcall(d.enterCanvas, d, state.drawWall)
@@ -1569,10 +1945,22 @@ function Palette:setMode(mode: string)
 end
 
 function Palette:setCollapsed(c: boolean)
+	local changed = state.collapsed ~= c
 	state.collapsed = c
 	refs.body.Visible = not c
 	refs.collapse:setGlyph(if c then "▲" else "▼")
 	self:layout()
+	if changed then
+		Palette.CollapsedChanged:fire(c)
+	end
+end
+
+function Palette:isCollapsed(): boolean
+	return state.collapsed
+end
+
+function Palette:wallCount(): number
+	return wallCount()
 end
 
 function Palette:layout()
@@ -1829,6 +2217,7 @@ local function buildShell()
 	local st = Util.stroke(Theme.color("stroke"), 1)
 	Theme.paint(st, "Color", "stroke")
 	st.Parent = frame
+	Style.gradient(frame, "sheen")
 	refs.root = frame
 
 	local headerH = tokens().layout.paletteCollapsedHeight
@@ -1891,7 +2280,15 @@ local function buildShell()
 	refs.moodView = vScroll(body, "Mood")
 	refs.drawView = vScroll(body, "Draw")
 	buildMoodView()
-	buildDrawView()
+	if registry.Studio and type(registry.Studio.mount) == "function" then
+		local ok, err = pcall(registry.Studio.mount, registry.Studio, refs.drawView)
+		if not ok then
+			warn("[Palette] Studio:mount failed: " .. tostring(err))
+			buildDrawView()
+		end
+	else
+		buildDrawView()
+	end
 
 	-- floating thumb-side column
 	local floating = Util.create("Frame", {

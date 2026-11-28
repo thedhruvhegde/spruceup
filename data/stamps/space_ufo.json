@@ -1,0 +1,19 @@
+{
+  "id": "space_ufo",
+  "name": "Friendly UFO",
+  "set": "space",
+  "key": {
+    "E": 15,
+    "L": 6,
+    "S": 9,
+    "Y": 5
+  },
+  "rows": [
+    "....SSS....",
+    "...SSLSS...",
+    "..EEEEEEE..",
+    "EEEYEEEYEEE",
+    "..EEEEEEE..",
+    "...Y...Y..."
+  ]
+}

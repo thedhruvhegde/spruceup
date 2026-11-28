@@ -45,7 +45,15 @@
   "difficulty": 2,
   "template": "square_small",
   "availability": {
-    "startsAt": "2026-12-01",
-    "endsAt": "2027-01-06"
-  }
+    "recurring": {
+      "month": 12,
+      "dayFrom": 1,
+      "monthTo": 1,
+      "dayTo": 6
+    }
+  },
+  "twists": [
+    "toy_box",
+    "snow_day"
+  ]
 }

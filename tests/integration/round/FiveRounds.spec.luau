@@ -144,7 +144,8 @@ return function(T: any)
 				end
 			end
 			assert(built, "late joiner builds next round")
-			-- joined mid-Tour: no schedule that round, builds in round 4
+			-- joined mid-Tour: a spectator schedule that round (wave 2), builds in round 4
+			assert(FakeWorld.lastSent(world, 10, "TourSchedule") ~= nil, "mid-Tour joiner got a schedule")
 			local in4 = false
 			for _, e in world.results[4].entries do
 				if e.ownerUserId == 10 then

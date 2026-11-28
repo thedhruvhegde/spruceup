@@ -1,0 +1,77 @@
+{
+  "id": "pendant_cluster_beach",
+  "name": "Rattan Pendant Trio",
+  "family": "pendant_cluster",
+  "category": "lighting",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "canopy",
+    "cord",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "canopy": "#8A6B4A",
+    "cord": "#8A6B4A",
+    "shade": "#F1DDB0",
+    "bulb": "#FFE3A8"
+  },
+  "materialOptions": {
+    "canopy": [
+      "metal"
+    ],
+    "cord": [
+      "metal",
+      "fabric"
+    ],
+    "shade": [
+      "glass",
+      "metal",
+      "fabric"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "summer": 0.6,
+    "tropical": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE3A8",
+    "defaultBrightness": 1.6,
+    "defaultRange": 18,
+    "castsShadows": true
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pendant_cluster"
+  }
+}

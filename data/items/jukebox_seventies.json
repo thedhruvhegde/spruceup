@@ -1,0 +1,82 @@
+{
+  "id": "jukebox_seventies",
+  "name": "Groovy Jukebox",
+  "family": "jukebox",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "cabinet",
+    "glow",
+    "grille",
+    "trim"
+  ],
+  "defaultColors": {
+    "cabinet": "#D9822B",
+    "glow": "#FFB04A",
+    "grille": "#4E3420",
+    "trim": "#8E5A2E"
+  },
+  "materialOptions": {
+    "cabinet": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "glow": [
+      "neon",
+      "glass"
+    ],
+    "grille": [
+      "metal",
+      "wood"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "retro": 1.0,
+    "seventies": 1.0,
+    "glow": 0.3,
+    "vintage": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "jukebox"
+  }
+}

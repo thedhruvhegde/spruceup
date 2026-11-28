@@ -1,0 +1,20 @@
+{
+  "id": "space_astronaut",
+  "name": "Astronaut",
+  "set": "space",
+  "key": {
+    "R": 3,
+    "S": 9,
+    "W": 2
+  },
+  "rows": [
+    "..WWWW..",
+    ".WSSSSW.",
+    ".WSWSSW.",
+    ".WWWWWW.",
+    "WWWRWWWW",
+    "W.WWWW.W",
+    "..WWWW..",
+    "..W..W.."
+  ]
+}

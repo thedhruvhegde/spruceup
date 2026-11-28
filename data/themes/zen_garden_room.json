@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 3,
-  "template": "square_small"
+  "template": "square_small",
+  "twists": [
+    "three_plants",
+    "go_green"
+  ]
 }

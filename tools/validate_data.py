@@ -116,8 +116,8 @@ def check_item(p: Path, d: dict) -> None:
         err(w, "bad unlock type")
     if d["asset"].get("status") not in ASSET_STATUS or not d["asset"].get("fallback"):
         err(w, "asset needs status and procedural fallback")
-    if "light" in d and d["category"] != "lighting":
-        err(w, "only lighting items may define light")
+    if "light" in d and d["category"] != "lighting" and "light_source" not in d.get("tags", []):
+        err(w, "a non-lighting item may define light only if tagged light_source")
 
 
 def check_variants(items: dict) -> None:

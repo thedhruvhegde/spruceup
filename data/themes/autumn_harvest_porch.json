@@ -41,7 +41,15 @@
   "difficulty": 2,
   "template": "long_rect",
   "availability": {
-    "startsAt": "2026-09-15",
-    "endsAt": "2026-11-30"
-  }
+    "recurring": {
+      "month": 9,
+      "dayFrom": 15,
+      "monthTo": 11,
+      "dayTo": 30
+    }
+  },
+  "twists": [
+    "orange_crush",
+    "textile_touch"
+  ]
 }

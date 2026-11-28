@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 3,
-  "template": "l_shape"
+  "template": "l_shape",
+  "twists": [
+    "music_corner",
+    "shelf_life"
+  ]
 }

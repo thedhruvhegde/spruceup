@@ -1,0 +1,76 @@
+{
+  "id": "robot_buddy_villain",
+  "name": "Henchbot",
+  "family": "robot_buddy",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "face",
+    "eyes",
+    "accent"
+  ],
+  "defaultColors": {
+    "body": "#2A2A30",
+    "face": "#121216",
+    "eyes": "#FF3B3B",
+    "accent": "#D7263D"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "face": [
+      "metal",
+      "wood"
+    ],
+    "eyes": [
+      "neon",
+      "glass"
+    ],
+    "accent": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy"
+  ],
+  "themeTags": {
+    "robots": 1.0,
+    "villain": 1.0,
+    "cute": 0.4,
+    "tech": 0.4,
+    "science": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 6
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "robot_buddy"
+  }
+}

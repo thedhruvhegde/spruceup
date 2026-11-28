@@ -1,0 +1,51 @@
+{
+  "id": "knitting_attic",
+  "title": "Grandpa's Knitting Attic",
+  "blurb": "Yarn baskets, quilts and a rocking chair.",
+  "family": "cozy",
+  "requiredTags": {
+    "soft": 1.0,
+    "vintage": 0.7,
+    "cozy": 0.5
+  },
+  "bonusTags": {
+    "rustic": 0.3,
+    "warm": 0.3
+  },
+  "offThemeTags": {
+    "neon": -0.5,
+    "scifi": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        10,
+        45
+      ],
+      [
+        340,
+        360
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.35,
+      0.65
+    ],
+    "warmth": [
+      0.6,
+      0.95
+    ]
+  },
+  "difficulty": 2,
+  "template": "attic_slanted",
+  "twists": [
+    "textile_touch",
+    "soft_touch"
+  ]
+}

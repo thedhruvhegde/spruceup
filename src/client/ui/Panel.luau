@@ -13,6 +13,7 @@ local GuiService = game:GetService("GuiService")
 local Theme = require(script.Parent:WaitForChild("Theme")) :: any
 local Util = require(script.Parent:WaitForChild("Util")) :: any
 local Anim = require(script.Parent:WaitForChild("Anim")) :: any
+local Style = require(script.Parent:WaitForChild("Style")) :: any
 
 local Panel = {}
 
@@ -33,6 +34,7 @@ function Panel.new(opts: any): any
 	local st = Util.stroke(Theme.color("stroke"), Theme.tokens.stroke.thin)
 	Theme.paint(st, "Color", "stroke")
 	st.Parent = frame
+	Style.gradient(frame, "sheen")
 
 	local headerH = 0
 	local titleLabel: TextLabel? = nil
@@ -120,11 +122,12 @@ function Panel.new(opts: any): any
 			frame.Visible = true
 			frame.BackgroundTransparency = 0.2
 			Anim.tween(frame, "fade", { BackgroundTransparency = 0 })
+			Anim.open(frame)
 		else
 			if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(frame) then
 				GuiService.SelectedObject = nil
 			end
-			frame.Visible = false
+			Anim.close(frame)
 		end
 	end
 	-- Gamepad: move selection into this panel.

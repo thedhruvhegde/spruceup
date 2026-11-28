@@ -1,0 +1,76 @@
+{
+  "id": "rocking_horse_spooky",
+  "name": "Creaky Rocking Horse",
+  "family": "rocking_horse",
+  "category": "props",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "mane",
+    "rockers",
+    "saddle"
+  ],
+  "defaultColors": {
+    "body": "#3A2E3F",
+    "mane": "#17131A",
+    "rockers": "#8BC34A",
+    "saddle": "#6B5878"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "mane": [
+      "metal",
+      "wood"
+    ],
+    "rockers": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "saddle": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy"
+  ],
+  "themeTags": {
+    "spooky": 1.0,
+    "toys": 1.0,
+    "vintage": 0.9,
+    "kids": 0.5,
+    "halloween": 0.4,
+    "gothic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "rocking_horse"
+  }
+}

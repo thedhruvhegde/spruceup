@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 2,
-  "template": "long_rect"
+  "template": "long_rect",
+  "twists": [
+    "red_alert",
+    "seat_for_four"
+  ]
 }

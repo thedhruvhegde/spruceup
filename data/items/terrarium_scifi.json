@@ -1,0 +1,69 @@
+{
+  "id": "terrarium_scifi",
+  "name": "Bio Dome Terrarium",
+  "family": "terrarium",
+  "category": "plants",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "glass",
+    "plants",
+    "base"
+  ],
+  "defaultColors": {
+    "glass": "#A9C6D9",
+    "plants": "#5E9B4A",
+    "base": "#3B4654"
+  },
+  "materialOptions": {
+    "glass": [
+      "glass"
+    ],
+    "plants": [
+      "plastic"
+    ],
+    "base": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "plant_small",
+    "decor_small"
+  ],
+  "themeTags": {
+    "scifi": 1.0,
+    "plants": 0.8,
+    "nature": 0.5,
+    "tech": 0.5,
+    "glass": 0.4,
+    "chrome": 0.3,
+    "space": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "terrarium"
+  }
+}

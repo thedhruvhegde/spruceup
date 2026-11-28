@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 2,
-  "template": "square_small"
+  "template": "square_small",
+  "twists": [
+    "three_plants",
+    "candle_glow"
+  ]
 }

@@ -1,0 +1,63 @@
+{
+  "id": "pumpkin_stack_autumn",
+  "name": "Harvest Pumpkin Stack",
+  "family": "pumpkin_stack",
+  "category": "props",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pumpkin",
+    "stem",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pumpkin": "#C4622D",
+    "stem": "#4E3420",
+    "leaves": "#8E3B2A"
+  },
+  "materialOptions": {
+    "pumpkin": [
+      "plastic"
+    ],
+    "stem": [
+      "wood",
+      "plastic"
+    ],
+    "leaves": [
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [],
+  "themeTags": {
+    "autumn": 1.0,
+    "halloween": 0.8,
+    "cozy": 0.5,
+    "rustic": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 4
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pumpkin_stack"
+  }
+}

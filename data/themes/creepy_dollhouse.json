@@ -1,0 +1,51 @@
+{
+  "id": "creepy_dollhouse",
+  "title": "A Creepy Dollhouse Attic",
+  "blurb": "Tiny houses, rocking horses... did that one move?",
+  "family": "spooky",
+  "requiredTags": {
+    "toys": 1.0,
+    "spooky": 0.8,
+    "vintage": 0.7
+  },
+  "bonusTags": {
+    "gothic": 0.3,
+    "clock": 0.3
+  },
+  "offThemeTags": {
+    "neon": -0.4,
+    "beach": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        270,
+        300
+      ],
+      [
+        80,
+        110
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.15,
+      0.4
+    ],
+    "warmth": [
+      0.3,
+      0.7
+    ]
+  },
+  "difficulty": 3,
+  "template": "attic_slanted",
+  "twists": [
+    "toy_box",
+    "tick_tock"
+  ]
+}

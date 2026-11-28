@@ -1,0 +1,63 @@
+{
+  "id": "poster_robot",
+  "name": "Friendly Robot Poster",
+  "family": "poster",
+  "category": "wall_decor",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "paper",
+    "print",
+    "accent"
+  ],
+  "defaultColors": {
+    "paper": "#EEF3F7",
+    "print": "#C9D3DC",
+    "accent": "#F2A33A"
+  },
+  "materialOptions": {
+    "paper": [
+      "plastic"
+    ],
+    "print": [
+      "plastic"
+    ],
+    "accent": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "robots": 1.0,
+    "art": 0.6,
+    "scifi": 0.5,
+    "tech": 0.5
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 50
+  },
+  "cost": {
+    "coins": 50
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "poster"
+  }
+}

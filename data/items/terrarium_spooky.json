@@ -1,0 +1,68 @@
+{
+  "id": "terrarium_spooky",
+  "name": "Creepy Terrarium",
+  "family": "terrarium",
+  "category": "plants",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "glass",
+    "plants",
+    "base"
+  ],
+  "defaultColors": {
+    "glass": "#6B5878",
+    "plants": "#3A2E3F",
+    "base": "#17131A"
+  },
+  "materialOptions": {
+    "glass": [
+      "glass"
+    ],
+    "plants": [
+      "plastic"
+    ],
+    "base": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "plant_small",
+    "decor_small"
+  ],
+  "themeTags": {
+    "spooky": 1.0,
+    "plants": 0.8,
+    "nature": 0.5,
+    "glass": 0.4,
+    "halloween": 0.4,
+    "gothic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "terrarium"
+  }
+}

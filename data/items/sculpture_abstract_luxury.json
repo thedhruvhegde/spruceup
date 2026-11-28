@@ -1,0 +1,70 @@
+{
+  "id": "sculpture_abstract_luxury",
+  "name": "Gilded Sculpture",
+  "family": "sculpture_abstract",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "plinth",
+    "form",
+    "accent"
+  ],
+  "defaultColors": {
+    "plinth": "#F2E6C7",
+    "form": "#1F5C4B",
+    "accent": "#D4A93A"
+  },
+  "materialOptions": {
+    "plinth": [
+      "stone",
+      "marble",
+      "wood"
+    ],
+    "form": [
+      "metal",
+      "stone",
+      "marble",
+      "glass"
+    ],
+    "accent": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "art": 1.0,
+    "luxury": 1.0,
+    "gold": 0.6,
+    "modern": 0.5,
+    "velvet": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "sculpture_abstract"
+  }
+}

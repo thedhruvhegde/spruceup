@@ -1,0 +1,47 @@
+{
+  "id": "vintage_tv_lounge",
+  "title": "A Vintage TV Lounge",
+  "blurb": "Console TVs, a groovy sofa and shag carpet.",
+  "family": "retro",
+  "requiredTags": {
+    "retro": 1.0,
+    "vintage": 0.7,
+    "seventies": 0.5
+  },
+  "bonusTags": {
+    "soft": 0.3,
+    "music": 0.3
+  },
+  "offThemeTags": {
+    "scifi": -0.4,
+    "neon": -0.3
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        20,
+        50
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.8
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.35,
+      0.7
+    ],
+    "warmth": [
+      0.55,
+      0.9
+    ]
+  },
+  "difficulty": 2,
+  "template": "studio_apartment",
+  "twists": [
+    "screen_time",
+    "orange_crush"
+  ]
+}

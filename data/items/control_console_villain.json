@@ -1,0 +1,81 @@
+{
+  "id": "control_console_villain",
+  "name": "Doomsday Command Desk",
+  "family": "control_console",
+  "category": "props",
+  "footprint": [
+    5.0,
+    2.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "panel",
+    "screens",
+    "buttons"
+  ],
+  "defaultColors": {
+    "body": "#2A2A30",
+    "panel": "#121216",
+    "screens": "#FF3B3B",
+    "buttons": "#D7263D"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "panel": [
+      "metal",
+      "wood"
+    ],
+    "screens": [
+      "neon",
+      "glass"
+    ],
+    "buttons": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate",
+    "screen_large"
+  ],
+  "themeTags": {
+    "villain": 1.0,
+    "tech": 0.8,
+    "scifi": 0.6,
+    "science": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "control_console"
+  }
+}

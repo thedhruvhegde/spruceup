@@ -1,0 +1,85 @@
+{
+  "id": "holiday_tree_candy",
+  "name": "Candy Cane Tree",
+  "family": "holiday_tree",
+  "category": "plants",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "tree",
+    "ornaments",
+    "star"
+  ],
+  "defaultColors": {
+    "pot": "#FFD166",
+    "tree": "#2F7D4A",
+    "ornaments": "#FF9AE0",
+    "star": "#FFF5FB"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "wood",
+      "metal",
+      "fabric"
+    ],
+    "tree": [
+      "plastic"
+    ],
+    "ornaments": [
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "star": [
+      "metal",
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "focal_candidate",
+    "light_source"
+  ],
+  "themeTags": {
+    "candy": 1.0,
+    "holiday": 1.0,
+    "festive": 0.8,
+    "colorful": 0.6,
+    "winter": 0.5,
+    "cute": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.0,
+    "defaultRange": 12,
+    "castsShadows": false
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 15
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "holiday_tree"
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "notes": "World look presets (World controller), effect plans (Effects controller) and the procedural hub layout (Hub service). Lighting.Fog* is ignored while an Atmosphere exists, so 'fog' is expressed through atmosphere density/haze/colour.",
+  "tweenSeconds": 1.6,
+  "fallbackPreset": "hub",
+  "defaults": {
+    "clockTime": 14.5,
+    "brightness": 2.2,
+    "exposure": 0.1,
+    "ambient": "#46424F",
+    "outdoorAmbient": "#8C8596",
+    "colorShiftTop": "#FFF4E6",
+    "envDiffuse": 0.6,
+    "envSpecular": 0.5,
+    "atmosphere": { "density": 0.26, "offset": 0.18, "color": "#D2C6DA", "decay": "#7F729A", "glare": 0.2, "haze": 1.1 },
+    "colorCorrection": { "brightness": 0.0, "contrast": 0.06, "saturation": 0.08, "tint": "#FFFFFF" },
+    "bloom": { "intensity": 0.4, "size": 24, "threshold": 1.6 },
+    "sunRays": { "intensity": 0.05, "spread": 0.6 },
+    "dof": { "focusDistance": 30, "inFocusRadius": 40, "nearIntensity": 0, "farIntensity": 0 }
+  },
+  "presets": {
+    "hub": {
+      "clockTime": 15.2, "brightness": 2.4, "exposure": 0.15, "ambient": "#5A5260", "outdoorAmbient": "#9C93A6",
+      "atmosphere": { "density": 0.26, "offset": 0.2, "color": "#D9CBE0", "decay": "#8E7FA8", "glare": 0.25, "haze": 1.2 },
+      "colorCorrection": { "brightness": 0.02, "contrast": 0.08, "saturation": 0.12, "tint": "#FFF6EC" },
+      "bloom": { "intensity": 0.45, "size": 26, "threshold": 1.5 },
+      "sunRays": { "intensity": 0.06, "spread": 0.55 }
+    },
+    "podium": {
+      "clockTime": 16.8, "brightness": 2.4, "exposure": 0.2, "ambient": "#6A5A5A", "outdoorAmbient": "#B09A8E",
+      "atmosphere": { "density": 0.22, "offset": 0.2, "color": "#FFDDB8", "decay": "#B07850", "glare": 0.9, "haze": 1.0 },
+      "colorCorrection": { "brightness": 0.04, "contrast": 0.12, "saturation": 0.16, "tint": "#FFF4E2" },
+      "bloom": { "intensity": 0.7, "size": 34, "threshold": 1.2 },
+      "sunRays": { "intensity": 0.22, "spread": 0.75 }
+    },
+    "cozy": {
+      "clockTime": 17.6, "brightness": 1.8, "exposure": 0.05, "ambient": "#6B5446", "outdoorAmbient": "#A88468", "colorShiftTop": "#FFD9A8",
+      "atmosphere": { "density": 0.32, "offset": 0.15, "color": "#F2C79A", "decay": "#A0603A", "glare": 0.6, "haze": 1.8 },
+      "colorCorrection": { "brightness": 0.02, "contrast": 0.1, "saturation": 0.1, "tint": "#FFE7C7" },
+      "bloom": { "intensity": 0.55, "size": 30, "threshold": 1.3 },
+      "sunRays": { "intensity": 0.12, "spread": 0.7 }
+    },
+    "arcane": {
+      "clockTime": 19.4, "brightness": 1.2, "exposure": -0.05, "ambient": "#3F3556", "outdoorAmbient": "#5B4C7E", "colorShiftTop": "#C9B8FF",
+      "atmosphere": { "density": 0.42, "offset": 0.1, "color": "#8F7BC9", "decay": "#3A2A66", "glare": 0.4, "haze": 2.2 },
+      "colorCorrection": { "brightness": 0.0, "contrast": 0.14, "saturation": 0.05, "tint": "#EDE3FF" },
+      "bloom": { "intensity": 0.7, "size": 34, "threshold": 1.2 },
+      "sunRays": { "intensity": 0.05, "spread": 0.5 }
+    },
+    "ember": {
+      "clockTime": 19.0, "brightness": 1.3, "exposure": 0.0, "ambient": "#5A3A32", "outdoorAmbient": "#7E5040", "colorShiftTop": "#FFB27A",
+      "atmosphere": { "density": 0.4, "offset": 0.1, "color": "#E89A6A", "decay": "#6E2A1E", "glare": 0.5, "haze": 2.0 },
+      "colorCorrection": { "brightness": 0.0, "contrast": 0.14, "saturation": 0.1, "tint": "#FFE2CC" },
+      "bloom": { "intensity": 0.7, "size": 32, "threshold": 1.2 },
+      "sunRays": { "intensity": 0.08, "spread": 0.6 }
+    },
+    "scifi": {
+      "clockTime": 13.0, "brightness": 2.6, "exposure": 0.1, "ambient": "#4A5868", "outdoorAmbient": "#8FA4BC", "colorShiftTop": "#E6F2FF",
+      "envSpecular": 0.8,
+      "atmosphere": { "density": 0.2, "offset": 0.25, "color": "#CFE6FF", "decay": "#6C8DB5", "glare": 0.1, "haze": 0.6 },
+      "colorCorrection": { "brightness": 0.02, "contrast": 0.16, "saturation": 0.02, "tint": "#EAF5FF" },
+      "bloom": { "intensity": 0.9, "size": 40, "threshold": 1.05 },
+      "sunRays": { "intensity": 0.03, "spread": 0.4 }
+    },
+    "neon": {
+      "clockTime": 21.5, "brightness": 0.8, "exposure": 0.0, "ambient": "#3A2C55", "outdoorAmbient": "#4B3A73", "colorShiftTop": "#B98CFF",
+      "envSpecular": 0.9,
+      "atmosphere": { "density": 0.38, "offset": 0.08, "color": "#6E4CA8", "decay": "#2A1A4A", "glare": 0.0, "haze": 1.6 },
+      "colorCorrection": { "brightness": 0.0, "contrast": 0.2, "saturation": 0.2, "tint": "#F3E6FF" },
+      "bloom": { "intensity": 1.0, "size": 44, "threshold": 0.95 },
+      "sunRays": { "intensity": 0.0, "spread": 0.3 }
+    },
+    "spooky": {
+      "clockTime": 20.3, "brightness": 1.0, "exposure": 0.0, "ambient": "#4A3A5E", "outdoorAmbient": "#5E4C78", "colorShiftTop": "#BFA8F0",
+      "atmosphere": { "density": 0.55, "offset": 0.05, "color": "#9C86C4", "decay": "#3D2B5C", "glare": 0.2, "haze": 3.0 },
+      "colorCorrection": { "brightness": 0.0, "contrast": 0.1, "saturation": -0.08, "tint": "#E8DEFF" },
+      "bloom": { "intensity": 0.6, "size": 32, "threshold": 1.25 },
+      "sunRays": { "intensity": 0.02, "spread": 0.4 }
+    },
+    "kids": {
+      "clockTime": 12.5, "brightness": 3.0, "exposure": 0.25, "ambient": "#6A6276", "outdoorAmbient": "#A9B6D6",
+      "atmosphere": { "density": 0.18, "offset": 0.3, "color": "#DDEBFF", "decay": "#9FB7E8", "glare": 0.1, "haze": 0.4 },
+      "colorCorrection": { "brightness": 0.04, "contrast": 0.08, "saturation": 0.28, "tint": "#FFFFFF" },
+      "bloom": { "intensity": 0.4, "size": 22, "threshold": 1.6 },
+      "sunRays": { "intensity": 0.08, "spread": 0.6 }
+    },
+    "beach": {
+      "clockTime": 11.8, "brightness": 3.2, "exposure": 0.3, "ambient": "#6E6A6A", "outdoorAmbient": "#B9D4E4", "colorShiftTop": "#FFF0D0",
+      "atmosphere": { "density": 0.22, "offset": 0.35, "color": "#CDEBFA", "decay": "#7FB8DE", "glare": 0.8, "haze": 0.8 },
+      "colorCorrection": { "brightness": 0.03, "contrast": 0.1, "saturation": 0.2, "tint": "#FFF8EA" },
+      "bloom": { "intensity": 0.5, "size": 28, "threshold": 1.4 },
+      "sunRays": { "intensity": 0.2, "spread": 0.8 }
+    },
+    "nature": {
+      "clockTime": 9.5, "brightness": 2.4, "exposure": 0.1, "ambient": "#586150", "outdoorAmbient": "#9DB48E",
+      "atmosphere": { "density": 0.3, "offset": 0.2, "color": "#D7EBC9", "decay": "#8FB57E", "glare": 0.3, "haze": 1.4 },
+      "colorCorrection": { "brightness": 0.02, "contrast": 0.06, "saturation": 0.18, "tint": "#F6FFF0" },
+      "bloom": { "intensity": 0.4, "size": 24, "threshold": 1.5 },
+      "sunRays": { "intensity": 0.18, "spread": 0.7 }
+    },
+    "zen": {
+      "clockTime": 8.5, "brightness": 2.0, "exposure": 0.1, "ambient": "#5C6058", "outdoorAmbient": "#A6B09E",
+      "atmosphere": { "density": 0.34, "offset": 0.2, "color": "#E9F0E4", "decay": "#9AA890", "glare": 0.3, "haze": 1.8 },
+      "colorCorrection": { "brightness": 0.02, "contrast": 0.02, "saturation": -0.02, "tint": "#F8FBF2" },
+      "bloom": { "intensity": 0.35, "size": 26, "threshold": 1.6 },
+      "sunRays": { "intensity": 0.14, "spread": 0.7 }
+    },
+    "underwater": {
+      "clockTime": 12.0, "brightness": 1.6, "exposure": 0.05, "ambient": "#3D6070", "outdoorAmbient": "#5FA4B8", "colorShiftTop": "#BFF0FF",
+      "atmosphere": { "density": 0.5, "offset": 0.1, "color": "#7FD0D8", "decay": "#2C6E86", "glare": 0.0, "haze": 2.5 },
+      "colorCorrection": { "brightness": 0.0, "contrast": 0.06, "saturation": 0.1, "tint": "#DDF7FF" },
+      "bloom": { "intensity": 0.6, "size": 36, "threshold": 1.2 },
+      "sunRays": { "intensity": 0.25, "spread": 0.9 }
+    },
+    "luxury": {
+      "clockTime": 18.6, "brightness": 1.6, "exposure": 0.05, "ambient": "#5B4C52", "outdoorAmbient": "#8E7682", "colorShiftTop": "#FFE0C8",
+      "envSpecular": 0.8,
+      "atmosphere": { "density": 0.26, "offset": 0.15, "color": "#F0D3C2", "decay": "#8F5F6E", "glare": 0.5, "haze": 1.0 },
+      "colorCorrection": { "brightness": 0.02, "contrast": 0.14, "saturation": 0.06, "tint": "#FFF1E3" },
+      "bloom": { "intensity": 0.65, "size": 30, "threshold": 1.2 },
+      "sunRays": { "intensity": 0.1, "spread": 0.6 }
+    },
+    "retro": {
+      "clockTime": 16.4, "brightness": 2.0, "exposure": 0.05, "ambient": "#5E5048", "outdoorAmbient": "#A08A74", "colorShiftTop": "#FFE0B0",
+      "atmosphere": { "density": 0.28, "offset": 0.18, "color": "#F1D4A8", "decay": "#A07A58", "glare": 0.4, "haze": 1.4 },
+      "colorCorrection": { "brightness": 0.0, "contrast": 0.12, "saturation": -0.08, "tint": "#FFEBD0" },
+      "bloom": { "intensity": 0.5, "size": 28, "threshold": 1.35 },
+      "sunRays": { "intensity": 0.08, "spread": 0.6 }
+    },
+    "festive": {
+      "clockTime": 16.0, "brightness": 2.0, "exposure": 0.1, "ambient": "#5E5050", "outdoorAmbient": "#A48E86", "colorShiftTop": "#FFE2C0",
+      "atmosphere": { "density": 0.28, "offset": 0.18, "color": "#F4D8C4", "decay": "#9E6C5A", "glare": 0.5, "haze": 1.3 },
+      "colorCorrection": { "brightness": 0.02, "contrast": 0.1, "saturation": 0.14, "tint": "#FFF0E0" },
+      "bloom": { "intensity": 0.6, "size": 30, "threshold": 1.25 },
+      "sunRays": { "intensity": 0.1, "spread": 0.6 }
+    },
+    "autumn": {
+      "clockTime": 17.0, "brightness": 1.9, "exposure": 0.05, "ambient": "#64503E", "outdoorAmbient": "#A8825E", "colorShiftTop": "#FFC890",
+      "atmosphere": { "density": 0.34, "offset": 0.15, "color": "#F0BE8A", "decay": "#9A5A30", "glare": 0.7, "haze": 1.9 },
+      "colorCorrection": { "brightness": 0.01, "contrast": 0.1, "saturation": 0.12, "tint": "#FFE6C8" },
+      "bloom": { "intensity": 0.5, "size": 28, "threshold": 1.35 },
+      "sunRays": { "intensity": 0.16, "spread": 0.7 }
+    },
+    "winter": {
+      "clockTime": 14.0, "brightness": 2.6, "exposure": 0.15, "ambient": "#5C6478", "outdoorAmbient": "#B4C6E2", "colorShiftTop": "#EAF2FF",
+      "atmosphere": { "density": 0.34, "offset": 0.2, "color": "#E8F1FF", "decay": "#9DB2D9", "glare": 0.3, "haze": 1.6 },
+      "colorCorrection": { "brightness": 0.03, "contrast": 0.08, "saturation": -0.02, "tint": "#F2F7FF" },
+      "bloom": { "intensity": 0.55, "size": 30, "threshold": 1.3 },
+      "sunRays": { "intensity": 0.06, "spread": 0.5 }
+    },
+    "spring": {
+      "clockTime": 10.5, "brightness": 2.6, "exposure": 0.2, "ambient": "#615C66", "outdoorAmbient": "#B6C2B0",
+      "atmosphere": { "density": 0.24, "offset": 0.25, "color": "#F4E4F0", "decay": "#B49CC0", "glare": 0.3, "haze": 1.0 },
+      "colorCorrection": { "brightness": 0.03, "contrast": 0.05, "saturation": 0.18, "tint": "#FFF6FA" },
+      "bloom": { "intensity": 0.45, "size": 26, "threshold": 1.5 },
+      "sunRays": { "intensity": 0.14, "spread": 0.7 }
+    },
+    "weird": {
+      "clockTime": 15.0, "brightness": 2.0, "exposure": 0.1, "ambient": "#5E4C66", "outdoorAmbient": "#A890B4", "colorShiftTop": "#FFD0F4",
+      "atmosphere": { "density": 0.34, "offset": 0.2, "color": "#F5C9F0", "decay": "#9C6CB0", "glare": 0.4, "haze": 1.6 },
+      "colorCorrection": { "brightness": 0.02, "contrast": 0.1, "saturation": 0.22, "tint": "#FFF0FB" },
+      "bloom": { "intensity": 0.6, "size": 32, "threshold": 1.25 },
+      "sunRays": { "intensity": 0.08, "spread": 0.6 }
+    }
+  },
+  "familyMap": {
+    "fantasy": "arcane",
+    "scifi": "scifi",
+    "cozy": "cozy",
+    "luxury": "luxury",
+    "spooky": "spooky",
+    "kids": "kids",
+    "nature": "nature",
+    "retro": "retro",
+    "seasonal": "festive",
+    "weird": "weird"
+  },
+  "themeOverrides": {
+    "beach_shack": "beach",
+    "cyberpunk_hideout": "neon",
+    "eighties_arcade": "neon",
+    "holiday_workshop": "winter",
+    "autumn_harvest_porch": "autumn",
+    "halloween_party": "spooky",
+    "spring_garden_party": "spring",
+    "underwater_bakery": "underwater",
+    "dragon_lair": "ember",
+    "zen_garden_room": "zen",
+    "spa_retreat": "zen"
+  },
+  "keywordOverrides": [
+    { "match": "beach", "preset": "beach" },
+    { "match": "tropical", "preset": "beach" },
+    { "match": "surf", "preset": "beach" },
+    { "match": "underwater", "preset": "underwater" },
+    { "match": "ocean", "preset": "underwater" },
+    { "match": "aquarium", "preset": "underwater" },
+    { "match": "cyber", "preset": "neon" },
+    { "match": "neon", "preset": "neon" },
+    { "match": "arcade", "preset": "neon" },
+    { "match": "disco", "preset": "neon" },
+    { "match": "halloween", "preset": "spooky" },
+    { "match": "haunted", "preset": "spooky" },
+    { "match": "winter", "preset": "winter" },
+    { "match": "snow", "preset": "winter" },
+    { "match": "holiday", "preset": "winter" },
+    { "match": "autumn", "preset": "autumn" },
+    { "match": "harvest", "preset": "autumn" },
+    { "match": "spring", "preset": "spring" },
+    { "match": "dragon", "preset": "ember" },
+    { "match": "volcano", "preset": "ember" },
+    { "match": "zen", "preset": "zen" },
+    { "match": "space", "preset": "scifi" },
+    { "match": "starship", "preset": "scifi" },
+    { "match": "moon", "preset": "scifi" },
+    { "match": "hacker", "preset": "neon" },
+    { "match": "pumpkin", "preset": "autumn" },
+    { "match": "summer", "preset": "beach" },
+    { "match": "yacht", "preset": "beach" },
+    { "match": "ghost", "preset": "spooky" },
+    { "match": "seance", "preset": "spooky" },
+    { "match": "crystal", "preset": "arcane" }
+  ],
+  "mood": { "warmthTint": 0.12, "brightnessExposure": 0.3 },
+  "phases": {
+    "hub": { "base": "hub", "themeMix": 0 },
+    "intermission": { "base": "hub", "themeMix": 0.35 },
+    "build": {
+      "themeMix": 1,
+      "skip": ["clockTime", "brightness", "ambient", "outdoorAmbient"],
+      "overrides": { "dof": { "nearIntensity": 0, "farIntensity": 0 } },
+      "scale": { "atmosphere.density": 0.6, "atmosphere.haze": 0.6, "bloom.intensity": 0.85 }
+    },
+    "tour": {
+      "themeMix": 1,
+      "skip": ["clockTime", "brightness", "ambient", "outdoorAmbient"],
+      "overrides": { "dof": { "focusDistance": 20, "inFocusRadius": 30, "nearIntensity": 0, "farIntensity": 0.18 } },
+      "scale": { "bloom.intensity": 1.15, "colorCorrection.contrast": 1.3, "atmosphere.density": 0.8 }
+    },
+    "podium": { "base": "podium", "themeMix": 0.4, "scale": { "sunRays.intensity": 1.3 } }
+  },
+  "quality": {
+    "lowMax": 3,
+    "mediumMax": 6,
+    "auto": { "touch": "medium", "gamepad": "high", "desktop": "high" },
+    "fps": { "downBelow": 26, "upAbove": 55, "sampleSeconds": 4, "cooldownSeconds": 20 }
+  },
+  "tiers": {
+    "low": {
+      "disable": ["sunRays", "dof", "bloom"],
+      "scale": { "atmosphere.haze": 0.7 },
+      "particleScale": 0.35,
+      "maxActiveEffects": 4,
+      "poolSize": 10,
+      "tween": false,
+      "decorLights": false,
+      "skipEffects": ["fireworks"]
+    },
+    "medium": {
+      "disable": ["dof"],
+      "particleScale": 0.7,
+      "maxActiveEffects": 8,
+      "poolSize": 20,
+      "tween": true,
+      "decorLights": true
+    },
+    "high": {
+      "particleScale": 1,
+      "maxActiveEffects": 14,
+      "poolSize": 32,
+      "tween": true,
+      "decorLights": true
+    }
+  },
+  "reducedCountScale": 0.4,
+  "reducedSpeedScale": 0.25,
+  "maxBatchEffects": 3,
+  "effects": {
+    "place_pop": {
+      "kind": "pop", "duration": 0.3, "from": 0.6, "overshoot": 1.08, "reduced": "skip",
+      "count": 6, "colors": ["#FFFFFF", "#FFF2C8"], "speed": [2, 4], "size": [0.3, 0.7], "lifetime": [0.3, 0.5], "lightEmission": 0.6
+    },
+    "remove_poof": {
+      "kind": "burst", "texture": "smoke", "count": 16, "colors": ["#EDE3D6", "#D9CBB8"], "speed": [3, 7], "size": [0.8, 1.8],
+      "lifetime": [0.45, 0.9], "drag": 5, "spread": 180, "lightEmission": 0, "transparency": 0.35, "rise": 1.5, "reduced": "static"
+    },
+    "recolor_sparkle": {
+      "kind": "trail", "count": 14, "duration": 0.6, "colors": ["#FFFFFF"], "useOptColor": true, "speed": [1, 3], "size": [0.3, 0.7],
+      "lifetime": [0.5, 0.9], "lightEmission": 1, "orbitRadius": 1.6, "reduced": "static"
+    },
+    "confetti": {
+      "kind": "burst", "anchor": "camera", "cameraOffset": [0, 6, -16], "count": 90,
+      "colors": ["#FF7EB6", "#FFD45E", "#6FD3C7", "#A78BFA"], "speed": [14, 24], "size": [0.35, 0.6], "lifetime": [2.5, 3.5],
+      "drag": 1.2, "spread": 40, "gravity": -12, "rotSpeed": [-240, 240], "lightEmission": 0.2, "reduced": "static"
+    },
+    "fireworks": {
+      "kind": "fireworks", "anchor": "camera", "cameraOffset": [0, 10, -70], "bursts": 5, "interval": 0.4, "riseSeconds": 0.7,
+      "rise": [22, 34], "radius": 26, "count": 45, "colors": ["#FF7EB6", "#FFD45E", "#6FD3C7", "#A78BFA", "#FF8A5B"],
+      "speed": [16, 22], "size": [0.5, 0.9], "lifetime": [0.9, 1.4], "drag": 2.5, "gravity": -6, "lightEmission": 1,
+      "flash": { "brightness": 4, "range": 40 }, "reduced": "skip"
+    },
+    "spotlight_sweep": {
+      "kind": "sweep", "duration": 1.8, "sweepDegrees": 70, "height": 34, "color": "#FFF2D6", "brightness": 7, "range": 80,
+      "angle": 40, "beamWidth": [1.5, 18], "beamTransparency": 0.82, "reduced": "static"
+    },
+    "vote_burst": {
+      "kind": "burst", "anchor": "camera", "cameraOffset": [0, -2, -10], "count": 10, "perStar": 4, "colors": ["#FFD45E", "#FFF2B0"],
+      "speed": [6, 12], "size": [0.3, 0.6], "lifetime": [0.5, 0.9], "lightEmission": 1, "spread": 180, "drag": 3, "reduced": "static"
+    },
+    "level_up": {
+      "kind": "rays", "rays": 10, "duration": 1.6, "length": 14, "width": 0.6, "color": "#FFE48A", "spin": 90,
+      "count": 30, "colors": ["#FFE48A", "#FFFFFF"], "speed": [6, 12], "size": [0.3, 0.7], "lifetime": [0.6, 1.1], "lightEmission": 1,
+      "reduced": "static"
+    }
+  },
+  "hub": {
+    "origin": [0, 0, 0],
+    "groundRadius": 150,
+    "plazaRadius": 68,
+    "inlayRadius": 24,
+    "maxParts": 900,
+    "maxLights": 20,
+    "palette": {
+      "grass": "#8CCB6E", "stone": "#EADFCC", "stoneDark": "#CDBBA4", "inlay": "#F3E6D2", "trim": "#FFF4E0",
+      "accent": "#FF8A5B", "accentSoft": "#FFC4A8", "gold": "#F2C14E", "metal": "#5E5A66", "metalDark": "#3E3A46",
+      "screen": "#2B2440", "wall": "#E7D6C4", "water": "#7FD3F7", "wood": "#B07A4F", "woodDark": "#7E5235",
+      "soil": "#6B4A35", "leaf": "#5FAF55", "leafLight": "#86C96A", "flowerA": "#FF7EB6", "flowerB": "#FFD45E",
+      "flowerC": "#A78BFA", "bulb": "#FFD58A", "wire": "#3A3440", "spotA": "#FFE9C4", "spotB": "#FFD0E4"
+    },
+    "stage": { "pos": [0, 0, -30], "radii": [16, 12, 8], "tierHeight": 1.2, "spotlights": 4, "rigHeight": 20, "spotBrightness": 4, "spotRange": 40, "spotAngle": 40 },
+    "billboard": { "pos": [0, 21, -60], "size": [52, 22] },
+    "gallery": { "pos": [-56, 0, -6], "facing": -90, "frames": 5, "frameSize": [9, 7], "gap": 3, "height": 16, "frameY": 8, "titleY": 13.5, "title": "Hall of Fame" },
+    "leaderboards": { "pos": [56, 0, -6], "facing": 90, "boards": 2, "size": [16, 20], "gap": 4, "height": 24, "frameY": 13, "titleY": 25.5, "title": "Leaderboards", "backing": false },
+    "portals": [
+      { "mode": "Competitive", "label": "Compete!", "action": "Join the next round", "color": "#FF8A5B", "pos": [-24, 0, 36] },
+      { "mode": "Freeplay", "label": "Freeplay", "action": "Build at your own pace", "color": "#6FD3C7", "pos": [24, 0, 36] }
+    ],
+    "portalSize": [12, 14],
+    "archSegments": 7,
+    "fountain": { "pos": [0, 0, 6], "radius": 8 },
+    "spawn": { "pos": [0, 0, 26], "radius": 5 },
+    "benches": { "radius": 17, "angles": [45, 90, 135, 225, 270, 315] },
+    "planters": { "radius": 32, "angles": [25, 65, 110, 250, 295, 335] },
+    "lampPosts": { "count": 10, "offset": 18, "radius": 50, "height": 11, "bulbsPerStrand": 7, "sag": 1.6, "lightBrightness": 1.1, "lightRange": 16 },
+    "trees": { "count": 18, "radius": [82, 130] },
+    "leaderboardSeconds": 60,
+    "billboardSeconds": 1,
+    "plots": {
+      "count": 16, "pathMargin": 3, "pathWidth": 5, "borderWidth": 3, "hedgeHeight": 1.8, "gapWidth": 8, "fenceHeight": 3,
+      "postSpacing": 16, "groundTop": -1.0,
+      "palette": { "grass": "#8CCB6E", "soil": "#6B4A35", "path": "#E3D5BF", "leaf": "#5FAF55", "wood": "#B07A4F", "bulb": "#FFD58A",
+        "flowerA": "#FF7EB6", "flowerB": "#FFD45E", "flowerC": "#A78BFA", "fence": "#F4E8D8" }
+    },
+    "tourStage": {
+      "count": 4, "centerOffset": [40, 40], "size": 180, "groundTop": -1.0, "curtainDistance": 88, "curtainHeight": 56, "folds": 8,
+      "towerHeight": 30, "spotBrightness": 3, "spotRange": 70, "spotAngle": 50,
+      "palette": { "floor": "#4A3A52", "gold": "#F2C14E", "curtainA": "#B23A48", "curtainB": "#9A2F3D", "metal": "#3E3A46", "spot": "#FFF2D6" }
+    }
+  }
+}

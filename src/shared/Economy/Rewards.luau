@@ -93,14 +93,31 @@ function Rewards.compute(
 	end
 
 	for _, e in result.entries do
-		local g = out[e.ownerUserId] or blank(e.ownerUserId, result.roundId)
+		-- Duo entries carry `members`: every member earns the entry's placement
+		-- rewards in full (co-building is not a split prize). Solo entries have
+		-- no members (or just the owner).
+		local recipients: { number } = { e.ownerUserId }
+		local members = (e :: any).members
+		if type(members) == "table" and #members > 0 then
+			recipients = {}
+			local seenMember: { [number]: boolean } = {}
+			for _, m in members do
+				if type(m) == "number" and not seenMember[m] then
+					seenMember[m] = true
+					table.insert(recipients, m)
+				end
+			end
+		end
 		local rank = math.floor(finite(e.rank, 0))
-		g.rank = rank
-		g.built = true
-		g.participationCoins = econ.participationCoins
-		g.placementCoins = if rank >= 1 then econ.placementCoins[rank] or 0 else 0
-		g.xp += econ.xpPerRound + (if rank >= 1 then econ.xpPlacementBonus[rank] or 0 else 0)
-		out[e.ownerUserId] = g
+		for _, uid in recipients do
+			local g = out[uid] or blank(uid, result.roundId)
+			g.rank = rank
+			g.built = true
+			g.participationCoins = econ.participationCoins
+			g.placementCoins = if rank >= 1 then econ.placementCoins[rank] or 0 else 0
+			g.xp += econ.xpPerRound + (if rank >= 1 then econ.xpPlacementBonus[rank] or 0 else 0)
+			out[uid] = g
+		end
 	end
 
 	for _, v in result.voterRewards do

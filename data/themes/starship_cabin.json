@@ -1,0 +1,47 @@
+{
+  "id": "starship_cabin",
+  "title": "A Starship Crew Cabin",
+  "blurb": "Bunks, a porthole view and a helpful droid.",
+  "family": "scifi",
+  "requiredTags": {
+    "scifi": 1.0,
+    "space": 0.7,
+    "tech": 0.5
+  },
+  "bonusTags": {
+    "robots": 0.3,
+    "sleep": 0.3
+  },
+  "offThemeTags": {
+    "rustic": -0.5,
+    "floral": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        190,
+        240
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.7
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.4,
+      0.75
+    ],
+    "warmth": [
+      0.15,
+      0.45
+    ]
+  },
+  "difficulty": 2,
+  "template": "spaceship_cabin",
+  "twists": [
+    "something_blue",
+    "screen_time"
+  ]
+}

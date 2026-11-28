@@ -44,5 +44,9 @@
     ]
   },
   "difficulty": 1,
-  "template": "attic_slanted"
+  "template": "attic_slanted",
+  "twists": [
+    "bookworm",
+    "pillow_party"
+  ]
 }

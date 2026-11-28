@@ -1,0 +1,96 @@
+{
+  "id": "treasure_chest_pirate",
+  "name": "Pirate Loot Chest",
+  "family": "treasure_chest",
+  "category": "storage",
+  "footprint": [
+    3.0,
+    2.0
+  ],
+  "height": 2.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "bands",
+    "lock",
+    "treasure"
+  ],
+  "defaultColors": {
+    "body": "#7A4E2A",
+    "bands": "#3A2414",
+    "lock": "#B8322F",
+    "treasure": "#FFB25A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bands": [
+      "metal",
+      "wood"
+    ],
+    "lock": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "treasure": [
+      "metal",
+      "glass",
+      "neon"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "lid",
+      "offset": [
+        0,
+        2.25,
+        0
+      ],
+      "accepts": [
+        "decor_small",
+        "candle",
+        "plant_small",
+        "book",
+        "plush"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.5
+      ]
+    }
+  ],
+  "tags": [
+    "storage"
+  ],
+  "themeTags": {
+    "pirate": 1.0,
+    "treasure": 1.0,
+    "gold": 0.5,
+    "ocean": 0.3,
+    "rustic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "treasure_chest"
+  }
+}

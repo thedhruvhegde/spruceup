@@ -21,6 +21,7 @@ local Util = require(UI:WaitForChild("Util")) :: any
 local Anim = require(UI:WaitForChild("Anim")) :: any
 local Button = require(UI:WaitForChild("Button")) :: any
 local Cues = require(UI:WaitForChild("Cues")) :: any
+local Fx = require(UI:WaitForChild("Fx")) :: any
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any
@@ -188,6 +189,14 @@ local function render()
 		})
 		add(holder)
 		buildPodium(holder, entries)
+		-- Effects: confetti/fireworks for the winner (World & Visuals decide how big)
+		local ranked = Podium.ranked(entries)
+		local winner = ranked[1]
+		if winner and result.roundId ~= refs.celebrated then
+			refs.celebrated = result.roundId
+			Fx.preset(Store.theme and (Store.theme.id or Store.theme.themeId), "podium")
+			Fx.play("win", nil, { userId = winner.ownerUserId, isMe = winner.ownerUserId == me })
+		end
 		-- one-line explanation for each podium room
 		for i, e in Podium.ranked(entries) do
 			if i > 3 then
@@ -229,9 +238,32 @@ local function render()
 	end
 
 	-- own breakdown
-	local mine = Podium.find(entries, me)
+	local mine = Podium.find(entries, me) :: any
+	if mine == nil then
+		-- duo: the room is owned by the lead; partners are listed in entry.members
+		for _, e in entries do
+			if type(e.members) == "table" and table.find(e.members, me) then
+				mine = e
+			end
+		end
+	end
 	if mine then
 		add(label(body, `You placed {Format.ordinal(mine.rank)} of {#entries}`, "title", "accent", 10))
+		if mine.twistMet ~= nil then
+			local secret = Store.variant == "secret" or mine.secret ~= nil
+			local what = if secret then "Secret challenge" else "Twist card"
+			add(
+				label(
+					body,
+					if mine.twistMet
+						then `{if secret then "🤫" else "🃏"} {what}: {Theme.glyph("good")} done, nice!`
+						else `{if secret then "🤫" else "🃏"} {what}: {Theme.glyph("bad")} not this time`,
+					"body",
+					if mine.twistMet then "good" else "inkSoft",
+					10
+				)
+			)
+		end
 		if mine.themeMatch then
 			add(label(body, "Theme Match", "label", "ink", 11))
 			add(label(body, ThemeExplain.summary(mine.themeMatch, glyphs), "body", "ink", 12))

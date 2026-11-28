@@ -1,0 +1,83 @@
+{
+  "id": "clawfoot_tub_luxury",
+  "name": "Regal Clawfoot Tub",
+  "family": "clawfoot_tub",
+  "category": "kitchen_bath",
+  "footprint": [
+    5.5,
+    3.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "tub",
+    "shell",
+    "feet",
+    "water"
+  ],
+  "defaultColors": {
+    "tub": "#F2E6C7",
+    "shell": "#1F5C4B",
+    "feet": "#D4A93A",
+    "water": "#2E7D66"
+  },
+  "materialOptions": {
+    "tub": [
+      "marble",
+      "metal",
+      "stone"
+    ],
+    "shell": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "feet": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "water": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "bath",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "bath": 1.0,
+    "luxury": 1.0,
+    "gold": 0.6,
+    "vintage": 0.5,
+    "velvet": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 250
+  },
+  "cost": {
+    "coins": 250
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "clawfoot_tub"
+  }
+}

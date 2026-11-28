@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 1,
-  "template": "long_rect"
+  "template": "long_rect",
+  "twists": [
+    "teal_dream",
+    "surf_shack"
+  ]
 }

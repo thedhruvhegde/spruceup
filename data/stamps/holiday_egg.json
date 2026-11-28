@@ -1,0 +1,19 @@
+{
+  "id": "holiday_egg",
+  "name": "Painted Egg",
+  "set": "holiday",
+  "key": {
+    "M": 12,
+    "S": 9,
+    "Y": 5
+  },
+  "rows": [
+    "..SSS..",
+    ".SSSSS.",
+    ".MMMMM.",
+    "SSSSSSS",
+    "YYYYYYY",
+    "SSSSSSS",
+    ".SSSSS."
+  ]
+}

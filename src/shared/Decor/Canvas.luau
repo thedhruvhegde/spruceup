@@ -30,6 +30,13 @@
 	  Canvas.toRuns(g) -> { Rect }            horizontal runs (h = 1)
 	  Canvas.toRects(g) -> { Rect }           runs merged vertically (fewer Frames)
 	  Canvas.averageColor(g, palette) -> hex? Canvas.isEmpty(g), Canvas.count(g)
+
+	Wave 2 (sizes 32 | 64, curated palette sets)
+	  Canvas.fill(...) also returns how many pixels it changed (3rd value)
+	  Canvas.applyRuns(g, runs, opts) -> (ok, reason?, count?)  runs = { {x, y, len, index} }
+	  Canvas.runTotal(rle)                     Canvas.sizeOf(canvas, sizes, default)
+	  Canvas.paletteSet(canvasCfg, id?) -> ({hex}, id)   Canvas.hasPaletteSet(canvasCfg, id)
+	  Canvas.paletteFor(canvas, canvasCfg) -> {hex}
 ]]
 
 local Color = require("./Color")
@@ -245,18 +252,20 @@ function Canvas.erase(g: Grid, points: { { number } }, opts: PaintOpts): (boolea
 	return Canvas.paint(g, px, opts)
 end
 
-local function floodOne(g: Grid, x: number, y: number, index: number)
+local function floodOne(g: Grid, x: number, y: number, index: number): number
 	local size = g.size
 	local px = g.px
 	local target = px[y * size + x + 1]
 	if target == index then
-		return
+		return 0
 	end
+	local changed = 0
 	local stack: { number } = { y * size + x }
 	while #stack > 0 do
 		local k = table.remove(stack) :: number
 		if px[k + 1] == target then
 			px[k + 1] = index
+			changed += 1
 			local cx, cy = k % size, k // size
 			if cx > 0 then
 				table.insert(stack, k - 1)
@@ -272,20 +281,132 @@ local function floodOne(g: Grid, x: number, y: number, index: number)
 			end
 		end
 	end
+	return changed
 end
 
-function Canvas.fill(g: Grid, x: number, y: number, index: number, opts: PaintOpts): (boolean, string?)
+function Canvas.fill(
+	g: Grid,
+	x: number,
+	y: number,
+	index: number,
+	opts: PaintOpts
+): (boolean, string?, number?)
 	if not Canvas.inBounds(g, x, y) then
-		return false, "out_of_bounds"
+		return false, "out_of_bounds", nil
 	end
 	if not isInt(index) or index < 0 or index > opts.paletteSize then
-		return false, "bad_index"
+		return false, "bad_index", nil
 	end
-	floodOne(g, x, y, index)
+	local n = floodOne(g, x, y, index)
 	if opts.mirror then
-		floodOne(g, Canvas.mirrorX(g, x), y, index)
+		n += floodOne(g, Canvas.mirrorX(g, x), y, index)
 	end
-	return true, nil
+	return true, nil, n
+end
+
+-- Horizontal runs { {x, y, len, index} }; validated in full before any write.
+-- `opts.maxPixels` (optional) caps the summed run length.
+function Canvas.applyRuns(g: Grid, runs: any, opts: PaintOpts): (boolean, string?, number?)
+	if type(runs) ~= "table" or #runs == 0 then
+		return false, "no_pixels", nil
+	end
+	local n = 0
+	for k in runs do
+		n += 1
+		if type(k) ~= "number" or k % 1 ~= 0 or k < 1 then
+			return false, "bad_runs", nil
+		end
+	end
+	if n ~= #runs then
+		return false, "bad_runs", nil
+	end
+	local total = 0
+	for _, r in runs do
+		if type(r) ~= "table" or not Canvas.inBounds(g, r[1], r[2]) then
+			return false, "out_of_bounds", nil
+		end
+		local len = r[3]
+		if not isInt(len) or len < 1 or r[1] + len > g.size then
+			return false, "out_of_bounds", nil
+		end
+		if not isInt(r[4]) or r[4] < 0 or r[4] > opts.paletteSize then
+			return false, "bad_index", nil
+		end
+		total += len
+	end
+	if opts.maxPixels and total > opts.maxPixels then
+		return false, "too_many_pixels", nil
+	end
+	local size = g.size
+	for _, r in runs do
+		local base = r[2] * size + r[1]
+		for i = 1, r[3] do
+			g.px[base + i] = r[4]
+		end
+	end
+	return true, nil, total
+end
+
+-- ------------------------------------------------------------------ size / palette
+
+function Canvas.runTotal(rle: any): number
+	local total = 0
+	if type(rle) ~= "table" then
+		return 0
+	end
+	for _, pair in rle do
+		if type(pair) == "table" and type(pair[2]) == "number" then
+			total += pair[2]
+		end
+	end
+	return total
+end
+
+-- canvas.size when it is one of `sizes`, else inferred from the RLE pixel total
+-- (Room/Codec keeps only the runs), else `default`.
+function Canvas.sizeOf(canvas: any, sizes: { number }, default: number): number
+	if type(canvas) ~= "table" then
+		return default
+	end
+	if canvas.size ~= nil and table.find(sizes, canvas.size) then
+		return canvas.size
+	end
+	local total = Canvas.runTotal(canvas.pixels)
+	for _, s in sizes do
+		if s * s == total then
+			return s
+		end
+	end
+	return default
+end
+
+-- Colours of a curated palette set (falls back to canvasCfg.palette).
+function Canvas.paletteSet(canvasCfg: any, id: string?): ({ string }, string)
+	local defaultId = canvasCfg.defaultPalette or "classic"
+	local want = id or defaultId
+	for _, set in canvasCfg.paletteSets or {} do
+		if set.id == want then
+			return set.colors, set.id
+		end
+	end
+	return canvasCfg.palette, defaultId
+end
+
+function Canvas.hasPaletteSet(canvasCfg: any, id: any): boolean
+	if type(id) ~= "string" then
+		return false
+	end
+	for _, set in canvasCfg.paletteSets or {} do
+		if set.id == id then
+			return true
+		end
+	end
+	return false
+end
+
+function Canvas.paletteFor(canvas: any, canvasCfg: any): { string }
+	local colors = Canvas.paletteSet(canvasCfg, if type(canvas) == "table" then canvas.palette else nil)
+	return colors
 end
 
 -- ------------------------------------------------------------------ stamps

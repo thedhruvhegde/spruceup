@@ -1,0 +1,499 @@
+{
+  "version": 1,
+  "twists": [
+    {
+      "id": "three_plants",
+      "text": "Bring the outdoors in: add at least 3 plants.",
+      "check": {
+        "type": "tag",
+        "tag": "plant",
+        "min": 3
+      }
+    },
+    {
+      "id": "cozy_reading",
+      "text": "Make a reading spot: add 2 books or bookshelves.",
+      "check": {
+        "type": "tag",
+        "tag": "book",
+        "min": 2
+      }
+    },
+    {
+      "id": "bookworm",
+      "text": "Calling all bookworms: 3 bookish items, please!",
+      "check": {
+        "type": "tag",
+        "tag": "books",
+        "min": 3
+      }
+    },
+    {
+      "id": "candle_glow",
+      "text": "Light it the old-fashioned way: 3 candlelit items.",
+      "check": {
+        "type": "tag",
+        "tag": "candlelight",
+        "min": 3
+      }
+    },
+    {
+      "id": "pillow_party",
+      "text": "Pillow party! Add 4 pillows or cushions.",
+      "check": {
+        "type": "tag",
+        "tag": "pillow",
+        "min": 4
+      }
+    },
+    {
+      "id": "seat_for_four",
+      "text": "Room for friends: make sure 4 people can sit down.",
+      "check": {
+        "type": "tag",
+        "tag": "seat",
+        "min": 4
+      }
+    },
+    {
+      "id": "wall_gallery",
+      "text": "Open a gallery: hang 3 pieces of wall art.",
+      "check": {
+        "type": "tag",
+        "tag": "wall_art",
+        "min": 3
+      }
+    },
+    {
+      "id": "rug_layers",
+      "text": "Cozy feet: layer 2 rugs.",
+      "check": {
+        "type": "category",
+        "category": "rugs",
+        "min": 2
+      }
+    },
+    {
+      "id": "light_trio",
+      "text": "Three's a glow: use at least 3 lights.",
+      "check": {
+        "type": "tag",
+        "tag": "light",
+        "min": 3
+      }
+    },
+    {
+      "id": "lots_of_light",
+      "text": "Make it shine: use 5 lights.",
+      "check": {
+        "type": "tag",
+        "tag": "light",
+        "min": 5
+      }
+    },
+    {
+      "id": "toy_box",
+      "text": "Playtime! Add 3 toys.",
+      "check": {
+        "type": "tag",
+        "tag": "toy",
+        "min": 3
+      }
+    },
+    {
+      "id": "cuddly_crew",
+      "text": "Invite the cuddly crew: 3 plushies.",
+      "check": {
+        "type": "tag",
+        "tag": "plush",
+        "min": 3
+      }
+    },
+    {
+      "id": "music_corner",
+      "text": "Strike up the band: 2 music items.",
+      "check": {
+        "type": "tag",
+        "tag": "music_item",
+        "min": 2
+      }
+    },
+    {
+      "id": "piano_player",
+      "text": "Someone here plays: add a piano.",
+      "check": {
+        "type": "count",
+        "family": "piano",
+        "min": 1
+      }
+    },
+    {
+      "id": "something_blue",
+      "text": "Something blue: make 15% of your colours blue.",
+      "check": {
+        "type": "color_hue",
+        "hueFrom": 190,
+        "hueTo": 250,
+        "minArea": 0.15
+      }
+    },
+    {
+      "id": "think_pink",
+      "text": "Think pink: 15% of your colours in pinks.",
+      "check": {
+        "type": "color_hue",
+        "hueFrom": 300,
+        "hueTo": 345,
+        "minArea": 0.15
+      }
+    },
+    {
+      "id": "sunshine_yellow",
+      "text": "Sunshine break: 12% of your colours in yellow.",
+      "check": {
+        "type": "color_hue",
+        "hueFrom": 45,
+        "hueTo": 65,
+        "minArea": 0.12
+      }
+    },
+    {
+      "id": "go_green",
+      "text": "Go green: 20% of your colours in greens.",
+      "check": {
+        "type": "color_hue",
+        "hueFrom": 90,
+        "hueTo": 150,
+        "minArea": 0.2
+      }
+    },
+    {
+      "id": "red_alert",
+      "text": "Red alert: 12% of your colours in red.",
+      "check": {
+        "type": "color_hue",
+        "hueFrom": 345,
+        "hueTo": 15,
+        "minArea": 0.12
+      }
+    },
+    {
+      "id": "orange_crush",
+      "text": "Orange crush: 15% of your colours in orange.",
+      "check": {
+        "type": "color_hue",
+        "hueFrom": 15,
+        "hueTo": 40,
+        "minArea": 0.15
+      }
+    },
+    {
+      "id": "purple_reign",
+      "text": "Purple reign: 15% of your colours in purple.",
+      "check": {
+        "type": "color_hue",
+        "hueFrom": 260,
+        "hueTo": 300,
+        "minArea": 0.15
+      }
+    },
+    {
+      "id": "teal_dream",
+      "text": "Teal dream: 12% of your colours in teal.",
+      "check": {
+        "type": "color_hue",
+        "hueFrom": 165,
+        "hueTo": 195,
+        "minArea": 0.12
+      }
+    },
+    {
+      "id": "kitchen_crew",
+      "text": "Snack station: add 2 kitchen or bath pieces.",
+      "check": {
+        "type": "category",
+        "category": "kitchen_bath",
+        "min": 2
+      }
+    },
+    {
+      "id": "textile_touch",
+      "text": "Soften it up: 3 textiles (pillows, throws, curtains).",
+      "check": {
+        "type": "category",
+        "category": "textiles",
+        "min": 3
+      }
+    },
+    {
+      "id": "storage_smart",
+      "text": "Tidy up: add 2 storage pieces.",
+      "check": {
+        "type": "category",
+        "category": "storage",
+        "min": 2
+      }
+    },
+    {
+      "id": "table_talk",
+      "text": "Somewhere to put things: 2 tables or desks.",
+      "check": {
+        "type": "category",
+        "category": "tables",
+        "min": 2
+      }
+    },
+    {
+      "id": "showpieces",
+      "text": "Wow factor: include 2 showpieces.",
+      "check": {
+        "type": "tag",
+        "tag": "focal_candidate",
+        "min": 2
+      }
+    },
+    {
+      "id": "tiny_things",
+      "text": "Little details: add 5 small decorations.",
+      "check": {
+        "type": "tag",
+        "tag": "decor_small",
+        "min": 5
+      }
+    },
+    {
+      "id": "mirror_mirror",
+      "text": "Mirror, mirror: hang a mirror.",
+      "check": {
+        "type": "tag",
+        "tag": "mirror",
+        "min": 1
+      }
+    },
+    {
+      "id": "tick_tock",
+      "text": "Tick tock: add a clock.",
+      "check": {
+        "type": "tag",
+        "tag": "clock",
+        "min": 1
+      }
+    },
+    {
+      "id": "curtain_call",
+      "text": "Curtain call: dress 2 windows or walls with curtains.",
+      "check": {
+        "type": "tag",
+        "tag": "curtain",
+        "min": 2
+      }
+    },
+    {
+      "id": "shelf_life",
+      "text": "Shelf life: add 2 shelves.",
+      "check": {
+        "type": "tag",
+        "tag": "shelf",
+        "min": 2
+      }
+    },
+    {
+      "id": "sleepover",
+      "text": "Sleepover! Make room for 2 beds.",
+      "check": {
+        "type": "tag",
+        "tag": "bed",
+        "min": 2
+      }
+    },
+    {
+      "id": "screen_time",
+      "text": "Movie night: add a big screen.",
+      "check": {
+        "type": "tag",
+        "tag": "screen_large",
+        "min": 1
+      }
+    },
+    {
+      "id": "fishy_friends",
+      "text": "Fishy friends: add an aquarium.",
+      "check": {
+        "type": "count",
+        "family": "aquarium",
+        "min": 1
+      }
+    },
+    {
+      "id": "tree_inside",
+      "text": "A tree indoors? Why not! Add an indoor tree.",
+      "check": {
+        "type": "count",
+        "family": "tree_indoor",
+        "min": 1
+      }
+    },
+    {
+      "id": "flower_power",
+      "text": "Flower power: 3 floral touches.",
+      "check": {
+        "type": "tag",
+        "tag": "floral",
+        "min": 3
+      }
+    },
+    {
+      "id": "sparkle_glow",
+      "text": "Add some sparkle: 3 glowing items.",
+      "check": {
+        "type": "tag",
+        "tag": "glow",
+        "min": 3
+      }
+    },
+    {
+      "id": "gold_touch",
+      "text": "The golden touch: 2 gold or brass items.",
+      "check": {
+        "type": "tag",
+        "tag": "gold",
+        "min": 2
+      }
+    },
+    {
+      "id": "wood_works",
+      "text": "Wood works: 4 wooden pieces.",
+      "check": {
+        "type": "tag",
+        "tag": "wood",
+        "min": 4
+      }
+    },
+    {
+      "id": "soft_touch",
+      "text": "Soft and snuggly: 5 soft items.",
+      "check": {
+        "type": "tag",
+        "tag": "soft",
+        "min": 5
+      }
+    },
+    {
+      "id": "bake_sale",
+      "text": "Bake sale! Add 2 sweet treats.",
+      "check": {
+        "type": "tag",
+        "tag": "pastry",
+        "min": 2
+      }
+    },
+    {
+      "id": "starry_night",
+      "text": "Starry night: 2 space-themed items.",
+      "check": {
+        "type": "tag",
+        "tag": "space",
+        "min": 2
+      }
+    },
+    {
+      "id": "snow_day",
+      "text": "Snow day: 2 wintry items.",
+      "check": {
+        "type": "tag",
+        "tag": "winter",
+        "min": 2
+      }
+    },
+    {
+      "id": "fireside",
+      "text": "Gather round: add a fireplace.",
+      "check": {
+        "type": "tag",
+        "tag": "fireplace",
+        "min": 1
+      }
+    },
+    {
+      "id": "fountain_feature",
+      "text": "Make a splash: add a fountain.",
+      "check": {
+        "type": "count",
+        "family": "fountain",
+        "min": 1
+      }
+    },
+    {
+      "id": "disco_fever",
+      "text": "Disco fever: hang a mirror ball.",
+      "check": {
+        "type": "count",
+        "family": "disco_ball",
+        "min": 1
+      }
+    },
+    {
+      "id": "treasure_hunt",
+      "text": "Treasure hunt: 2 treasure-y items.",
+      "check": {
+        "type": "tag",
+        "tag": "treasure",
+        "min": 2
+      }
+    },
+    {
+      "id": "robot_friend",
+      "text": "Make a friend: add a robot buddy.",
+      "check": {
+        "type": "count",
+        "family": "robot_buddy",
+        "min": 1
+      }
+    },
+    {
+      "id": "surf_shack",
+      "text": "Surf's up: lean a surfboard somewhere.",
+      "check": {
+        "type": "count",
+        "family": "surfboard",
+        "min": 1
+      }
+    },
+    {
+      "id": "candle_trio",
+      "text": "Candle trio: place 3 Candle Clusters.",
+      "check": {
+        "type": "count",
+        "itemId": "candle_cluster",
+        "min": 3
+      }
+    },
+    {
+      "id": "plant_parade",
+      "text": "Plant parade: 6 plants of any kind.",
+      "check": {
+        "type": "category",
+        "category": "plants",
+        "min": 6
+      }
+    },
+    {
+      "id": "light_it_low",
+      "text": "Light at every level: 2 ceiling lights.",
+      "check": {
+        "type": "tag",
+        "tag": "lamp_ceiling",
+        "min": 2
+      }
+    },
+    {
+      "id": "game_on",
+      "text": "Game on: add 2 games or arcade machines.",
+      "check": {
+        "type": "tag",
+        "tag": "gaming",
+        "min": 2
+      }
+    }
+  ]
+}

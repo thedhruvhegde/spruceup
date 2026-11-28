@@ -1,0 +1,70 @@
+{
+  "id": "sculpture_abstract_scifi",
+  "name": "Floating Orb Sculpture",
+  "family": "sculpture_abstract",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "plinth",
+    "form",
+    "accent"
+  ],
+  "defaultColors": {
+    "plinth": "#F7FAFC",
+    "form": "#E6ECF2",
+    "accent": "#2EC4E6"
+  },
+  "materialOptions": {
+    "plinth": [
+      "stone",
+      "marble",
+      "wood"
+    ],
+    "form": [
+      "metal",
+      "stone",
+      "marble",
+      "glass"
+    ],
+    "accent": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "art": 1.0,
+    "scifi": 1.0,
+    "modern": 0.5,
+    "tech": 0.5,
+    "chrome": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "sculpture_abstract"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "pendant_cluster_jazz",
+  "name": "Jazz Club Pendants",
+  "family": "pendant_cluster",
+  "category": "lighting",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "canopy",
+    "cord",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "canopy": "#1A1218",
+    "cord": "#1A1218",
+    "shade": "#5A1F3A",
+    "bulb": "#FFB86A"
+  },
+  "materialOptions": {
+    "canopy": [
+      "metal"
+    ],
+    "cord": [
+      "metal",
+      "fabric"
+    ],
+    "shade": [
+      "glass",
+      "metal",
+      "fabric"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "music": 0.8,
+    "luxury": 0.6,
+    "velvet": 0.5
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB86A",
+    "defaultBrightness": 1.6,
+    "defaultRange": 18,
+    "castsShadows": true
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pendant_cluster"
+  }
+}

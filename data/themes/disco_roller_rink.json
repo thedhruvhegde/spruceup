@@ -1,0 +1,51 @@
+{
+  "id": "disco_roller_rink",
+  "title": "A Disco Roller Rink",
+  "blurb": "Mirror balls, a light-up floor and a jukebox.",
+  "family": "retro",
+  "requiredTags": {
+    "disco": 1.0,
+    "seventies": 0.7,
+    "glow": 0.5
+  },
+  "bonusTags": {
+    "music": 0.3,
+    "festive": 0.3
+  },
+  "offThemeTags": {
+    "rustic": -0.4,
+    "zen": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        260,
+        320
+      ],
+      [
+        35,
+        55
+      ]
+    ],
+    "saturation": [
+      0.4,
+      0.85
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.3,
+      0.65
+    ],
+    "warmth": [
+      0.4,
+      0.8
+    ]
+  },
+  "difficulty": 2,
+  "template": "long_rect",
+  "twists": [
+    "disco_fever",
+    "purple_reign"
+  ]
+}

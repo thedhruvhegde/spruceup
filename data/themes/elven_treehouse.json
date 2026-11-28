@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 3,
-  "template": "loft_mezzanine"
+  "template": "loft_mezzanine",
+  "twists": [
+    "three_plants",
+    "sparkle_glow"
+  ]
 }

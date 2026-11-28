@@ -667,7 +667,7 @@ FAMILIES: dict[str, dict] = {
 
 # Light colors: candles & fires stay warm regardless of flavor.
 WARM_FLAME = "#FFB25A"
-FLAME_FAMILIES = {"candle_cluster", "candelabra", "fireplace", "chandelier", "lantern"}
+FLAME_FAMILIES = {"candle_cluster", "candelabra", "fireplace", "chandelier", "lantern", "holiday_tree"}
 
 # --------------------------------------------------------------------------- items
 # (family, flavor, overrides). Overrides: id, name, fp, h, extra (themeTags),
@@ -1018,6 +1018,596 @@ LEGACY: list[dict] = [
     },
 ]
 
+# =========================================================================== wave 2
+# Content agent, wave 2 (docs/WAVE2.md). Everything below only APPENDS: wave-1
+# families, flavors, items and variants keep their order, so every wave-1 id,
+# unlock and colour stays byte-identical. New items use the wave-2 procedural
+# family keys, with the slot contract in src/shared/Catalog/Procedural/Families.luau
+# (checked by check_slot_contract below).
+
+TAGS.update({
+    "robots": ("genre", "robots, droids, friendly machines"),
+    "coffee": ("object", "coffee, cafés, espresso bars"),
+    "disco": ("genre", "mirror balls, dance floors, roller rinks"),
+})
+
+FLAVORS.update({
+    "fairy": dict(adj="Fairy", pal=pal("#8FC9A0", "#F6D6E8", "#F2B84B", "#4E6B4A", "#FFF6FA", "#FFE89A"),
+                  tags={"fantasy": 1.0, "cute": 0.5, "forest": 0.4, "pastel": 0.3}),
+    "disco": dict(adj="Disco", pal=pal("#B9B6C9", "#6A3FA0", "#F2C14E", "#1E1730", "#EDE8FF", "#FF6FD0"),
+                  tags={"disco": 1.0, "seventies": 0.5, "festive": 0.5, "glow": 0.4}),
+    "robot": dict(adj="Robo", pal=pal("#C9D3DC", "#7FA3BF", "#F2A33A", "#2E3742", "#EEF3F7", "#6FE8FF"),
+                  tags={"robots": 1.0, "scifi": 0.5, "tech": 0.5}),
+    "cafe": dict(adj="Café", pal=pal("#8A5A3C", "#E8D5BC", "#3F6E5A", "#3B2A20", "#F6EEE2", "#FFC98A"),
+                 tags={"coffee": 1.0, "cozy": 0.5, "kitchen": 0.3}),
+    "desert": dict(adj="Desert", pal=pal("#D9A066", "#F0D9B5", "#6E9B5A", "#7A4E2E", "#FBF1E0", "#FFC46A"),
+                   tags={"summer": 0.7, "rustic": 0.6, "nature": 0.5}),
+    "valentine": dict(adj="Sweetheart", pal=pal("#E86A8A", "#F8C8D4", "#C23B5A", "#6B2A3A", "#FFF0F3", "#FF9AB8"),
+                      tags={"cute": 0.7, "pastel": 0.6, "festive": 0.5, "floral": 0.3}),
+    "jazz": dict(adj="Jazz", pal=pal("#5A1F3A", "#8E3B62", "#D4A93A", "#1A1218", "#E8D9C0", "#FFB86A"),
+                 tags={"music": 0.8, "luxury": 0.6, "velvet": 0.5}),
+    "yacht": dict(adj="Yacht", pal=pal("#F4F4F0", "#2F5D8A", "#C9A15A", "#1E2E44", "#FFFFFF", "#FFE9B8"),
+                  tags={"ocean": 0.8, "luxury": 0.6, "modern": 0.3}),
+    "candy": dict(adj="Gumdrop", pal=pal("#FF7EB6", "#B8F2E6", "#FFD166", "#7A4E9A", "#FFF5FB", "#FF9AE0"),
+                  tags={"candy": 1.0, "colorful": 0.6, "cute": 0.4}),
+})
+
+ROLE_MATS = {
+    "main": ["wood", "metal", "plastic", "fabric"],
+    "soft": ["fabric", "leather"],
+    "accent": ["metal", "wood", "plastic"],
+    "dark": ["metal", "wood"],
+    "light": ["fabric", "plastic", "glass"],
+    "glow": ["neon", "glass"],
+}
+
+
+def fam2(cat: str, fp: tuple[float, float], h: float, noun: str, slots: list[tuple[str, str]], tags: list[str],
+         tt: dict, mats: dict | None = None, **kw) -> dict:
+    """Wave-2 family: slots in builder order, materials default from the palette role."""
+    m = {s: list(ROLE_MATS[role]) for s, role in slots}
+    m.update(mats or {})
+    d = dict(cat=cat, fp=fp, h=h, noun=noun, slots=dict(slots), mats=m, tags=tags, tt=tt, mounts=kw.pop("mounts", m_none))
+    d.update(kw)
+    return d
+
+
+def m_at(y: float, accepts: list[str], name: str = "top"):
+    return lambda w, d, h: [mp(name, 0, min(y, h), 0, accepts, (w - 0.5, d - 0.5))]
+
+
+def m_seat_at(y: float):
+    return lambda w, d, h: [mp("seat", 0, min(y, h), 0, SEAT_ACCEPTS)]
+
+
+W2: dict[str, dict] = {
+    # ---- seating
+    "egg_chair": fam2("seating", (3.0, 3.0), 4.5, "Egg Chair", [("shell", "main"), ("cushion", "soft"), ("base", "dark")],
+                      ["seat", "focal_candidate"], {"soft": 0.4, "modern": 0.4}, clear=[1.5, 0, 0, 0], mounts=m_seat_at(1.8)),
+    "swing_chair": fam2("seating", (3.5, 3.5), 7.0, "Swing Chair", [("stand", "dark"), ("basket", "main"), ("cushion", "soft")],
+                        ["seat", "focal_candidate"], {"cozy": 0.4, "soft": 0.4}, mats={"basket": ["wood", "fabric", "plastic"]},
+                        clear=[1.5, 0, 0, 0], mounts=m_seat_at(2.2)),
+    "hammock": fam2("seating", (7.0, 2.5), 4.0, "Hammock", [("stand", "dark"), ("net", "main"), ("pillow", "soft")],
+                    ["seat"], {"summer": 0.5, "soft": 0.4}, mats={"net": ["fabric"]}, clear=[1.0, 1.0, 0, 0], mounts=m_seat_at(2.0)),
+    "pouf": fam2("seating", (1.5, 1.5), 1.25, "Pouf", [("body", "main"), ("band", "accent")], ["seat"], {"soft": 0.7},
+                 mats={"body": ["fabric", "leather"], "band": ["fabric", "leather"]}),
+    "ottoman_round": fam2("seating", (2.5, 2.5), 1.5, "Drum Ottoman", [("top", "soft"), ("base", "main"), ("legs", "dark")],
+                          ["seat"], {"soft": 0.6}, mounts=m_at(1.5, ["throw", "pillow", "decor_small", "book"])),
+    "villain_chair": fam2("seating", (3.5, 3.5), 5.0, "Swivel Throne", [("shell", "main"), ("cushion", "soft"), ("base", "dark"), ("trim", "accent")],
+                          ["seat", "focal_candidate"], {"villain": 0.6, "luxury": 0.3}, clear=[1.5, 0, 0, 0], mounts=m_seat_at(1.8)),
+    # ---- beds
+    "bunk_bed": fam2("beds", (4.0, 7.5), 7.0, "Bunk Bed", [("frame", "main"), ("mattress", "light"), ("blanket", "soft"), ("pillow", "light")],
+                     ["bed", "focal_candidate"], {"sleep": 1.0, "kids": 0.4}, mats={"frame": ["wood", "metal"], "mattress": ["fabric"], "blanket": ["fabric"], "pillow": ["fabric"]},
+                     clear=[1.0, 0, 0, 1.0], mounts=m_bed),
+    "canopy_bed": fam2("beds", (6.0, 7.5), 8.0, "Canopy Bed", [("frame", "main"), ("mattress", "light"), ("blanket", "soft"), ("pillow", "light"), ("drape", "accent")],
+                       ["bed", "focal_candidate"], {"sleep": 1.0, "soft": 0.4},
+                       mats={"frame": ["wood", "metal"], "mattress": ["fabric"], "blanket": ["fabric"], "pillow": ["fabric"], "drape": ["fabric"]},
+                       clear=[1.0, 0, 1.0, 1.0], mounts=m_bed),
+    "crib_nook": fam2("beds", (3.5, 5.0), 3.5, "Snooze Nook", [("frame", "main"), ("bars", "light"), ("mattress", "soft"), ("mobile", "accent")],
+                      ["bed"], {"sleep": 1.0, "cute": 0.5}, mats={"mattress": ["fabric"]},
+                      mounts=lambda w, d, h: [mp("pillow", 0, 1.4, d / 2 - 1.0, ["pillow", "plush"]), mp("blanket", 0, 1.4, -d / 6, ["throw", "plush"])]),
+    # ---- tables
+    "gaming_desk": fam2("tables", (5.5, 2.5), 4.5, "Gaming Desk", [("top", "main"), ("frame", "dark"), ("screen", "glow"), ("accent", "accent")],
+                        ["table_surface", "desk", "screen_large"], {"gaming": 1.0, "tech": 0.6, "study": 0.3}, clear=[1.5, 0, 0, 0],
+                        mounts=lambda w, d, h: m_top(w, d, 2.75)),
+    "hologram_table": fam2("tables", (3.0, 3.0), 4.0, "Hologram Table", [("base", "dark"), ("top", "main"), ("holo", "glow")],
+                           ["table_surface", "focal_candidate"], {"scifi": 0.8, "tech": 0.6, "glow": 0.4}, clear=[1.0, 1.0, 1.0, 1.0]),
+    # ---- storage
+    "toy_chest": fam2("storage", (3.0, 2.0), 2.25, "Toy Chest", [("body", "main"), ("lid", "soft"), ("trim", "accent")],
+                      ["storage", "toy"], {"toys": 1.0, "kids": 0.5}, mounts=m_lid),
+    "potion_shelf": fam2("storage", (3.0, 1.5), 5.0, "Potion Shelf", [("frame", "main"), ("bottles", "glow"), ("corks", "accent")],
+                         ["storage", "shelf"], {"arcane": 0.8, "science": 0.5, "glow": 0.3}, mats={"bottles": ["glass", "neon"]}, mounts=m_shelves),
+    "treasure_chest": fam2("storage", (3.0, 2.0), 2.25, "Treasure Chest", [("body", "main"), ("bands", "dark"), ("lock", "accent"), ("treasure", "glow")],
+                           ["storage"], {"treasure": 1.0, "gold": 0.5, "pirate": 0.4}, mats={"treasure": ["metal", "glass", "neon"]}, mounts=m_lid),
+    "trophy_case": fam2("storage", (3.0, 1.5), 6.0, "Trophy Case", [("cabinet", "main"), ("glass", "soft"), ("shelves", "light"), ("trophies", "accent")],
+                        ["storage", "shelf", "focal_candidate"], {"sports": 0.8, "gold": 0.4}, mats={"glass": ["glass"], "shelves": ["wood", "glass", "metal"]},
+                        clear=[1.5, 0, 0, 0], mounts=m_shelves),
+    # ---- kitchen & bath
+    "kitchen_island": fam2("kitchen_bath", (6.0, 3.0), 3.25, "Kitchen Island", [("base", "main"), ("top", "light"), ("handles", "accent")],
+                           ["table_surface", "appliance"], {"kitchen": 1.0}, mats={"top": ["marble", "stone", "wood", "tile"]},
+                           clear=[1.5, 1.5, 0, 0], mounts=m_counter),
+    "coffee_machine": fam2("kitchen_bath", (1.5, 1.0), 1.75, "Coffee Machine", [("body", "main"), ("trim", "dark"), ("cup", "light"), ("accent", "accent")],
+                           ["appliance", "kitchen_item"], {"coffee": 1.0, "kitchen": 0.7}),
+    "clawfoot_tub": fam2("kitchen_bath", (5.5, 3.0), 3.0, "Clawfoot Tub", [("tub", "light"), ("shell", "main"), ("feet", "accent"), ("water", "soft")],
+                         ["bath", "focal_candidate"], {"bath": 1.0, "vintage": 0.5}, mats={"tub": ["marble", "metal", "stone"], "water": ["glass"]},
+                         clear=[1.0, 0, 0, 0]),
+    "shower_glass": fam2("kitchen_bath", (3.0, 3.0), 8.0, "Glass Shower", [("tray", "light"), ("glass", "soft"), ("frame", "accent")],
+                         ["bath"], {"bath": 1.0, "glass": 0.5}, mats={"tray": ["tile", "stone", "marble"], "glass": ["glass"]}, clear=[1.5, 0, 0, 0]),
+    "vanity": fam2("kitchen_bath", (3.5, 2.0), 7.0, "Bathroom Vanity", [("cabinet", "main"), ("top", "light"), ("mirror", "soft"), ("trim", "accent")],
+                   ["sink", "mirror", "table_surface"], {"bath": 0.8, "mirror": 0.6}, mats={"top": ["marble", "stone", "tile"], "mirror": ["glass"]},
+                   clear=[1.5, 0, 0, 0], mounts=m_at(3.0, ["decor_small", "plant_small", "candle", "lamp_small"])),
+    "bakery_display": fam2("kitchen_bath", (5.0, 2.5), 4.0, "Bakery Display", [("case", "main"), ("glass", "soft"), ("treats", "accent"), ("trim", "light")],
+                           ["table_surface", "focal_candidate"], {"bakery": 1.0, "pastry": 0.8}, mats={"glass": ["glass"]},
+                           clear=[1.5, 0, 0, 0], mounts=m_counter),
+    # ---- props
+    "arcade_cabinet": fam2("props", (2.5, 2.5), 6.5, "Arcade Machine", [("cabinet", "main"), ("trim", "dark"), ("screen", "glow"), ("buttons", "accent")],
+                           ["focal_candidate", "screen_large"], {"gaming": 1.0, "retro": 0.4}, clear=[1.5, 0, 0, 0]),
+    "pinball": fam2("props", (2.5, 5.0), 4.5, "Pinball Machine", [("cabinet", "main"), ("legs", "dark"), ("playfield", "accent"), ("backglass", "glow")],
+                    ["focal_candidate"], {"gaming": 1.0, "retro": 0.5, "glow": 0.3}, clear=[1.5, 0, 0, 0]),
+    "piano": fam2("props", (5.0, 2.5), 4.5, "Piano", [("body", "main"), ("keys", "light"), ("sharps", "dark"), ("trim", "accent")],
+                  ["music_item", "focal_candidate"], {"music": 1.0, "classic": 0.3}, mats={"body": ["wood", "plastic"], "keys": ["plastic"], "sharps": ["plastic"]},
+                  clear=[1.5, 0, 0, 0], mounts=m_at(4.5, ["candle", "decor_small", "plant_small", "lamp_small", "clock_small"])),
+    "guitar_stand": fam2("props", (1.5, 1.5), 4.0, "Guitar on Stand", [("stand", "dark"), ("body", "main"), ("neck", "accent")],
+                         ["music_item"], {"music": 1.0}),
+    "drum_kit": fam2("props", (4.5, 3.5), 3.5, "Drum Kit", [("shells", "main"), ("heads", "light"), ("cymbals", "accent"), ("stands", "dark")],
+                     ["music_item", "focal_candidate"], {"music": 1.0}, mats={"cymbals": ["metal"]}, clear=[1.0, 0, 0, 0]),
+    "jukebox": fam2("props", (2.5, 2.0), 5.0, "Jukebox", [("cabinet", "main"), ("glow", "glow"), ("grille", "dark"), ("trim", "accent")],
+                    ["music_item", "focal_candidate"], {"music": 1.0, "retro": 0.6, "glow": 0.3}, clear=[1.0, 0, 0, 0]),
+    "tv_retro": fam2("props", (2.5, 2.0), 3.0, "Retro TV", [("cabinet", "main"), ("screen", "glow"), ("knobs", "accent"), ("legs", "dark")],
+                     ["screen_large"], {"retro": 0.7, "vintage": 0.5, "tech": 0.4}, mounts=m_top_one),
+    "rocking_horse": fam2("props", (3.0, 1.5), 3.0, "Rocking Horse", [("body", "main"), ("mane", "dark"), ("rockers", "accent"), ("saddle", "soft")],
+                          ["toy"], {"toys": 1.0, "kids": 0.5, "vintage": 0.3}),
+    "dollhouse": fam2("props", (3.0, 1.5), 3.5, "Dollhouse", [("walls", "light"), ("roof", "main"), ("trim", "accent"), ("windows", "soft")],
+                      ["toy"], {"toys": 1.0, "kids": 0.5, "cute": 0.5}),
+    "sculpture_abstract": fam2("props", (1.5, 1.5), 4.0, "Abstract Sculpture", [("plinth", "light"), ("form", "main"), ("accent", "accent")],
+                               ["focal_candidate"], {"art": 1.0, "modern": 0.5}, mats={"plinth": ["stone", "marble", "wood"], "form": ["metal", "stone", "marble", "glass"]}),
+    "pumpkin_stack": fam2("props", (2.0, 2.0), 3.0, "Pumpkin Stack", [("pumpkin", "main"), ("stem", "dark"), ("leaves", "accent")],
+                          [], {"halloween": 0.8, "autumn": 0.8}, mats={"pumpkin": ["plastic"], "stem": ["wood", "plastic"], "leaves": ["plastic", "fabric"]}),
+    "snowman_plush": fam2("props", (1.5, 1.5), 2.5, "Snowman Plush", [("snow", "light"), ("scarf", "main"), ("hat", "dark"), ("buttons", "accent")],
+                          ["plush", "toy"], {"winter": 1.0, "plush": 0.8, "cute": 0.6}, mats={"snow": ["fabric"], "scarf": ["fabric"], "hat": ["fabric"], "buttons": ["plastic"]}),
+    "crystal_ball": fam2("props", (1.0, 1.0), 1.5, "Crystal Ball", [("stand", "dark"), ("orb", "glow"), ("trim", "accent")],
+                         ["decor_small"], {"crystal": 0.8, "arcane": 0.7, "glow": 0.3}, mats={"orb": ["glass", "neon"]}),
+    "robot_buddy": fam2("props", (1.5, 1.5), 3.0, "Robot Buddy", [("body", "main"), ("face", "dark"), ("eyes", "glow"), ("accent", "accent")],
+                        ["toy"], {"robots": 1.0, "tech": 0.4, "cute": 0.4}),
+    "server_rack": fam2("props", (2.0, 2.5), 7.0, "Server Rack", [("cabinet", "dark"), ("panels", "main"), ("leds", "glow")],
+                        [], {"tech": 1.0, "scifi": 0.3}, mats={"cabinet": ["metal"], "panels": ["metal", "plastic"]}, clear=[1.5, 0, 0, 0]),
+    "control_console": fam2("props", (5.0, 2.5), 4.0, "Command Console", [("body", "main"), ("panel", "dark"), ("screens", "glow"), ("buttons", "accent")],
+                            ["focal_candidate", "screen_large"], {"tech": 0.8, "scifi": 0.6}, clear=[1.5, 0, 0, 0]),
+    "ice_cream_cart": fam2("props", (4.0, 2.5), 6.0, "Ice Cream Cart", [("cart", "main"), ("umbrella", "soft"), ("wheels", "dark"), ("scoops", "accent")],
+                           ["focal_candidate"], {"summer": 0.8, "candy": 0.6, "pastry": 0.3}, mats={"umbrella": ["fabric"], "scoops": ["plastic"]}),
+    "fountain": fam2("props", (4.0, 4.0), 3.5, "Fountain", [("basin", "main"), ("water", "soft"), ("spout", "accent")],
+                     ["focal_candidate"], {"garden": 0.8, "stone": 0.5, "nature": 0.3},
+                     mats={"basin": ["stone", "marble", "tile", "metal"], "water": ["glass"], "spout": ["stone", "metal", "marble"]}),
+    "bird_cage": fam2("props", (1.5, 1.5), 3.5, "Bird Cage", [("cage", "accent"), ("base", "dark"), ("bird", "main")],
+                      [], {"vintage": 0.5, "garden": 0.4, "nature": 0.3}, mats={"bird": ["plastic", "fabric"]}),
+    "coat_rack": fam2("props", (1.5, 1.5), 6.0, "Coat Rack", [("pole", "main"), ("hooks", "accent"), ("base", "dark")],
+                      ["storage"], {"classic": 0.3}),
+    "umbrella_stand": fam2("props", (1.0, 1.0), 2.5, "Umbrella Stand", [("stand", "main"), ("umbrellas", "accent"), ("handles", "dark")],
+                           ["storage"], {"vintage": 0.3}, mats={"umbrellas": ["fabric"]}),
+    "magazine_rack": fam2("props", (1.5, 1.0), 1.5, "Magazine Rack", [("frame", "main"), ("magazines", "accent")],
+                          ["book"], {"books": 0.6, "retro": 0.3}, mats={"magazines": ["plastic", "fabric"]}),
+    # ---- plants
+    "terrarium": fam2("plants", (1.5, 1.5), 2.0, "Terrarium", [("glass", "soft"), ("plants", "main"), ("base", "dark")],
+                      ["plant", "plant_small", "decor_small"], {"plants": 0.8, "nature": 0.5, "glass": 0.4},
+                      mats={"glass": ["glass"], "plants": ["plastic"]}, fixed_pal={"plants": "#5E9B4A"}),
+    "bonsai": fam2("plants", (1.5, 1.0), 1.5, "Bonsai", [("pot", "accent"), ("trunk", "dark"), ("leaves", "main")],
+                   ["plant", "plant_small"], {"plants": 0.8, "zen": 0.7, "japanese": 0.5},
+                   mats={"pot": ["stone", "tile", "plastic"], "trunk": ["wood"], "leaves": ["plastic"]}, fixed_pal={"leaves": "#4E8F44"}),
+    "cactus": fam2("plants", (1.0, 1.0), 2.5, "Cactus", [("pot", "accent"), ("cactus", "main"), ("flower", "soft")],
+                   ["plant", "plant_small"], {"plants": 0.8, "summer": 0.4, "nature": 0.3},
+                   mats={"pot": ["stone", "tile", "plastic"], "cactus": ["plastic"], "flower": ["plastic", "fabric"]}, fixed_pal={"cactus": "#5E9B4A"}),
+    "tree_indoor": fam2("plants", (3.5, 3.5), 8.0, "Indoor Tree", [("pot", "accent"), ("trunk", "dark"), ("leaves", "main")],
+                        ["plant", "focal_candidate"], {"plants": 1.0, "nature": 0.6, "forest": 0.4},
+                        mats={"pot": ["stone", "wood", "metal", "tile"], "trunk": ["wood"], "leaves": ["plastic"]}, fixed_pal={"leaves": "#4E8F44"}),
+    # A light outside the lighting category: validate_data.py requires the
+    # "light_source" functional tag. Its glow stays warm (FLAME_FAMILIES).
+    "holiday_tree": fam2("plants", (4.0, 4.0), 9.0, "Holiday Tree", [("pot", "accent"), ("tree", "main"), ("ornaments", "glow"), ("star", "light")],
+                         ["plant", "focal_candidate", "light_source"], {"holiday": 1.0, "festive": 0.8, "winter": 0.5},
+                         light=L("point", 1.0, 12),
+                         mats={"pot": ["stone", "wood", "metal", "fabric"], "tree": ["plastic"], "ornaments": ["glass", "metal", "plastic"], "star": ["metal", "neon"]},
+                         fixed_pal={"tree": "#2F7D4A"}),
+    # ---- wall decor
+    "ship_wheel": fam2("wall_decor", (3.0, 0.5), 3.0, "Ship's Wheel", [("wheel", "main"), ("hub", "accent")],
+                       ["wall_art"], {"pirate": 1.0, "ocean": 0.6, "wood": 0.3}, mats={"wheel": ["wood", "metal"]}, surf=["wall"]),
+    "monitor_wall": fam2("wall_decor", (6.0, 1.0), 4.0, "Monitor Wall", [("frame", "dark"), ("screens", "glow")],
+                         ["wall_art", "screen_large"], {"tech": 1.0, "scifi": 0.3}, surf=["wall"]),
+    "wall_shelf_floating": fam2("wall_decor", (3.0, 1.0), 0.5, "Floating Ledge", [("board", "main"), ("edge", "accent")],
+                                ["shelf"], {"minimal": 0.3}, mats={"board": ["wood", "glass", "metal", "stone"]}, surf=["wall"], mounts=m_wall_shelf),
+    "pegboard": fam2("wall_decor", (4.0, 0.5), 3.0, "Pegboard", [("board", "light"), ("pegs", "dark"), ("tools", "accent")],
+                     ["wall_art"], {"art": 0.3}, mats={"board": ["wood", "metal", "plastic"]}, surf=["wall"]),
+    # ---- structure
+    "room_divider": fam2("structure", (5.0, 1.0), 6.0, "Room Divider", [("frame", "main"), ("panel", "light"), ("trim", "accent")],
+                         ["structure"], {}, mats={"panel": ["fabric", "glass", "plaster", "wood"]}),
+    # ---- lighting
+    "disco_ball": fam2("lighting", (2.0, 2.0), 3.0, "Mirror Ball", [("ball", "light"), ("cord", "dark"), ("cap", "accent")],
+                       ["light", "lamp_ceiling", "focal_candidate"], {"disco": 1.0, "festive": 0.6, "glow": 0.5},
+                       mats={"ball": ["glass", "metal"]}, surf=["ceiling"], light=L("point", 1.5, 18)),
+    "neon_arch": fam2("lighting", (6.0, 1.0), 8.0, "Neon Arch", [("frame", "dark"), ("tube", "glow")],
+                      ["light", "focal_candidate"], {"neon": 1.0, "glow": 0.7}, mats={"tube": ["neon"]}, light=L("surface", 1.5, 14)),
+    "pendant_cluster": fam2("lighting", (3.0, 3.0), 3.0, "Pendant Cluster", [("canopy", "dark"), ("cord", "dark"), ("shade", "main"), ("bulb", "glow")],
+                            ["light", "lamp_ceiling"], {}, mats={"canopy": ["metal"], "cord": ["metal", "fabric"], "shade": ["glass", "metal", "fabric"], "bulb": ["glass"]},
+                            surf=["ceiling"], light=L("point", 1.6, 18, True)),
+}
+for _k, _v in W2.items():
+    _v["fb"] = _k
+    assert _k not in FAMILIES, _k
+FAMILIES.update(W2)
+
+def it(fam: str, flavor: str, name: str, extra: dict | None = None, free: bool = False, **kw) -> tuple[str, str, dict]:
+    ov = dict(name=name, **kw)
+    if extra:
+        ov["extra"] = extra
+    if free:
+        ov["free"] = True
+    return (fam, flavor, ov)
+
+
+ITEMS += [
+    # ---- seating
+    it("egg_chair", "modern", "Sleek Egg Chair"),
+    it("egg_chair", "scifi", "Orbital Egg Pod", {"space": 0.5, "chrome": 0.4}),
+    it("egg_chair", "seventies", "Groovy Bubble Chair"),
+    it("egg_chair", "fairy", "Petal Egg Chair", {"floral": 0.5}),
+    it("swing_chair", "beach", "Rattan Swing Chair", {"tropical": 0.6}),
+    it("swing_chair", "cozy", "Snuggle Swing Chair"),
+    it("swing_chair", "spring", "Blossom Swing Seat", {"garden": 0.6}),
+    it("hammock", "beach", "Beach Hammock", {"tropical": 0.5}),
+    it("hammock", "nature", "Forest Hammock"),
+    it("hammock", "pirate", "Deck Hammock", {"ocean": 0.4}),
+    it("pouf", "seventies", "Groovy Pouf"),
+    it("pouf", "candy", "Gumdrop Pouf", {"kids": 0.4}),
+    it("pouf", "desert", "Woven Desert Pouf"),
+    it("ottoman_round", "luxury", "Regal Drum Ottoman"),
+    it("ottoman_round", "jazz", "Velvet Jazz Ottoman"),
+    it("villain_chair", "villain", "Swivel Doom Chair"),
+    it("villain_chair", "space", "Starship Captain's Chair", {"tech": 0.4}),
+    it("villain_chair", "gothic", "Vampire Lord's Chair", {"velvet": 0.5}),
+    it("bean_bag", "kids", "Playful Bean Bag"),
+    it("bean_bag", "space", "Cosmic Bean Bag", {"kids": 0.3}),
+    it("chair", "cafe", "Coffeehouse Chair"),
+    it("chair", "robot", "Robo Workshop Chair"),
+    it("stool", "cafe", "Espresso Bar Stool"),
+    it("stool", "disco", "Roller Rink Stool"),
+    it("bench", "medieval", "Great Hall Bench", {"wood": 0.5}),
+    it("armchair", "jazz", "Velvet Club Chair"),
+    it("armchair", "fairy", "Toadstool Armchair", {"nature": 0.4}),
+    it("sofa", "jazz", "Velvet Lounge Sofa", {"soft": 0.6}),
+    it("sofa", "yacht", "Deck Lounge Sofa"),
+    it("sofa", "cozy", "Cozy Sectional", {"soft": 0.8}),
+    # ---- beds
+    it("bunk_bed", "kids", "Playful Bunk Bed", {"toys": 0.3}),
+    it("bunk_bed", "pirate", "Pirate Ship Bunks", {"kids": 0.6}),
+    it("bunk_bed", "space", "Rocket Bunk Bed", {"kids": 0.6}),
+    it("bunk_bed", "rustic", "Log Cabin Bunks", {"wood": 0.8}),
+    it("canopy_bed", "luxury", "Regal Canopy Bed", {"velvet": 0.5}),
+    it("canopy_bed", "fairy", "Fairy Canopy Bed"),
+    it("canopy_bed", "gothic", "Gothic Canopy Bed", {"velvet": 0.5}),
+    it("canopy_bed", "beach", "Breezy Canopy Bed", {"tropical": 0.4}),
+    it("canopy_bed", "japanese", "Zen Canopy Bed"),
+    it("crib_nook", "kids", "Cloud Snooze Nook", {"soft": 0.4}),
+    it("crib_nook", "cozy", "Cozy Reading Nook Bed", {"books": 0.3}),
+    it("crib_nook", "winter", "Snowflake Snooze Nook"),
+    it("bed", "seventies", "Groovy Waterbed"),
+    it("bed", "robot", "Robo Charging Bed"),
+    it("bed", "valentine", "Sweetheart Bed", {"soft": 0.6}),
+    it("bed", "modern", "Sleek Platform Bed", fp=(6.0, 7.5), h=2.5),
+    # ---- tables
+    it("gaming_desk", "neon", "Neon Battlestation"),
+    it("gaming_desk", "eighties", "Radical Gaming Desk"),
+    it("gaming_desk", "office", "Streamer Desk"),
+    it("gaming_desk", "robot", "Robo Tinker Desk"),
+    it("hologram_table", "scifi", "Orbital Holo Table"),
+    it("hologram_table", "villain", "Doom Plan Table"),
+    it("hologram_table", "space", "Star Chart Table"),
+    it("hologram_table", "arcane", "Scrying Table", {"crystal": 0.4}),
+    it("table", "cafe", "Café Long Table"),
+    it("table", "medieval", "Feast Table", {"wood": 0.6}),
+    it("table", "yacht", "Deck Dining Table"),
+    it("table", "fairy", "Mushroom Picnic Table", fp=(4.0, 3.0), h=2.0),
+    it("table_round", "jazz", "Cocktail Table", fp=(2.0, 2.0)),
+    it("table_round", "robot", "Gearwork Side Table", fp=(2.0, 2.0)),
+    it("table_round", "candy", "Lollipop Table"),
+    it("table_round", "desert", "Terracotta Side Table", fp=(2.0, 2.0), h=2.25),
+    it("desk", "space", "Mission Control Desk"),
+    it("desk", "rustic", "Rustic Writing Desk", {"wood": 0.8}),
+    it("desk", "cafe", "Laptop Café Counter Desk"),
+    # ---- storage
+    it("toy_chest", "kids", "Playful Toy Chest"),
+    it("toy_chest", "pirate", "Pirate Toy Chest", {"kids": 0.4}),
+    it("toy_chest", "winter", "Holiday Toy Chest"),
+    it("toy_chest", "spooky", "Creepy Toy Chest", {"kids": 0.3}),
+    it("potion_shelf", "arcane", "Apothecary Shelf"),
+    it("potion_shelf", "spooky", "Witch's Potion Rack"),
+    it("potion_shelf", "villain", "Mad Lab Shelf"),
+    it("treasure_chest", "pirate", "Pirate Loot Chest"),
+    it("treasure_chest", "fantasy", "Dragon Hoard Chest"),
+    it("treasure_chest", "ocean", "Sunken Treasure Chest", {"underwater": 0.6}),
+    it("trophy_case", "sports", "Champion Trophy Case"),
+    it("trophy_case", "classic", "Heirloom Display Case"),
+    it("trophy_case", "villain", "Trophy Case of Doom"),
+    it("bookshelf", "fairy", "Hollow Log Bookshelf"),
+    it("bookshelf", "medieval", "Castle Library Shelf", {"stone": 0.3}),
+    it("bookshelf", "cafe", "Café Book Nook"),
+    it("bookshelf", "space", "Starship Archive"),
+    it("dresser", "kids", "Rainbow Dresser"),
+    it("dresser", "luxury", "Regal Bureau", {"gold": 0.4}),
+    it("wardrobe", "kids", "Playful Wardrobe"),
+    it("nightstand", "kids", "Playful Bedside Box"),
+    # ---- lighting
+    it("disco_ball", "disco", "Mirror Disco Ball"),
+    it("disco_ball", "eighties", "Radical Mirror Ball"),
+    it("disco_ball", "winter", "Snowglobe Mirror Ball", {"disco": 0.6}),
+    it("neon_arch", "neon", "Neon Portal Arch"),
+    it("neon_arch", "eighties", "Synthwave Arch"),
+    it("neon_arch", "disco", "Roller Rink Arch", {"neon": 0.6}),
+    it("pendant_cluster", "modern", "Sleek Pendant Trio"),
+    it("pendant_cluster", "industrial", "Factory Bulb Cluster"),
+    it("pendant_cluster", "cafe", "Café Pendant Trio"),
+    it("pendant_cluster", "beach", "Rattan Pendant Trio"),
+    it("pendant_cluster", "jazz", "Jazz Club Pendants"),
+    it("chandelier", "fairy", "Firefly Chandelier"),
+    it("chandelier", "medieval", "Great Hall Chandelier", {"candlelight": 0.8}),
+    it("fireplace", "modern", "Sleek Linear Fireplace"),
+    it("fireplace", "gothic", "Gothic Hearth", {"candlelight": 0.4}),
+    it("fireplace", "winter", "Stocking Hearth"),
+    it("lava_lamp", "space", "Cosmic Lava Lamp"),
+    it("lava_lamp", "disco", "Disco Lava Lamp"),
+    it("floor_lamp", "jazz", "Jazz Club Floor Lamp"),
+    it("floor_lamp", "kids", "Playful Floor Lamp"),
+    it("table_lamp", "cafe", "Café Table Lamp"),
+    it("table_lamp", "beach", "Seashell Lamp", {"ocean": 0.4}),
+    it("string_lights", "fairy", "Firefly String Lights"),
+    it("string_lights", "halloween", "Pumpkin String Lights"),
+    it("string_lights", "valentine", "Heart String Lights"),
+    it("sconce", "medieval", "Castle Torch Sconce", {"fire": 0.5, "candlelight": 0.6}),
+    it("lantern", "fairy", "Glowworm Lantern"),
+    it("neon_sign", "cafe", "Open Late Café Sign", {"neon": 0.6}),
+    it("neon_sign", "robot", "Beep Boop Sign"),
+    it("paper_lantern", "valentine", "Heart Paper Lantern"),
+    # ---- rugs
+    it("rug_rect", "cafe", "Café Runner"),
+    it("rug_rect", "medieval", "Great Hall Runner", fp=(3.0, 8.0)),
+    it("rug_rect", "disco", "Light-Up Dance Mat", {"glow": 0.5}),
+    it("rug_rect", "space", "Starfield Rug"),
+    it("rug_rect", "kids", "Road Map Play Rug", {"toys": 0.6}),
+    it("rug_rect", "desert", "Kilim Rug"),
+    it("rug_rect", "luxury", "Regal Persian Rug"),
+    it("rug_rect", "winter", "Snowflake Rug"),
+    it("rug_round", "fairy", "Moss Ring Rug"),
+    it("rug_round", "jazz", "Velvet Round Rug"),
+    it("rug_round", "halloween", "Pumpkin Patch Rug"),
+    it("rug_round", "beach", "Sandy Jute Rug"),
+    it("rug_round", "japanese", "Woven Zen Mat"),
+    it("rug_round", "robot", "Gear Rug"),
+    it("rug_round", "valentine", "Heart Rug"),
+    it("rug_round", "candy", "Swirl Candy Rug"),
+    # ---- wall decor
+    it("ship_wheel", "pirate", "Captain's Wheel"),
+    it("ship_wheel", "ocean", "Nautical Wheel", {"beach": 0.4}),
+    it("ship_wheel", "yacht", "Yacht Helm Wheel"),
+    it("monitor_wall", "villain", "Surveillance Wall"),
+    it("monitor_wall", "scifi", "Orbital Status Wall"),
+    it("monitor_wall", "eighties", "Radical TV Wall", {"retro": 0.5}),
+    it("monitor_wall", "office", "Dashboard Wall"),
+    it("wall_shelf_floating", "minimal", "Simple Floating Ledge"),
+    it("wall_shelf_floating", "cafe", "Café Mug Ledge"),
+    it("wall_shelf_floating", "fairy", "Mushroom Ledge"),
+    it("pegboard", "art", "Craft Pegboard"),
+    it("pegboard", "industrial", "Tool Pegboard", {"pipes": 0.3}),
+    it("pegboard", "robot", "Robo Parts Pegboard"),
+    it("poster", "disco", "Roller Disco Poster"),
+    it("poster", "robot", "Friendly Robot Poster"),
+    it("poster", "cafe", "Café Menu Board"),
+    it("frame", "jazz", "Jazz Portrait"),
+    it("frame", "desert", "Desert Sunset Painting"),
+    it("mirror", "disco", "Mirror Tile Panel"),
+    it("clock_wall", "cafe", "Café Clock"),
+    it("tapestry", "fairy", "Fairy Tapestry"),
+    it("tapestry", "desert", "Woven Desert Hanging"),
+    # ---- plants
+    it("terrarium", "nature", "Mossy Terrarium"),
+    it("terrarium", "fairy", "Fairy Garden Terrarium"),
+    it("terrarium", "scifi", "Bio Dome Terrarium", {"space": 0.3}),
+    it("terrarium", "spooky", "Creepy Terrarium"),
+    it("bonsai", "japanese", "Zen Bonsai"),
+    it("bonsai", "minimal", "Simple Bonsai"),
+    it("bonsai", "fantasy", "Enchanted Bonsai"),
+    it("cactus", "desert", "Desert Saguaro"),
+    it("cactus", "beach", "Seaside Cactus"),
+    it("cactus", "kids", "Smiley Cactus"),
+    it("cactus", "seventies", "Groovy Cactus"),
+    it("tree_indoor", "nature", "Mossy Indoor Oak"),
+    it("tree_indoor", "fairy", "Fairy Blossom Tree", {"spring": 0.4}),
+    it("tree_indoor", "beach", "Indoor Palm Tree", {"tropical": 0.8}),
+    it("tree_indoor", "autumn", "Maple Tree"),
+    it("tree_indoor", "spooky", "Gnarled Dead Tree"),
+    it("holiday_tree", "winter", "Grand Holiday Tree"),
+    it("holiday_tree", "candy", "Candy Cane Tree", {"holiday": 0.8}),
+    it("holiday_tree", "modern", "Sleek Holiday Tree"),
+    it("hanging_plant", "beach", "Hanging Fern", {"tropical": 0.5}),
+    it("hanging_plant", "fairy", "Hanging Moss Ball"),
+    it("plant_pot", "cafe", "Café Herb Pot"),
+    it("plant_tall", "desert", "Potted Yucca"),
+    it("flower_vase", "valentine", "Rose Bouquet", {"floral": 1.0}),
+    it("flower_vase", "jazz", "Lily Vase"),
+    it("coral", "fairy", "Glowing Sea Coral", {"underwater": 0.8}),
+    # ---- textiles
+    it("pillow", "fairy", "Petal Pillow"),
+    it("pillow", "space", "Planet Pillow", {"kids": 0.3}),
+    it("pillow", "valentine", "Heart Pillow"),
+    it("pillow", "jazz", "Velvet Jazz Pillow"),
+    it("pillow", "disco", "Sequin Pillow"),
+    it("throw", "desert", "Woven Desert Throw"),
+    it("throw", "spooky", "Cobweb Throw"),
+    it("throw", "kids", "Rainbow Throw"),
+    it("curtain", "fairy", "Fairy Lace Curtains"),
+    it("curtain", "space", "Starry Night Curtains"),
+    it("curtain", "beach", "Breezy Beach Curtains"),
+    it("curtain", "jazz", "Velvet Stage Curtains"),
+    it("floor_cushion", "seventies", "Groovy Floor Cushion"),
+    it("floor_cushion", "kids", "Playful Floor Cushion"),
+    it("floor_cushion", "cafe", "Café Floor Cushion"),
+    # ---- kitchen & bath
+    it("kitchen_island", "modern", "Sleek Waterfall Island"),
+    it("kitchen_island", "rustic", "Butcher Block Island"),
+    it("kitchen_island", "space", "Moon Base Galley", {"tech": 0.3}),
+    it("kitchen_island", "bakery", "Pastry Prep Island"),
+    it("coffee_machine", "cafe", "Espresso Machine"),
+    it("coffee_machine", "modern", "Sleek Coffee Maker"),
+    it("coffee_machine", "office", "Office Coffee Pot"),
+    it("coffee_machine", "robot", "Robo Barista"),
+    it("clawfoot_tub", "classic", "Heirloom Clawfoot Tub"),
+    it("clawfoot_tub", "luxury", "Regal Clawfoot Tub"),
+    it("clawfoot_tub", "gothic", "Gothic Clawfoot Tub"),
+    it("shower_glass", "modern", "Sleek Rain Shower"),
+    it("shower_glass", "ocean", "Wave Shower"),
+    it("shower_glass", "scifi", "Sonic Shower Pod"),
+    it("vanity", "classic", "Classic Washstand"),
+    it("vanity", "modern", "Sleek Vanity"),
+    it("vanity", "luxury", "Regal Marble Vanity"),
+    it("bakery_display", "bakery", "Pastry Display Case"),
+    it("bakery_display", "valentine", "Sweetheart Bake Case"),
+    it("bakery_display", "cafe", "Café Pastry Case", {"bakery": 0.8}),
+    it("fridge", "cafe", "Café Milk Fridge"),
+    it("fridge", "space", "Moon Base Cold Locker"),
+    it("stove", "medieval", "Hearth Oven", {"fire": 0.5}),
+    it("stove", "modern", "Sleek Induction Range"),
+    it("counter", "cafe", "Café Counter"),
+    it("sink", "rustic", "Farmhouse Sink"),
+    it("bathtub", "japanese", "Cedar Soaking Tub", {"wood": 0.6, "zen": 0.6}),
+    # ---- props
+    it("arcade_cabinet", "eighties", "Radical Arcade Machine"),
+    it("arcade_cabinet", "neon", "Neon Arcade Machine"),
+    it("arcade_cabinet", "space", "Space Blasters Cabinet"),
+    it("pinball", "eighties", "Radical Pinball"),
+    it("pinball", "space", "Cosmic Pinball"),
+    it("pinball", "spooky", "Haunted Pinball"),
+    it("piano", "classic", "Classic Upright Piano"),
+    it("piano", "jazz", "Jazz Baby Grand"),
+    it("piano", "gothic", "Gothic Organ", {"dark_wood": 0.5}),
+    it("piano", "kids", "Toy Piano", {"toys": 0.6}, fp=(3.0, 1.5), h=2.5),
+    it("guitar_stand", "music", "Acoustic Guitar Stand"),
+    it("guitar_stand", "seventies", "Groovy Guitar Stand"),
+    it("guitar_stand", "jazz", "Jazz Bass Stand"),
+    it("drum_kit", "music", "Rockin' Drum Kit"),
+    it("drum_kit", "eighties", "Radical Drum Kit"),
+    it("jukebox", "seventies", "Groovy Jukebox"),
+    it("jukebox", "classic", "Classic Diner Jukebox", {"vintage": 0.5}),
+    it("jukebox", "disco", "Disco Jukebox"),
+    it("record_player", "jazz", "Jazz Turntable"),
+    it("tv_retro", "seventies", "Groovy Console TV"),
+    it("tv_retro", "classic", "Classic Tube TV"),
+    it("tv_retro", "eighties", "Radical Game TV", {"gaming": 0.5}),
+    it("rocking_horse", "kids", "Playful Rocking Horse"),
+    it("rocking_horse", "winter", "Holiday Rocking Horse"),
+    it("rocking_horse", "fantasy", "Unicorn Rocker", {"kids": 0.4}),
+    it("dollhouse", "kids", "Playful Dollhouse"),
+    it("dollhouse", "spooky", "Haunted Dollhouse"),
+    it("dollhouse", "classic", "Victorian Dollhouse"),
+    it("sculpture_abstract", "modern", "Sleek Swirl Sculpture"),
+    it("sculpture_abstract", "luxury", "Gilded Sculpture"),
+    it("sculpture_abstract", "scifi", "Floating Orb Sculpture"),
+    it("pumpkin_stack", "halloween", "Jack-o' Stack"),
+    it("pumpkin_stack", "autumn", "Harvest Pumpkin Stack"),
+    it("snowman_plush", "winter", "Frosty Snowman Plush"),
+    it("snowman_plush", "kids", "Playful Snowman Plush"),
+    it("crystal_ball", "arcane", "Seer's Crystal Ball"),
+    it("crystal_ball", "spooky", "Fortune Teller's Orb", {"halloween": 0.3}),
+    it("crystal_ball", "fairy", "Fairy Wishing Orb"),
+    it("robot_buddy", "robot", "Robo Pal"),
+    it("robot_buddy", "kids", "Toy Robot Buddy"),
+    it("robot_buddy", "space", "Astro Droid"),
+    it("robot_buddy", "villain", "Henchbot"),
+    it("server_rack", "villain", "Doom Mainframe"),
+    it("server_rack", "scifi", "Orbital Server Rack"),
+    it("server_rack", "robot", "Robo Brain Rack"),
+    it("control_console", "space", "Starship Bridge Console"),
+    it("control_console", "villain", "Doomsday Command Desk"),
+    it("control_console", "robot", "Robo Control Desk"),
+    it("ice_cream_cart", "beach", "Seaside Ice Cream Cart"),
+    it("ice_cream_cart", "candy", "Gumdrop Ice Cream Cart"),
+    it("ice_cream_cart", "bakery", "Gelato Cart"),
+    it("fountain", "classic", "Classic Garden Fountain"),
+    it("fountain", "spring", "Blossom Fountain"),
+    it("fountain", "fairy", "Fairy Wishing Well"),
+    it("fountain", "luxury", "Regal Marble Fountain"),
+    it("bird_cage", "classic", "Brass Bird Cage"),
+    it("bird_cage", "spring", "Songbird Cage"),
+    it("bird_cage", "pirate", "Parrot Perch Cage", {"tropical": 0.4}),
+    it("coat_rack", "classic", "Classic Coat Tree"),
+    it("coat_rack", "rustic", "Antler Coat Rack", {"forest": 0.4}),
+    it("umbrella_stand", "classic", "Brass Umbrella Stand"),
+    it("umbrella_stand", "cafe", "Café Umbrella Stand"),
+    it("magazine_rack", "seventies", "Groovy Magazine Rack"),
+    it("magazine_rack", "office", "Lobby Magazine Rack"),
+    it("magazine_rack", "cafe", "Café Newspaper Rack"),
+    it("aquarium", "fairy", "Glowfish Aquarium"),
+    it("aquarium", "scifi", "Alien Specimen Tank", {"science": 0.6}),
+    it("cauldron", "fairy", "Fairy Punch Cauldron"),
+    it("cake_stand", "valentine", "Sweetheart Cake Stand"),
+    it("cake_stand", "cafe", "Café Scone Stand", {"bakery": 0.6}),
+    it("telescope", "fairy", "Stargazer's Telescope", {"space": 0.5}),
+    it("telescope", "yacht", "Deck Telescope"),
+    it("surfboard", "ocean", "Wave Rider Board"),
+    it("record_player", "disco", "Disco Turntable"),
+    it("bean_bag", "candy", "Gumdrop Bean Bag"),
+    it("gift", "valentine", "Sweetheart Gift Box"),
+    it("books", "fairy", "Storybook Stack"),
+    it("books", "space", "Star Atlas Stack"),
+    # ---- structure
+    it("room_divider", "japanese", "Shoji Room Divider"),
+    it("room_divider", "modern", "Sleek Slat Divider"),
+    it("room_divider", "beach", "Rattan Divider", {"tropical": 0.4}),
+    it("room_divider", "luxury", "Regal Lacquer Divider"),
+    it("room_divider", "fairy", "Vine Trellis Divider", {"garden": 0.5}),
+    it("room_divider", "cafe", "Café Booth Divider"),
+    it("column", "fantasy", "Enchanted Vine Column"),
+    it("column", "luxury", "Gilded Column", {"gold": 0.6}),
+    it("arch", "spring", "Blossom Arbor", {"garden": 0.8}),
+    it("arch", "gothic", "Gothic Archway", {"stone": 0.6}),
+    it("platform", "disco", "Light-Up Dance Floor", fp=(6.0, 6.0)),
+    it("platform", "medieval", "Great Hall Dais"),
+    it("beam", "medieval", "Great Hall Beam", {"wood": 0.6}),
+    it("railing", "yacht", "Deck Railing"),
+    it("railing", "rustic", "Log Railing", {"wood": 0.6}),
+    it("partition", "office", "Cubicle Wall"),
+    # theme-fit free items requested by the wave-2 theme linter (thin required tags)
+    it("pillow", "space", "Rocket Sleep Pillow", {"sleep": 0.9, "kids": 0.6}, free=True, id="pillow_rocket_sleep"),
+    it("pillow", "winter", "Snowflake Sleep Pillow", {"sleep": 0.9, "soft": 0.9}, free=True, id="pillow_snowflake_sleep"),
+    it("pillow", "pirate", "Pirate Hammock Pillow", {"sleep": 0.9, "kids": 0.6}, free=True, id="pillow_pirate_sleep"),
+    it("table_lamp", "space", "Moon Night-Light", {"sleep": 0.8, "kids": 0.5}, free=True, id="table_lamp_moon_night"),
+    it("cake_stand", "cafe", "Croissant Tray", {"pastry": 1.0, "bakery": 0.5}, free=True, id="cake_stand_croissant"),
+    it("plush", "spooky", "Antique Porcelain Doll", {"vintage": 0.9, "toys": 1.0}, free=True, id="plush_porcelain_doll"),
+    it("rocking_horse", "spooky", "Creaky Rocking Horse", {"vintage": 0.9}, free=True),
+    it("dumbbell", "spooky", "Spectral Kettlebells", {"metal": 0.9, "sports": 1.0}, free=True),
+    it("trophy", "spooky", "Haunted Iron Trophy", {"metal": 0.8, "sports": 0.8}, free=True),
+    it("candle_cluster", "minimal", "Simple Pillar Candles", {"candlelight": 1.0, "cozy": 0.6}, free=True, id="candles_minimal"),
+    it("table_lamp", "minimal", "Simple Paper Lamp", {"cozy": 0.6}, free=True),
+    it("string_lights", "spring", "Garden Bistro Lights", {"glow": 0.9, "garden": 0.8, "luxury": 0.4}, free=True),
+    it("lantern", "spring", "Garden Glow Lantern", {"glow": 0.8, "garden": 0.8}, free=True),
+    it("terrarium", "japanese", "Moss Garden Tray", {"plants": 1.0}, free=True),
+    it("plant_pot", "minimal", "Simple Zen Fern", {"plants": 1.0, "zen": 0.8}, free=True),
+    it("plant_pot", "ocean", "Bathroom Eucalyptus", {"plants": 1.0, "bath": 0.7, "zen": 0.6}, free=True, id="plant_pot_eucalyptus"),
+    it("hanging_plant", "minimal", "Spa Hanging Fern", {"plants": 1.0, "bath": 0.5, "zen": 0.6}, free=True),
+    it("stool", "nature", "Mossy Log Stool", {"forest": 1.0, "kids": 0.5, "wood": 0.6}, free=True),
+    it("toy_blocks", "nature", "Pinecone Critter Set", {"forest": 0.9, "toys": 1.0, "kids": 0.6}, free=True),
+]
+
+VARIANTS += [
+    ("egg_chair_modern", "pearl", "Sleek Egg Chair (Pearl)", "winter", {"type": "product_pack", "packKey": "midnight_lounge"}),
+    ("canopy_bed_fairy", "moonbeam", "Fairy Canopy Bed (Moonbeam)", "space", {"type": "product_pack", "packKey": "dreamy_bedroom"}),
+    ("gaming_desk_neon", "sunset", "Neon Battlestation (Sunset)", "eighties", {"type": "product_pack", "packKey": "arcade_night"}),
+    ("arcade_cabinet_eighties", "chrome", "Radical Arcade Machine (Chrome)", "scifi", {"type": "product_pack", "packKey": "arcade_night"}),
+    ("disco_ball_disco", "gold", "Mirror Disco Ball (Gold)", "luxury", {"type": "gamepass", "passKey": "vip"}),
+    ("piano_classic", "ivory", "Classic Upright Piano (Ivory)", "minimal", {"type": "product_pack", "packKey": "velvet_lounge"}),
+    ("clawfoot_tub_classic", "blush", "Heirloom Clawfoot Tub (Blush)", "valentine", {"type": "product_pack", "packKey": "spa_day"}),
+    ("tree_indoor_nature", "autumn", "Mossy Indoor Oak (Autumn)", "autumn", {"type": "product_pack", "packKey": "greenhouse"}),
+    ("robot_buddy_robot", "gold", "Robo Pal (Gold)", "luxury", {"type": "gamepass", "passKey": "vip"}),
+    ("swing_chair_cozy", "sage", "Snuggle Swing Chair (Sage)", "nature", {"type": "product_pack", "packKey": "reading_nook"}),
+    ("holiday_tree_winter", "frost", "Grand Holiday Tree (Frost)", "scifi", {"type": "product_pack", "packKey": "greenhouse"}),
+    ("jukebox_seventies", "cherry", "Groovy Jukebox (Cherry)", "classic", {"type": "product_pack", "packKey": "arcade_night"}),
+]
+
 MOUNTABLE_TAGS = {"lamp_small", "book", "decor_small", "plant_small", "candle", "food", "screen", "pillow", "throw", "plush", "kitchen_item"}
 FIELD_ORDER = ["id", "name", "family", "category", "footprint", "height", "surfaces", "rotations", "clearance",
                "colorSlots", "defaultColors", "materialOptions", "mountPoints", "tags", "themeTags", "light",
@@ -1185,6 +1775,36 @@ def check(items: list[dict]) -> list[str]:
     return problems
 
 
+FAMILIES_LUAU = ROOT / "src" / "shared" / "Catalog" / "Procedural" / "Families.luau"
+
+
+def check_slot_contract(items: list[dict]) -> list[str]:
+    """Art's slot contract: items using a fallback key carry exactly its colour slots and category."""
+    if not FAMILIES_LUAU.exists():
+        return []
+    import re
+    contract: dict[str, tuple[str, list[str]]] = {}
+    lit: set[str] = set()
+    for m in re.finditer(r'^F\.(\w+) = \{ cat = "(\w+)",.*?slots = (.*)$', FAMILIES_LUAU.read_text(), re.M):
+        contract[m.group(1)] = (m.group(2), re.findall(r'\{ "(\w+)", "\w+" \}', m.group(3)))
+        if "light = true" in m.group(3):
+            lit.add(m.group(1))
+    problems = []
+    for it in items:
+        key = it["asset"]["fallback"]
+        if key not in contract:
+            problems.append(f"{it['id']}: fallback {key} not in Families.luau")
+            continue
+        cat, slots = contract[key]
+        if it["colorSlots"] != slots:
+            problems.append(f"{it['id']}: colorSlots {it['colorSlots']} != contract {slots} for {key}")
+        if it["category"] != cat:
+            problems.append(f"{it['id']}: category {it['category']} != contract {cat} for {key}")
+        if key in lit and cat != "lighting" and ("light" not in it or "light_source" not in it["tags"]):
+            problems.append(f"{it['id']}: {key} is a light outside lighting: needs light and the light_source tag")
+    return problems
+
+
 def dump(it: dict) -> str:
     return json.dumps(it, indent=2, ensure_ascii=False) + "\n"
 
@@ -1220,6 +1840,7 @@ def main() -> int:
     check_only = "--check" in sys.argv
     items = generate()
     problems = check(items)
+    problems += check_slot_contract(items)
     for p in problems:
         print("ERROR", p)
     if problems:

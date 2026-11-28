@@ -13,23 +13,30 @@ local FLAME: Kit.Opts = { emissive = true, fixed = "#FFB25A", mat = "neon" }
 B.floor_lamp = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
 	local m = math.min(W, D)
-	k.cyl("base", 0, 0, 0, 0.25, m * 0.8)
-	k.cyl("pole", 0, 0, 0.25, H - 1.2, 0.2)
-	k.ball("bulb", 0, H - 1.45, 0, 0.5, GLOW)
-	k.cyl("shade", 0, 0, H - 1.5, H - 0.15, m)
-	k.cyl("shade", 0, 0, H - 0.15, H, m * 0.7)
-	k.light(0, H - 1.45, 0)
+	k.cyl("base", 0, 0, 0, 0.18, m * 0.8)
+	k.cyl("base", 0, 0, 0.18, 0.32, m * 0.55)
+	k.cyl("pole", 0, 0, 0.32, H - 1.3, 0.2)
+	k.ball("pole", 0, H * 0.45, 0, 0.32)
+	k.ball("bulb", 0, H - 1.5, 0, 0.5, GLOW)
+	-- tapered drum shade, stacked so it reads soft
+	k.cyl("shade", 0, 0, H - 1.6, H - 1.0, m)
+	k.cyl("shade", 0, 0, H - 1.0, H - 0.45, m * 0.88)
+	k.cyl("shade", 0, 0, H - 0.45, H - 0.12, m * 0.76)
+	k.cyl("pole", 0, 0, H - 0.12, H, 0.25)
+	k.light(0, H - 1.5, 0)
 end
 
 B.table_lamp = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
 	local m = math.min(W, D)
-	local b = math.min(m * 0.7, H * 0.4)
+	local b = math.min(m * 0.75, H * 0.4)
 	k.cyl("base", 0, 0, 0, 0.12, m * 0.7)
-	k.ball("base", 0, 0.12 + b / 2, 0, b)
-	k.cyl("base", 0, 0, 0.12 + b, H * 0.6, 0.12)
-	k.ball("bulb", 0, H * 0.6, 0, 0.3, GLOW)
-	k.cyl("shade", 0, 0, H * 0.55, H, m)
+	k.ball("base", 0, 0.1 + b / 2, 0, b)
+	k.cyl("base", 0, 0, 0.1 + b * 0.9, H * 0.6, 0.12)
+	k.ball("bulb", 0, H * 0.58, 0, 0.3, GLOW)
+	k.cyl("shade", 0, 0, H * 0.52, H * 0.78, m)
+	k.cyl("shade", 0, 0, H * 0.78, H - 0.05, m * 0.82)
+	k.cyl("base", 0, 0, H - 0.05, H, m * 0.2)
 	k.light(0, H * 0.6, 0)
 end
 
@@ -37,25 +44,34 @@ B.ceiling_lamp = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
 	local m = math.min(W, D)
 	k.cyl("canopy", 0, 0, H - 0.15, H, 0.8)
-	k.cyl("cord", 0, 0, 1.0, H - 0.15, 0.1)
-	k.cyl("shade", 0, 0, 0.5, 1.0, m * 0.9)
-	k.cyl("shade", 0, 0, 1.0, 1.2, m * 0.45)
-	k.ball("bulb", 0, 0.3, 0, 0.5, GLOW)
-	k.light(0, 0.3, 0)
+	k.cyl("canopy", 0, 0, H - 0.25, H - 0.15, 0.45)
+	k.cyl("cord", 0, 0, 1.2, H - 0.25, 0.1)
+	-- dome: stacked rings closing to a cap
+	k.cyl("shade", 0, 0, 0.45, 0.7, m * 0.92)
+	k.cyl("shade", 0, 0, 0.7, 0.95, m * 0.78)
+	k.cyl("shade", 0, 0, 0.95, 1.12, m * 0.56)
+	k.cyl("shade", 0, 0, 1.12, 1.25, m * 0.3)
+	k.ball("bulb", 0, 0.35, 0, 0.5, GLOW)
+	k.light(0, 0.35, 0)
 end
 
 B.chandelier = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
 	local m = math.min(W, D)
-	k.cyl("frame", 0, 0, 0.9, H, 0.2)
-	k.cyl("frame", 0, 0, 0.6, 0.8, m * 0.9)
-	k.ball("frame", 0, 0.45, 0, 0.6)
-	local r = m * 0.36
+	k.cyl("frame", 0, 0, H - 0.12, H, 0.6)
+	k.cyl("frame", 0, 0, 1.0, H - 0.12, 0.16)
+	k.ball("frame", 0, 1.0, 0, 0.45)
+	k.cyl("frame", 0, 0, 0.55, 0.8, m * 0.82)
+	k.cyl("frame", 0, 0, 0.8, 0.9, m * 0.6)
+	k.ball("frame", 0, 0.45, 0, 0.55)
+	k.ball("frame", 0, 0.12, 0, 0.24)
+	local r = m * 0.34
 	for i = 0, 5 do
 		local a = i * math.pi / 3
 		local x, z = math.cos(a) * r, math.sin(a) * r
-		k.cyl("candles", x, z, 0.8, 1.3, 0.2)
-		k.ball("flames", x, 1.42, z, 0.22, FLAME)
+		k.cyl("frame", x, z, 0.9, 0.98, 0.34)
+		k.cyl("candles", x, z, 0.98, 1.42, 0.18)
+		k.ball("flames", x, 1.55, z, 0.24, FLAME)
 	end
 	k.light(0, 1.2, 0)
 end
@@ -72,11 +88,14 @@ end
 
 B.sconce = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
-	k.box("plate", -W * 0.3, 0.1, D / 2 - 0.15, W * 0.3, H * 0.6, D / 2)
-	k.box("arm", -0.1, 0.35, -0.1, 0.1, 0.5, D / 2 - 0.15)
-	k.ball("bulb", 0, H * 0.55, -0.05, 0.3, GLOW)
-	k.cyl("shade", 0, -0.05, H * 0.5, H, math.min(W, D) * 0.75)
-	k.light(0, H * 0.55, -0.05)
+	local m = math.min(W, D)
+	k.rbox("plate", -W * 0.25, 0.05, D / 2 - 0.15, W * 0.25, H * 0.55, D / 2, 0.2, "z")
+	k.box("arm", -0.08, 0.3, -0.05, 0.08, 0.44, D / 2 - 0.15)
+	k.cyl("arm", 0, -0.05, 0.3, 0.45, 0.3)
+	k.ball("bulb", 0, 0.55, -0.05, 0.3, GLOW)
+	k.cyl("shade", 0, -0.05, H * 0.45, H * 0.75, m * 0.62)
+	k.cyl("shade", 0, -0.05, H * 0.75, H, m * 0.8)
+	k.light(0, 0.55, -0.05)
 end
 
 B.light_strip = function(k: Kit)

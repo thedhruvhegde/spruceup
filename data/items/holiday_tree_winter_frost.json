@@ -1,0 +1,84 @@
+{
+  "id": "holiday_tree_winter_frost",
+  "name": "Grand Holiday Tree (Frost)",
+  "family": "holiday_tree",
+  "category": "plants",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "tree",
+    "ornaments",
+    "star"
+  ],
+  "defaultColors": {
+    "pot": "#2EC4E6",
+    "tree": "#E6ECF2",
+    "ornaments": "#5CE1FF",
+    "star": "#F7FAFC"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "wood",
+      "metal",
+      "fabric"
+    ],
+    "tree": [
+      "plastic"
+    ],
+    "ornaments": [
+      "glass",
+      "metal",
+      "plastic"
+    ],
+    "star": [
+      "metal",
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "focal_candidate",
+    "light_source"
+  ],
+  "themeTags": {
+    "holiday": 1.0,
+    "winter": 1.0,
+    "festive": 0.8,
+    "cozy": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.0,
+    "defaultRange": 12,
+    "castsShadows": false
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "greenhouse"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "holiday_tree_winter",
+  "asset": {
+    "status": "procedural",
+    "fallback": "holiday_tree"
+  }
+}

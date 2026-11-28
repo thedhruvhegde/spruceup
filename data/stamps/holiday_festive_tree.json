@@ -1,0 +1,22 @@
+{
+  "id": "holiday_festive_tree",
+  "name": "Festive Tree",
+  "set": "holiday",
+  "key": {
+    "G": 7,
+    "N": 13,
+    "R": 3,
+    "S": 9,
+    "Y": 5
+  },
+  "rows": [
+    "....Y....",
+    "...GGG...",
+    "..GRGGG..",
+    "...GGG...",
+    "..GGGSG..",
+    ".GGGGGGG.",
+    "GGYGGGRGG",
+    "....N...."
+  ]
+}

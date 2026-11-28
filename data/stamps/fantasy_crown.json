@@ -1,0 +1,19 @@
+{
+  "id": "fantasy_crown",
+  "name": "Crown",
+  "set": "fantasy",
+  "key": {
+    "B": 10,
+    "O": 4,
+    "R": 3,
+    "Y": 5
+  },
+  "rows": [
+    "Y...Y...Y",
+    "YY.YYY.YY",
+    "YYYYYYYYY",
+    "YRYYBYYRY",
+    "YYYYYYYYY",
+    "OOOOOOOOO"
+  ]
+}

@@ -5,12 +5,15 @@ local Furniture = require("@self/Furniture")
 local Lighting = require("@self/Lighting")
 local Decor = require("@self/Decor")
 local Objects = require("@self/Objects")
+local Furnishings = require("@self/Furnishings")
+local Playthings = require("@self/Playthings")
+local Families = require("@self/Families")
 
 export type PartSpec = Kit.PartSpec
 export type Builder = Kit.Builder
 
 local builders: { [string]: Kit.Builder } = {}
-for _, group in { Furniture, Lighting, Decor, Objects } do
+for _, group in { Furniture, Lighting, Decor, Objects, Furnishings, Playthings } do
 	for key, fn in group do
 		assert(builders[key] == nil, "duplicate procedural builder " .. key)
 		builders[key] = fn
@@ -20,4 +23,5 @@ end
 return {
 	Kit = Kit,
 	builders = builders,
+	Families = Families,
 }

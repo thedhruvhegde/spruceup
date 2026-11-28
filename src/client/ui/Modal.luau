@@ -58,6 +58,7 @@ function Modal.open(opts: any): any
 	-- Active panels sink taps, so tapping inside the dialog never "clicks" the scrim behind it.
 	panel.instance.Active = true
 	panel.instance.ZIndex = 2
+	Anim.open(panel.instance)
 
 	local closed = false
 	local handle: any = { panel = panel, content = panel.content }

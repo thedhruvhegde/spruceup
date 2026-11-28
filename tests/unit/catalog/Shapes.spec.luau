@@ -3,6 +3,7 @@ local Config = require("../../../src/shared/Config")
 local Catalog = require("../../../src/shared/Catalog")
 local Shapes = require("../../../src/shared/Catalog/Shapes")
 local MaterialMap = require("../../../src/shared/Catalog/MaterialMap")
+local Procedural = require("../../../src/shared/Catalog/Procedural")
 
 local TOL = 0.06 -- studs; covers 0.05 minimum part thickness rounding
 
@@ -17,13 +18,19 @@ return function(T)
 			end
 		end)
 
-		it("every builder key is used by at least one item", function()
+		it("every wave-1 builder key is used by at least one item", function()
+			-- wave-2 keys are exempt: Content adds their items in parallel
+			-- (tests/unit/catalog/Families.spec.luau covers them with sample defs)
 			local used = {}
 			for _, def in catalog:all() do
 				used[def.asset.fallback] = true
 			end
+			local wave2 = {}
+			for _, key in Procedural.Families.WAVE2 do
+				wave2[key] = true
+			end
 			for _, key in Shapes.keys() do
-				assert(key == "box" or used[key], "unused builder " .. key)
+				assert(key == "box" or wave2[key] or used[key], "unused builder " .. key)
 			end
 		end)
 

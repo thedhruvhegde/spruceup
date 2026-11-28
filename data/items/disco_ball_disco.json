@@ -1,0 +1,75 @@
+{
+  "id": "disco_ball_disco",
+  "name": "Mirror Disco Ball",
+  "family": "disco_ball",
+  "category": "lighting",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "ball",
+    "cord",
+    "cap"
+  ],
+  "defaultColors": {
+    "ball": "#EDE8FF",
+    "cord": "#1E1730",
+    "cap": "#F2C14E"
+  },
+  "materialOptions": {
+    "ball": [
+      "glass",
+      "metal"
+    ],
+    "cord": [
+      "metal",
+      "wood"
+    ],
+    "cap": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "disco": 1.0,
+    "festive": 0.6,
+    "glow": 0.5,
+    "seventies": 0.5
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FF6FD0",
+    "defaultBrightness": 1.5,
+    "defaultRange": 18,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "disco_ball"
+  }
+}

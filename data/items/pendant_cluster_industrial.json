@@ -1,0 +1,77 @@
+{
+  "id": "pendant_cluster_industrial",
+  "name": "Factory Bulb Cluster",
+  "family": "pendant_cluster",
+  "category": "lighting",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "canopy",
+    "cord",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "canopy": "#2F3236",
+    "cord": "#2F3236",
+    "shade": "#6B6F73",
+    "bulb": "#FFC170"
+  },
+  "materialOptions": {
+    "canopy": [
+      "metal"
+    ],
+    "cord": [
+      "metal",
+      "fabric"
+    ],
+    "shade": [
+      "glass",
+      "metal",
+      "fabric"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "industrial": 1.0,
+    "metal": 0.6,
+    "pipes": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFC170",
+    "defaultBrightness": 1.6,
+    "defaultRange": 18,
+    "castsShadows": true
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pendant_cluster"
+  }
+}

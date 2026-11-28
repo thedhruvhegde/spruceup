@@ -1,7 +1,10 @@
 {
   "id": "moon",
   "name": "Moon",
-  "key": {"Y": 5},
+  "set": "space",
+  "key": {
+    "Y": 5
+  },
   "rows": [
     "...YYYY...",
     ".YYYYY....",

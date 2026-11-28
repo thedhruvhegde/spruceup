@@ -1,0 +1,72 @@
+{
+  "id": "ice_cream_cart_bakery",
+  "name": "Gelato Cart",
+  "family": "ice_cream_cart",
+  "category": "props",
+  "footprint": [
+    4.0,
+    2.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cart",
+    "umbrella",
+    "wheels",
+    "scoops"
+  ],
+  "defaultColors": {
+    "cart": "#F6C9D0",
+    "umbrella": "#FFF0DA",
+    "wheels": "#6B4A3A",
+    "scoops": "#A86A4A"
+  },
+  "materialOptions": {
+    "cart": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "umbrella": [
+      "fabric"
+    ],
+    "wheels": [
+      "metal",
+      "wood"
+    ],
+    "scoops": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "bakery": 1.0,
+    "summer": 0.8,
+    "candy": 0.6,
+    "pastry": 0.6,
+    "pastel": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "ice_cream_cart"
+  }
+}

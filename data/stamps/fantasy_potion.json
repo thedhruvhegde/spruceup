@@ -1,0 +1,21 @@
+{
+  "id": "fantasy_potion",
+  "name": "Potion",
+  "set": "fantasy",
+  "key": {
+    "M": 12,
+    "N": 13,
+    "P": 11,
+    "W": 2
+  },
+  "rows": [
+    "...NN...",
+    "...WW...",
+    "..W..W..",
+    ".WPPPPW.",
+    "WPPMPPPW",
+    "WPPPPPPW",
+    "WPPPPMPW",
+    ".WWWWWW."
+  ]
+}

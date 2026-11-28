@@ -1,0 +1,61 @@
+{
+  "id": "pouf_candy",
+  "name": "Gumdrop Pouf",
+  "family": "pouf",
+  "category": "seating",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 1.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "band"
+  ],
+  "defaultColors": {
+    "body": "#FF7EB6",
+    "band": "#FFD166"
+  },
+  "materialOptions": {
+    "body": [
+      "fabric",
+      "leather"
+    ],
+    "band": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "candy": 1.0,
+    "soft": 0.7,
+    "colorful": 0.6,
+    "cute": 0.4,
+    "kids": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 11
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "pouf"
+  }
+}

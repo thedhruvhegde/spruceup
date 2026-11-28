@@ -1,0 +1,61 @@
+{
+  "id": "coral_fairy",
+  "name": "Glowing Sea Coral",
+  "family": "coral",
+  "category": "plants",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rock",
+    "branches"
+  ],
+  "defaultColors": {
+    "rock": "#4E6B4A",
+    "branches": "#F2B84B"
+  },
+  "materialOptions": {
+    "rock": [
+      "stone"
+    ],
+    "branches": [
+      "plastic",
+      "stone"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "underwater": 1.0,
+    "ocean": 0.6,
+    "cute": 0.5,
+    "forest": 0.4,
+    "plants": 0.4,
+    "pastel": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "coral"
+  }
+}

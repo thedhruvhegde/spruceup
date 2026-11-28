@@ -1,7 +1,14 @@
 {
   "id": "rainbow",
   "name": "Rainbow",
-  "key": {"R": 3, "O": 4, "Y": 5, "G": 7, "B": 10},
+  "set": "nature",
+  "key": {
+    "R": 3,
+    "O": 4,
+    "Y": 5,
+    "G": 7,
+    "B": 10
+  },
   "rows": [
     "....RRRRRR....",
     "..RRRRRRRRRR..",

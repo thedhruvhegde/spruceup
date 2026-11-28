@@ -1,0 +1,98 @@
+{
+  "id": "piano_classic_ivory",
+  "name": "Classic Upright Piano (Ivory)",
+  "family": "piano",
+  "category": "props",
+  "footprint": [
+    5.0,
+    2.5
+  ],
+  "height": 4.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "keys",
+    "sharps",
+    "trim"
+  ],
+  "defaultColors": {
+    "body": "#F2F0EC",
+    "keys": "#FFFFFF",
+    "sharps": "#3A3A3A",
+    "trim": "#9AA59A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "plastic"
+    ],
+    "keys": [
+      "plastic"
+    ],
+    "sharps": [
+      "plastic"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        4.5,
+        0
+      ],
+      "accepts": [
+        "candle",
+        "decor_small",
+        "plant_small",
+        "lamp_small",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        4.5,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "music_item",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "music": 1.0,
+    "vintage": 0.5
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "velvet_lounge"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "piano_classic",
+  "asset": {
+    "status": "procedural",
+    "fallback": "piano"
+  }
+}

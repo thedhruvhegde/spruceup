@@ -1,0 +1,17 @@
+{
+  "id": "fantasy_gem",
+  "name": "Gem",
+  "set": "fantasy",
+  "key": {
+    "S": 9,
+    "W": 2
+  },
+  "rows": [
+    "..SSSS..",
+    ".SWSSSS.",
+    "SSSSSSSS",
+    ".SSSSSS.",
+    "..SSSS..",
+    "...SS..."
+  ]
+}

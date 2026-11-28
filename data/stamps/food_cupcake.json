@@ -1,0 +1,21 @@
+{
+  "id": "food_cupcake",
+  "name": "Cupcake",
+  "set": "food",
+  "key": {
+    "A": 14,
+    "M": 12,
+    "N": 13,
+    "R": 3,
+    "W": 2
+  },
+  "rows": [
+    "....R....",
+    "..MMMMM..",
+    ".MMWMMMM.",
+    "MMMMMMMMM",
+    ".AAAAAAA.",
+    ".ANANANA.",
+    "..ANANA.."
+  ]
+}

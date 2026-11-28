@@ -1,0 +1,98 @@
+{
+  "id": "villain_chair_gothic",
+  "name": "Vampire Lord's Chair",
+  "family": "villain_chair",
+  "category": "seating",
+  "footprint": [
+    3.5,
+    3.5
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "shell",
+    "cushion",
+    "base",
+    "trim"
+  ],
+  "defaultColors": {
+    "shell": "#4A1F2E",
+    "cushion": "#7A2E45",
+    "base": "#1C1014",
+    "trim": "#B89B5E"
+  },
+  "materialOptions": {
+    "shell": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ],
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.8,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "gothic": 1.0,
+    "villain": 0.6,
+    "dark_wood": 0.5,
+    "spooky": 0.5,
+    "velvet": 0.5,
+    "luxury": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 50
+  },
+  "cost": {
+    "coins": 50
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "villain_chair"
+  }
+}

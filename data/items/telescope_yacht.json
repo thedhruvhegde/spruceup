@@ -1,0 +1,67 @@
+{
+  "id": "telescope_yacht",
+  "name": "Deck Telescope",
+  "family": "telescope",
+  "category": "props",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 4.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "tripod",
+    "tube",
+    "trim"
+  ],
+  "defaultColors": {
+    "tripod": "#1E2E44",
+    "tube": "#F4F4F0",
+    "trim": "#C9A15A"
+  },
+  "materialOptions": {
+    "tripod": [
+      "wood",
+      "metal"
+    ],
+    "tube": [
+      "metal",
+      "wood"
+    ],
+    "trim": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "ocean": 0.8,
+    "space": 0.8,
+    "luxury": 0.6,
+    "science": 0.4,
+    "study": 0.4,
+    "modern": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "telescope"
+  }
+}

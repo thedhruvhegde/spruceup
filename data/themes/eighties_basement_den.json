@@ -1,0 +1,51 @@
+{
+  "id": "eighties_basement_den",
+  "title": "An Eighties Basement Den",
+  "blurb": "Pinball, a tube TV and a radical poster.",
+  "family": "retro",
+  "requiredTags": {
+    "eighties": 1.0,
+    "gaming": 0.7,
+    "retro": 0.5
+  },
+  "bonusTags": {
+    "neon": 0.3,
+    "music": 0.3
+  },
+  "offThemeTags": {
+    "luxury": -0.4,
+    "zen": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        170,
+        200
+      ],
+      [
+        320,
+        345
+      ]
+    ],
+    "saturation": [
+      0.4,
+      0.85
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.25,
+      0.6
+    ],
+    "warmth": [
+      0.3,
+      0.7
+    ]
+  },
+  "difficulty": 2,
+  "template": "basement_den",
+  "twists": [
+    "screen_time",
+    "think_pink"
+  ]
+}

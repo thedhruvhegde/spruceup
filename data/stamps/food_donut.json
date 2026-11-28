@@ -1,0 +1,20 @@
+{
+  "id": "food_donut",
+  "name": "Donut",
+  "set": "food",
+  "key": {
+    "A": 14,
+    "M": 12,
+    "S": 9,
+    "Y": 5
+  },
+  "rows": [
+    "..MMMMM..",
+    ".MYMMSMM.",
+    "MMMAAAMMM",
+    "MSMA.AMYM",
+    "AMMAAAMMA",
+    ".AAAAAAA.",
+    "..AAAAA.."
+  ]
+}

@@ -49,7 +49,15 @@
   "difficulty": 1,
   "template": "l_shape",
   "availability": {
-    "startsAt": "2027-03-01",
-    "endsAt": "2027-05-31"
-  }
+    "recurring": {
+      "month": 3,
+      "dayFrom": 1,
+      "monthTo": 5,
+      "dayTo": 31
+    }
+  },
+  "twists": [
+    "flower_power",
+    "think_pink"
+  ]
 }

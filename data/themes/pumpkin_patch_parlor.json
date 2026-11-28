@@ -1,0 +1,58 @@
+{
+  "id": "pumpkin_patch_parlor",
+  "title": "A Pumpkin Patch Parlor",
+  "blurb": "Pumpkin stacks, hay-bale seats and cider.",
+  "family": "seasonal",
+  "requiredTags": {
+    "halloween": 1.0,
+    "autumn": 0.8,
+    "rustic": 0.4
+  },
+  "bonusTags": {
+    "candlelight": 0.3,
+    "spooky": 0.3
+  },
+  "offThemeTags": {
+    "beach": -0.5,
+    "scifi": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        15,
+        40
+      ],
+      [
+        80,
+        110
+      ]
+    ],
+    "saturation": [
+      0.35,
+      0.8
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.2,
+      0.55
+    ],
+    "warmth": [
+      0.6,
+      0.95
+    ]
+  },
+  "difficulty": 2,
+  "template": "hex_gazebo",
+  "availability": {
+    "recurring": {
+      "month": 10,
+      "dayFrom": 1,
+      "dayTo": 31
+    }
+  },
+  "twists": [
+    "orange_crush",
+    "candle_glow"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "letter_i",
+  "name": "Letter I",
+  "set": "letters",
+  "key": {
+    "K": 1
+  },
+  "rows": [
+    ".KKK.",
+    "..K..",
+    "..K..",
+    "..K..",
+    "..K..",
+    "..K..",
+    ".KKK."
+  ]
+}

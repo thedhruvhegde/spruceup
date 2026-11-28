@@ -254,7 +254,7 @@ function Scoring:submitVoteAs(participant: any, payload: any): any
 		voterUserId = voterId,
 		ownerUserId = info.ownerUserId,
 		stars = stars,
-		weight = if spectatorSet[voterId] then cfg.peer.spectatorWeight else 1,
+		weight = if spectatorSet[voterId] or info.isSpectator then cfg.peer.spectatorWeight else 1,
 		dwellSeconds = math.max(0, dwell),
 		receivedAt = receivedSeq,
 	}
@@ -297,6 +297,78 @@ end
 
 local function emptyCraft(): any
 	return { total = 0, checks = {}, completeness = 0 }
+end
+
+-- One results entry: Theme Match (+ twist bonus), Craft and the peer score.
+local function buildEntry(owner: number, ctx: any, theme: any, ps: any): any
+	local room = call("Room", "getRoomByUserId", owner)
+	local tm, craft = emptyThemeMatch(), emptyCraft()
+	if room and theme then
+		local ok1, b1 = pcall(ThemeMatch.compute, room, theme, getCatalog(), cfg, moodOf(room))
+		if ok1 then
+			tm = b1
+		end
+		local template = templateFor(room)
+		if template then
+			local ok2, b2 = pcall(Craft.compute, room, getCatalog(), template, cfg)
+			if ok2 then
+				craft = b2
+			end
+		end
+	end
+	-- Twist / secret cards: a met card adds a capped Theme Match bonus (data/scoring.json "twist").
+	local variant = ctx.variant
+	if
+		(variant == "twist" or variant == "secret")
+		and type(ctx.twistResults) == "table"
+		and ctx.twistResults[owner] == true
+	then
+		local bonus = (cfg.twist and cfg.twist.bonusPoints) or 0
+		tm = table.clone(tm)
+		tm.total = math.min(100, tm.total + bonus)
+		tm.notes = table.clone(tm.notes or {})
+		table.insert(tm.notes, (cfg.twist and cfg.twist.note) or "twist")
+	end
+	local name = call("Moderation", "filteredRoomName", owner)
+	ps = ps or { score = 50, count = 0 }
+	call("Telemetry", "log", "theme_match", { roundId = ctx.roundId, userId = owner, total = tm.total })
+	return {
+		ownerUserId = owner,
+		roomName = if type(name) == "string" and name ~= "" then name else "A Mystery Room",
+		rank = 0,
+		finalScore = 0,
+		peerScore = ps.score,
+		voteCount = ps.count,
+		themeMatch = tm,
+		craft = craft,
+		submittedAt = (room and room.submittedAt) or 1e9,
+	}
+end
+
+-- Practice rounds: entries ranked on Theme Match + Craft with a neutral peer
+-- score. No trust updates, no history, no flags, no rewards (pure read).
+function Scoring:practiceResults(ctx: any): any
+	local theme = ctx.theme
+	local owners: { number } = {}
+	for _, id in ctx.roomOwners or {} do
+		if type(id) == "number" then
+			table.insert(owners, id)
+		end
+	end
+	table.sort(owners)
+	local entries = {}
+	for _, owner in owners do
+		table.insert(entries, buildEntry(owner, ctx, theme, nil))
+	end
+	return {
+		roundId = ctx.roundId,
+		themeId = if theme then theme.id else "",
+		templateId = ctx.templateId or "",
+		mode = ctx.mode or "Practice",
+		entries = Final.rank(entries, cfg),
+		voterRewards = {},
+		flaggedVoters = {},
+	}
 end
 
 function Scoring:computeResults(ctx: any): any
@@ -342,35 +414,7 @@ function Scoring:computeResults(ctx: any): any
 
 	local entries = {}
 	for _, owner in owners do
-		local room = call("Room", "getRoomByUserId", owner)
-		local tm, craft = emptyThemeMatch(), emptyCraft()
-		if room and theme then
-			local ok1, b1 = pcall(ThemeMatch.compute, room, theme, getCatalog(), cfg, moodOf(room))
-			if ok1 then
-				tm = b1
-			end
-			local template = templateFor(room)
-			if template then
-				local ok2, b2 = pcall(Craft.compute, room, getCatalog(), template, cfg)
-				if ok2 then
-					craft = b2
-				end
-			end
-		end
-		local name = call("Moderation", "filteredRoomName", owner)
-		local ps = scores[owner] or { score = 50, count = 0 }
-		table.insert(entries, {
-			ownerUserId = owner,
-			roomName = if type(name) == "string" and name ~= "" then name else "A Mystery Room",
-			rank = 0,
-			finalScore = 0,
-			peerScore = ps.score,
-			voteCount = ps.count,
-			themeMatch = tm,
-			craft = craft,
-			submittedAt = (room and room.submittedAt) or 1e9,
-		})
-		call("Telemetry", "log", "theme_match", { roundId = ctx.roundId, userId = owner, total = tm.total })
+		table.insert(entries, buildEntry(owner, ctx, theme, scores[owner]))
 	end
 	local ranked = Final.rank(entries, cfg)
 

@@ -3,8 +3,10 @@
 	Room/Renderer (Roblox) — builds a whole room as a Model.
 
 	Renderer.render(room, parent, opts?) -> Model
-	Renderer.update(model, room, changedUid?)          incremental: rebuild one item subtree
-	                                                   (nil = rebuild shell + all items)
+	Renderer.update(model, room, changedUid?)          incremental: re-sync one item subtree
+	                                                   (nil = re-sync everything; the shell and
+	                                                   decor are rebuilt only when their key changed)
+	Renderer.sync(model, room)                         same as update(model, room, nil)
 	Renderer.itemLocalCFrame(room, uid, geo, defs, gridUnit) -> CFrame?   pivot, room-local
 	Renderer.placementLocalCFrame(room, placement, def, geo, defs, gridUnit) -> CFrame?
 	Renderer.buildItemModel(def, placed?) -> Model     Catalog.Builder or grey-box fallback
@@ -25,6 +27,21 @@
 
 	Catalog.Builder and Decor.Render are pcall-required; when absent the room
 	still renders with grey boxes and plain painted walls.
+
+	Wave 2:
+	  * items honour PlacedItem.angle (free yaw), .fine (1/8-grid nudge; along /
+	    up on walls) and .scale (Model:ScaleTo about the pivot; mount offsets of a
+	    scaled parent scale with it). Positions come from Placement/Validate's
+	    shapes, so what you see is what collides.
+	  * incremental: item models are reused. Each carries attributes Sig (look
+	    signature) and Scale; a sync re-pivots moved items, re-applies colours
+	    through Builder.applySlots when only colours/materials changed, and
+	    rebuilds only items whose id or light changed. The shell keeps a ShellKey
+	    attribute and is rebuilt only when geometry or finishes change.
+	  * shell: vaulted (barrel / gable) and dome ceilings built from tilted
+	    panels, slanted ceilings, open-air rooms (no ceiling), half walls with a
+	    cap rail and roof posts, glass walls and glass ceilings, solid platforms
+	    (split level) with generic stairs and railings, mezzanines.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -34,6 +51,7 @@ local RoomFolder = script.Parent
 local Config = require(Shared:WaitForChild("Config")) :: any
 local Geometry = require(RoomFolder:WaitForChild("Geometry")) :: any
 local Grid = require(Shared:WaitForChild("Placement"):WaitForChild("Grid")) :: any
+local Validate = require(Shared:WaitForChild("Placement"):WaitForChild("Validate")) :: any
 
 local Renderer = {}
 
@@ -119,15 +137,13 @@ local function newWedge(parent: Instance, name: string, size: Vector3, cf: CFram
 	return p
 end
 
-local function folderIn(parent: Instance, name: string): Folder
-	local old = parent:FindFirstChild(name)
-	if old then
-		old:Destroy()
-	end
-	local f = Instance.new("Folder")
-	f.Name = name
-	f.Parent = parent
-	return f
+local GLASS_COLOR = Color3.fromRGB(200, 228, 240)
+
+local function glassify(p: BasePart)
+	p.Material = Enum.Material.Glass
+	p.Transparency = 0.6
+	p.Color = GLASS_COLOR
+	p.CastShadow = false
 end
 
 local function geometryFor(room: any): any
@@ -145,6 +161,16 @@ end
 
 -- ------------------------------------------------------------ shell
 
+local function wallFrameCF(root: CFrame, wall: any, u: number): CFrame
+	-- local frame: +X along the wall, +Y up, +Z into the room; thickness is outward (-Z)
+	return root
+		* CFrame.fromMatrix(
+			Vector3.new(wall.a.x * u, 0, wall.a.z * u),
+			Vector3.new(wall.dir.x, 0, wall.dir.z),
+			Vector3.yAxis
+		)
+end
+
 -- Builds the solid parts of one wall from `fromHeight` (grid) upward.
 local function buildWall(
 	folder: Instance,
@@ -156,17 +182,30 @@ local function buildWall(
 	color: Color3
 )
 	local t = limits().wallThicknessStuds or 1
-	local wallCF = root
-		* CFrame.fromMatrix(
-			Vector3.new(wall.a.x * u, 0, wall.a.z * u),
-			Vector3.new(wall.dir.x, 0, wall.dir.z),
-			Vector3.yAxis
-		)
-	-- local frame: +X along the wall, +Y up, +Z into the room; thickness is outward (-Z)
+	local wallCF = wallFrameCF(root, wall, u)
 	local cuts: { number } = { 0, wall.length }
 	for _, o in wall.openings do
 		table.insert(cuts, o.offset)
 		table.insert(cuts, o.offset + o.width)
+	end
+	if Geometry.wallCurved(geo, wall) then
+		-- curved top (vault gable ends): approximate with 2-grid strips
+		local step = 2
+		local x = step
+		while x < wall.length - 1e-3 do
+			table.insert(cuts, x)
+			x += step
+		end
+		if geo.vault and geo.vault.shape == "gable" then
+			-- exact ridge cut
+			local v = geo.vault
+			local mid = (v.min + v.max) / 2
+			local c0 = if v.axis == "x" then wall.a.z else wall.a.x
+			local c1 = if v.axis == "x" then wall.b.z else wall.b.x
+			if math.abs(c1 - c0) > 1e-6 then
+				table.insert(cuts, (mid - c0) / (c1 - c0) * wall.length)
+			end
+		end
 	end
 	table.sort(cuts)
 	local function rect(x0: number, x1: number, y0: number, y1: number)
@@ -177,6 +216,9 @@ local function buildWall(
 		local cf = wallCF * CFrame.new((x0 + x1) / 2 * u, (y0 + y1) / 2 * u, -t / 2)
 		local p = newPart(folder, "Wall" .. wall.index, size, cf, color)
 		p:SetAttribute("WallIndex", wall.index)
+		if wall.glass then
+			glassify(p)
+		end
 	end
 	for i = 1, #cuts - 1 do
 		local x0, x1 = cuts[i], cuts[i + 1]
@@ -194,13 +236,13 @@ local function buildWall(
 			if opening then
 				rect(x0, x1, math.max(0, fromHeight), math.min(opening.sill, hs))
 				rect(x0, x1, math.max(opening.sill + opening.height, fromHeight), hs)
-				if opening.kind == "window" then
+				if opening.kind == "window" and not wall.glass then
 					local glass = newPart(
 						folder,
 						"WindowGlass",
 						Vector3.new((x1 - x0) * u, opening.height * u, 0.1),
 						wallCF * CFrame.new(mid * u, (opening.sill + opening.height / 2) * u, -t / 2),
-						Color3.fromRGB(200, 225, 240)
+						GLASS_COLOR
 					)
 					glass.Material = Enum.Material.Glass
 					glass.Transparency = 0.6
@@ -218,7 +260,27 @@ local function buildWall(
 				local up = Vector3.yAxis
 				local centre = wallCF:PointToWorldSpace(Vector3.new(mid * u, (hs + dh / 2) * u, -t / 2))
 				local cf = CFrame.fromMatrix(centre, up:Cross(alongDir), up)
-				newWedge(folder, "WallSlope" .. wall.index, Vector3.new(t, dh * u, (x1 - x0) * u), cf, color)
+				local w = newWedge(
+					folder,
+					"WallSlope" .. wall.index,
+					Vector3.new(t, dh * u, (x1 - x0) * u),
+					cf,
+					color
+				)
+				if wall.glass then
+					glassify(w)
+				end
+			end
+			if geo.halfWall and not (opening and opening.kind == "door") then
+				-- cap rail on half walls
+				local cap = newPart(
+					folder,
+					"WallCap",
+					Vector3.new((x1 - x0) * u, 0.3, t + 0.3),
+					wallCF * CFrame.new(mid * u, hs * u + 0.15, -t / 2),
+					Color3.fromRGB(120, 92, 66)
+				)
+				cap.CastShadow = false
 			end
 		end
 	end
@@ -238,6 +300,250 @@ local function renderCells(geo: any): { [number]: boolean }
 	return set
 end
 
+-- A flat panel between two points p0 -> p1 (studs), `width` wide across, lifted by half its thickness.
+local function panel(
+	folder: Instance,
+	name: string,
+	root: CFrame,
+	p0: Vector3,
+	p1: Vector3,
+	width: number,
+	th: number,
+	glass: boolean
+)
+	local length = (p1 - p0).Magnitude
+	if length < 1e-3 or width < 1e-3 then
+		return
+	end
+	local mid = (p0 + p1) / 2
+	local cf = CFrame.lookAt(mid, p1) * CFrame.new(0, th / 2, 0)
+	local p = newPart(folder, name, Vector3.new(width, th, length + 0.02), root * cf, CEILING_COLOR)
+	if glass then
+		glassify(p)
+	end
+end
+
+local function buildCeiling(shell: Instance, geo: any, root: CFrame, rects: { any }, u: number)
+	if geo.openAir then
+		return
+	end
+	local ceilT = 0.5
+	local glass = geo.glassCeiling == true
+	if geo.dome then
+		-- polygonal dome: rings of panels shrinking toward the centre (gauge rings)
+		local d = geo.dome
+		local H, rise = geo.ceilingHeight, d.rise
+		local rings = 6
+		local n = #geo.polygon
+		local function ringPoint(v: any, k: number): Vector3
+			local phi = (k / rings) * math.pi / 2
+			local s = math.cos(phi)
+			local x = d.cx + (v.x - d.cx) * s
+			local z = d.cz + (v.z - d.cz) * s
+			return Vector3.new(x * u, (H + rise * math.sin(phi)) * u, z * u)
+		end
+		for k = 0, rings - 1 do
+			for i = 1, n do
+				local a, b = geo.polygon[i], geo.polygon[(i % n) + 1]
+				local oa, ob = ringPoint(a, k), ringPoint(b, k)
+				local ia, ib = ringPoint(a, k + 1), ringPoint(b, k + 1)
+				local outerMid, innerMid = (oa + ob) / 2, (ia + ib) / 2
+				local width = ((oa - ob).Magnitude + (ia - ib).Magnitude) / 2 * 1.08
+				panel(shell, "Ceiling", root, outerMid, innerMid, math.max(width, 0.2), ceilT, glass)
+			end
+		end
+		return
+	end
+	for _, r in rects do
+		local x0, z0, x1, z1 = r.x * u, r.z * u, (r.x + r.w) * u, (r.z + r.d) * u
+		if geo.vault then
+			local v = geo.vault
+			local segments = 8
+			local function h(x: number, z: number): number
+				return Geometry.ceilingHeightAt(geo, x / u, z / u) * u
+			end
+			local acrossLo = if v.axis == "x" then z0 else x0
+			local acrossHi = if v.axis == "x" then z1 else x1
+			for sIdx = 0, segments - 1 do
+				local c0 = (v.min + (v.max - v.min) * sIdx / segments) * u
+				local c1 = (v.min + (v.max - v.min) * (sIdx + 1) / segments) * u
+				local lo, hi = math.max(c0, acrossLo), math.min(c1, acrossHi)
+				if hi - lo > 1e-3 then
+					if v.axis == "x" then
+						local cx = (x0 + x1) / 2
+						panel(
+							shell,
+							"Ceiling",
+							root,
+							Vector3.new(cx, h(cx, lo), lo),
+							Vector3.new(cx, h(cx, hi), hi),
+							x1 - x0,
+							ceilT,
+							glass
+						)
+					else
+						local cz = (z0 + z1) / 2
+						panel(
+							shell,
+							"Ceiling",
+							root,
+							Vector3.new(lo, h(lo, cz), cz),
+							Vector3.new(hi, h(hi, cz), cz),
+							z1 - z0,
+							ceilT,
+							glass
+						)
+					end
+				end
+			end
+		elseif geo.slant then
+			local s = geo.slant
+			local function pt(x: number, z: number): Vector3
+				return Vector3.new(x, Geometry.ceilingHeightAt(geo, x / u, z / u) * u, z)
+			end
+			if s.axis == "z" then
+				panel(
+					shell,
+					"Ceiling",
+					root,
+					pt((x0 + x1) / 2, z0),
+					pt((x0 + x1) / 2, z1),
+					x1 - x0,
+					ceilT,
+					glass
+				)
+			else
+				panel(
+					shell,
+					"Ceiling",
+					root,
+					pt(x0, (z0 + z1) / 2),
+					pt(x1, (z0 + z1) / 2),
+					z1 - z0,
+					ceilT,
+					glass
+				)
+			end
+		else
+			local p = newPart(
+				shell,
+				"Ceiling",
+				Vector3.new(x1 - x0, ceilT, z1 - z0),
+				root * CFrame.new((x0 + x1) / 2, geo.ceilingHeight * u + ceilT / 2, (z0 + z1) / 2),
+				CEILING_COLOR
+			)
+			if glass then
+				glassify(p)
+			end
+		end
+	end
+end
+
+local RAIL_COLOR = Color3.fromRGB(90, 62, 40)
+
+-- Railings along a raised level's edges that are not walls, open where a flight arrives.
+local function buildRailings(
+	shell: Instance,
+	geo: any,
+	root: CFrame,
+	poly: { any },
+	topGrid: number,
+	flights: { any },
+	u: number
+)
+	local top = topGrid * u
+	local function rail(p: any, q: any)
+		local dx, dz = (q.x - p.x) * u, (q.z - p.z) * u
+		local l = math.sqrt(dx * dx + dz * dz)
+		if l > 0.05 then
+			local c = Vector3.new((p.x + q.x) / 2 * u, top + 1.5, (p.z + q.z) / 2 * u)
+			local cf = CFrame.lookAt(c, c + Vector3.new(dx, 0, dz))
+			newPart(shell, "Railing", Vector3.new(0.2, 3, l), root * cf, RAIL_COLOR)
+		end
+	end
+	for i = 1, #poly do
+		local a, b = poly[i], poly[(i % #poly) + 1]
+		local mx, mz = (a.x + b.x) / 2, (a.z + b.z) / 2
+		local onWall = false
+		for _, w in geo.walls do
+			if Grid.onSegment(mx, mz, w.a, w.b) then
+				onWall = true
+			end
+		end
+		if not onWall then
+			-- collect gaps of flights arriving on this edge
+			local gaps: { { number } } = {}
+			local horizontal = a.z == b.z
+			local vertical = a.x == b.x
+			for _, st in flights do
+				local r = st.rect
+				local axis = string.sub(st.ascend, 2, 2)
+				local sign = string.sub(st.ascend, 1, 1)
+				if axis == "z" and horizontal then
+					local arrive = if sign == "+" then r.z + r.d else r.z
+					if arrive == a.z then
+						table.insert(gaps, { r.x, r.x + r.w })
+					end
+				elseif axis == "x" and vertical then
+					local arrive = if sign == "+" then r.x + r.w else r.x
+					if arrive == a.x then
+						table.insert(gaps, { r.z, r.z + r.d })
+					end
+				end
+			end
+			if #gaps == 0 or not (horizontal or vertical) then
+				rail(a, b)
+			else
+				local lo = if horizontal then math.min(a.x, b.x) else math.min(a.z, b.z)
+				local hi = if horizontal then math.max(a.x, b.x) else math.max(a.z, b.z)
+				table.sort(gaps, function(p: { number }, q: { number }): boolean
+					return p[1] < q[1]
+				end)
+				local cur = lo
+				local function seg(s0: number, s1: number)
+					if s1 - s0 > 1e-6 then
+						if horizontal then
+							rail({ x = s0, z = a.z }, { x = s1, z = a.z })
+						else
+							rail({ x = a.x, z = s0 }, { x = a.x, z = s1 })
+						end
+					end
+				end
+				for _, g in gaps do
+					seg(cur, math.clamp(g[1], lo, hi))
+					cur = math.max(cur, math.clamp(g[2], lo, hi))
+				end
+				seg(cur, hi)
+			end
+		end
+	end
+end
+
+local function buildStairs(shell: Instance, root: CFrame, st: any, u: number)
+	local r = st.rect
+	local bottom, top = st.from * u, st.to * u
+	local steps = math.max(1, math.ceil(top - bottom))
+	local rise = (top - bottom) / steps
+	local axis = string.sub(st.ascend, 2, 2)
+	local sign = if string.sub(st.ascend, 1, 1) == "-" then -1 else 1
+	local runLen = (if axis == "x" then r.w else r.d) * u
+	local across = (if axis == "x" then r.d else r.w) * u
+	local run = runLen / steps
+	for i = 1, steps do
+		local h = rise * i
+		local along = (i - 0.5) * run
+		local startAlong = if sign == 1 then along else runLen - along
+		local cx, cz
+		if axis == "x" then
+			cx, cz = r.x * u + startAlong, (r.z + r.d / 2) * u
+		else
+			cx, cz = (r.x + r.w / 2) * u, r.z * u + startAlong
+		end
+		local size = if axis == "x" then Vector3.new(run, h, across) else Vector3.new(across, h, run)
+		newPart(shell, "Step", size, root * CFrame.new(cx, bottom + h / 2, cz), FLOOR_COLOR)
+	end
+end
+
 local function buildShell(
 	model: Model,
 	room: any,
@@ -248,11 +554,16 @@ local function buildShell(
 )
 	local lim = limits()
 	local u = lim.gridUnitStuds
-	local shell = folderIn(model, "Shell")
+	local old = model:FindFirstChild("Shell")
+	if old then
+		old:Destroy()
+	end
+	local shell = Instance.new("Folder")
+	shell.Name = "Shell"
 	local floorT = lim.floorThicknessStuds or 1
 	local rects = Grid.mergeRects(renderCells(geo))
+	local floorColor = hexColor(room.floor and room.floor.color, FLOOR_COLOR)
 	if not decorFloor then
-		local floorColor = hexColor(room.floor and room.floor.color, FLOOR_COLOR)
 		for _, r in rects do
 			newPart(
 				shell,
@@ -264,15 +575,19 @@ local function buildShell(
 		end
 	end
 	-- walls (Decor builds the rectangle up to the lowest wall height; we add the rest)
+	local t = lim.wallThicknessStuds or 1
 	for _, wall in geo.walls do
 		local finish = room.walls and room.walls[wall.index]
 		local color = hexColor(finish and finish.paint, WALL_COLOR)
 		local fromHeight = if decorWalls then math.min(wall.height, wall.heightEnd) else 0
 		buildWall(shell, root, geo, wall, u, fromHeight, color)
-		local t = lim.wallThicknessStuds or 1
-		-- corner post at the start vertex hides gaps between non-parallel walls
+		-- corner post at the start vertex hides gaps between non-parallel walls; with a
+		-- half wall under a roof the posts carry the roof up to the spring line
 		local h = math.max(wall.height, 0)
-		newPart(
+		if geo.halfWall and not geo.openAir then
+			h = geo.ceilingHeight
+		end
+		local post = newPart(
 			shell,
 			"Corner",
 			Vector3.new(t, h * u, t),
@@ -284,37 +599,26 @@ local function buildShell(
 				),
 			color
 		)
-	end
-	-- ceiling
-	local ceilT = 0.5
-	for _, r in rects do
-		local x0, z0, x1, z1 = r.x * u, r.z * u, (r.x + r.w) * u, (r.z + r.d) * u
-		if geo.slant then
-			local s = geo.slant
-			local function pt(x: number, z: number): Vector3
-				return Vector3.new(x, Geometry.ceilingHeightAt(geo, x / u, z / u) * u, z)
-			end
-			local lowEnd, highEnd, width
-			if s.axis == "z" then
-				lowEnd, highEnd, width = pt((x0 + x1) / 2, z0), pt((x0 + x1) / 2, z1), x1 - x0
-			else
-				lowEnd, highEnd, width = pt(x0, (z0 + z1) / 2), pt(x1, (z0 + z1) / 2), z1 - z0
-			end
-			local mid = (lowEnd + highEnd) / 2
-			local length = (highEnd - lowEnd).Magnitude
-			local cf = CFrame.lookAt(mid, highEnd) * CFrame.new(0, ceilT / 2, 0)
-			newPart(shell, "Ceiling", Vector3.new(width, ceilT, length), root * cf, CEILING_COLOR)
-		else
-			newPart(
-				shell,
-				"Ceiling",
-				Vector3.new(x1 - x0, ceilT, z1 - z0),
-				root * CFrame.new((x0 + x1) / 2, geo.ceilingHeight * u + ceilT / 2, (z0 + z1) / 2),
-				CEILING_COLOR
-			)
+		if wall.glass then
+			post.Color = Color3.fromRGB(70, 90, 70) -- greenhouse frame
 		end
 	end
-	-- mezzanine, railings and stairs
+	buildCeiling(shell, geo, root, rects, u)
+	-- platforms (solid raised floors)
+	for _, p in geo.platforms or {} do
+		local top = p.height * u
+		for _, r in Grid.mergeRects(p.cells) do
+			newPart(
+				shell,
+				"Platform",
+				Vector3.new(r.w * u, top, r.d * u),
+				root * CFrame.new((r.x + r.w / 2) * u, top / 2, (r.z + r.d / 2) * u),
+				floorColor
+			)
+		end
+		buildRailings(shell, geo, root, p.polygon, p.height, if p.stairs then { p.stairs } else {}, u)
+	end
+	-- mezzanine
 	local m = geo.mezzanine
 	if m then
 		local top, th = m.height * u, m.thickness * u
@@ -327,79 +631,17 @@ local function buildShell(
 				FLOOR_COLOR
 			)
 		end
-		local stairs = m.stairs
-		local gap: any = nil
-		if stairs then
-			local r = stairs.rect
-			local steps = math.max(1, math.ceil(top))
-			local rise = top / steps
-			local axis = string.sub(stairs.ascend, 2, 2)
-			local sign = if string.sub(stairs.ascend, 1, 1) == "-" then -1 else 1
-			local runLen = (if axis == "x" then r.w else r.d) * u
-			local across = (if axis == "x" then r.d else r.w) * u
-			local run = runLen / steps
-			for i = 1, steps do
-				local h = rise * i
-				local along = (i - 0.5) * run
-				local startAlong = if sign == 1 then along else runLen - along
-				local cx, cz
-				if axis == "x" then
-					cx, cz = r.x * u + startAlong, (r.z + r.d / 2) * u
-				else
-					cx, cz = (r.x + r.w / 2) * u, r.z * u + startAlong
-				end
-				local size = if axis == "x" then Vector3.new(run, h, across) else Vector3.new(across, h, run)
-				newPart(shell, "Step", size, root * CFrame.new(cx, h / 2, cz), FLOOR_COLOR)
-			end
-			gap = { axis = axis, r = r }
-		end
-		for i = 1, #m.polygon do
-			local a, b = m.polygon[i], m.polygon[(i % #m.polygon) + 1]
-			local mx, mz = (a.x + b.x) / 2, (a.z + b.z) / 2
-			local onWall = false
-			for _, w in geo.walls do
-				if Grid.onSegment(mx, mz, w.a, w.b) then
-					onWall = true
-				end
-			end
-			if not onWall then
-				local function rail(p: any, q: any)
-					local dx, dz = (q.x - p.x) * u, (q.z - p.z) * u
-					local l = math.sqrt(dx * dx + dz * dz)
-					if l > 0.05 then
-						local c = Vector3.new((p.x + q.x) / 2 * u, top + 1.5, (p.z + q.z) / 2 * u)
-						local cf = CFrame.lookAt(c, c + Vector3.new(dx, 0, dz))
-						newPart(
-							shell,
-							"Railing",
-							Vector3.new(0.2, 3, l),
-							root * cf,
-							Color3.fromRGB(90, 62, 40)
-						)
-					end
-				end
-				-- leave an opening where the stairs arrive
-				if gap and gap.axis == "z" and a.z == b.z then
-					local g0, g1 = gap.r.x, gap.r.x + gap.r.w
-					local lo, hi = math.min(a.x, b.x), math.max(a.x, b.x)
-					rail({ x = lo, z = a.z }, { x = math.max(lo, math.min(g0, hi)), z = a.z })
-					rail({ x = math.min(hi, math.max(g1, lo)), z = a.z }, { x = hi, z = a.z })
-				elseif gap and gap.axis == "x" and a.x == b.x then
-					local g0, g1 = gap.r.z, gap.r.z + gap.r.d
-					local lo, hi = math.min(a.z, b.z), math.max(a.z, b.z)
-					rail({ x = a.x, z = lo }, { x = a.x, z = math.max(lo, math.min(g0, hi)) })
-					rail({ x = a.x, z = math.min(hi, math.max(g1, lo)) }, { x = a.x, z = hi })
-				else
-					rail(a, b)
-				end
-			end
-		end
+		buildRailings(shell, geo, root, m.polygon, m.height, if m.stairs then { m.stairs } else {}, u)
+	end
+	for _, st in geo.stairs or {} do
+		buildStairs(shell, root, st, u)
 	end
 	for _, d in shell:GetDescendants() do
-		if d:IsA("BasePart") then
+		if d:IsA("BasePart") and d.Material ~= Enum.Material.Glass then
 			d.CastShadow = d.Name == "Ceiling" or string.sub(d.Name, 1, 4) == "Wall"
 		end
 	end
+	shell.Parent = model -- parent once: one replication / render batch
 end
 
 -- ------------------------------------------------------------ items
@@ -437,8 +679,8 @@ function Renderer.buildItemModel(def: any, placed: any?): Model
 	return model
 end
 
-local function quarter(r: number): CFrame
-	return CFrame.Angles(0, (r % 4) * math.pi / 2, 0)
+local function yaw(deg: number): CFrame
+	return CFrame.Angles(0, math.rad(deg), 0)
 end
 
 function Renderer.placementLocalCFrame(
@@ -449,23 +691,24 @@ function Renderer.placementLocalCFrame(
 	defs: { [string]: any },
 	u: number
 ): CFrame?
+	local lim = limits()
+	local s = if type(p.scale) == "number" then p.scale else 1
 	if p.surface == "floor" or p.surface == "ceiling" then
-		local w, d = Grid.footprint(def.footprint, p.rotation, u)
-		local cx, cz = p.cell.x + w / 2, p.cell.z + d / 2
+		local sh = Validate.shapeOf(p, def, lim)
 		local y = p.cell.y * u
 		if p.surface == "ceiling" then
-			y = Geometry.ceilingHeightAt(geo, cx, cz) * u - def.height
+			y = Geometry.ceilingHeightAt(geo, sh.cx, sh.cz) * u - def.height * s
 		end
-		return CFrame.new(cx * u, y, cz * u) * quarter(p.rotation)
+		return CFrame.new(sh.cx * u, y, sh.cz * u) * yaw(Grid.yawDegrees(p.rotation, p.angle))
 	elseif p.surface == "wall" then
 		local wall = p.wallIndex and geo.walls[p.wallIndex]
 		if wall == nil then
 			return nil
 		end
-		local w = Grid.toGridCeil(def.footprint[1], u)
-		local pt = Geometry.wallPoint(wall, p.cell.x + w / 2)
+		local span = Validate.wallSpanOf(p, def, lim)
+		local pt = Geometry.wallPoint(wall, (span.x0 + span.x1) / 2)
 		local n = Vector3.new(wall.normal.x, 0, wall.normal.z)
-		local pos = Vector3.new(pt.x * u, p.cell.y * u, pt.z * u) + n * (def.footprint[2] / 2)
+		local pos = Vector3.new(pt.x * u, span.y0 * u, pt.z * u) + n * (def.footprint[2] * s / 2)
 		return CFrame.lookAt(pos, pos + n)
 	elseif p.surface == "mount" then
 		local parentCF = p.parentUid and Renderer.itemLocalCFrame(room, p.parentUid, geo, defs, u)
@@ -474,10 +717,13 @@ function Renderer.placementLocalCFrame(
 		if parentCF == nil or pdef == nil then
 			return nil
 		end
+		local ps = if type(parent.scale) == "number" then parent.scale else 1
 		for _, mp in pdef.mountPoints do
 			if mp.name == p.mountPoint then
 				local o = mp.offset
-				return parentCF * CFrame.new(o[1], o[2], o[3]) * quarter(p.rotation)
+				return parentCF
+					* CFrame.new(o[1] * ps, o[2] * ps, o[3] * ps)
+					* yaw(Grid.yawDegrees(p.rotation, p.angle))
 			end
 		end
 		return parentCF
@@ -500,7 +746,72 @@ function Renderer.itemLocalCFrame(
 	return Renderer.placementLocalCFrame(room, it, def, geo, defs, u)
 end
 
-local function buildItem(
+local function sortedPairsString(t: { [string]: any }?, fn: (any) -> string): string
+	if t == nil then
+		return ""
+	end
+	local ks: { string } = {}
+	for k in t do
+		table.insert(ks, k)
+	end
+	table.sort(ks)
+	local parts: { string } = {}
+	for _, k in ks do
+		table.insert(parts, k .. "=" .. fn(t[k]))
+	end
+	return table.concat(parts, ",")
+end
+
+-- Look signature (colours + materials) and structure signature (id + light).
+local function lookSig(it: any): string
+	return sortedPairsString(it.colors, tostring)
+		.. ";"
+		.. sortedPairsString(it.materials, function(m: any): string
+			return tostring(m.material) .. "/" .. tostring(m.wood)
+		end)
+end
+
+local function structSig(it: any): string
+	local l = it.light
+	local ls = if l then `{l.color}|{l.brightness}|{l.range}|{l.anim}|{l.animSpeed}` else ""
+	return it.itemId .. "#" .. ls
+end
+
+local function addLight(model: Model, it: any, def: any)
+	if not def.light then
+		return
+	end
+	local D = DecorRender()
+	local done = false
+	if D and type(D.lightFor) == "function" then
+		done = pcall(D.lightFor, model, it, def)
+	end
+	if not done and model.PrimaryPart then
+		local l = Instance.new("PointLight")
+		local s = it.light or {}
+		l.Color = hexColor(s.color or def.light.defaultColor, Color3.new(1, 1, 1))
+		l.Brightness = s.brightness or def.light.defaultBrightness
+		l.Range = s.range or def.light.defaultRange
+		l.Shadows = false
+		l.Parent = model.PrimaryPart
+	end
+end
+
+local function applyScale(model: Model, s: number)
+	local cur = model:GetAttribute("Scale")
+	if cur == s or (cur == nil and s == 1) then
+		return
+	end
+	local ok = pcall(function()
+		model:ScaleTo(s)
+	end)
+	if ok then
+		model:SetAttribute("Scale", s)
+	end
+end
+
+-- Creates or updates the model for `uid` (reusing the existing instance when possible).
+local function syncItem(
 	itemsFolder: Instance,
 	room: any,
 	uid: number,
@@ -511,39 +822,63 @@ local function buildItem(
 )
 	local it = room.items[uid]
 	local def = it and defs[it.itemId]
+	local existing = itemsFolder:FindFirstChild(tostring(uid))
 	if def == nil then
+		if existing then
+			existing:Destroy()
+		end
 		return
 	end
 	local cf = Renderer.itemLocalCFrame(room, uid, geo, defs, u)
 	if cf == nil then
+		if existing then
+			existing:Destroy()
+		end
 		return
 	end
-	local model = Renderer.buildItemModel(def, it)
-	model.Name = tostring(uid)
-	model:SetAttribute("Uid", uid)
-	model:SetAttribute("ItemId", it.itemId)
-	model:PivotTo(root * cf)
-	for _, d in model:GetDescendants() do
-		if d:IsA("BasePart") then
-			d.Anchored = true
+	local scale = if type(it.scale) == "number" then it.scale else 1
+	local ss, ls = structSig(it), lookSig(it)
+	local model: Model? = nil
+	if existing and existing:IsA("Model") and existing:GetAttribute("StructSig") == ss then
+		model = existing :: Model
+		if existing:GetAttribute("LookSig") ~= ls then
+			local B = Builder()
+			local okApply = B ~= nil
+				and type(B.applySlots) == "function"
+				and pcall(B.applySlots, existing, def, it)
+			if okApply then
+				existing:SetAttribute("LookSig", ls)
+			else
+				model = nil -- fall back to a rebuild
+			end
 		end
 	end
-	model.Parent = itemsFolder
-	if def.light then
-		local D = DecorRender()
-		local done = false
-		if D and type(D.lightFor) == "function" then
-			done = pcall(D.lightFor, model, it, def)
+	if model == nil then
+		if existing then
+			existing:Destroy()
 		end
-		if not done and model.PrimaryPart then
-			local l = Instance.new("PointLight")
-			local s = it.light or {}
-			l.Color = hexColor(s.color or def.light.defaultColor, Color3.new(1, 1, 1))
-			l.Brightness = s.brightness or def.light.defaultBrightness
-			l.Range = s.range or def.light.defaultRange
-			l.Shadows = false
-			l.Parent = model.PrimaryPart
+		local m = Renderer.buildItemModel(def, it)
+		m.Name = tostring(uid)
+		m:SetAttribute("Uid", uid)
+		m:SetAttribute("ItemId", it.itemId)
+		m:SetAttribute("StructSig", ss)
+		m:SetAttribute("LookSig", ls)
+		for _, d in m:GetDescendants() do
+			if d:IsA("BasePart") then
+				d.Anchored = true
+			end
 		end
+		applyScale(m, scale)
+		m:PivotTo(root * cf)
+		addLight(m, it, def)
+		m.Parent = itemsFolder
+		return
+	end
+	local mm = model :: Model
+	applyScale(mm, scale)
+	local target = root * cf
+	if not mm:GetPivot():FuzzyEq(target, 1e-4) then
+		mm:PivotTo(target)
 	end
 end
 
@@ -551,18 +886,36 @@ local function rootOf(model: Model): CFrame
 	return model:GetPivot()
 end
 
-local function buildItems(model: Model, room: any, geo: any)
-	local folder = folderIn(model, "Items")
+local function itemsFolderOf(model: Model): Instance
+	local folder = model:FindFirstChild("Items")
+	if folder == nil then
+		local f = Instance.new("Folder")
+		f.Name = "Items"
+		f.Parent = model
+		folder = f
+	end
+	return folder :: Instance
+end
+
+-- Reconciles every item model with room.items (removes stale, reuses the rest).
+local function syncAllItems(model: Model, room: any, geo: any)
+	local folder = itemsFolderOf(model)
 	local defs = defsTable()
 	local u = limits().gridUnitStuds
 	local root = rootOf(model)
+	for _, child in folder:GetChildren() do
+		local uid = tonumber(child.Name)
+		if uid == nil or room.items[uid] == nil then
+			child:Destroy()
+		end
+	end
 	local uids = {}
 	for uid in room.items do
 		table.insert(uids, uid)
 	end
 	table.sort(uids)
 	for _, uid in uids do
-		buildItem(folder, room, uid, geo, root, defs, u)
+		syncItem(folder, room, uid, geo, root, defs, u)
 	end
 end
 
@@ -591,6 +944,21 @@ local function buildDecor(model: Model, room: any, geo: any, opts: any): (boolea
 			pcall(D.pipes, structure, model)
 		end
 	end
+	-- glass walls stay glass whatever finish Decor painted
+	local decorFolder = model:FindFirstChild("DecorWalls")
+	if decorFolder then
+		for _, p in decorFolder:GetDescendants() do
+			local wi = p:GetAttribute("DecorWallIndex")
+			if p:IsA("BasePart") and type(wi) == "number" and geo.walls[wi] and geo.walls[wi].glass then
+				glassify(p)
+				for _, c in p:GetChildren() do
+					if c:IsA("Texture") or c:IsA("Decal") or c:IsA("SurfaceGui") then
+						c:Destroy()
+					end
+				end
+			end
+		end
+	end
 	if
 		opts.includeCanvases ~= false
 		and wallsOk
@@ -599,7 +967,8 @@ local function buildDecor(model: Model, room: any, geo: any, opts: any): (boolea
 	then
 		local u = limits().gridUnitStuds
 		for _, canvas in room.canvases or {} do
-			if not canvas.hidden then
+			local wall = geo.walls[canvas.wallIndex]
+			if not canvas.hidden and not (wall and wall.glass) then
 				local list = panels[canvas.wallIndex]
 				local host: BasePart? = nil
 				if list then
@@ -619,6 +988,77 @@ local function buildDecor(model: Model, room: any, geo: any, opts: any): (boolea
 		end
 	end
 	return wallsOk, floorOk
+end
+
+-- Everything the shell + decor depend on, as one string.
+local function shellKey(room: any): string
+	local parts: { string } = { tostring(room.templateId), tostring(room.size) }
+	local t = room.tweaks or {}
+	table.insert(parts, sortedPairsString(t.wallLengthDeltas, tostring))
+	table.insert(parts, tostring(t.ceilingHeight) .. "/" .. tostring(t.doorOffset))
+	for _, w in t.windows or {} do
+		table.insert(parts, `{w.wallIndex},{w.offset},{w.width},{w.height},{w.sill}`)
+	end
+	local wks = {}
+	for k in room.walls or {} do
+		table.insert(wks, k)
+	end
+	table.sort(wks)
+	for _, k in wks do
+		local f = room.walls[k]
+		table.insert(
+			parts,
+			`{k}:{f.paint}{f.pattern}{f.patternColor}{f.patternScale}{f.wainscoting}{f.wainscotColor}{f.baseboard}{f.crownMolding}`
+		)
+	end
+	local fl = room.floor
+	if fl then
+		table.insert(
+			parts,
+			`{fl.style}{fl.color}{fl.material and fl.material.material}{fl.material and fl.material.wood}`
+		)
+	end
+	for _, c in room.canvases or {} do
+		local runs: { string } = {}
+		for _, r in c.pixels do
+			table.insert(runs, `{r[1]}.{r[2]}`)
+		end
+		table.insert(
+			parts,
+			`C{c.wallIndex}@{c.origin[1]},{c.origin[2]}x{c.scale}{c.hidden}:` .. table.concat(runs, " ")
+		)
+	end
+	for _, p in room.pipes or {} do
+		local segs: { string } = {}
+		for _, sg in p.segments do
+			table.insert(
+				segs,
+				`{sg.uid}{sg.kind}{sg.cell.x},{sg.cell.y},{sg.cell.z}r{table.concat(sg.rotation, ",")}l{sg.length}`
+			)
+		end
+		table.insert(
+			parts,
+			`P{p.id}{p.color}{p.finish.material}{p.finish.wood}{p.anchored}:` .. table.concat(segs, " ")
+		)
+	end
+	return table.concat(parts, "|")
+end
+
+local function rebuildShell(model: Model, room: any, geo: any, opts: any)
+	for _, name in { "DecorWalls", "DecorFloor" } do
+		local f = model:FindFirstChild(name)
+		if f then
+			f:Destroy()
+		end
+	end
+	for _, c in model:GetChildren() do
+		if string.sub(c.Name, 1, 5) == "Pipes" then
+			c:Destroy()
+		end
+	end
+	local decorWalls, decorFloor = buildDecor(model, room, geo, opts)
+	buildShell(model, room, geo, rootOf(model), decorWalls, decorFloor)
+	model:SetAttribute("ShellKey", shellKey(room))
 end
 
 -- ------------------------------------------------------------ public
@@ -646,48 +1086,41 @@ function Renderer.render(room: any, parent: Instance, opts: any?): Model
 
 	local geo = geometryFor(room)
 	if geo then
-		local decorWalls, decorFloor = buildDecor(model, room, geo, o)
-		buildShell(model, room, geo, origin, decorWalls, decorFloor)
-		buildItems(model, room, geo)
+		rebuildShell(model, room, geo, o)
+		syncAllItems(model, room, geo)
 	else
 		warn("[Room.Renderer] unknown template " .. tostring(room.templateId))
 	end
-	model.Parent = parent
+	model.Parent = parent -- built off-world, parented once
 	return model
 end
 
-function Renderer.update(model: Model, room: any, changedUid: number?)
+function Renderer.sync(model: Model, room: any)
 	local geo = geometryFor(room)
 	if geo == nil then
 		return
 	end
-	if changedUid == nil then
-		local opts = {
+	if model:GetAttribute("ShellKey") ~= shellKey(room) then
+		rebuildShell(model, room, geo, {
 			includeCanvases = model:GetAttribute("IncludeCanvases") ~= false,
 			blurCanvases = model:GetAttribute("BlurCanvases") == true,
-		}
-		for _, name in { "DecorWalls", "DecorFloor" } do
-			local f = model:FindFirstChild(name)
-			if f then
-				f:Destroy()
-			end
-		end
-		for _, c in model:GetChildren() do
-			if string.sub(c.Name, 1, 5) == "Pipes" then
-				c:Destroy()
-			end
-		end
-		local decorWalls, decorFloor = buildDecor(model, room, geo, opts)
-		buildShell(model, room, geo, rootOf(model), decorWalls, decorFloor)
-		buildItems(model, room, geo)
+		})
+	end
+	syncAllItems(model, room, geo)
+end
+
+function Renderer.update(model: Model, room: any, changedUid: number?)
+	if changedUid == nil then
+		Renderer.sync(model, room)
 		return
 	end
-	local folder = model:FindFirstChild("Items")
-	if folder == nil then
-		buildItems(model, room, geo)
+	local geo = geometryFor(room)
+	if geo == nil then
 		return
 	end
-	-- rebuild the changed item and every item mounted (directly or not) on it
+	local folder = itemsFolderOf(model)
+	-- re-sync the changed item and every item mounted (directly or not) on it,
+	-- and drop models whose item is gone
 	local affected: { [number]: boolean } = { [changedUid] = true }
 	local grew = true
 	while grew do
@@ -698,19 +1131,11 @@ function Renderer.update(model: Model, room: any, changedUid: number?)
 				grew = true
 			end
 		end
-		-- also drop stale models whose parent is affected but which were removed
-		for _, child in folder:GetChildren() do
-			local uid = tonumber(child.Name)
-			if uid and not affected[uid] and room.items[uid] == nil then
-				affected[uid] = true
-				grew = true
-			end
-		end
 	end
-	for uid in affected do
-		local old = folder:FindFirstChild(tostring(uid))
-		if old then
-			old:Destroy()
+	for _, child in folder:GetChildren() do
+		local uid = tonumber(child.Name)
+		if uid and room.items[uid] == nil then
+			child:Destroy()
 		end
 	end
 	local defs = defsTable()
@@ -718,16 +1143,15 @@ function Renderer.update(model: Model, room: any, changedUid: number?)
 	local root = rootOf(model)
 	local order = {}
 	for uid in affected do
-		if room.items[uid] then
-			table.insert(order, uid)
-		end
+		table.insert(order, uid)
 	end
-	table.sort(order) -- order is irrelevant: each CFrame is computed from room state, not from models
+	table.sort(order)
 	for _, uid in order do
-		buildItem(folder, room, uid, geo, root, defs, u)
+		syncItem(folder, room, uid, geo, root, defs, u)
 	end
 end
 
 Renderer.geometryFor = geometryFor
+Renderer.shellKey = shellKey
 
 return Renderer

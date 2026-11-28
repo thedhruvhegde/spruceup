@@ -1,0 +1,55 @@
+{
+  "id": "villains_daycare",
+  "title": "A Villain's Daycare",
+  "blurb": "Tiny capes, nap time and a strict snack schedule.",
+  "family": "weird",
+  "requiredTags": {
+    "villain": 1.0,
+    "kids": 0.7,
+    "toys": 0.5
+  },
+  "bonusTags": {
+    "plush": 0.3,
+    "tech": 0.3
+  },
+  "offThemeTags": {
+    "zen": -0.4,
+    "floral": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        340,
+        360
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        230,
+        260
+      ]
+    ],
+    "saturation": [
+      0.35,
+      0.85
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.45,
+      0.8
+    ],
+    "warmth": [
+      0.35,
+      0.7
+    ]
+  },
+  "difficulty": 3,
+  "template": "l_shape",
+  "twists": [
+    "toy_box",
+    "red_alert"
+  ]
+}

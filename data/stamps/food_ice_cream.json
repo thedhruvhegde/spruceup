@@ -1,0 +1,22 @@
+{
+  "id": "food_ice_cream",
+  "name": "Ice Cream",
+  "set": "food",
+  "key": {
+    "A": 14,
+    "M": 12,
+    "N": 13,
+    "W": 2
+  },
+  "rows": [
+    "..MMM..",
+    ".MMMMM.",
+    ".WWWWW.",
+    "WWWWWWW",
+    ".AAAAA.",
+    ".ANANA.",
+    "..AAA..",
+    "..ANA..",
+    "...A..."
+  ]
+}

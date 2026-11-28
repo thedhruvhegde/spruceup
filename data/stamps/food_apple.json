@@ -1,0 +1,21 @@
+{
+  "id": "food_apple",
+  "name": "Apple",
+  "set": "food",
+  "key": {
+    "G": 7,
+    "N": 13,
+    "R": 3,
+    "W": 2
+  },
+  "rows": [
+    "....N.G.",
+    "....NG..",
+    ".RRRNRR.",
+    "RRWRRRRR",
+    "RWRRRRRR",
+    "RRRRRRRR",
+    ".RRRRRR.",
+    "..RR.RR."
+  ]
+}

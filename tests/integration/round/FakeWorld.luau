@@ -8,6 +8,8 @@
 local Controller = require("../../../src/shared/Round/Controller")
 local Rng = require("../../../src/shared/Round/Rng")
 local Config = require("../../../src/shared/Config")
+local Catalog = require("../../../src/shared/Catalog")
+local State = require("../../../src/shared/Room/State")
 
 local FakeWorld = {}
 
@@ -53,11 +55,36 @@ export type World = {
 	dropped: { number },
 	results: { any },
 	phases: { { roundId: string, phase: string, mode: string, startedAt: number, endsAt: number } },
+	states: { [number]: any }, -- room owner -> RoomState
+	shareOf: { [number]: number }, -- duo member -> room owner
+	seeded: { [number]: any },
+	catalog: any,
 }
 
-function FakeWorld.new(opts: { cfg: any?, hooks: any?, seed: number?, themes: any? }?): World
+-- Round config with the variant pinned (default "classic"); variant = false keeps data/round.json as is.
+function FakeWorld.cfg(variant: (string | boolean)?, patch: ((any) -> ())?): any
+	local base = Config.get("round")
+	local cfg = table.clone(base)
+	cfg.variants = table.clone(base.variants)
+	if variant ~= false then
+		cfg.variants.pinned = if type(variant) == "string" then variant else "classic"
+	end
+	if patch then
+		patch(cfg)
+	end
+	return cfg
+end
+
+function FakeWorld.new(opts: {
+	cfg: any?,
+	hooks: any?,
+	seed: number?,
+	themes: any?,
+	variant: string?,
+	deps: any?,
+}?): World
 	local o: any = opts or {}
-	local cfg = o.cfg or Config.get("round")
+	local cfg = o.cfg or FakeWorld.cfg(o.variant)
 	local world: World = {
 		controller = nil,
 		now = 1000,
@@ -73,19 +100,60 @@ function FakeWorld.new(opts: { cfg: any?, hooks: any?, seed: number?, themes: an
 		dropped = {},
 		results = {},
 		phases = {},
+		states = {},
+		shareOf = {},
+		seeded = {},
+		catalog = Catalog.new(Config.items()),
 	}
+	local templatesAll = Config.templates()
+	local function newState(id: number, templateId: string, size: string): any
+		return State.new(id, templateId, size, templatesAll[templateId])
+	end
 	local function count(name: string)
 		world.calls[name] = (world.calls[name] or 0) + 1
 	end
 	local hooks = o.hooks
 	if hooks == nil then
 		hooks = {
-			createRooms = function(builders, _templateId, _size, mode)
+			createRooms = function(builders, templateId, size, mode)
 				count("createRooms")
 				for _, p in builders do
 					world.rooms[p.UserId] =
 						{ locked = false, completeness = p.completeness or 0.8, mode = mode }
+					world.states[p.UserId] = newState(p.UserId, templateId, size)
 				end
+			end,
+			createSharedRoom = if o.noShared
+				then nil
+				else function(players, templateId, size, mode): boolean
+					count("createSharedRoom")
+					local lead = players[1].UserId
+					world.rooms[lead] =
+						{ locked = false, completeness = players[1].completeness or 0.8, mode = mode }
+					world.states[lead] = newState(lead, templateId, size)
+					for _, p in players do
+						world.shareOf[p.UserId] = lead
+					end
+					return true
+				end,
+			seedRoom = function(p: any, room: any): boolean
+				count("seedRoom")
+				local copy = State.clone(room)
+				copy.ownerUserId = p.UserId
+				world.states[p.UserId] = copy
+				world.seeded[p.UserId] = copy
+				return true
+			end,
+			getRoom = function(id: number): any
+				return world.states[id]
+			end,
+			scoreRoom = function(owner: number, _ctx: any): any
+				count("scoreRoom")
+				return {
+					roomName = "room " .. owner,
+					themeMatch = { total = 40 + owner % 7 },
+					craft = { total = 30 },
+				}
 			end,
 			lockAll = function()
 				count("lockAll")
@@ -100,6 +168,12 @@ function FakeWorld.new(opts: { cfg: any?, hooks: any?, seed: number?, themes: an
 						world.rooms[id] = nil
 					end
 				end
+				for id in world.states do
+					if world.rooms[id] == nil then
+						world.states[id] = nil
+					end
+				end
+				table.clear(world.shareOf)
 			end,
 			hasRoom = function(id: number): boolean
 				return world.rooms[id] ~= nil
@@ -108,6 +182,7 @@ function FakeWorld.new(opts: { cfg: any?, hooks: any?, seed: number?, themes: an
 				count("dropRoom")
 				table.insert(world.dropped, id)
 				world.rooms[id] = nil
+				world.states[id] = nil
 			end,
 			completeness = function(id: number): number
 				local r = world.rooms[id]
@@ -215,7 +290,10 @@ function FakeWorld.new(opts: { cfg: any?, hooks: any?, seed: number?, themes: an
 	world.controller = Controller.new({
 		cfg = cfg,
 		themes = o.themes or FakeWorld.themes(),
-		templates = { square_small = {}, long_rect = {}, attic = {} },
+		templates = Config.templates(),
+		catalog = world.catalog,
+		limits = Config.get("limits"),
+		twists = o.twists,
 		rng = Rng.seeded(o.seed or 1),
 		tokenRng = Rng.seeded((o.seed or 1) * 31 + 7),
 		idPrefix = "test",
@@ -268,6 +346,9 @@ local function act(world: World)
 		for id, p in world.players do
 			if world.rng(1, 20) == 1 then
 				c:voteTheme(p, world.rng(1, 3))
+			end
+			if not c.variantPinned and world.rng(1, 20) == 1 then
+				c:voteVariant(p, world.rng(1, #c.variantChoices))
 			end
 			local _ = id
 		end

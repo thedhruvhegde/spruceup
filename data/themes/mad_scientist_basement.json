@@ -43,5 +43,9 @@
     ]
   },
   "difficulty": 4,
-  "template": "long_rect"
+  "template": "long_rect",
+  "twists": [
+    "shelf_life",
+    "teal_dream"
+  ]
 }

@@ -1,0 +1,51 @@
+{
+  "id": "art_class_studio",
+  "title": "A Kids' Art Class",
+  "blurb": "Easels, paint splats and a gallery wall.",
+  "family": "kids",
+  "requiredTags": {
+    "art": 1.0,
+    "kids": 0.7,
+    "colorful": 0.6
+  },
+  "bonusTags": {
+    "toys": 0.3,
+    "study": 0.3
+  },
+  "offThemeTags": {
+    "gothic": -0.5,
+    "spooky": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        0,
+        60
+      ],
+      [
+        190,
+        230
+      ]
+    ],
+    "saturation": [
+      0.4,
+      0.9
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.6,
+      0.9
+    ],
+    "warmth": [
+      0.4,
+      0.75
+    ]
+  },
+  "difficulty": 1,
+  "template": "square_small",
+  "twists": [
+    "wall_gallery",
+    "sunshine_yellow"
+  ]
+}

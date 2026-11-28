@@ -1,0 +1,70 @@
+{
+  "id": "room_divider_luxury",
+  "name": "Regal Lacquer Divider",
+  "family": "room_divider",
+  "category": "structure",
+  "footprint": [
+    5.0,
+    1.0
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "panel",
+    "trim"
+  ],
+  "defaultColors": {
+    "frame": "#1F5C4B",
+    "panel": "#F2E6C7",
+    "trim": "#D4A93A"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "panel": [
+      "fabric",
+      "glass",
+      "plaster",
+      "wood"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "gold": 0.6,
+    "velvet": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 225
+  },
+  "cost": {
+    "coins": 225
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "room_divider"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "dollhouse_kids",
+  "name": "Playful Dollhouse",
+  "family": "dollhouse",
+  "category": "props",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "walls",
+    "roof",
+    "trim",
+    "windows"
+  ],
+  "defaultColors": {
+    "walls": "#FFF4E0",
+    "roof": "#F25C54",
+    "trim": "#3FA7D6",
+    "windows": "#FFD166"
+  },
+  "materialOptions": {
+    "walls": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "roof": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "windows": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "toys": 1.0,
+    "colorful": 0.8,
+    "cute": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "dollhouse"
+  }
+}

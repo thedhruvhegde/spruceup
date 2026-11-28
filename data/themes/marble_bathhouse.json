@@ -1,0 +1,51 @@
+{
+  "id": "marble_bathhouse",
+  "title": "A Marble Bathhouse",
+  "blurb": "Clawfoot tubs, columns and fluffy towels.",
+  "family": "luxury",
+  "requiredTags": {
+    "bath": 1.0,
+    "luxury": 0.7,
+    "stone": 0.5
+  },
+  "bonusTags": {
+    "gold": 0.3,
+    "plants": 0.3
+  },
+  "offThemeTags": {
+    "gaming": -0.4,
+    "toys": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        160,
+        200
+      ],
+      [
+        35,
+        50
+      ]
+    ],
+    "saturation": [
+      0.1,
+      0.5
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.55,
+      0.9
+    ],
+    "warmth": [
+      0.4,
+      0.75
+    ]
+  },
+  "difficulty": 3,
+  "template": "square_small",
+  "twists": [
+    "mirror_mirror",
+    "three_plants"
+  ]
+}

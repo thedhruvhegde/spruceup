@@ -47,5 +47,9 @@
     ]
   },
   "difficulty": 4,
-  "template": "round_tower"
+  "template": "round_tower",
+  "twists": [
+    "fishy_friends",
+    "bake_sale"
+  ]
 }

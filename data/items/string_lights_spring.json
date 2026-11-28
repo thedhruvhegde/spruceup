@@ -1,0 +1,71 @@
+{
+  "id": "string_lights_spring",
+  "name": "Garden Bistro Lights",
+  "family": "string_lights",
+  "category": "lighting",
+  "footprint": [
+    8.0,
+    0.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "wall",
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "wire",
+    "bulbs"
+  ],
+  "defaultColors": {
+    "wire": "#6E8B4E",
+    "bulbs": "#FFF0B8"
+  },
+  "materialOptions": {
+    "wire": [
+      "plastic",
+      "metal"
+    ],
+    "bulbs": [
+      "glass",
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "spring": 1.0,
+    "glow": 0.9,
+    "garden": 0.8,
+    "festive": 0.6,
+    "floral": 0.5,
+    "luxury": 0.4,
+    "pastel": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFF0B8",
+    "defaultBrightness": 0.8,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "string_lights"
+  }
+}

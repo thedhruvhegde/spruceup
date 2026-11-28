@@ -1,0 +1,67 @@
+{
+  "id": "record_player_disco",
+  "name": "Disco Turntable",
+  "family": "record_player",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "record",
+    "arm"
+  ],
+  "defaultColors": {
+    "base": "#B9B6C9",
+    "record": "#1E1730",
+    "arm": "#F2C14E"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "plastic"
+    ],
+    "record": [
+      "plastic"
+    ],
+    "arm": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item",
+    "decor_small"
+  ],
+  "themeTags": {
+    "disco": 1.0,
+    "music": 1.0,
+    "festive": 0.5,
+    "seventies": 0.5,
+    "vintage": 0.5,
+    "glow": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "record_player"
+  }
+}

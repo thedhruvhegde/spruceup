@@ -1,0 +1,79 @@
+{
+  "id": "coffee_machine_robot",
+  "name": "Robo Barista",
+  "family": "coffee_machine",
+  "category": "kitchen_bath",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "trim",
+    "cup",
+    "accent"
+  ],
+  "defaultColors": {
+    "body": "#C9D3DC",
+    "trim": "#2E3742",
+    "cup": "#EEF3F7",
+    "accent": "#F2A33A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "trim": [
+      "metal",
+      "wood"
+    ],
+    "cup": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "accent": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "appliance",
+    "kitchen_item"
+  ],
+  "themeTags": {
+    "coffee": 1.0,
+    "robots": 1.0,
+    "kitchen": 0.7,
+    "scifi": 0.5,
+    "tech": 0.5
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 125
+  },
+  "cost": {
+    "coins": 125
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "coffee_machine"
+  }
+}

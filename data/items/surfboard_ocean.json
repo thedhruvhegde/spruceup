@@ -1,0 +1,61 @@
+{
+  "id": "surfboard_ocean",
+  "name": "Wave Rider Board",
+  "family": "surfboard",
+  "category": "props",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor",
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "stripe"
+  ],
+  "defaultColors": {
+    "board": "#2F7FB5",
+    "stripe": "#F2866B"
+  },
+  "materialOptions": {
+    "board": [
+      "plastic",
+      "wood"
+    ],
+    "stripe": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "ocean": 1.0,
+    "underwater": 0.6,
+    "sports": 0.5,
+    "summer": 0.5
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 250
+  },
+  "cost": {
+    "coins": 250
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "surfboard"
+  }
+}

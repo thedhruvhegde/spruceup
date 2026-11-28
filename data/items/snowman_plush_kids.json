@@ -1,0 +1,70 @@
+{
+  "id": "snowman_plush_kids",
+  "name": "Playful Snowman Plush",
+  "family": "snowman_plush",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "snow",
+    "scarf",
+    "hat",
+    "buttons"
+  ],
+  "defaultColors": {
+    "snow": "#FFF4E0",
+    "scarf": "#F25C54",
+    "hat": "#2D5D7B",
+    "buttons": "#3FA7D6"
+  },
+  "materialOptions": {
+    "snow": [
+      "fabric"
+    ],
+    "scarf": [
+      "fabric"
+    ],
+    "hat": [
+      "fabric"
+    ],
+    "buttons": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plush",
+    "toy"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "winter": 1.0,
+    "colorful": 0.8,
+    "plush": 0.8,
+    "cute": 0.6
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "snowman_plush"
+  }
+}

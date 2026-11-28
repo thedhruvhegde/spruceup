@@ -1,0 +1,68 @@
+{
+  "id": "fountain_classic",
+  "name": "Classic Garden Fountain",
+  "family": "fountain",
+  "category": "props",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "basin",
+    "water",
+    "spout"
+  ],
+  "defaultColors": {
+    "basin": "#7A2E35",
+    "water": "#E8D9C0",
+    "spout": "#C9A15A"
+  },
+  "materialOptions": {
+    "basin": [
+      "stone",
+      "marble",
+      "tile",
+      "metal"
+    ],
+    "water": [
+      "glass"
+    ],
+    "spout": [
+      "stone",
+      "metal",
+      "marble"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "garden": 0.8,
+    "stone": 0.5,
+    "vintage": 0.5,
+    "nature": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "fountain"
+  }
+}

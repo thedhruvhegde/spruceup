@@ -1,0 +1,60 @@
+{
+  "id": "beam_medieval",
+  "name": "Great Hall Beam",
+  "family": "beam",
+  "category": "structure",
+  "footprint": [
+    8.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "beam",
+    "brackets"
+  ],
+  "defaultColors": {
+    "beam": "#8A8478",
+    "brackets": "#4A4238"
+  },
+  "materialOptions": {
+    "beam": [
+      "wood",
+      "metal"
+    ],
+    "brackets": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "medieval": 1.0,
+    "wood": 0.6,
+    "fantasy": 0.4,
+    "stone": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 13
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "beam"
+  }
+}

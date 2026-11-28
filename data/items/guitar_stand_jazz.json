@@ -1,0 +1,67 @@
+{
+  "id": "guitar_stand_jazz",
+  "name": "Jazz Bass Stand",
+  "family": "guitar_stand",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "body",
+    "neck"
+  ],
+  "defaultColors": {
+    "stand": "#1A1218",
+    "body": "#5A1F3A",
+    "neck": "#D4A93A"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "neck": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "luxury": 0.6,
+    "velvet": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "asset": {
+    "status": "procedural",
+    "fallback": "guitar_stand"
+  }
+}
