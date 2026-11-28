@@ -1,0 +1,79 @@
+{
+  "id": "clock_wall_pets",
+  "name": "Cat Tail Clock",
+  "family": "clock_wall",
+  "category": "wall_decor",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rim",
+    "face",
+    "hands"
+  ],
+  "defaultColors": {
+    "rim": "#5B8FC4",
+    "face": "#FFF8EE",
+    "hands": "#5A4030"
+  },
+  "materialOptions": {
+    "rim": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "face": [
+      "plastic",
+      "glass"
+    ],
+    "hands": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "clock",
+    "wall_art"
+  ],
+  "themeTags": {
+    "clock": 1.0,
+    "pets": 1.0,
+    "cute": 0.6,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "clocks",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "time",
+    "watch",
+    "pet",
+    "paw"
+  ],
+  "collection": "Pet Paradise",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "clock_wall"
+  }
+}

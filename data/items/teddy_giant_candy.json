@@ -1,0 +1,88 @@
+{
+  "id": "teddy_giant_candy",
+  "name": "Gumdrop Giant Teddy",
+  "family": "teddy_giant",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.0
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "belly",
+    "bow"
+  ],
+  "defaultColors": {
+    "body": "#FF7EB6",
+    "belly": "#FFF5FB",
+    "bow": "#FFD166"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "belly": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "bow": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plush",
+    "toy",
+    "seat"
+  ],
+  "themeTags": {
+    "candy": 1.0,
+    "plush": 1.0,
+    "colorful": 0.6,
+    "cute": 0.6,
+    "toys": 0.6,
+    "soft": 0.5
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 250
+  },
+  "cost": {
+    "coins": 250
+  },
+  "subcategory": "toys",
+  "styles": [
+    "whimsical",
+    "playful"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids",
+    "sweet",
+    "sugar"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "teddy_giant"
+  }
+}

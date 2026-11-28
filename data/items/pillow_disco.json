@@ -54,6 +54,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "cushion",
+    "throw pillow",
+    "dance",
+    "roller"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "pillow"

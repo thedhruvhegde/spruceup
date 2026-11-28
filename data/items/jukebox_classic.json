@@ -76,6 +76,18 @@
   "cost": {
     "coins": 50
   },
+  "subcategory": "music",
+  "styles": [
+    "classic",
+    "vintage",
+    "retro"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "jukebox"

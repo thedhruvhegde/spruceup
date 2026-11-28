@@ -111,6 +111,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "beds",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Surf Shack",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "canopy_bed"

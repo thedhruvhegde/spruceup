@@ -59,6 +59,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "hobby",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "hobby",
+    "craft",
+    "science",
+    "galaxy",
+    "stars"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "telescope"

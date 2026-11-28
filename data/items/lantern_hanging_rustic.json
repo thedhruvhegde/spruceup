@@ -1,0 +1,87 @@
+{
+  "id": "lantern_hanging_rustic",
+  "name": "Rustic Hanging Lantern",
+  "family": "lantern_hanging",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "chain",
+    "frame",
+    "glass"
+  ],
+  "defaultColors": {
+    "chain": "#4A3222",
+    "frame": "#A0703F",
+    "glass": "#FFB868"
+  },
+  "materialOptions": {
+    "chain": [
+      "metal",
+      "wood"
+    ],
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "glass": [
+      "glass",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "rustic": 1.0,
+    "wood": 0.7,
+    "candlelight": 0.6,
+    "cozy": 0.4,
+    "vintage": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB868",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "lantern_hanging"
+  }
+}

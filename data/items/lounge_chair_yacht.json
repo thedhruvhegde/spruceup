@@ -1,0 +1,88 @@
+{
+  "id": "lounge_chair_yacht",
+  "name": "Yacht Sun Lounger",
+  "family": "lounge_chair",
+  "category": "seating",
+  "footprint": [
+    2.5,
+    6.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "cushion"
+  ],
+  "defaultColors": {
+    "frame": "#F4F4F0",
+    "cushion": "#2F5D8A"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.0,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "ocean": 0.8,
+    "luxury": 0.6,
+    "summer": 0.6,
+    "outdoor": 0.5,
+    "modern": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "lounge_seats",
+  "styles": [
+    "luxury",
+    "coastal",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "chill",
+    "seat"
+  ],
+  "collection": "Yacht Club",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "lounge_chair"
+  }
+}

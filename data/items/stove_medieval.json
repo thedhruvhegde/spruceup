@@ -82,6 +82,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kitchen",
+  "styles": [
+    "fantasy",
+    "classic"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "appliance",
+    "cook",
+    "castle",
+    "knight"
+  ],
+  "collection": "Knight's Hall",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "stove"

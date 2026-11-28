@@ -66,6 +66,17 @@
     "coins": 0
   },
   "variantOf": "bathtub_classic",
+  "subcategory": "bath",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bathtub"

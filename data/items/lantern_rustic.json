@@ -66,6 +66,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "candles",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "candle",
+    "flame"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "lantern"

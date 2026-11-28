@@ -1,0 +1,73 @@
+{
+  "id": "floor_cushion_lunar",
+  "name": "Moonlit Floor Cushion",
+  "family": "floor_cushion",
+  "category": "textiles",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "tuft"
+  ],
+  "defaultColors": {
+    "fabric": "#9AA3D9",
+    "tuft": "#F2E3A0"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric",
+      "leather"
+    ],
+    "tuft": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat",
+    "pillow"
+  ],
+  "themeTags": {
+    "soft": 1.0,
+    "space": 0.7,
+    "glow": 0.5,
+    "sleep": 0.4,
+    "cozy": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 225
+  },
+  "cost": {
+    "coins": 225
+  },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "pillow",
+    "throw pillow",
+    "night"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "floor_cushion"
+  }
+}

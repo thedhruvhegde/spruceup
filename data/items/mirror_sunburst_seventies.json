@@ -1,0 +1,71 @@
+{
+  "id": "mirror_sunburst_seventies",
+  "name": "Groovy Sunburst Mirror",
+  "family": "mirror_sunburst",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rays",
+    "glass"
+  ],
+  "defaultColors": {
+    "rays": "#8E5A2E",
+    "glass": "#F2DDB0"
+  },
+  "materialOptions": {
+    "rays": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "glass": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "mirror",
+    "wall_art"
+  ],
+  "themeTags": {
+    "mirror": 1.0,
+    "retro": 1.0,
+    "seventies": 1.0,
+    "gold": 0.4,
+    "vintage": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "mirrors",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "looking glass",
+    "70s"
+  ],
+  "collection": "Shag Lounge",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "mirror_sunburst"
+  }
+}

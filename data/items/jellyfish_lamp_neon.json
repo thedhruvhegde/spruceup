@@ -1,0 +1,83 @@
+{
+  "id": "jellyfish_lamp_neon",
+  "name": "Neon Jellyfish Lamp",
+  "family": "jellyfish_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bell",
+    "tentacles"
+  ],
+  "defaultColors": {
+    "bell": "#FF4FD8",
+    "tentacles": "#4B3B73"
+  },
+  "materialOptions": {
+    "bell": [
+      "neon",
+      "glass"
+    ],
+    "tentacles": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "neon": 1.0,
+    "underwater": 0.9,
+    "glow": 0.6,
+    "ocean": 0.6,
+    "scifi": 0.4,
+    "eighties": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FF4FD8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "scifi",
+    "retro"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp",
+    "cyberpunk",
+    "glow"
+  ],
+  "collection": "Neon Nights",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "jellyfish_lamp"
+  }
+}

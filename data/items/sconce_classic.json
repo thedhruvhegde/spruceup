@@ -71,6 +71,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "wall_lights",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "light",
+    "wall lamp"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "sconce"

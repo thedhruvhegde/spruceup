@@ -1,0 +1,76 @@
+{
+  "id": "pot_rack_cottage",
+  "name": "Cottage Pot Rack",
+  "family": "pot_rack",
+  "category": "kitchen_bath",
+  "footprint": [
+    4.0,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rack",
+    "pots"
+  ],
+  "defaultColors": {
+    "rack": "#6A4E3A",
+    "pots": "#C9A0A8"
+  },
+  "materialOptions": {
+    "rack": [
+      "metal",
+      "wood"
+    ],
+    "pots": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "appliance"
+  ],
+  "themeTags": {
+    "kitchen": 1.0,
+    "cozy": 0.6,
+    "floral": 0.6,
+    "vintage": 0.6,
+    "metal": 0.4,
+    "garden": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "subcategory": "kitchenware",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "coffee",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pot_rack"
+  }
+}

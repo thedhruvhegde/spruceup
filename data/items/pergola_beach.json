@@ -1,0 +1,84 @@
+{
+  "id": "pergola_beach",
+  "name": "Beachy Pergola",
+  "family": "pergola",
+  "category": "structure",
+  "footprint": [
+    8.0,
+    8.0
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "posts",
+    "slats",
+    "vines"
+  ],
+  "defaultColors": {
+    "posts": "#F1DDB0",
+    "slats": "#8A6B4A",
+    "vines": "#5E9B4A"
+  },
+  "materialOptions": {
+    "posts": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "slats": [
+      "metal",
+      "wood"
+    ],
+    "vines": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "outdoor": 1.0,
+    "garden": 0.8,
+    "summer": 0.6,
+    "tropical": 0.4,
+    "wood": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "beams",
+  "styles": [
+    "coastal",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "beam",
+    "rafter",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Sandy Toes",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pergola"
+  }
+}

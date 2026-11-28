@@ -53,6 +53,17 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "round_rugs",
+  "styles": [
+    "seasonal",
+    "nature"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat"
+  ],
+  "collection": "Blossom Garden",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "rug_round"

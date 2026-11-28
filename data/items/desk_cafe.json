@@ -119,6 +119,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "desks",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "workstation",
+    "table",
+    "study",
+    "coffee"
+  ],
+  "collection": "Espresso Bar",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "desk"

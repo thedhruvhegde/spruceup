@@ -1,0 +1,69 @@
+{
+  "id": "pet_bowl_pets",
+  "name": "Pawsome Pet Bowl",
+  "family": "pet_bowl",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bowl",
+    "food"
+  ],
+  "defaultColors": {
+    "bowl": "#D9925B",
+    "food": "#5B8FC4"
+  },
+  "materialOptions": {
+    "bowl": [
+      "glass",
+      "plastic"
+    ],
+    "food": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pet"
+  ],
+  "themeTags": {
+    "pets": 1.0,
+    "cute": 0.6,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pets",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "cat",
+    "dog"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pet_bowl"
+  }
+}

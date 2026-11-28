@@ -1,0 +1,79 @@
+{
+  "id": "trellis_cottage",
+  "name": "Cottage Trellis",
+  "family": "trellis",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    1.0
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor",
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "vines"
+  ],
+  "defaultColors": {
+    "frame": "#FFFAF2",
+    "vines": "#5E9B4A"
+  },
+  "materialOptions": {
+    "frame": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "vines": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "plant"
+  ],
+  "themeTags": {
+    "garden": 0.9,
+    "cozy": 0.6,
+    "floral": 0.6,
+    "plants": 0.6,
+    "vintage": 0.6,
+    "outdoor": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "dividers",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "screen",
+    "wall",
+    "partition",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "trellis"
+  }
+}

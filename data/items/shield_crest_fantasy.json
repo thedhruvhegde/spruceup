@@ -1,0 +1,72 @@
+{
+  "id": "shield_crest_fantasy",
+  "name": "Enchanted Crest Shield",
+  "family": "shield_crest",
+  "category": "wall_decor",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "shield",
+    "crest"
+  ],
+  "defaultColors": {
+    "shield": "#6A4C9C",
+    "crest": "#E8C25A"
+  },
+  "materialOptions": {
+    "shield": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "crest": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "medieval": 1.0,
+    "arcane": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "magic"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "shield_crest"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "towel_rack_luxury",
+  "name": "Regal Towel Rail",
+  "family": "towel_rack",
+  "category": "kitchen_bath",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rail",
+    "towels"
+  ],
+  "defaultColors": {
+    "rail": "#1B1E24",
+    "towels": "#1F5C4B"
+  },
+  "materialOptions": {
+    "rail": [
+      "metal",
+      "wood"
+    ],
+    "towels": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "bath"
+  ],
+  "themeTags": {
+    "bath": 1.0,
+    "luxury": 1.0,
+    "gold": 0.6,
+    "velvet": 0.4,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "bath",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "towel_rack"
+  }
+}

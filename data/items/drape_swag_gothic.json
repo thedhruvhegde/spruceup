@@ -1,0 +1,82 @@
+{
+  "id": "drape_swag_gothic",
+  "name": "Gothic Swag Drapes",
+  "family": "drape_swag",
+  "category": "textiles",
+  "footprint": [
+    5.0,
+    0.5
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric",
+    "tassel"
+  ],
+  "defaultColors": {
+    "rod": "#1C1014",
+    "fabric": "#4A1F2E",
+    "tassel": "#B89B5E"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "tassel": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "gothic": 1.0,
+    "dark_wood": 0.5,
+    "spooky": 0.5,
+    "classic": 0.4,
+    "luxury": 0.4,
+    "soft": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "window",
+    "blind",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "drape_swag"
+  }
+}

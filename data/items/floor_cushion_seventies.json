@@ -54,6 +54,17 @@
   "cost": {
     "coins": 100
   },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "pillow",
+    "throw pillow",
+    "70s"
+  ],
+  "collection": "Shag Lounge",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "floor_cushion"

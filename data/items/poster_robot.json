@@ -56,6 +56,18 @@
   "cost": {
     "coins": 50
   },
+  "subcategory": "wall_art",
+  "styles": [
+    "scifi",
+    "playful"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "droid"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "poster"

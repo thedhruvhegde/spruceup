@@ -53,6 +53,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "pillow",
+    "throw pillow",
+    "coffee"
+  ],
+  "collection": "Espresso Bar",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "floor_cushion"

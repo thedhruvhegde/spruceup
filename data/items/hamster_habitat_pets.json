@@ -1,0 +1,80 @@
+{
+  "id": "hamster_habitat_pets",
+  "name": "Pawsome Hamster Habitat",
+  "family": "hamster_habitat",
+  "category": "props",
+  "footprint": [
+    2.5,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "cage",
+    "tubes"
+  ],
+  "defaultColors": {
+    "base": "#D9925B",
+    "cage": "#FFF8EE",
+    "tubes": "#5B8FC4"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cage": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "tubes": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pet"
+  ],
+  "themeTags": {
+    "pets": 1.0,
+    "cute": 0.6,
+    "kids": 0.4,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pets",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "pet",
+    "cat",
+    "dog"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "hamster_habitat"
+  }
+}

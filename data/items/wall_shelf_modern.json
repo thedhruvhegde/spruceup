@@ -72,6 +72,15 @@
   "cost": {
     "coins": 100
   },
+  "subcategory": "wall_shelves",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "ledge",
+    "rack"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "wall_shelf"

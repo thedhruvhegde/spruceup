@@ -1,0 +1,138 @@
+{
+  "id": "desk_crafts",
+  "name": "Craft Desk",
+  "family": "desk",
+  "category": "tables",
+  "footprint": [
+    4.5,
+    2.5
+  ],
+  "height": 2.75,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "top",
+    "body",
+    "legs",
+    "handles"
+  ],
+  "defaultColors": {
+    "top": "#E0B23E",
+    "body": "#E0B23E",
+    "legs": "#4A4A5A",
+    "handles": "#D9534F"
+  },
+  "materialOptions": {
+    "top": [
+      "wood",
+      "metal",
+      "glass",
+      "plastic"
+    ],
+    "body": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.12,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.12,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "desk"
+  ],
+  "themeTags": {
+    "crafts": 1.0,
+    "study": 1.0,
+    "art": 0.6,
+    "colorful": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "subcategory": "desks",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "workstation",
+    "table",
+    "study"
+  ],
+  "collection": "Craft Corner",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "desk"
+  }
+}

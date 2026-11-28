@@ -1,0 +1,59 @@
+{
+  "id": "winter_ice_rink",
+  "title": "A Winter Ice Rink Lodge",
+  "blurb": "Skates by the door, cocoa and twinkly lights.",
+  "family": "seasonal",
+  "requiredTags": {
+    "winter": 1.0,
+    "festive": 0.7,
+    "glow": 0.5
+  },
+  "bonusTags": {
+    "soft": 0.3,
+    "crystal": 0.3
+  },
+  "offThemeTags": {
+    "beach": -0.5,
+    "summer": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        190,
+        230
+      ],
+      [
+        350,
+        10
+      ]
+    ],
+    "saturation": [
+      0.15,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.45,
+      0.8
+    ],
+    "warmth": [
+      0.35,
+      0.7
+    ]
+  },
+  "difficulty": 2,
+  "template": "long_rect",
+  "availability": {
+    "recurring": {
+      "month": 1,
+      "dayFrom": 7,
+      "monthTo": 2,
+      "dayTo": 14
+    }
+  },
+  "twists": [
+    "snow_day",
+    "light_trio"
+  ]
+}

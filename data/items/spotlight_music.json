@@ -1,0 +1,83 @@
+{
+  "id": "spotlight_music",
+  "name": "Stage Spotlight",
+  "family": "spotlight",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "can",
+    "lens"
+  ],
+  "defaultColors": {
+    "stand": "#3A2A22",
+    "can": "#B5332E",
+    "lens": "#FFD27A"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "can": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "lens": [
+      "glass",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_floor"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "modern": 0.3,
+    "retro": 0.3
+  },
+  "light": {
+    "kind": "spot",
+    "defaultColor": "#FFD27A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "floor_lamps",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "lamp",
+    "standing lamp"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "spotlight"
+  }
+}

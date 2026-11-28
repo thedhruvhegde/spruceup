@@ -1,0 +1,71 @@
+{
+  "id": "blinds_roller_minimal",
+  "name": "Simple Roller Blind",
+  "family": "blinds_roller",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "roller",
+    "shade"
+  ],
+  "defaultColors": {
+    "roller": "#3A3A3A",
+    "shade": "#F2F0EC"
+  },
+  "materialOptions": {
+    "roller": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "minimal": 1.0,
+    "modern": 0.5,
+    "zen": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "minimal",
+    "modern"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window"
+  ],
+  "collection": "Quiet Room",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "blinds_roller"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "lantern_hanging_patio",
+  "name": "Patio Hanging Lantern",
+  "family": "lantern_hanging",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "chain",
+    "frame",
+    "glass"
+  ],
+  "defaultColors": {
+    "chain": "#3B3A36",
+    "frame": "#4F7F6A",
+    "glass": "#FFD98A"
+  },
+  "materialOptions": {
+    "chain": [
+      "metal",
+      "wood"
+    ],
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "glass": [
+      "glass",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "candlelight": 0.6,
+    "garden": 0.5,
+    "summer": 0.4,
+    "vintage": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFD98A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp",
+    "outdoor",
+    "terrace"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "lantern_hanging"
+  }
+}

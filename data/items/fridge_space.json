@@ -58,6 +58,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kitchen",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "appliance",
+    "cook",
+    "galaxy",
+    "stars"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "fridge"

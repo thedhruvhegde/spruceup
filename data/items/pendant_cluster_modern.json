@@ -69,6 +69,15 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "light",
+    "ceiling lamp"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "pendant_cluster"

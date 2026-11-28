@@ -1,0 +1,78 @@
+{
+  "id": "wreath_spring",
+  "name": "Blossom Wreath",
+  "family": "wreath",
+  "category": "wall_decor",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "ring",
+    "bow"
+  ],
+  "defaultColors": {
+    "ring": "#F2A7B5",
+    "bow": "#F7D774"
+  },
+  "materialOptions": {
+    "ring": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bow": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "spring": 1.0,
+    "holiday": 0.8,
+    "festive": 0.6,
+    "floral": 0.5,
+    "garden": 0.4,
+    "pastel": 0.4,
+    "plants": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 7
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "banners",
+  "styles": [
+    "seasonal",
+    "nature"
+  ],
+  "searchTerms": [
+    "hanging",
+    "flag",
+    "banner"
+  ],
+  "collection": "Blossom Garden",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wreath"
+  }
+}

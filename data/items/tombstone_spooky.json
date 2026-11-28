@@ -51,6 +51,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "seasonal_decor",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "holiday",
+    "decoration",
+    "festive",
+    "haunted",
+    "creepy"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "tombstone"

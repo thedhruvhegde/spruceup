@@ -63,6 +63,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "pot"
+  ],
+  "collection": "Harvest Moon",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "flower_vase"

@@ -1,0 +1,76 @@
+{
+  "id": "trellis_patio",
+  "name": "Patio Trellis",
+  "family": "trellis",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    1.0
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor",
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "vines"
+  ],
+  "defaultColors": {
+    "frame": "#FBF7EE",
+    "vines": "#5E9B4A"
+  },
+  "materialOptions": {
+    "frame": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "vines": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "plant"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "garden": 0.9,
+    "plants": 0.6,
+    "summer": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "dividers",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "screen",
+    "wall",
+    "partition",
+    "outdoor",
+    "terrace"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "trellis"
+  }
+}

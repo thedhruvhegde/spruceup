@@ -1,0 +1,84 @@
+{
+  "id": "pendant_dome_industrial",
+  "name": "Factory Dome Pendant",
+  "family": "pendant_dome",
+  "category": "lighting",
+  "footprint": [
+    2.5,
+    2.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cord",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "cord": "#2F3236",
+    "shade": "#6B6F73",
+    "bulb": "#FFC170"
+  },
+  "materialOptions": {
+    "cord": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulb": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "industrial": 1.0,
+    "metal": 0.6,
+    "modern": 0.4,
+    "pipes": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFC170",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "industrial"
+  ],
+  "searchTerms": [
+    "light",
+    "ceiling lamp"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pendant_dome"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "mirror_sunburst_desert",
+  "name": "Desert Sunburst Mirror",
+  "family": "mirror_sunburst",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rays",
+    "glass"
+  ],
+  "defaultColors": {
+    "rays": "#6E9B5A",
+    "glass": "#FBF1E0"
+  },
+  "materialOptions": {
+    "rays": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "glass": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "mirror",
+    "wall_art"
+  ],
+  "themeTags": {
+    "mirror": 1.0,
+    "summer": 0.7,
+    "rustic": 0.6,
+    "nature": 0.5,
+    "gold": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "mirrors",
+  "styles": [
+    "boho",
+    "rustic"
+  ],
+  "searchTerms": [
+    "looking glass"
+  ],
+  "collection": "Desert Sun",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "mirror_sunburst"
+  }
+}

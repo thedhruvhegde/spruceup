@@ -1,0 +1,81 @@
+{
+  "id": "trellis_fairy",
+  "name": "Fairy Trellis",
+  "family": "trellis",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    1.0
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor",
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "vines"
+  ],
+  "defaultColors": {
+    "frame": "#FFF6FA",
+    "vines": "#5E9B4A"
+  },
+  "materialOptions": {
+    "frame": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "vines": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "plant"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "garden": 0.9,
+    "plants": 0.6,
+    "cute": 0.5,
+    "forest": 0.4,
+    "outdoor": 0.4,
+    "pastel": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "subcategory": "dividers",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "screen",
+    "wall",
+    "partition",
+    "fairytale",
+    "pixie"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "trellis"
+  }
+}

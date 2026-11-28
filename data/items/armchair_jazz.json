@@ -80,6 +80,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "armchairs",
+  "styles": [
+    "luxury",
+    "retro"
+  ],
+  "searchTerms": [
+    "recliner",
+    "seat",
+    "lounge"
+  ],
+  "collection": "Velvet Jazz Club",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "armchair"

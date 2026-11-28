@@ -60,6 +60,19 @@
   "cost": {
     "coins": 225
   },
+  "subcategory": "curios",
+  "styles": [
+    "seasonal",
+    "nature",
+    "vintage"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity"
+  ],
+  "collection": "Blossom Garden",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bird_cage"

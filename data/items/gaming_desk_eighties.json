@@ -123,6 +123,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "desks",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "workstation",
+    "table",
+    "study",
+    "80s",
+    "synthwave"
+  ],
+  "collection": "Arcade Weekend",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "gaming_desk"

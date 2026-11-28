@@ -57,6 +57,16 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "books_games",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "books",
+    "games",
+    "reading"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "magazine_rack"

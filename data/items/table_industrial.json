@@ -106,6 +106,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "dining_tables",
+  "styles": [
+    "industrial"
+  ],
+  "searchTerms": [
+    "table",
+    "dining",
+    "kitchen table"
+  ],
+  "collection": "Factory Loft",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "table"

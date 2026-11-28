@@ -1,0 +1,76 @@
+{
+  "id": "pottery_wheel_crafts",
+  "name": "Crafty Pottery Wheel",
+  "family": "pottery_wheel",
+  "category": "props",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "wheel",
+    "clay"
+  ],
+  "defaultColors": {
+    "base": "#4A4A5A",
+    "wheel": "#FFFDF6",
+    "clay": "#E0B23E"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "wheel": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "clay": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "crafts": 1.0,
+    "art": 0.6,
+    "colorful": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "hobby",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "hobby",
+    "science"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pottery_wheel"
+  }
+}

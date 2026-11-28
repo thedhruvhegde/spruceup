@@ -94,6 +94,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "sofas",
+  "styles": [
+    "luxury",
+    "coastal"
+  ],
+  "searchTerms": [
+    "couch",
+    "settee",
+    "loveseat"
+  ],
+  "collection": "Yacht Club",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "sofa_box"

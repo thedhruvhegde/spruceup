@@ -1,0 +1,85 @@
+{
+  "id": "lounge_chair_patio",
+  "name": "Patio Sun Lounger",
+  "family": "lounge_chair",
+  "category": "seating",
+  "footprint": [
+    2.5,
+    6.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "cushion"
+  ],
+  "defaultColors": {
+    "frame": "#4F7F6A",
+    "cushion": "#E9DFC9"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.0,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "summer": 0.6,
+    "garden": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "lounge_seats",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "chill",
+    "seat",
+    "outdoor",
+    "terrace"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "lounge_chair"
+  }
+}

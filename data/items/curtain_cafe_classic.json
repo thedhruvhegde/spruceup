@@ -1,0 +1,72 @@
+{
+  "id": "curtain_cafe_classic",
+  "name": "Gingham Café Curtain",
+  "family": "curtain_cafe",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric"
+  ],
+  "defaultColors": {
+    "rod": "#3D2A22",
+    "fabric": "#7A2E35"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "vintage": 0.5,
+    "kitchen": 0.4,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "curtain_cafe"
+  }
+}

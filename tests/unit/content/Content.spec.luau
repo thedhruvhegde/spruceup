@@ -130,6 +130,40 @@ return function(T)
 		end)
 	end)
 
+	describe("Content: browse metadata (wave 3)", function()
+		it("every item has subcategory, 1-3 styles, search terms and addedIn", function()
+			for id, d in items do
+				assert(isId(d.subcategory), id .. ": subcategory")
+				assert(type(d.styles) == "table" and #d.styles >= 1 and #d.styles <= 3, id .. ": styles")
+				assert(type(d.searchTerms) == "table" and #d.searchTerms <= 6, id .. ": searchTerms")
+				assert(d.addedIn == 1 or d.addedIn == 2 or d.addedIn == 3, id .. ": addedIn")
+			end
+		end)
+
+		it("has about 60 collections of 4-8 items", function()
+			local sizes: { [string]: number } = {}
+			for _, d in items do
+				if d.collection then
+					sizes[d.collection] = (sizes[d.collection] or 0) + 1
+				end
+			end
+			local n = 0
+			for name, k in sizes do
+				n += 1
+				assert(k >= 4 and k <= 8, `collection {name} has {k} items`)
+			end
+			assert(n >= 55, `only {n} collections`)
+		end)
+
+		it("has about 1,000 items", function()
+			local n = 0
+			for _ in items do
+				n += 1
+			end
+			assert(n >= 950, `only {n} items`)
+		end)
+	end)
+
 	describe("Content: themes", function()
 		it("has at least 80 themes, 4+ in every family, all wave-1 ids kept", function()
 			local n = 0

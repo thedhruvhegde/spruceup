@@ -120,6 +120,18 @@
   "cost": {
     "coins": 225
   },
+  "subcategory": "desks",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "workstation",
+    "table",
+    "study"
+  ],
+  "collection": "Log Cabin Lodge",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "desk"

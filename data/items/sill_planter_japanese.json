@@ -1,0 +1,82 @@
+{
+  "id": "sill_planter_japanese",
+  "name": "Zen Windowsill Planter",
+  "family": "sill_planter",
+  "category": "plants",
+  "footprint": [
+    3.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "box",
+    "leaves",
+    "blooms"
+  ],
+  "defaultColors": {
+    "box": "#B5423B",
+    "leaves": "#5E9B4A",
+    "blooms": "#EFE6D2"
+  },
+  "materialOptions": {
+    "box": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "leaves": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "blooms": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "plant_small"
+  ],
+  "themeTags": {
+    "japanese": 1.0,
+    "plants": 1.0,
+    "zen": 0.7,
+    "floral": 0.4,
+    "minimal": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "planters",
+  "styles": [
+    "japanese",
+    "minimal"
+  ],
+  "searchTerms": [
+    "window box",
+    "flower box",
+    "tatami"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "sill_planter"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "hanging_plant_boho",
+  "name": "Macramé Plant Hanger",
+  "family": "hanging_plant",
+  "category": "plants",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cord",
+    "pot",
+    "leaves"
+  ],
+  "defaultColors": {
+    "cord": "#5C3B28",
+    "pot": "#7E9A6A",
+    "leaves": "#5E9B4A"
+  },
+  "materialOptions": {
+    "cord": [
+      "fabric",
+      "metal"
+    ],
+    "pot": [
+      "stone",
+      "plastic",
+      "metal"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "plants": 1.0,
+    "cozy": 0.4,
+    "nature": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "hanging_plants",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "vine",
+    "hanging",
+    "bohemian",
+    "rattan"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "hanging_plant"
+  }
+}

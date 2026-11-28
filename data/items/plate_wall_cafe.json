@@ -1,0 +1,75 @@
+{
+  "id": "plate_wall_cafe",
+  "name": "Café Plate Wall",
+  "family": "plate_wall",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "plates",
+    "pattern"
+  ],
+  "defaultColors": {
+    "plates": "#F6EEE2",
+    "pattern": "#8A5A3C"
+  },
+  "materialOptions": {
+    "plates": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "pattern": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "coffee": 1.0,
+    "cozy": 0.5,
+    "kitchen": 0.5,
+    "vintage": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 3
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "coffee"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "plate_wall"
+  }
+}

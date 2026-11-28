@@ -51,6 +51,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "round_rugs",
+  "styles": [
+    "scifi",
+    "playful"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "robot",
+    "droid"
+  ],
+  "collection": "Robot Workshop",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "rug_round"

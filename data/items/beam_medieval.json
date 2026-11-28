@@ -53,6 +53,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "beams",
+  "styles": [
+    "fantasy",
+    "classic"
+  ],
+  "searchTerms": [
+    "rafter",
+    "pergola",
+    "castle",
+    "knight"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "beam"

@@ -107,6 +107,17 @@
   "cost": {
     "coins": 75
   },
+  "subcategory": "dining_tables",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "dining",
+    "kitchen table",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "table"

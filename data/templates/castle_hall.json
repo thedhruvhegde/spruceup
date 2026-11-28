@@ -33,7 +33,13 @@
       "offset": 10,
       "width": 8,
       "height": 14,
-      "sill": 14
+      "sill": 14,
+      "finish": {
+        "style": "gothic",
+        "glass": "stained",
+        "frameColor": "#3B3B44",
+        "tint": "#7A3FA0"
+      }
     },
     {
       "kind": "window",
@@ -41,7 +47,13 @@
       "offset": 32,
       "width": 8,
       "height": 14,
-      "sill": 14
+      "sill": 14,
+      "finish": {
+        "style": "gothic",
+        "glass": "stained",
+        "frameColor": "#3B3B44",
+        "tint": "#7A3FA0"
+      }
     },
     {
       "kind": "window",
@@ -49,7 +61,13 @@
       "offset": 54,
       "width": 8,
       "height": 14,
-      "sill": 14
+      "sill": 14,
+      "finish": {
+        "style": "gothic",
+        "glass": "stained",
+        "frameColor": "#3B3B44",
+        "tint": "#7A3FA0"
+      }
     }
   ],
   "tweakLimits": {
@@ -57,5 +75,9 @@
     "ceilingHeight": [30, 40],
     "maxWindows": 5,
     "doorMovable": true
-  }
+  },
+  "skylights": [
+    [20, 14, 8, 8],
+    [44, 14, 8, 8]
+  ]
 }

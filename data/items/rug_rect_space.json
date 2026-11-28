@@ -51,6 +51,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "rugs",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "runner",
+    "galaxy",
+    "stars"
+  ],
+  "collection": "Cosmic Voyage",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "rug_rect"

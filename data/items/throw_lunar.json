@@ -1,0 +1,71 @@
+{
+  "id": "throw_lunar",
+  "name": "Starry Throw",
+  "family": "throw",
+  "category": "textiles",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "stripe"
+  ],
+  "defaultColors": {
+    "fabric": "#3A3F6E",
+    "stripe": "#E6E9FF"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric"
+    ],
+    "stripe": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "throw"
+  ],
+  "themeTags": {
+    "soft": 1.0,
+    "space": 0.7,
+    "cozy": 0.5,
+    "glow": 0.5,
+    "sleep": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "throws",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "blanket",
+    "quilt",
+    "moon",
+    "night"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "throw"
+  }
+}

@@ -54,6 +54,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "platforms_stairs",
+  "styles": [
+    "fantasy",
+    "classic"
+  ],
+  "searchTerms": [
+    "stairs",
+    "steps",
+    "stage",
+    "castle",
+    "knight"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "platform"

@@ -1,0 +1,74 @@
+{
+  "id": "pet_bed_luxury",
+  "name": "Regal Pet Bed",
+  "family": "pet_bed",
+  "category": "props",
+  "footprint": [
+    3.0,
+    2.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "cushion"
+  ],
+  "defaultColors": {
+    "base": "#1F5C4B",
+    "cushion": "#2E7D66"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pet"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "pets": 1.0,
+    "gold": 0.6,
+    "soft": 0.5,
+    "velvet": 0.4,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pets",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "cat",
+    "dog",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pet_bed"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "pillow_rainbow",
+  "name": "Rainbow Pillow",
+  "family": "pillow",
+  "category": "textiles",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "trim"
+  ],
+  "defaultColors": {
+    "fabric": "#FFD166",
+    "trim": "#06D6A0"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric",
+      "leather"
+    ],
+    "trim": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pillow"
+  ],
+  "themeTags": {
+    "colorful": 1.0,
+    "soft": 1.0,
+    "kids": 0.5,
+    "cute": 0.4,
+    "plush": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "cushion",
+    "throw pillow",
+    "bright"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pillow"
+  }
+}

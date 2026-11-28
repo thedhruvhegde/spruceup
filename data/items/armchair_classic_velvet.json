@@ -83,6 +83,17 @@
     "coins": 0
   },
   "variantOf": "armchair_classic",
+  "subcategory": "armchairs",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "chair",
+    "recliner",
+    "seat"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "armchair"

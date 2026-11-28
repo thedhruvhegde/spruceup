@@ -1,0 +1,92 @@
+{
+  "id": "mushroom_lamp_spooky",
+  "name": "Glowcap Lamp",
+  "family": "mushroom_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stem",
+    "cap",
+    "spots"
+  ],
+  "defaultColors": {
+    "stem": "#CFC3D6",
+    "cap": "#3A2E3F",
+    "spots": "#9CFF6A"
+  },
+  "materialOptions": {
+    "stem": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "cap": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "spots": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "spooky": 1.0,
+    "fantasy": 0.6,
+    "cute": 0.5,
+    "forest": 0.4,
+    "halloween": 0.4,
+    "gothic": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#9CFF6A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 250
+  },
+  "cost": {
+    "coins": 250
+  },
+  "subcategory": "table_lamps",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "light",
+    "night light",
+    "haunted",
+    "creepy"
+  ],
+  "collection": "Creaky Manor",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "mushroom_lamp"
+  }
+}

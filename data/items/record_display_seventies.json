@@ -1,0 +1,72 @@
+{
+  "id": "record_display_seventies",
+  "name": "Groovy Record Wall",
+  "family": "record_display",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "records",
+    "labels"
+  ],
+  "defaultColors": {
+    "records": "#4E3420",
+    "labels": "#8E5A2E"
+  },
+  "materialOptions": {
+    "records": [
+      "metal",
+      "wood"
+    ],
+    "labels": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "retro": 1.0,
+    "seventies": 1.0,
+    "vintage": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 100
+  },
+  "cost": {
+    "coins": 100
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "70s"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "record_display"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "jungle_canopy_loft",
+  "title": "A Jungle Canopy Loft",
+  "blurb": "Monstera, hanging vines and a bird of paradise.",
+  "family": "nature",
+  "requiredTags": {
+    "tropical": 1.0,
+    "plants": 0.8,
+    "nature": 0.5
+  },
+  "bonusTags": {
+    "wood": 0.3,
+    "outdoor": 0.3
+  },
+  "offThemeTags": {
+    "industrial": -0.5,
+    "winter": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        90,
+        150
+      ],
+      [
+        30,
+        50
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.75
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.5,
+      0.85
+    ],
+    "warmth": [
+      0.45,
+      0.8
+    ]
+  },
+  "difficulty": 2,
+  "template": "treehouse",
+  "twists": [
+    "plant_parade",
+    "go_green"
+  ]
+}

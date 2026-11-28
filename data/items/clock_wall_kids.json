@@ -59,6 +59,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "clocks",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "time",
+    "watch",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "clock_wall"

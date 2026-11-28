@@ -10,6 +10,9 @@
 	Commands.duplicate(req, deps)    -> Command   ({uid, cell, rotation}; copies colours/materials/light,
 	                                              transform and every mounted child; cmd.uids = new uids)
 	Commands.fineTransform(req, deps) -> Command  (SetFineTransform: absolute angle / fine / scale)
+	Commands.replaceItem({uid, itemId}, deps) -> Command   (ReplaceItem, same uid; cmd.uids = {uid},
+	                                              cmd.removed = dropped children; alias Commands.replace)
+	Commands.copyStyle({fromUid, toUids}, deps) -> Command   (CopyStyle; cmd.uids = changed targets)
 	Commands.atomic(name, mutate, uids?) -> Command   snapshot-atomic helper (Room/Group uses it)
 	Group ops (SelectionOp, Paste) live in Room/Group.
 
@@ -539,6 +542,211 @@ function Commands.fineTransform(req: FineRequest, deps: Deps): Command
 			end
 		end,
 	}
+end
+
+-- ------------------------------------------------------------ wave 3: replace / copy style
+
+export type ReplaceRequest = { uid: number, itemId: string }
+
+local function materialFits(def: ItemDef, slot: string, m: Types.MaterialChoice, deps: Deps): boolean
+	local options = def.materialOptions and def.materialOptions[slot]
+	if options == nil or not table.find(options, m.material) then
+		return false
+	end
+	return deps.canUseMaterial == nil or (deps.canUseMaterial :: (Types.MaterialChoice) -> boolean)(m)
+end
+
+--- Style of `src` applied onto `dstDef`'s slots, starting from `base` (the
+--- target's current look) or nothing. Slots match BY NAME: explicit colours,
+--- materials the target slot allows (and the player may use), patterns.
+--- Returns (colors, materials, patterns, changed). Mirrors Input/Restyle.styleFor.
+function Commands.styleFor(
+	src: PlacedItem,
+	dstDef: ItemDef,
+	base: PlacedItem?,
+	deps: Deps?
+): (any, any, any, boolean)
+	local colors: { [string]: string } = if base then table.clone(base.colors) else {}
+	local materials: { [string]: any } = if base then State.deepCopy(base.materials) else {}
+	local patterns: { [string]: any }? = if base and base.patterns then State.deepCopy(base.patterns) else nil
+	local changed = false
+	local d: any = deps or {}
+	for _, slot in dstDef.colorSlots do
+		local c = src.colors[slot]
+		if c ~= nil and colors[slot] ~= c then
+			colors[slot] = c
+			changed = true
+		end
+		local m = src.materials[slot]
+		if m ~= nil and materialFits(dstDef, slot, m, d) and not State.equal(materials[slot], m) then
+			materials[slot] = State.deepCopy(m)
+			changed = true
+		end
+		local pt = src.patterns and (src.patterns :: any)[slot]
+		if pt ~= nil then
+			local pats = patterns or {}
+			if not State.equal(pats[slot], pt) then
+				pats[slot] = State.deepCopy(pt)
+				changed = true
+			end
+			patterns = pats
+		end
+	end
+	return colors, materials, patterns, changed
+end
+
+local function dropSubtree(room: RoomState, uid: number, deps: Deps, removed: { number })
+	local all = { uid }
+	for _, d in State.descendants(room, uid) do
+		table.insert(all, d)
+	end
+	for _, u in all do
+		local it = room.items[u]
+		if it then
+			room.items[u] = nil
+			adjustCounts(room, deps.catalog:get(it.itemId), -1)
+			table.insert(removed, u)
+		end
+	end
+end
+
+--- ReplaceItem (same uid; mirrors Input/Restyle.replace): swaps the item in
+--- place keeping surface, cell, rotation and angle/fine/scale; colours,
+--- materials and patterns stay for slots the new item also has; the light
+--- resets to the new item's defaults. Mounted children stay if their mount
+--- point still exists and they still fit, otherwise they are removed with their
+--- own children - all one atomic undo step. `cmd.uids` = {uid},
+--- `cmd.removed` = removed uids. Reasons: unknown_uid, unknown_item, empty_op,
+--- not_owned, light_cap and any Validate reason (e.g. bad_rotation when the new
+--- item cannot hold the free angle).
+function Commands.replaceItem(req: ReplaceRequest, deps: Deps): Command
+	local removed: { number } = {}
+	local uids: { number } = {}
+	local cmd = Commands.atomic("replace_item", function(room: RoomState, out: { number }): (boolean, string?)
+		table.clear(removed)
+		local it = type(req) == "table" and room.items[req.uid]
+		if not it then
+			return false, "unknown_uid"
+		end
+		local old = it :: PlacedItem
+		local newDef = deps.catalog:get(req.itemId)
+		local oldDef = deps.catalog:get(old.itemId)
+		if newDef == nil then
+			return false, "unknown_item"
+		end
+		local nd = newDef :: ItemDef
+		if old.itemId == req.itemId then
+			return false, "empty_op"
+		end
+		if deps.owns and not (deps.owns :: (string) -> boolean)(req.itemId) then
+			return false, "not_owned"
+		end
+		local wasLight = oldDef ~= nil and (oldDef :: ItemDef).light ~= nil
+		local isLight = nd.light ~= nil
+		if isLight and not wasLight and room.lightCount >= deps.limits.lightCap then
+			return false, "light_cap"
+		end
+		local colors, materials, patterns = Commands.styleFor(old, nd, nil, deps)
+		old.itemId = req.itemId
+		old.colors = colors
+		old.materials = materials
+		old.patterns = patterns
+		if nd.light then
+			local l = nd.light :: Types.LightDef
+			old.light = { color = l.defaultColor, brightness = l.defaultBrightness, range = l.defaultRange }
+		else
+			old.light = nil
+		end
+		room.lightCount += (if isLight then 1 else 0) - (if wasLight then 1 else 0)
+		local ok, why = Validate.fits(
+			room,
+			req.itemId,
+			old :: any,
+			deps.catalog,
+			deps.template,
+			deps.limits,
+			old.uid,
+			ctxOf(deps)
+		)
+		if not ok then
+			return false, why
+		end
+		table.insert(out, old.uid)
+		for _, child in State.children(room, old.uid) do
+			local keep = false
+			for _, mp in nd.mountPoints do
+				if mp.name == child.mountPoint then
+					keep = true
+				end
+			end
+			if keep then
+				keep = (
+					Validate.fits(
+						room,
+						child.itemId,
+						child :: any,
+						deps.catalog,
+						deps.template,
+						deps.limits,
+						child.uid,
+						ctxOf(deps)
+					)
+				)
+			end
+			if not keep then
+				dropSubtree(room, child.uid, deps, removed)
+			end
+		end
+		return true, nil
+	end, uids);
+	(cmd :: any).removed = removed;
+	(cmd :: any).uids = uids
+	return cmd
+end
+Commands.replace = Commands.replaceItem
+
+export type CopyStyleRequest = { fromUid: number, toUids: { number } }
+
+--- CopyStyle (mirrors Input/Restyle.copyStyle): copies colours, materials (where
+--- the target slot allows them and the player may use them) and patterns slot
+--- by slot name onto every target except the source. One atomic undo step;
+--- `cmd.uids` = targets that changed. Reasons: unknown_uid (bad source,
+--- missing target, empty or more than 50 targets), no_match (nothing changed).
+function Commands.copyStyle(req: CopyStyleRequest, deps: Deps): Command
+	local touched: { number } = {}
+	local cmd = Commands.atomic("copy_style", function(room: RoomState, out: { number }): (boolean, string?)
+		if type(req) ~= "table" or type(req.toUids) ~= "table" or #req.toUids == 0 or #req.toUids > 50 then
+			return false, "unknown_uid"
+		end
+		local src = room.items[req.fromUid]
+		if src == nil then
+			return false, "unknown_uid"
+		end
+		for _, u in req.toUids do
+			local dst = room.items[u]
+			if dst == nil then
+				return false, "unknown_uid"
+			end
+			if u ~= req.fromUid then
+				local def = deps.catalog:get(dst.itemId)
+				if def then
+					local colors, materials, patterns, changed = Commands.styleFor(src, def, dst, deps)
+					if changed then
+						dst.colors = colors
+						dst.materials = materials
+						dst.patterns = patterns
+						table.insert(out, u)
+					end
+				end
+			end
+		end
+		if #out == 0 then
+			return false, "no_match"
+		end
+		return true, nil
+	end, touched);
+	(cmd :: any).uids = touched
+	return cmd
 end
 
 function Commands.tweak(tweaks: Types.LayoutTweaks, deps: Deps): Command

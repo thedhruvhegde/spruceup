@@ -1,0 +1,77 @@
+{
+  "id": "clock_digital_robot",
+  "name": "Robo Alarm Clock",
+  "family": "clock_digital",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 0.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "case",
+    "digits"
+  ],
+  "defaultColors": {
+    "case": "#C9D3DC",
+    "digits": "#6FE8FF"
+  },
+  "materialOptions": {
+    "case": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "digits": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "clock",
+    "decor_small"
+  ],
+  "themeTags": {
+    "clock": 1.0,
+    "robots": 1.0,
+    "scifi": 0.5,
+    "tech": 0.5
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 11
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "clocks",
+  "styles": [
+    "scifi",
+    "playful"
+  ],
+  "searchTerms": [
+    "time",
+    "watch",
+    "robot",
+    "droid"
+  ],
+  "collection": "Robot Workshop",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "clock_digital"
+  }
+}

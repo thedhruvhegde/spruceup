@@ -69,6 +69,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "table_lamps",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "light",
+    "night light",
+    "seaside",
+    "surf"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "table_lamp"

@@ -112,6 +112,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "beds",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "fairytale",
+    "pixie"
+  ],
+  "collection": "Fairy Ring",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "canopy_bed"

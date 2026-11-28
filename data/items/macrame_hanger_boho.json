@@ -1,0 +1,72 @@
+{
+  "id": "macrame_hanger_boho",
+  "name": "Boho Macramé Hanging",
+  "family": "macrame_hanger",
+  "category": "wall_decor",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cord",
+    "beads"
+  ],
+  "defaultColors": {
+    "cord": "#F8EFE2",
+    "beads": "#7E9A6A"
+  },
+  "materialOptions": {
+    "cord": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "beads": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "cozy": 0.4,
+    "seventies": 0.4,
+    "plants": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "banners",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "flag",
+    "banner",
+    "bohemian",
+    "rattan"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "macrame_hanger"
+  }
+}

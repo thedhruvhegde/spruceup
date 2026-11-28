@@ -106,6 +106,17 @@
   "cost": {
     "coins": 50
   },
+  "subcategory": "dining_tables",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "dining",
+    "kitchen table",
+    "coffee"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "table"

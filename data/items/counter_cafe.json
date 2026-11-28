@@ -108,6 +108,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kitchen",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "appliance",
+    "cook",
+    "coffee"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "counter"

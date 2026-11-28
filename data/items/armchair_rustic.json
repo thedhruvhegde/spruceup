@@ -82,6 +82,17 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "armchairs",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "recliner",
+    "seat"
+  ],
+  "collection": "Log Cabin Lodge",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "armchair"

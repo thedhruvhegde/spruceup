@@ -69,6 +69,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "side_tables",
+  "styles": [
+    "scifi",
+    "spooky"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand",
+    "evil",
+    "lair"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "hologram_table"

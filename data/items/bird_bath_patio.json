@@ -1,0 +1,71 @@
+{
+  "id": "bird_bath_patio",
+  "name": "Patio Bird Bath",
+  "family": "bird_bath",
+  "category": "props",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bowl",
+    "pedestal"
+  ],
+  "defaultColors": {
+    "bowl": "#4F7F6A",
+    "pedestal": "#FBF7EE"
+  },
+  "materialOptions": {
+    "bowl": [
+      "stone",
+      "marble",
+      "metal"
+    ],
+    "pedestal": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [],
+  "themeTags": {
+    "outdoor": 1.0,
+    "garden": 0.9,
+    "stone": 0.4,
+    "summer": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "outdoor",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "garden",
+    "yard",
+    "outdoor",
+    "terrace"
+  ],
+  "collection": "Rooftop Terrace",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "bird_bath"
+  }
+}

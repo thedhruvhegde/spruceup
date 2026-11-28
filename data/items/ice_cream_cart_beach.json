@@ -65,6 +65,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "food",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "snack",
+    "treat",
+    "food",
+    "surf"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "ice_cream_cart"

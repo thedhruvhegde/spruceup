@@ -75,6 +75,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tall_plants",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "plant",
+    "palm",
+    "christmas",
+    "snow"
+  ],
+  "collection": "Holiday Hearth",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "holiday_tree"

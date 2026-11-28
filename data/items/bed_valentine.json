@@ -108,6 +108,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "beds",
+  "styles": [
+    "whimsical",
+    "seasonal"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "love"
+  ],
+  "collection": "Sweetheart",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bed"

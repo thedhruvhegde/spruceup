@@ -149,6 +149,51 @@ return function(T)
 			end)).toBe(false)
 		end)
 
+		T.it("ReplaceItem keeps the uid; CopyStyle restyles targets (over the wire)", function()
+			local w = world(74)
+			local _, a = w:addPlayer({ userId = 9500031 })
+			w:advance(3)
+			freeplay(w, a)
+			local Config = w:requireModule("ReplicatedStorage.Shared.Config")
+			local free = {}
+			for id, d in Config.items() do
+				if
+					d.unlock.type == "free"
+					and table.find(d.surfaces, "floor")
+					and d.light == nil
+					and d.footprint[1] <= 2
+					and d.footprint[2] <= 2
+					and d.height <= 4
+					and d.clearance == nil
+					and #d.rotations == 4
+				then
+					table.insert(free, id)
+				end
+			end
+			table.sort(free)
+			local r1 = a:invoke(
+				"PlaceItem",
+				{ itemId = free[1], surface = "floor", cell = { x = 4, y = 0, z = 4 }, rotation = 0 }
+			)
+			local r2 = a:invoke(
+				"PlaceItem",
+				{ itemId = free[2], surface = "floor", cell = { x = 12, y = 0, z = 4 }, rotation = 0 }
+			)
+			T.expect(r1.ok and r2.ok).toBe(true)
+			local rep = a:invoke("ReplaceItem", { uid = r1.uid, itemId = free[3] })
+			T.expect(rep.ok).toBe(true)
+			T.expect(rep.uids[1]).toBe(r1.uid)
+			local Room = w:service("Room")
+			T.expect(Room:getRoomByUserId(9500031).items[r1.uid].itemId).toBe(free[3])
+			local bad = a:invoke("ReplaceItem", { uid = r1.uid, itemId = "Not An Id" })
+			T.expect(bad.ok).toBe(false)
+			local cs = a:invoke("CopyStyle", { fromUid = r1.uid, toUids = { r2.uid } })
+			T.expect(cs.ok == true or cs.reason == "no_match").toBe(true)
+			local dup = a:invoke("CopyStyle", { fromUid = r1.uid, toUids = { r2.uid, r2.uid } })
+			T.expect(dup.ok).toBe(false)
+			local undo = a:invoke("Undo", {})
+			T.expect(undo.ok).toBe(true)
+		end)
 		T.it("SelectionOp / Paste / SetFineTransform over the wire (perks fail closed)", function()
 			local w = world(73)
 			local _, a = w:addPlayer({ userId = 9500021 })

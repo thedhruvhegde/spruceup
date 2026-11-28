@@ -65,6 +65,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "neon_signs",
+  "styles": [
+    "whimsical"
+  ],
+  "searchTerms": [
+    "neon",
+    "glow",
+    "cake",
+    "sweet"
+  ],
+  "collection": "Sugar Bakery",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "neon_sign"

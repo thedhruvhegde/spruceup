@@ -93,6 +93,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "sofas",
+  "styles": [
+    "luxury",
+    "retro"
+  ],
+  "searchTerms": [
+    "couch",
+    "settee",
+    "loveseat"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "sofa_box"

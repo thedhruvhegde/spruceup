@@ -1,0 +1,73 @@
+{
+  "id": "microphone_stand_jazz",
+  "name": "Jazz Microphone",
+  "family": "microphone_stand",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "mic"
+  ],
+  "defaultColors": {
+    "stand": "#1A1218",
+    "mic": "#D4A93A"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "mic": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item"
+  ],
+  "themeTags": {
+    "music": 0.9,
+    "luxury": 0.6,
+    "velvet": 0.5
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 225
+  },
+  "cost": {
+    "coins": 225
+  },
+  "subcategory": "music",
+  "styles": [
+    "luxury",
+    "retro"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "lounge",
+    "velvet"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "microphone_stand"
+  }
+}

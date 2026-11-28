@@ -91,6 +91,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "music",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "piano"

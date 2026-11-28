@@ -61,6 +61,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "toys",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids",
+    "sea",
+    "nautical"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "plush"

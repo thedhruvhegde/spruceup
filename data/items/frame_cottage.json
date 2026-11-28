@@ -1,0 +1,79 @@
+{
+  "id": "frame_cottage",
+  "name": "Botanical Print",
+  "family": "frame",
+  "category": "wall_decor",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "canvas",
+    "paint"
+  ],
+  "defaultColors": {
+    "frame": "#7F9A6A",
+    "canvas": "#F2E6D8",
+    "paint": "#C9A0A8"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal"
+    ],
+    "canvas": [
+      "fabric"
+    ],
+    "paint": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "art": 0.8,
+    "cozy": 0.6,
+    "floral": 0.6,
+    "vintage": 0.6,
+    "garden": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 14
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "collection": "Cottagecore",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "frame"
+  }
+}

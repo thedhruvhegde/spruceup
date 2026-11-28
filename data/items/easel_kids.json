@@ -56,6 +56,18 @@
   "cost": {
     "coins": 50
   },
+  "subcategory": "hobby",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "hobby",
+    "craft",
+    "science",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "easel"

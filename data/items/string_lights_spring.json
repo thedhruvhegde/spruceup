@@ -64,6 +64,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "string_lights",
+  "styles": [
+    "seasonal",
+    "nature"
+  ],
+  "searchTerms": [
+    "fairy lights",
+    "bulbs"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "string_lights"

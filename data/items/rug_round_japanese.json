@@ -51,6 +51,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "round_rugs",
+  "styles": [
+    "japanese",
+    "minimal"
+  ],
+  "searchTerms": [
+    "carpet",
+    "rug",
+    "tatami"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "rug_round"

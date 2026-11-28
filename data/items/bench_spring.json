@@ -76,6 +76,16 @@
   "cost": {
     "coins": 75
   },
+  "subcategory": "benches",
+  "styles": [
+    "seasonal",
+    "nature"
+  ],
+  "searchTerms": [
+    "seat"
+  ],
+  "collection": "Blossom Garden",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bench"

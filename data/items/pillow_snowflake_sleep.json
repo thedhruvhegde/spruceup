@@ -55,6 +55,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "cushion",
+    "throw pillow",
+    "christmas"
+  ],
+  "collection": "Holiday Hearth",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "pillow"

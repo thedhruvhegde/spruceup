@@ -1,0 +1,88 @@
+{
+  "id": "ceiling_fan_rustic",
+  "name": "Rustic Ceiling Fan",
+  "family": "ceiling_fan",
+  "category": "lighting",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "motor",
+    "blades",
+    "bulb"
+  ],
+  "defaultColors": {
+    "motor": "#4A3222",
+    "blades": "#A0703F",
+    "bulb": "#FFB868"
+  },
+  "materialOptions": {
+    "motor": [
+      "metal",
+      "wood"
+    ],
+    "blades": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulb": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "rustic": 1.0,
+    "wood": 0.7,
+    "cozy": 0.4,
+    "summer": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB868",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp"
+  ],
+  "collection": "Log Cabin Lodge",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "ceiling_fan"
+  }
+}

@@ -109,6 +109,19 @@
   "cost": {
     "coins": 200
   },
+  "subcategory": "beds",
+  "styles": [
+    "scifi",
+    "modern"
+  ],
+  "searchTerms": [
+    "bed",
+    "mattress",
+    "future",
+    "space"
+  ],
+  "collection": "Orbital Habitat",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bed"

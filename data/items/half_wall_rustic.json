@@ -1,0 +1,117 @@
+{
+  "id": "half_wall_rustic",
+  "name": "Rustic Half Wall",
+  "family": "half_wall",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "wall",
+    "cap"
+  ],
+  "defaultColors": {
+    "wall": "#A0703F",
+    "cap": "#EBDCC0"
+  },
+  "materialOptions": {
+    "wall": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cap": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.0,
+        3.5,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        0.5
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.0,
+        3.5,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        0.5
+      ]
+    }
+  ],
+  "tags": [
+    "structure",
+    "table_surface"
+  ],
+  "themeTags": {
+    "rustic": 1.0,
+    "wood": 0.7,
+    "cozy": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "dividers",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "screen",
+    "partition"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "half_wall"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "pet_bed_pets",
+  "name": "Pawsome Pet Bed",
+  "family": "pet_bed",
+  "category": "props",
+  "footprint": [
+    3.0,
+    2.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "cushion"
+  ],
+  "defaultColors": {
+    "base": "#D9925B",
+    "cushion": "#F4E1C6"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pet"
+  ],
+  "themeTags": {
+    "pets": 1.0,
+    "cute": 0.6,
+    "soft": 0.5,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pets",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "cat",
+    "dog"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pet_bed"
+  }
+}

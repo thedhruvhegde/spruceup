@@ -60,6 +60,18 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "hobby",
+  "styles": [
+    "luxury",
+    "coastal"
+  ],
+  "searchTerms": [
+    "hobby",
+    "craft",
+    "science"
+  ],
+  "collection": "Yacht Club",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "telescope"

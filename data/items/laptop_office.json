@@ -1,0 +1,79 @@
+{
+  "id": "laptop_office",
+  "name": "Office Laptop",
+  "family": "laptop",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "screen",
+    "lid"
+  ],
+  "defaultColors": {
+    "base": "#3A3F46",
+    "screen": "#F4F8FF",
+    "lid": "#B9C1CA"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "screen": [
+      "neon",
+      "glass"
+    ],
+    "lid": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "screen",
+    "decor_small"
+  ],
+  "themeTags": {
+    "office": 1.0,
+    "tech": 1.0,
+    "study": 0.4,
+    "modern": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "tech_gaming",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "computer",
+    "screen",
+    "games"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "laptop"
+  }
+}

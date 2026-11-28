@@ -274,58 +274,62 @@ end
 
 B.rocking_horse = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
-	-- curved rockers from short stepped segments
-	local segs = 5
+	-- two smooth curved rockers (bent tubes) joined by a dowel
+	local half = W / 2 - 0.15
+	local R = math.max(half * 1.6, 2.5)
+	local span = math.asin(math.min(0.99, half / R))
 	for _, sz in { -1, 1 } do
 		local z = sz * (D / 2 - 0.15)
-		for i = 0, segs - 1 do
-			local t0, t1 = i / segs, (i + 1) / segs
-			local tm = (t0 + t1) / 2
-			local y = 0.35 * (2 * tm - 1) ^ 2
-			local ya = 0.35 * (2 * t0 - 1) ^ 2
-			local yb = 0.35 * (2 * t1 - 1) ^ 2
-			k.box(
-				"rockers",
-				-W / 2 + W * t0 - 0.02,
-				math.min(ya, yb, y),
-				z - 0.12,
-				-W / 2 + W * t1 + 0.02,
-				math.max(ya, yb) + 0.2,
-				z + 0.12
-			)
-		end
+		k.arcZ(
+			"rockers",
+			0,
+			R + 0.12,
+			R,
+			-math.pi / 2 - span,
+			-math.pi / 2 + span,
+			18,
+			0.24,
+			z - 0.12,
+			z + 0.12
+		)
 	end
 	local legTop = H * 0.45
 	for _, sx in { -1, 1 } do
+		k.cylZ("rockers", -D / 2 + 0.15, D / 2 - 0.15, sx * W * 0.28, 0.35, 0.14)
 		for _, sz in { -1, 1 } do
-			k.cyl("body", sx * W * 0.28, sz * (D / 2 - 0.2), 0.15, legTop, 0.2)
+			k.cyl("body", sx * W * 0.25, sz * (D / 2 - 0.2), 0.25, legTop + 0.1, 0.2)
 		end
-		k.cylZ("rockers", -D / 2 + 0.15, D / 2 - 0.15, sx * W * 0.28, 0.3, 0.14)
 	end
-	-- plump body, raised neck and head
+	-- plump pill body, raised neck and a round-snouted head
 	local bodyH = math.min(0.9, H * 0.3)
-	k.rbox("body", -W * 0.36, legTop - 0.1, -D * 0.28, W * 0.3, legTop + bodyH, D * 0.28, bodyH / 2, "x")
-	local nx = -W / 2 + 0.95
-	k.rbox("body", nx - 0.35, legTop + bodyH * 0.5, -0.25, nx + 0.15, H - 0.45, 0.25, 0.22, "z")
-	k.rbox("body", nx - 0.85, H - 0.85, -0.27, nx + 0.15, H - 0.2, 0.27, 0.25, "z")
-	k.box("mane", nx - 0.05, legTop + bodyH, -0.1, nx + 0.25, H - 0.1, 0.1)
-	k.wedge("mane", nx - 0.25, H - 0.2, -0.2, nx - 0.05, H, -0.05, 1)
-	k.wedge("mane", nx - 0.25, H - 0.2, 0.05, nx - 0.05, H, 0.2, 1)
-	k.ball("mane", nx - 0.55, H - 0.45, -0.27, 0.12)
-	k.ball("mane", nx - 0.55, H - 0.45, 0.27, 0.12)
-	k.rbox("mane", W * 0.24, legTop + 0.1, -0.12, W * 0.34, legTop + bodyH, 0.12, 0.05, "z") -- tail
+	k.rbox("body", -W * 0.32, legTop, -D * 0.27, W * 0.3, legTop + bodyH, D * 0.27, bodyH / 2, "x")
+	local nx = -W / 2 + 0.9
+	k.rbox("body", nx - 0.3, legTop + bodyH * 0.4, -0.22, nx + 0.2, H - 0.55, 0.22, 0.2, "z")
+	local hx0 = math.max(-W / 2 + 0.05, nx - 0.8)
+	k.rbox("body", hx0, H - 0.85, -0.25, nx + 0.15, H - 0.25, 0.25, 0.26, "z")
+	k.ball("mane", hx0 + 0.15, H - 0.65, -0.18, 0.08)
+	k.ball("mane", hx0 + 0.15, H - 0.65, 0.18, 0.08)
+	k.ball("mane", hx0 + 0.45, H - 0.42, -0.26, 0.12)
+	k.ball("mane", hx0 + 0.45, H - 0.42, 0.26, 0.12)
+	-- mane as a row of tufts down the neck, ears, tail, saddle, handle
+	for i = 0, 3 do
+		k.ball("mane", nx + 0.12 - i * 0.02, H - 0.3 - i * 0.3, 0, 0.3)
+	end
+	k.wedge("mane", nx - 0.15, H - 0.25, -0.2, nx + 0.05, H, -0.06, 1)
+	k.wedge("mane", nx - 0.15, H - 0.25, 0.06, nx + 0.05, H, 0.2, 1)
+	k.rbox("mane", W * 0.26, legTop - 0.1, -0.12, W * 0.38, legTop + bodyH, 0.12, 0.06, "z")
 	k.rbox(
 		"saddle",
 		-W * 0.12,
-		legTop + bodyH - 0.05,
-		-D * 0.3,
+		legTop + bodyH - 0.06,
+		-D * 0.29,
 		W * 0.12,
-		legTop + bodyH + 0.18,
-		D * 0.3,
+		legTop + bodyH + 0.16,
+		D * 0.29,
 		0.1,
 		"z"
 	)
-	k.cylX("rockers", nx - 0.15, nx + 0.15, H - 0.6, 0, 0.12) -- handle
+	k.cylZ("rockers", -0.4, 0.4, nx - 0.1, H - 0.6, 0.12)
 end
 
 B.dollhouse = function(k: Kit)

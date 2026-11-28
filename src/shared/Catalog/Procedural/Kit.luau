@@ -27,6 +27,7 @@ export type PartSpec = {
 	axis: Axis?,
 	facing: number?,
 	emissive: boolean?, -- glows (Neon) while the item's light is on
+	softGlow: boolean?, -- set by Shapes on big emissive faces: lit as a soft bright surface, not Neon
 	fixedColor: string?, -- "#RRGGBB" that slot recolouring never touches
 	material: string?, -- MaterialKey override for this part only
 	transparency: number?,

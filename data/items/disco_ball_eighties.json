@@ -72,6 +72,20 @@
   "cost": {
     "coins": 125
   },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp",
+    "80s",
+    "synthwave"
+  ],
+  "collection": "Arcade Weekend",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "disco_ball"

@@ -1,0 +1,79 @@
+{
+  "id": "food_platter_kitchen_party",
+  "name": "Party Snack Platter",
+  "family": "food_platter",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 0.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "plate",
+    "food",
+    "garnish"
+  ],
+  "defaultColors": {
+    "plate": "#FFFFFF",
+    "food": "#E8875A",
+    "garnish": "#5FAF6A"
+  },
+  "materialOptions": {
+    "plate": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "food": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "garnish": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "food",
+    "decor_small"
+  ],
+  "themeTags": {
+    "kitchen": 0.8,
+    "festive": 0.4,
+    "colorful": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "food",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "treat",
+    "food"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "food_platter"
+  }
+}

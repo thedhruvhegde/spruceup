@@ -63,6 +63,17 @@
   "cost": {
     "coins": 200
   },
+  "subcategory": "string_lights",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "fairy lights",
+    "bulbs",
+    "seaside",
+    "surf"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "string_lights"

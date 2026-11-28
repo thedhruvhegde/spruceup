@@ -1,0 +1,86 @@
+{
+  "id": "desk_lamp_arm_crafts",
+  "name": "Crafty Desk Lamp",
+  "family": "desk_lamp_arm",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "arm",
+    "bulb"
+  ],
+  "defaultColors": {
+    "base": "#4A4A5A",
+    "arm": "#E0B23E",
+    "bulb": "#FFE7A0"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "arm": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulb": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "crafts": 1.0,
+    "study": 0.7,
+    "art": 0.6,
+    "colorful": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE7A0",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "table_lamps",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "light",
+    "night light"
+  ],
+  "collection": "Craft Corner",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "desk_lamp_arm"
+  }
+}

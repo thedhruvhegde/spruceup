@@ -58,6 +58,19 @@
   "cost": {
     "coins": 75
   },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind",
+    "galaxy",
+    "stars"
+  ],
+  "collection": "Cosmic Voyage",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "curtain"

@@ -95,6 +95,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "sofas",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "settee",
+    "loveseat",
+    "vampire",
+    "dark"
+  ],
+  "collection": "Midnight Cathedral",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "sofa_box"

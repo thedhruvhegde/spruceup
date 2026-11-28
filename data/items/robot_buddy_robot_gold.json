@@ -69,6 +69,19 @@
     "coins": 0
   },
   "variantOf": "robot_buddy_robot",
+  "subcategory": "tech_gaming",
+  "styles": [
+    "scifi",
+    "playful"
+  ],
+  "searchTerms": [
+    "computer",
+    "screen",
+    "games",
+    "robot",
+    "droid"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "robot_buddy"

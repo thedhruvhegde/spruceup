@@ -68,6 +68,18 @@
     "coins": 0
   },
   "variantOf": "chandelier_luxury",
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "chandelier"

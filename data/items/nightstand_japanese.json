@@ -84,6 +84,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "dressers",
+  "styles": [
+    "japanese",
+    "minimal"
+  ],
+  "searchTerms": [
+    "drawers",
+    "cabinet",
+    "closet",
+    "tatami"
+  ],
+  "collection": "Tea House",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "nightstand"

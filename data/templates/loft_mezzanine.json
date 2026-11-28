@@ -1,19 +1,64 @@
 {
   "id": "loft_mezzanine",
   "name": "Loft with Mezzanine",
-  "sizes": { "S": 0.75, "M": 1.0, "L": 1.25 },
-  "floorPolygon": [[0, 0], [48, 0], [48, 40], [0, 40]],
+  "sizes": {
+    "S": 0.75,
+    "M": 1.0,
+    "L": 1.25
+  },
+  "floorPolygon": [
+    [0, 0],
+    [48, 0],
+    [48, 40],
+    [0, 40]
+  ],
   "wallHeight": 44,
   "ceiling": "flat",
   "slots": [
-    { "kind": "door", "wallIndex": 1, "offset": 8, "width": 8, "height": 16 },
-    { "kind": "window", "wallIndex": 1, "offset": 24, "width": 12, "height": 10, "sill": 6 },
-    { "kind": "window", "wallIndex": 3, "offset": 18, "width": 12, "height": 10, "sill": 26 }
+    {
+      "kind": "door",
+      "wallIndex": 1,
+      "offset": 8,
+      "width": 8,
+      "height": 16
+    },
+    {
+      "kind": "window",
+      "wallIndex": 1,
+      "offset": 24,
+      "width": 12,
+      "height": 10,
+      "sill": 6
+    },
+    {
+      "kind": "window",
+      "wallIndex": 3,
+      "offset": 18,
+      "width": 12,
+      "height": 10,
+      "sill": 26
+    }
   ],
   "mezzanine": {
-    "polygon": [[0, 24], [48, 24], [48, 40], [0, 40]],
+    "polygon": [
+      [0, 24],
+      [48, 24],
+      [48, 40],
+      [0, 40]
+    ],
     "height": 20,
-    "stairs": { "rect": [40, 4, 8, 20], "ascend": "+z" }
+    "stairs": {
+      "rect": [40, 4, 8, 20],
+      "ascend": "+z"
+    }
   },
-  "tweakLimits": { "wallLengthDelta": [-6, 6], "ceilingHeight": [40, 52], "maxWindows": 4, "doorMovable": true }
+  "tweakLimits": {
+    "wallLengthDelta": [-6, 6],
+    "ceilingHeight": [40, 52],
+    "maxWindows": 4,
+    "doorMovable": true
+  },
+  "skylights": [
+    [20, 8, 8, 8]
+  ]
 }

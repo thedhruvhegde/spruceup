@@ -1,0 +1,81 @@
+{
+  "id": "sill_planter_desert",
+  "name": "Desert Windowsill Planter",
+  "family": "sill_planter",
+  "category": "plants",
+  "footprint": [
+    3.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "box",
+    "leaves",
+    "blooms"
+  ],
+  "defaultColors": {
+    "box": "#6E9B5A",
+    "leaves": "#5E9B4A",
+    "blooms": "#F0D9B5"
+  },
+  "materialOptions": {
+    "box": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "leaves": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "blooms": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "plant_small"
+  ],
+  "themeTags": {
+    "plants": 1.0,
+    "summer": 0.7,
+    "rustic": 0.6,
+    "nature": 0.5,
+    "floral": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "planters",
+  "styles": [
+    "boho",
+    "rustic"
+  ],
+  "searchTerms": [
+    "window box",
+    "flower box"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "sill_planter"
+  }
+}

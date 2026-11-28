@@ -93,6 +93,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kids_beds",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "bunk",
+    "bed",
+    "sleep",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "crib_nook"

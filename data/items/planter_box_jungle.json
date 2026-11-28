@@ -1,0 +1,81 @@
+{
+  "id": "planter_box_jungle",
+  "name": "Jungle Planter Box",
+  "family": "planter_box",
+  "category": "plants",
+  "footprint": [
+    4.0,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "box",
+    "leaves",
+    "blooms"
+  ],
+  "defaultColors": {
+    "box": "#E8A33A",
+    "leaves": "#4E8F44",
+    "blooms": "#A9D18E"
+  },
+  "materialOptions": {
+    "box": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "leaves": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "blooms": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "plants": 1.0,
+    "tropical": 1.0,
+    "garden": 0.6,
+    "nature": 0.5,
+    "outdoor": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 12
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "planters",
+  "styles": [
+    "nature"
+  ],
+  "searchTerms": [
+    "window box",
+    "flower box",
+    "tropical",
+    "rainforest"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "planter_box"
+  }
+}

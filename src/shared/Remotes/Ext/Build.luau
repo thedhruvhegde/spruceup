@@ -99,6 +99,29 @@ local defs: { [string]: any } = {
 			.. "units (on walls dx is along the wall, dz is up). Collision uses a conservative "
 			.. "rasterisation of the rotated/scaled footprint plus an exact SAT overlap test.",
 	},
+	ReplaceItem = {
+		kind = "Function",
+		direction = "ClientToServer",
+		payload = "{ uid, itemId } -> { ok, reason?, uids = {uid}, removed: {Uid}?, rev? }",
+		phases = BUILD_PHASES,
+		rate = { capacity = 8, refillPerSecond = 3 },
+		schema = Guard.struct({ uid = uid, itemId = Guard.id }),
+		notes = "Swaps the item in place (same uid), keeping its spot and transform; colours / materials / "
+			.. "patterns carry over where slot names match; the light resets to the new item's defaults; "
+			.. "mounted children that no longer fit are removed in the same undo step (listed in `removed`). "
+			.. "Checks ownership and the light cap (Room/Commands.replaceItem).",
+	},
+	CopyStyle = {
+		kind = "Function",
+		direction = "ClientToServer",
+		payload = "{ fromUid, toUids: {Uid} (1..50) } -> { ok, reason?, uids: {Uid}?, rev? }",
+		phases = BUILD_PHASES,
+		rate = { capacity = 8, refillPerSecond = 3 },
+		schema = Guard.struct({ fromUid = uid, toUids = uidList(MAX_SELECTION) }),
+		notes = "Copies colours, materials and patterns slot by slot name; materials the target does not "
+			.. "allow or the player has not unlocked are skipped. One atomic undo step; `uids` = targets "
+			.. "that changed; no_match when nothing changed (Room/Commands.copyStyle).",
+	},
 }
 
 return defs

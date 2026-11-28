@@ -87,6 +87,17 @@
   "cost": {
     "coins": 50
   },
+  "subcategory": "side_tables",
+  "styles": [
+    "seasonal",
+    "nature"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "table_round"

@@ -52,6 +52,19 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "rugs",
+  "styles": [
+    "fantasy",
+    "classic"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "castle",
+    "knight"
+  ],
+  "collection": "Knight's Hall",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "rug_rect"

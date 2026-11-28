@@ -113,6 +113,18 @@
   "cost": {
     "coins": 275
   },
+  "subcategory": "kitchen",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "appliance",
+    "cook",
+    "galaxy",
+    "stars"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "kitchen_island"

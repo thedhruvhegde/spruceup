@@ -52,6 +52,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "stools_poufs",
+  "styles": [
+    "boho",
+    "rustic"
+  ],
+  "searchTerms": [
+    "footstool",
+    "seat",
+    "hassock"
+  ],
+  "collection": "Desert Sun",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "pouf"

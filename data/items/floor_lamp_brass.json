@@ -1,0 +1,92 @@
+{
+  "id": "floor_lamp_brass",
+  "name": "Clockwork Floor Lamp",
+  "family": "floor_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "pole",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "base": "#3A2E24",
+    "pole": "#3A2E24",
+    "shade": "#EFE3CC",
+    "bulb": "#FFC170"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood",
+      "stone"
+    ],
+    "pole": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "fabric",
+      "glass",
+      "metal"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_floor"
+  ],
+  "themeTags": {
+    "vintage": 0.7,
+    "gold": 0.6,
+    "industrial": 0.6,
+    "clock": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFC170",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "floor_lamps",
+  "styles": [
+    "industrial",
+    "vintage"
+  ],
+  "searchTerms": [
+    "light",
+    "standing lamp",
+    "steampunk"
+  ],
+  "collection": "Clockwork Workshop",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "floor_lamp"
+  }
+}

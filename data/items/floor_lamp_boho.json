@@ -1,0 +1,90 @@
+{
+  "id": "floor_lamp_boho",
+  "name": "Boho Floor Lamp",
+  "family": "floor_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "pole",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "base": "#5C3B28",
+    "pole": "#5C3B28",
+    "shade": "#F8EFE2",
+    "bulb": "#FFC27A"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood",
+      "stone"
+    ],
+    "pole": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "fabric",
+      "glass",
+      "metal"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_floor"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "cozy": 0.4,
+    "plants": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFC27A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "floor_lamps",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "light",
+    "standing lamp",
+    "bohemian",
+    "rattan"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "floor_lamp"
+  }
+}

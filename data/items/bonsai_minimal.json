@@ -61,6 +61,19 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "minimal",
+    "modern",
+    "japanese"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "pot"
+  ],
+  "collection": "Quiet Room",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bonsai"

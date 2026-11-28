@@ -60,6 +60,18 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "hanging_plants",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "plant",
+    "vine",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Sandy Toes",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "hanging_plant"

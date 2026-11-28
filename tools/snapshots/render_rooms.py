@@ -401,9 +401,23 @@ def build_pipes(room: dict):
     for p in room["pipes"]:
         mat = flat(p["color"], "metal")
         if p["kind"] == "cyl":
+            # the valve wheel is red (#B23A2E) in Decor/Render.pipes; everything else takes the finish
             cylinder("Pipe", p["a"], p["b"], p["d"], mat)
+        elif p["kind"] == "ball":
+            bm = bmesh.new()
+            bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=10, radius=p["d"] / 2)
+            me = bpy.data.meshes.new("Joint")
+            bm.to_mesh(me)
+            bm.free()
+            for poly in me.polygons:
+                poly.use_smooth = True
+            ob = bpy.data.objects.new("Joint", me)
+            ob.location = bl(p["c"])
+            ob.data.materials.append(mat)
+            bpy.context.scene.collection.objects.link(ob)
         else:
-            box("Board", p["c"], p["long"], p["up"], p["size"], flat("#8A6A4A", "wood"))
+            # Board: same colour and finish as the pipes (Render.pipes applyChoice)
+            box("Board", p["c"], p["long"], p["up"], p["size"], mat)
 
 
 def light_energy(s: dict) -> float:
@@ -484,7 +498,9 @@ def setup_world(room: dict):
     g.location = bl((cx, -1.0, cz))
     g.data.materials.append(flat("#D8CCB8", "stone"))
     sc.collection.objects.link(g)
-    sc.view_settings.exposure = float(look.get("exposure", 0)) + 0.1
+    # a little extra exposure for the dark presets so the furniture reads in a still image
+    dark = {"candlelit": 1.0, "moody": 0.55, "cozy": 0.35, "neon": 0.5}.get(room["ambient"].get("preset"), 0.15)
+    sc.view_settings.exposure = float(look.get("exposure", 0)) + dark
 
 
 def post_process(path: str, room: dict):
@@ -596,9 +612,7 @@ def render_room(room: dict, outdir: Path, modes: list[str], samples: int, width:
     out = []
     poses = room["camera"]["poses"]
     for mode in modes:
-        key = {"corner": "corner0"}.get(mode, mode)
-        if mode.startswith("corner") and mode != "corner":
-            key = mode
+        key = {"corner": "hero", "cornerwide": "corner%d" % poses.get("heroCorner", 0)}.get(mode, mode)
         pose = poses[key]
         set_camera(pose, width / height)
         apply_cutaway(built, "corner" if key.startswith("corner") else key, pose, room)

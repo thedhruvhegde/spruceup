@@ -165,6 +165,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "bookshelves",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "bookcase",
+    "shelves",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bookshelf"

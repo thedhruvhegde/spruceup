@@ -60,6 +60,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tech_gaming",
+  "styles": [
+    "scifi",
+    "modern"
+  ],
+  "searchTerms": [
+    "computer",
+    "screen",
+    "games",
+    "future",
+    "space"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "server_rack"

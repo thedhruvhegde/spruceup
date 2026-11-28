@@ -1,0 +1,90 @@
+{
+  "id": "tiki_torch_beach",
+  "name": "Tiki Torch",
+  "family": "tiki_torch",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pole",
+    "cup",
+    "flame"
+  ],
+  "defaultColors": {
+    "pole": "#F1DDB0",
+    "cup": "#F28C6B",
+    "flame": "#FFE3A8"
+  },
+  "materialOptions": {
+    "pole": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cup": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "flame": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_floor"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "tropical": 0.8,
+    "fire": 0.6,
+    "summer": 0.6,
+    "outdoor": 0.5
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "floor_lamps",
+  "styles": [
+    "coastal",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "lamp",
+    "light",
+    "standing lamp",
+    "seaside",
+    "surf"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "tiki_torch"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "neon_shape_eighties",
+  "name": "Neon Palm",
+  "family": "neon_shape",
+  "category": "lighting",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "backing",
+    "tube"
+  ],
+  "defaultColors": {
+    "backing": "#2A2A4A",
+    "tube": "#FF5FA8"
+  },
+  "materialOptions": {
+    "backing": [
+      "metal",
+      "wood"
+    ],
+    "tube": [
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall",
+    "wall_art",
+    "sign"
+  ],
+  "themeTags": {
+    "eighties": 1.0,
+    "neon": 1.0,
+    "retro": 0.8,
+    "glow": 0.6,
+    "colorful": 0.5
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#FF5FA8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "neon_signs",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "sign",
+    "glow",
+    "80s",
+    "synthwave"
+  ],
+  "collection": "Synthwave",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "neon_shape"
+  }
+}

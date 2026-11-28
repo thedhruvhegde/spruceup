@@ -63,6 +63,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "columns",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "pillar",
+    "post",
+    "magic"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "column"

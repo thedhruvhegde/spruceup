@@ -120,6 +120,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "desks",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "workstation",
+    "table",
+    "study",
+    "magic"
+  ],
+  "collection": "Moonlight Library",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "desk"

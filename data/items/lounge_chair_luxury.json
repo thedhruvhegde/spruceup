@@ -1,0 +1,89 @@
+{
+  "id": "lounge_chair_luxury",
+  "name": "Regal Sun Lounger",
+  "family": "lounge_chair",
+  "category": "seating",
+  "footprint": [
+    2.5,
+    6.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "cushion"
+  ],
+  "defaultColors": {
+    "frame": "#1F5C4B",
+    "cushion": "#2E7D66"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.0,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "gold": 0.6,
+    "summer": 0.6,
+    "outdoor": 0.5,
+    "velvet": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "lounge_seats",
+  "styles": [
+    "luxury",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "chill",
+    "seat",
+    "fancy",
+    "glam"
+  ],
+  "collection": "Gilded Salon",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "lounge_chair"
+  }
+}

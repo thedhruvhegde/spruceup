@@ -60,6 +60,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "neon_signs",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "neon",
+    "sign",
+    "glow",
+    "80s"
+  ],
+  "collection": "Synthwave",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "neon_arch"

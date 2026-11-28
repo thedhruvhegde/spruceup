@@ -1,0 +1,84 @@
+{
+  "id": "speaker_tower_neon",
+  "name": "Neon Speaker",
+  "family": "speaker_tower",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cabinet",
+    "cones",
+    "grille"
+  ],
+  "defaultColors": {
+    "cabinet": "#15101F",
+    "cones": "#2A2140",
+    "grille": "#FF4FD8"
+  },
+  "materialOptions": {
+    "cabinet": [
+      "metal",
+      "wood"
+    ],
+    "cones": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "grille": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item"
+  ],
+  "themeTags": {
+    "neon": 1.0,
+    "music": 0.8,
+    "glow": 0.6,
+    "scifi": 0.4,
+    "tech": 0.4,
+    "eighties": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "music",
+  "styles": [
+    "scifi",
+    "retro"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "cyberpunk",
+    "glow"
+  ],
+  "collection": "Cyber Den",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "speaker_tower"
+  }
+}

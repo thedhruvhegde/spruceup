@@ -69,6 +69,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "toys",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "dollhouse"

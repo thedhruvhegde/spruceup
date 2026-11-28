@@ -1,0 +1,77 @@
+{
+  "id": "wreath_halloween",
+  "name": "Spooky Wreath",
+  "family": "wreath",
+  "category": "wall_decor",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "ring",
+    "bow"
+  ],
+  "defaultColors": {
+    "ring": "#E8742A",
+    "bow": "#5B8C3A"
+  },
+  "materialOptions": {
+    "ring": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bow": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "halloween": 1.0,
+    "holiday": 0.8,
+    "festive": 0.6,
+    "spooky": 0.6,
+    "autumn": 0.4,
+    "plants": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "banners",
+  "styles": [
+    "seasonal",
+    "spooky"
+  ],
+  "searchTerms": [
+    "hanging",
+    "flag",
+    "banner",
+    "pumpkin",
+    "trick or treat"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wreath"
+  }
+}

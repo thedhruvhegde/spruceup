@@ -74,6 +74,15 @@
     "coins": 0
   },
   "variantOf": "floor_lamp_cozy",
+  "subcategory": "floor_lamps",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "light",
+    "standing lamp"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "floor_lamp"

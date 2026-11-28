@@ -51,6 +51,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "round_rugs",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "children",
+    "playroom"
+  ],
+  "collection": "Sleepover Club",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "rug_round"

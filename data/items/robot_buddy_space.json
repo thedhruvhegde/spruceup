@@ -70,6 +70,18 @@
   "cost": {
     "coins": 275
   },
+  "subcategory": "tech_gaming",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "computer",
+    "screen",
+    "games",
+    "galaxy",
+    "stars"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "robot_buddy"

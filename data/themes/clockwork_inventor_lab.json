@@ -1,0 +1,47 @@
+{
+  "id": "clockwork_inventor_lab",
+  "title": "A Clockwork Inventor's Lab",
+  "blurb": "Brass gears, a cuckoo clock and a telescope.",
+  "family": "scifi",
+  "requiredTags": {
+    "industrial": 1.0,
+    "vintage": 0.7,
+    "gold": 0.5
+  },
+  "bonusTags": {
+    "clock": 0.3,
+    "science": 0.3
+  },
+  "offThemeTags": {
+    "candy": -0.5,
+    "floral": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        25,
+        45
+      ]
+    ],
+    "saturation": [
+      0.25,
+      0.7
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.35,
+      0.7
+    ],
+    "warmth": [
+      0.3,
+      0.75
+    ]
+  },
+  "difficulty": 3,
+  "template": "basement_den",
+  "twists": [
+    "tick_tock",
+    "gold_touch"
+  ]
+}

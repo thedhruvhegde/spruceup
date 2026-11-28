@@ -52,6 +52,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "round_rugs",
+  "styles": [
+    "whimsical",
+    "seasonal"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "love"
+  ],
+  "collection": "Sweetheart",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "rug_round"

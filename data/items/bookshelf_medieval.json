@@ -165,6 +165,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "bookshelves",
+  "styles": [
+    "fantasy",
+    "classic"
+  ],
+  "searchTerms": [
+    "bookcase",
+    "shelves",
+    "knight"
+  ],
+  "collection": "Knight's Hall",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bookshelf"

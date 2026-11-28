@@ -65,6 +65,16 @@
     "coins": 0
   },
   "variantOf": "neon_sign_neon",
+  "subcategory": "neon_signs",
+  "styles": [
+    "scifi",
+    "retro"
+  ],
+  "searchTerms": [
+    "glow",
+    "cyberpunk"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "neon_sign"

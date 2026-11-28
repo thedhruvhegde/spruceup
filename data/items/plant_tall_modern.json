@@ -58,6 +58,15 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tall_plants",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "plant",
+    "palm"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "plant_tall"

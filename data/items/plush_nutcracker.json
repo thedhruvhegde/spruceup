@@ -61,6 +61,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "toys",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids",
+    "christmas",
+    "snow"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "plush"

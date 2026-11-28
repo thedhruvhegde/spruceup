@@ -1,0 +1,113 @@
+{
+  "id": "sofa_patio",
+  "name": "Patio Sofa",
+  "family": "sofa",
+  "category": "seating",
+  "footprint": [
+    7.0,
+    3.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "cushion",
+    "legs"
+  ],
+  "defaultColors": {
+    "frame": "#4F7F6A",
+    "cushion": "#E9DFC9",
+    "legs": "#3B3A36"
+  },
+  "materialOptions": {
+    "frame": [
+      "fabric",
+      "leather",
+      "wood"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat_left",
+      "offset": [
+        -1.75,
+        1.59,
+        0.2
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    },
+    {
+      "name": "seat_right",
+      "offset": [
+        1.75,
+        1.59,
+        0.2
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "soft": 0.6,
+    "garden": 0.5,
+    "summer": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 200
+  },
+  "cost": {
+    "coins": 200
+  },
+  "subcategory": "sofas",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "couch",
+    "settee",
+    "loveseat",
+    "outdoor",
+    "terrace"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "sofa_box"
+  }
+}

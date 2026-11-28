@@ -61,6 +61,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "pot",
+    "surf"
+  ],
+  "collection": "Surf Shack",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "cactus"

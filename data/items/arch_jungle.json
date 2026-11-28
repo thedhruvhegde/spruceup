@@ -1,0 +1,76 @@
+{
+  "id": "arch_jungle",
+  "name": "Jungle Ruin Arch",
+  "family": "arch",
+  "category": "structure",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 10.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pillars",
+    "keystone"
+  ],
+  "defaultColors": {
+    "pillars": "#3F7F4A",
+    "keystone": "#E8A33A"
+  },
+  "materialOptions": {
+    "pillars": [
+      "stone",
+      "brick",
+      "wood",
+      "plaster",
+      "marble"
+    ],
+    "keystone": [
+      "stone",
+      "metal",
+      "marble"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "tropical": 1.0,
+    "plants": 0.6,
+    "nature": 0.5,
+    "stone": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "arches",
+  "styles": [
+    "nature"
+  ],
+  "searchTerms": [
+    "doorway",
+    "archway",
+    "tropical",
+    "rainforest"
+  ],
+  "collection": "Jungle Canopy",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "arch"
+  }
+}

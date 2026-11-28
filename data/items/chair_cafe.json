@@ -67,6 +67,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "chairs",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "seat",
+    "dining chair",
+    "café"
+  ],
+  "collection": "Corner Café",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "chair"

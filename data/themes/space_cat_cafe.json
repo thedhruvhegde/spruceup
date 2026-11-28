@@ -1,0 +1,51 @@
+{
+  "id": "space_cat_cafe",
+  "title": "A Space Cat Café",
+  "blurb": "Cats in tiny helmets, espresso and a star projector.",
+  "family": "weird",
+  "requiredTags": {
+    "pets": 1.0,
+    "space": 0.7,
+    "coffee": 0.5
+  },
+  "bonusTags": {
+    "glow": 0.3,
+    "cute": 0.3
+  },
+  "offThemeTags": {
+    "rustic": -0.4,
+    "gothic": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        220,
+        260
+      ],
+      [
+        20,
+        45
+      ]
+    ],
+    "saturation": [
+      0.3,
+      0.75
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.35,
+      0.7
+    ],
+    "warmth": [
+      0.3,
+      0.6
+    ]
+  },
+  "difficulty": 3,
+  "template": "spaceship_cabin",
+  "twists": [
+    "pet_pals",
+    "starry_night"
+  ]
+}

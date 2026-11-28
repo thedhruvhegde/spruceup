@@ -1,0 +1,73 @@
+{
+  "id": "crystal_ice",
+  "name": "Ice Crystal Cluster",
+  "family": "crystal",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rock",
+    "crystals"
+  ],
+  "defaultColors": {
+    "rock": "#3E5C7A",
+    "crystals": "#CFF4FF"
+  },
+  "materialOptions": {
+    "rock": [
+      "stone"
+    ],
+    "crystals": [
+      "glass",
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "crystal": 1.0,
+    "winter": 1.0,
+    "arcane": 0.5,
+    "glass": 0.4,
+    "glow": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curios",
+  "styles": [
+    "seasonal",
+    "fantasy"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity",
+    "frozen",
+    "frost"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "crystal"
+  }
+}

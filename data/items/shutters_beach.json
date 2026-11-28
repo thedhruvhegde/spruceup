@@ -1,0 +1,74 @@
+{
+  "id": "shutters_beach",
+  "name": "Beachy Shutters",
+  "family": "shutters",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "louvres"
+  ],
+  "defaultColors": {
+    "frame": "#F1DDB0",
+    "louvres": "#FFF8EA"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "louvres": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "summer": 0.6,
+    "tropical": 0.4,
+    "vintage": 0.3,
+    "wood": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "shutters",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "window",
+    "louvre",
+    "seaside",
+    "surf"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "shutters"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "wall_washer_luxury",
+  "name": "Regal Wall Washer",
+  "family": "wall_washer",
+  "category": "lighting",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "housing",
+    "glow"
+  ],
+  "defaultColors": {
+    "housing": "#1B1E24",
+    "glow": "#FFD58A"
+  },
+  "materialOptions": {
+    "housing": [
+      "metal",
+      "wood"
+    ],
+    "glow": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "gold": 0.6,
+    "glow": 0.4,
+    "modern": 0.4,
+    "velvet": 0.4
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#FFD58A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 3
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_lights",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "sconce",
+    "light",
+    "wall lamp",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_washer"
+  }
+}

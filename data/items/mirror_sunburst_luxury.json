@@ -1,0 +1,70 @@
+{
+  "id": "mirror_sunburst_luxury",
+  "name": "Regal Sunburst Mirror",
+  "family": "mirror_sunburst",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rays",
+    "glass"
+  ],
+  "defaultColors": {
+    "rays": "#D4A93A",
+    "glass": "#F2E6C7"
+  },
+  "materialOptions": {
+    "rays": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "glass": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "mirror",
+    "wall_art"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "mirror": 1.0,
+    "gold": 0.6,
+    "velvet": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "mirrors",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "looking glass",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "mirror_sunburst"
+  }
+}

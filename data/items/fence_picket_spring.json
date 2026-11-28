@@ -1,0 +1,76 @@
+{
+  "id": "fence_picket_spring",
+  "name": "Blossom Picket Fence",
+  "family": "fence_picket",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pickets",
+    "rails"
+  ],
+  "defaultColors": {
+    "pickets": "#FFF5F0",
+    "rails": "#F2A7B5"
+  },
+  "materialOptions": {
+    "pickets": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "rails": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "spring": 1.0,
+    "garden": 0.7,
+    "outdoor": 0.6,
+    "floral": 0.5,
+    "pastel": 0.4,
+    "rustic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "dividers",
+  "styles": [
+    "seasonal",
+    "nature",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "screen",
+    "wall",
+    "partition"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "fence_picket"
+  }
+}

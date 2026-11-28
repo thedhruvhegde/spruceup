@@ -55,6 +55,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "hobby",
+  "styles": [
+    "fantasy",
+    "coastal"
+  ],
+  "searchTerms": [
+    "hobby",
+    "craft",
+    "science",
+    "ship",
+    "treasure"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "globe"

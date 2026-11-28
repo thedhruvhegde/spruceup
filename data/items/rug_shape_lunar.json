@@ -1,0 +1,77 @@
+{
+  "id": "rug_shape_lunar",
+  "name": "Cloud Rug",
+  "family": "rug_shape",
+  "category": "rugs",
+  "footprint": [
+    5.0,
+    4.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#3A3F6E",
+    "border": "#F2E3A0"
+  },
+  "materialOptions": {
+    "field": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "border": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "rug": 1.0,
+    "space": 0.7,
+    "glow": 0.5,
+    "cute": 0.4,
+    "sleep": 0.4,
+    "cozy": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 225
+  },
+  "cost": {
+    "coins": 225
+  },
+  "subcategory": "round_rugs",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "moon",
+    "night"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_shape"
+  }
+}

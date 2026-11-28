@@ -73,6 +73,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tech_gaming",
+  "styles": [
+    "scifi",
+    "playful"
+  ],
+  "searchTerms": [
+    "computer",
+    "screen",
+    "games",
+    "robot",
+    "droid"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "control_console"

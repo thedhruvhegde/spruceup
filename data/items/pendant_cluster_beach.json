@@ -70,6 +70,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "light",
+    "ceiling lamp",
+    "seaside",
+    "surf"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "pendant_cluster"

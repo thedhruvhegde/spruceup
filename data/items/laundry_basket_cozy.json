@@ -1,0 +1,72 @@
+{
+  "id": "laundry_basket_cozy",
+  "name": "Cozy Laundry Basket",
+  "family": "laundry_basket",
+  "category": "kitchen_bath",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "basket",
+    "laundry"
+  ],
+  "defaultColors": {
+    "basket": "#C98B5A",
+    "laundry": "#E9D3B4"
+  },
+  "materialOptions": {
+    "basket": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "laundry": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "storage"
+  ],
+  "themeTags": {
+    "cozy": 1.0,
+    "bath": 0.5,
+    "soft": 0.5,
+    "warm": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "bath",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa"
+  ],
+  "collection": "Rainy Sunday",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "laundry_basket"
+  }
+}

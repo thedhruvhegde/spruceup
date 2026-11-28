@@ -1,0 +1,82 @@
+{
+  "id": "star_projector_lunar",
+  "name": "Moonbeam Projector",
+  "family": "star_projector",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "dome"
+  ],
+  "defaultColors": {
+    "base": "#3A3F6E",
+    "dome": "#FFF3C2"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "dome": [
+      "glass",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "space": 0.8,
+    "glow": 0.6,
+    "sleep": 0.4,
+    "cozy": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFF3C2",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "table_lamps",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "lamp",
+    "light",
+    "night light",
+    "night"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "star_projector"
+  }
+}

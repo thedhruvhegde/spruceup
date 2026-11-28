@@ -1,0 +1,78 @@
+{
+  "id": "toy_train_set_kids",
+  "name": "Playful Toy Train Set",
+  "family": "toy_train_set",
+  "category": "props",
+  "footprint": [
+    4.0,
+    3.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "track",
+    "train",
+    "cars"
+  ],
+  "defaultColors": {
+    "track": "#2D5D7B",
+    "train": "#F25C54",
+    "cars": "#3FA7D6"
+  },
+  "materialOptions": {
+    "track": [
+      "metal",
+      "wood"
+    ],
+    "train": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cars": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "toys": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "toys",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "kids",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "toy_train_set"
+  }
+}

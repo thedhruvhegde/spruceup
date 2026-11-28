@@ -109,6 +109,18 @@
   "cost": {
     "coins": 50
   },
+  "subcategory": "beds",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "christmas"
+  ],
+  "collection": "Holiday Hearth",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bed"

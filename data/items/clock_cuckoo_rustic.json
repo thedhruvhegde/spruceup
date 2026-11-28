@@ -1,0 +1,82 @@
+{
+  "id": "clock_cuckoo_rustic",
+  "name": "Cuckoo Clock",
+  "family": "clock_cuckoo",
+  "category": "wall_decor",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "house",
+    "face",
+    "roof"
+  ],
+  "defaultColors": {
+    "house": "#A0703F",
+    "face": "#EBDCC0",
+    "roof": "#4A3222"
+  },
+  "materialOptions": {
+    "house": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "face": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "roof": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "clock",
+    "wall_art"
+  ],
+  "themeTags": {
+    "clock": 1.0,
+    "rustic": 1.0,
+    "wood": 0.7,
+    "vintage": 0.5,
+    "cozy": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "clocks",
+  "styles": [
+    "rustic",
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "time",
+    "watch"
+  ],
+  "collection": "Log Cabin Lodge",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "clock_cuckoo"
+  }
+}

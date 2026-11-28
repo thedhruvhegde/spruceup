@@ -1,0 +1,79 @@
+{
+  "id": "fence_picket_cottage",
+  "name": "Cottage Picket Fence",
+  "family": "fence_picket",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pickets",
+    "rails"
+  ],
+  "defaultColors": {
+    "pickets": "#FFFAF2",
+    "rails": "#C9A0A8"
+  },
+  "materialOptions": {
+    "pickets": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "rails": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "garden": 0.7,
+    "cozy": 0.6,
+    "floral": 0.6,
+    "outdoor": 0.6,
+    "vintage": 0.6,
+    "rustic": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "subcategory": "dividers",
+  "styles": [
+    "vintage",
+    "cozy",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "screen",
+    "wall",
+    "partition",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "fence_picket"
+  }
+}

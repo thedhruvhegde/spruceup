@@ -1,0 +1,81 @@
+{
+  "id": "rug_oval_classic",
+  "name": "Classic Oval Rug",
+  "family": "rug_oval",
+  "category": "rugs",
+  "footprint": [
+    6.0,
+    4.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "pattern",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#7A2E35",
+    "pattern": "#C9A15A",
+    "border": "#F5EDE0"
+  },
+  "materialOptions": {
+    "field": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "pattern": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "border": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "rug": 1.0,
+    "vintage": 0.5,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "rugs",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "runner"
+  ],
+  "collection": "Heirloom Parlour",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_oval"
+  }
+}

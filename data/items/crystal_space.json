@@ -54,6 +54,18 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "curios",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity",
+    "galaxy",
+    "stars"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "crystal"

@@ -82,6 +82,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "chests",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "trunk",
+    "box",
+    "storage",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "toy_chest"

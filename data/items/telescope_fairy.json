@@ -61,6 +61,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "hobby",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "hobby",
+    "craft",
+    "science",
+    "fairytale",
+    "pixie"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "telescope"

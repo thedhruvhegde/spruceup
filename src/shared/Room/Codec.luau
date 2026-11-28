@@ -4,7 +4,7 @@
 	(items, finishes, ambient, canvases, pipes, tweaks). Used for tour
 	snapshots, gallery saves and share codes (brief §15: < 20 KB).
 
-	Codec.encode(room) -> string
+	Codec.encode(room, opts?) -> string     opts.form = "raw" | "compressed" | nil (shorter)
 	Codec.decode(s, bounds?) -> RoomState   errors on malformed input; validates ints/enums/colours,
 	                                        clamps light/ambient floats into bounds (limits.json)
 	Codec.tryDecode(s, bounds?) -> (boolean, RoomState | string)
@@ -35,7 +35,29 @@
 	patterns become "plain", unknown treatments / floor patterns / palette ids are
 	dropped; numbers are clamped (splitHeight, stencil spacing/scale, pattern
 	scale, border width/inset) and colours must be #RRGGBB.
-	"R1" strings still decode (no transforms). Decoding clamps the wave-2
+	"R1" strings still decode (no transforms).
+
+	R3 / Z3 (wave 3):
+	  "R3" .. uint(mainLen) .. main .. blob      raw
+	  "Z3" .. uint(mainLen) .. uint(packedLen) .. Compress.pack(main) .. blob
+	  main = string table + body; blob = the dense canvas pixel blocks, kept
+	  out of the compressor (noise does not compress). encode() picks the
+	  shorter form. Decoding is bounded: mainLen <= Codec.MAX_MAIN (128 KB),
+	  blob <= Codec.MAX_BLOB, and Compress.unpack never produces more than the
+	  declared length nor keeps more than 4096 dictionary entries.
+	  The string table carries a colour bitmap (one bit per entry) so packed
+	  "#RRGGBB" entries cost 4 chars. Per item: the colour slot-name list, the
+	  whole materials map ("slot=material/wood/glass;...") and the pattern
+	  layout ("slot=id/scale;...") are each interned as one canonical string
+	  (explicit pairs when a key is not a plain id); placedAt is a delta of
+	  thousandths from the previous item when exact.
+	  New fields: RoomState.windows {[slot]: WindowFinish}, PlacedItem.patterns
+	  {[slot]: SlotPattern}, MaterialChoice.glass. Decode checks the enums
+	  (Codec.WINDOW_STYLES / GLASS_TYPES / TREATMENTS mirror Types.luau): an
+	  unknown style becomes "classic", unknown glass "clear", an unknown
+	  treatment or a glass type on a non-glass material is dropped; pattern ids
+	  must be plain ids ("none" is dropped), scale is clamped to 0.5..2, and
+	  colours must be #RRGGBB. Decoding clamps the wave-2
 	fields: angle -> integer 0..359, fine -> integers within +-fineMax
 	(default 3), scale -> scaleRange (default 0.75..1.25), animSpeed ->
 	lightAnimSpeed (default 0.25..4); an unknown anim becomes nil.
@@ -47,9 +69,13 @@ type RoomState = Types.RoomState
 type PlacedItem = Types.PlacedItem
 
 local Codec = {}
-Codec.VERSION = "R2"
+Codec.VERSION = "R3" -- raw form; "Z3" is the same payload LZW-compressed (Room/Compress)
 -- Older versions still decoded (gallery saves, share codes).
-local KNOWN_VERSIONS = { R1 = 1, R2 = 2 }
+local KNOWN_VERSIONS = { R1 = 1, R2 = 2, R3 = 3, Z3 = 3 }
+local Compress = require("./Compress")
+-- bounds on a decoded payload (fuzz safety): main section and dense blob
+Codec.MAX_MAIN = 131072
+Codec.MAX_BLOB = 65536
 
 local ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_"
 local CHARS: { string } = {}
@@ -127,10 +153,11 @@ type Writer = {
 	stringIndex: { [string]: number },
 	counts: { [string]: number },
 	fixed: boolean, -- second pass: indices are pre-assigned by frequency
+	blob: { string }, -- R3: dense canvas pixels, stored uncompressed after the main section
 }
 
 local function newWriter(): Writer
-	return { parts = {}, strings = {}, stringIndex = {}, counts = {}, fixed = false }
+	return { parts = {}, strings = {}, stringIndex = {}, counts = {}, fixed = false, blob = {} }
 end
 
 local function wUint(w: Writer, n: number)
@@ -229,6 +256,7 @@ end
 local function wMaterial(w: Writer, m: Types.MaterialChoice)
 	wStr(w, m.material)
 	wOptStr(w, m.wood)
+	wOptStr(w, m.glass) -- R3
 end
 
 local function wNumList(w: Writer, list: { number })
@@ -292,13 +320,45 @@ local function wDense(w: Writer, pixels: Types.CanvasRLE)
 		end
 	end
 	wUint(w, #flat)
-	local parts = w.parts
+	local parts = w.blob
 	for i = 1, #flat, 3 do
 		local v = (flat[i] or 0) + 17 * (flat[i + 1] or 0) + 289 * (flat[i + 2] or 0)
 		local lo = v % DENSE_BASE
 		table.insert(parts, DENSE[lo + 1])
 		table.insert(parts, DENSE[(v - lo) / DENSE_BASE + 1])
 	end
+end
+
+local TOKEN = "^[a-z][a-z0-9_]*$"
+
+local function allIds(list: { any }): boolean
+	for _, k in list do
+		if type(k) ~= "string" or not string.match(k, TOKEN) then
+			return false
+		end
+	end
+	return true
+end
+
+-- "slot=material/wood/glass;..." when every token is a plain id, else nil
+local function materialsCanon(mats: { [string]: Types.MaterialChoice }, keys: { any }): string?
+	if #keys == 0 or not allIds(keys) then
+		return nil
+	end
+	local parts: { string } = {}
+	for _, k in keys do
+		local m = mats[k]
+		local wood, glass = m.wood or "", m.glass or ""
+		if
+			not string.match(m.material, TOKEN)
+			or (wood ~= "" and not string.match(wood, TOKEN))
+			or (glass ~= "" and not string.match(glass, TOKEN))
+		then
+			return nil
+		end
+		table.insert(parts, `{k}={m.material}/{wood}/{glass}`)
+	end
+	return table.concat(parts, ";")
 end
 
 local function encodeBody(w: Writer, room: RoomState)
@@ -336,6 +396,7 @@ local function encodeBody(w: Writer, room: RoomState)
 	-- items
 	local uids = sortedKeys(room.items)
 	wUint(w, #uids)
+	local prevK = 0 -- R3: placedAt as a delta of thousandths from the previous item
 	for _, uid in uids do
 		local it: PlacedItem = room.items[uid]
 		wNum(w, uid)
@@ -349,17 +410,32 @@ local function encodeBody(w: Writer, room: RoomState)
 		wOptNum(w, it.wallIndex)
 		wOptNum(w, it.parentUid)
 		wOptStr(w, it.mountPoint)
+		-- R3: the slot-name list and the whole materials map are interned as one
+		-- canonical string each (shared by many items); odd keys use the explicit form
 		local cks = sortedKeys(it.colors)
-		wUint(w, #cks)
-		for _, k in cks do
-			wStr(w, k)
-			wStr(w, it.colors[k])
+		local cIntern = #cks > 0 and allIds(cks)
+		wUint(w, #cks * 2 + (if cIntern then 1 else 0))
+		if cIntern then
+			wStr(w, table.concat(cks, ","))
+			for _, k in cks do
+				wStr(w, it.colors[k])
+			end
+		else
+			for _, k in cks do
+				wStr(w, k)
+				wStr(w, it.colors[k])
+			end
 		end
 		local mks = sortedKeys(it.materials)
-		wUint(w, #mks)
-		for _, k in mks do
-			wStr(w, k)
-			wMaterial(w, it.materials[k])
+		local mCanon = materialsCanon(it.materials, mks)
+		wUint(w, #mks * 2 + (if mCanon then 1 else 0))
+		if mCanon then
+			wStr(w, mCanon :: string)
+		else
+			for _, k in mks do
+				wStr(w, k)
+				wMaterial(w, it.materials[k])
+			end
 		end
 		if it.light then
 			local l = it.light :: Types.LightSettings
@@ -372,9 +448,12 @@ local function encodeBody(w: Writer, room: RoomState)
 		else
 			wUint(w, 0)
 		end
+		local pct = if it.scale ~= nil then math.floor((it.scale :: number) * 100 + 0.5) else nil
+		local pctExact = pct ~= nil and pct / 100 == it.scale
 		local bits = (if it.angle ~= nil then 1 else 0)
 			+ (if it.fine ~= nil then 2 else 0)
-			+ (if it.scale ~= nil then 4 else 0)
+			+ (if it.scale ~= nil and not pctExact then 4 else 0)
+			+ (if pctExact then 8 else 0) -- R3: scale as an integer percent
 		wUint(w, bits)
 		if it.angle ~= nil then
 			wNum(w, it.angle :: number)
@@ -385,9 +464,58 @@ local function encodeBody(w: Writer, room: RoomState)
 			wNum(w, f[2] or 0)
 		end
 		if it.scale ~= nil then
-			wNum(w, it.scale :: number)
+			if pctExact then
+				wUint(w, pct :: number)
+			else
+				wNum(w, it.scale :: number)
+			end
 		end
-		wNum(w, it.placedAt)
+		-- R3: slot patterns
+		local pats: any = it.patterns or {}
+		local pks = sortedKeys(pats)
+		local pCanon: string? = nil
+		if #pks > 0 and allIds(pks) then
+			local parts: { string } = {}
+			for _, k in pks do
+				local sp = pats[k]
+				if
+					type(sp.id) ~= "string"
+					or not string.match(sp.id, TOKEN)
+					or type(sp.scale) ~= "number"
+				then
+					parts = nil :: any
+					break
+				end
+				table.insert(parts, `{k}={sp.id}/{shortestFloat(sp.scale)}`)
+			end
+			pCanon = if parts then table.concat(parts, ";") else nil
+		end
+		wUint(w, #pks * 2 + (if pCanon then 1 else 0))
+		if pCanon then
+			wStr(w, pCanon :: string)
+			for _, k in pks do
+				wStr(w, pats[k].color)
+			end
+		else
+			for _, k in pks do
+				local sp = pats[k]
+				wStr(w, k)
+				wStr(w, sp.id)
+				wStr(w, sp.color)
+				wNum(w, sp.scale)
+			end
+		end
+		-- R3 stores placedAt to the millisecond (it only orders ties and flags
+		-- anomalies); non-finite or huge values keep the float form
+		local k = math.floor(it.placedAt * 1000 + 0.5)
+		if math.abs(k) < 2 ^ 48 then
+			local d = k - prevK
+			wUint(w, if d >= 0 then d * 4 else -d * 4 - 2) -- even: delta (zigzag * 2)
+			prevK = k
+		else
+			wUint(w, 1)
+			wNum(w, it.placedAt)
+		end
 	end
 
 	-- walls
@@ -443,6 +571,22 @@ local function encodeBody(w: Writer, room: RoomState)
 			wNum(w, bd.inset)
 		else
 			wUint(w, 0)
+		end
+	end
+	-- R3: window finishes
+	do
+		local wins = room.windows or {}
+		local ks = sortedKeys(wins)
+		wUint(w, #ks)
+		for _, k in ks do
+			local f: any = (wins :: any)[k]
+			wNum(w, k)
+			wStr(w, f.style)
+			wStr(w, f.glass)
+			wStr(w, f.frameColor)
+			wOptStr(w, f.tint)
+			wOptStr(w, f.treatment)
+			wOptStr(w, f.treatmentColor)
 		end
 	end
 	wNum(w, room.ambient.timeOfDay)
@@ -508,7 +652,8 @@ end
 
 local PACKED_COLOR = "^#[0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F]$"
 
-function Codec.encode(room: RoomState): string
+--- opts.form: "raw" (R3) | "compressed" (Z3) | nil = whichever is shorter
+function Codec.encode(room: RoomState, opts: { form: string? }?): string
 	-- pass 1 counts string uses; pass 2 writes with the most used strings first
 	-- (1-char references for the 32 most frequent strings)
 	local probe = newWriter()
@@ -535,27 +680,59 @@ function Codec.encode(room: RoomState): string
 	local body = table.concat(w.parts)
 	local head = newWriter()
 	wUint(head, #w.strings)
+	-- R3: colour bitmap (6 entries per char), then packed colours (4 chars) or raw strings
+	local n = #w.strings
+	for i = 0, n - 1, 6 do
+		local d = 0
+		for j = 0, 5 do
+			local str = w.strings[i + j + 1]
+			if str and string.match(str, PACKED_COLOR) then
+				d += 2 ^ j
+			end
+		end
+		table.insert(head.parts, CHARS[d])
+	end
 	for _, str in w.strings do
 		if string.match(str, PACKED_COLOR) then
-			-- R2: "#RRGGBB" (upper case) as a 0 marker + 4 chars of 6 bits
 			local v = tonumber(string.sub(str, 2), 16) :: number
-			table.insert(head.parts, CHARS[0])
 			for _ = 1, 4 do
 				local d = v % 64
 				table.insert(head.parts, CHARS[d])
 				v = (v - d) / 64
 			end
 		else
-			wUint(head, #str + 1)
-			table.insert(head.parts, str)
+			rawString(head, str)
 		end
 	end
-	return Codec.VERSION .. table.concat(head.parts) .. body
+	local main = table.concat(head.parts) .. body
+	local blob = table.concat(w.blob)
+	local lenW = newWriter()
+	wUint(lenW, #main)
+	local raw = "R3" .. table.concat(lenW.parts) .. main .. blob
+	local packed = if opts and opts.form == "raw" then "" else Compress.pack(main)
+	local lzW = newWriter()
+	wUint(lzW, #main)
+	wUint(lzW, #packed)
+	local z = "Z3" .. table.concat(lzW.parts) .. packed .. blob
+	local form = opts and opts.form
+	if form == "raw" then
+		return raw
+	elseif form == "compressed" then
+		return z
+	end
+	return if #z < #raw then z else raw
 end
 
 -- ------------------------------------------------------------------ reader
 
-type Reader = { s: string, pos: number, strings: { string }, version: number }
+type Reader = {
+	s: string,
+	pos: number,
+	strings: { string },
+	version: number,
+	blob: string?, -- R3: dense canvas section
+	bpos: number,
+}
 
 local function rUint(r: Reader): number
 	local n, mult = 0, 1
@@ -654,7 +831,8 @@ end
 local function rMaterial(r: Reader): Types.MaterialChoice
 	local m = rStr(r)
 	local wood = rOptStr(r)
-	return { material = m :: any, wood = wood :: any }
+	local glass = if r.version >= 3 then rOptStr(r) else nil
+	return { material = m :: any, wood = wood :: any, glass = glass :: any }
 end
 
 local function rNumList(r: Reader): { number }
@@ -689,14 +867,81 @@ local function rSlot(r: Reader): Types.WallSlot
 	}
 end
 
-local function decodeRaw(s: string): RoomState
-	local version = if type(s) == "string" then KNOWN_VERSIONS[string.sub(s, 1, 2)] else nil
+local function decodeRaw(input: string): RoomState
+	local tag = if type(input) == "string" then string.sub(input, 1, 2) else ""
+	local version = KNOWN_VERSIONS[tag]
 	if version == nil then
 		error("codec: bad header")
 	end
-	local r: Reader = { s = s, pos = 3, strings = {}, version = version :: number }
-	for _ = 1, rCount(r, 65536) do
-		if r.version < 2 then
+	local s = input
+	local blob: string? = nil
+	local startPos = 3
+	if version >= 3 then
+		local lr: Reader = { s = input, pos = 3, strings = {}, version = 3, bpos = 1 }
+		local mainLen = rUint(lr)
+		if mainLen > Codec.MAX_MAIN then
+			error("codec: main section too large")
+		end
+		if tag == "Z3" then
+			local packedLen = rUint(lr)
+			if lr.pos + packedLen - 1 > #input then
+				error("codec: truncated")
+			end
+			s = Compress.unpack(string.sub(input, lr.pos, lr.pos + packedLen - 1), mainLen, Codec.MAX_MAIN)
+			blob = string.sub(input, lr.pos + packedLen)
+		else
+			if lr.pos + mainLen - 1 > #input then
+				error("codec: truncated")
+			end
+			s = string.sub(input, lr.pos, lr.pos + mainLen - 1)
+			blob = string.sub(input, lr.pos + mainLen)
+		end
+		if #(blob :: string) > Codec.MAX_BLOB then
+			error("codec: blob too large")
+		end
+		startPos = 1
+	end
+	local r: Reader =
+		{ s = s, pos = startPos, strings = {}, version = version :: number, blob = blob, bpos = 1 }
+	local nStrings = rCount(r, 65536)
+	local colorBits: { boolean }? = nil
+	if r.version >= 3 then
+		-- R3: one bit per entry (6 per char) marks packed colours
+		local bits: { boolean } = {}
+		for i = 0, nStrings - 1, 6 do
+			local b = string.byte(r.s, r.pos)
+			local d = b and INDEX[b]
+			if d == nil then
+				error("codec: bad colour bitmap")
+			end
+			r.pos += 1
+			for j = 0, 5 do
+				if i + j < nStrings then
+					bits[i + j + 1] = math.floor(d / (2 ^ j)) % 2 == 1
+				end
+			end
+		end
+		colorBits = bits
+	end
+	for si = 1, nStrings do
+		if colorBits then
+			if (colorBits :: { boolean })[si] then
+				local v, mult = 0, 1
+				for _ = 1, 4 do
+					local b = string.byte(r.s, r.pos)
+					local d = b and INDEX[b]
+					if d == nil then
+						error("codec: bad packed colour")
+					end
+					v += d * mult
+					mult *= 64
+					r.pos += 1
+				end
+				table.insert(r.strings, string.format("#%06X", v))
+			else
+				table.insert(r.strings, rRaw(r))
+			end
+		elseif r.version < 2 then
 			table.insert(r.strings, rRaw(r))
 		else
 			local len = rUint(r)
@@ -752,6 +997,7 @@ local function decodeRaw(s: string): RoomState
 	end
 
 	local items: { [number]: PlacedItem } = {}
+	local prevK = 0
 	for _ = 1, rCount(r, 10000) do
 		local uid = rNum(r)
 		local itemId = rStr(r)
@@ -762,14 +1008,58 @@ local function decodeRaw(s: string): RoomState
 		local parentUid = rOptNum(r)
 		local mountPoint = rOptStr(r)
 		local colors: { [string]: string } = {}
-		for _ = 1, rCount(r, 256) do
-			local k = rStr(r)
-			colors[k] = rStr(r)
-		end
 		local materials: { [string]: Types.MaterialChoice } = {}
-		for _ = 1, rCount(r, 256) do
-			local k = rStr(r)
-			materials[k] = rMaterial(r)
+		if r.version >= 3 then
+			local cx = rCount(r, 513)
+			local nc = cx // 2
+			if cx % 2 == 1 then
+				local slots = string.split(rStr(r), ",")
+				if #slots ~= nc then
+					error("codec: bad slot list")
+				end
+				for _, k in slots do
+					colors[k] = rStr(r)
+				end
+			else
+				for _ = 1, nc do
+					local k = rStr(r)
+					colors[k] = rStr(r)
+				end
+			end
+			local mx = rCount(r, 513)
+			local nm = mx // 2
+			if mx % 2 == 1 then
+				local entries = string.split(rStr(r), ";")
+				if #entries ~= nm then
+					error("codec: bad materials")
+				end
+				for _, e in entries do
+					local k, rest = string.match(e, "^([a-z][a-z0-9_]*)=(.*)$")
+					local f = if rest then string.split(rest, "/") else {}
+					if k == nil or #f ~= 3 or f[1] == "" then
+						error("codec: bad materials")
+					end
+					materials[k :: string] = {
+						material = f[1] :: any,
+						wood = if f[2] ~= "" then f[2] :: any else nil,
+						glass = if f[3] ~= "" then f[3] :: any else nil,
+					}
+				end
+			else
+				for _ = 1, nm do
+					local k = rStr(r)
+					materials[k] = rMaterial(r)
+				end
+			end
+		else
+			for _ = 1, rCount(r, 256) do
+				local k = rStr(r)
+				colors[k] = rStr(r)
+			end
+			for _ = 1, rCount(r, 256) do
+				local k = rStr(r)
+				materials[k] = rMaterial(r)
+			end
 		end
 		local light: Types.LightSettings? = nil
 		if rBool(r) then
@@ -786,7 +1076,7 @@ local function decodeRaw(s: string): RoomState
 		local angle: number?, fine: { number }?, scale: number? = nil, nil, nil
 		if r.version >= 2 then
 			local bits = rUint(r)
-			if bits > 7 then
+			if bits > (if r.version >= 3 then 11 else 7) or (bits >= 8 and math.floor(bits / 4) % 2 == 1) then
 				error("codec: bad transform bits")
 			end
 			if bits % 2 == 1 then
@@ -799,9 +1089,70 @@ local function decodeRaw(s: string): RoomState
 			end
 			if math.floor(bits / 4) % 2 == 1 then
 				scale = rNum(r)
+			elseif bits >= 8 then
+				local pct = rUint(r)
+				if pct > 100000 then
+					error("codec: bad scale")
+				end
+				scale = pct / 100
 			end
 		end
-		local placedAt = rNum(r)
+		local patterns: { [string]: Types.SlotPattern }? = nil
+		if r.version >= 3 then
+			local px = rCount(r, 129)
+			local np = px // 2
+			if np > 0 then
+				local pt: { [string]: Types.SlotPattern } = {}
+				if px % 2 == 1 then
+					local entries = string.split(rStr(r), ";")
+					if #entries ~= np then
+						error("codec: bad patterns")
+					end
+					for _, e in entries do
+						local slot, id, sc =
+							string.match(e, "^([a-z][a-z0-9_]*)=([a-z][a-z0-9_]*)/([%d%.eE+-]+)$")
+						local pscale = sc and tonumber(sc)
+						if
+							slot == nil
+							or pscale == nil
+							or pscale ~= pscale
+							or math.abs(pscale) == math.huge
+						then
+							error("codec: bad patterns")
+						end
+						pt[slot :: string] = { id = id :: string, color = rStr(r), scale = pscale :: number }
+					end
+				else
+					for _ = 1, np do
+						local slot = rStr(r)
+						local id = rStr(r)
+						local color = rStr(r)
+						local sc = rNum(r)
+						pt[slot] = { id = id, color = color, scale = sc }
+					end
+				end
+				patterns = pt
+			end
+		end
+		local placedAt: number
+		if r.version >= 3 then
+			local tagv = rUint(r)
+			if tagv == 1 then
+				placedAt = rNum(r)
+			elseif tagv % 2 == 0 then
+				local z = tagv / 2
+				local d = if z % 2 == 0 then z / 2 else -(z + 1) / 2
+				prevK += d
+				if math.abs(prevK) >= 2 ^ 48 then
+					error("codec: bad placedAt")
+				end
+				placedAt = prevK / 1000
+			else
+				error("codec: bad placedAt tag")
+			end
+		else
+			placedAt = rNum(r)
+		end
 		items[uid] = {
 			uid = uid,
 			itemId = itemId,
@@ -818,6 +1169,7 @@ local function decodeRaw(s: string): RoomState
 			angle = angle,
 			fine = fine,
 			scale = scale,
+			patterns = patterns,
 		}
 	end
 
@@ -887,6 +1239,31 @@ local function decodeRaw(s: string): RoomState
 			floorExt.border = { enabled = bflag == 2, color = color, width = width, inset = inset }
 		end
 	end
+	local windows: { [number]: Types.WindowFinish }? = nil
+	if r.version >= 3 then
+		local nw = rCount(r, 64)
+		if nw > 0 then
+			local wt: { [number]: Types.WindowFinish } = {}
+			for _ = 1, nw do
+				local k = rNum(r)
+				local wstyle = rStr(r)
+				local glass = rStr(r)
+				local frameColor = rStr(r)
+				local tint = rOptStr(r)
+				local treatment = rOptStr(r)
+				local treatmentColor = rOptStr(r)
+				wt[k] = {
+					style = wstyle :: any,
+					glass = glass :: any,
+					frameColor = frameColor,
+					tint = tint,
+					treatment = treatment :: any,
+					treatmentColor = treatmentColor,
+				}
+			end
+			windows = wt
+		end
+	end
 	local timeOfDay = rNum(r)
 	local preset = rStr(r)
 
@@ -903,14 +1280,20 @@ local function decodeRaw(s: string): RoomState
 			local total = rCount(r, 4096)
 			local last: { number }? = nil
 			local i = 0
+			local src = if r.blob then r.blob :: string else r.s
 			while i < total do
-				local b1, b2 = string.byte(r.s, r.pos), string.byte(r.s, r.pos + 1)
+				local p = if r.blob then r.bpos else r.pos
+				local b1, b2 = string.byte(src, p), string.byte(src, p + 1)
 				local lo = b1 and DENSE_INDEX[b1]
 				local hi = b2 and DENSE_INDEX[b2]
 				if lo == nil or hi == nil then
 					error("codec: bad dense canvas")
 				end
-				r.pos += 2
+				if r.blob then
+					r.bpos += 2
+				else
+					r.pos += 2
+				end
 				local v = lo + DENSE_BASE * hi
 				if v >= 4913 then
 					error("codec: bad dense canvas")
@@ -979,6 +1362,9 @@ local function decodeRaw(s: string): RoomState
 	if r.pos ~= #s + 1 then
 		error("codec: trailing data")
 	end
+	if r.blob and r.bpos ~= #(r.blob :: string) + 1 then
+		error("codec: trailing blob data")
+	end
 
 	return {
 		schemaVersion = schemaVersion,
@@ -1003,6 +1389,7 @@ local function decodeRaw(s: string): RoomState
 		itemCount = itemCount,
 		lightCount = lightCount,
 		submittedAt = submittedAt,
+		windows = windows,
 	}
 end
 
@@ -1019,6 +1406,31 @@ export type Bounds = {
 }
 
 local ANIMS = { none = true, flicker = true, pulse = true, chase = true, twinkle = true }
+
+--- Wave-3 enums (mirror Types.WindowStyle / GlassType / WindowFinish.treatment).
+Codec.WINDOW_STYLES = {
+	"classic",
+	"grid",
+	"arched",
+	"round",
+	"bay",
+	"french",
+	"stained",
+	"shuttered",
+	"slim_modern",
+	"gothic",
+	"skylight",
+}
+Codec.GLASS_TYPES = { "clear", "frosted", "tinted", "stained", "rippled", "mirror", "smoked", "rainbow" }
+Codec.TREATMENTS = { "none", "curtains", "blinds", "shutters", "valance" }
+Codec.PATTERN_SCALE = { 0.5, 2 }
+local ID_PATTERN = "^[a-z][a-z0-9_]*$"
+
+local function sanitizeMaterial(m: any)
+	if m.glass ~= nil and (m.material ~= "glass" or not table.find(Codec.GLASS_TYPES, m.glass)) then
+		m.glass = nil
+	end
+end
 
 local SURFACES = { floor = true, wall = true, ceiling = true, mount = true }
 local HEX = "^#%x%x%x%x%x%x$"
@@ -1107,6 +1519,27 @@ local function sanitize(room: RoomState, bounds: Bounds?): RoomState
 		for _, c in it.colors do
 			hexc(c, "color")
 		end
+		for _, m in it.materials do
+			sanitizeMaterial(m)
+		end
+		if it.patterns ~= nil then
+			local kept: { [string]: Types.SlotPattern } = {}
+			local any = false
+			for slot, sp in it.patterns :: { [string]: Types.SlotPattern } do
+				if type(slot) == "string" and #slot <= 32 and string.match(slot, ID_PATTERN) then
+					if #sp.id <= 32 and string.match(sp.id, ID_PATTERN) and sp.id ~= "none" then
+						hexc(sp.color, "pattern color")
+						kept[slot] = {
+							id = sp.id,
+							color = sp.color,
+							scale = math.clamp(sp.scale, Codec.PATTERN_SCALE[1], Codec.PATTERN_SCALE[2]),
+						}
+						any = true
+					end
+				end
+			end
+			it.patterns = if any then kept else nil
+		end
 		if it.light then
 			local l = it.light :: Types.LightSettings
 			lights += 1
@@ -1183,6 +1616,28 @@ local function sanitize(room: RoomState, bounds: Bounds?): RoomState
 		end
 	end
 	hexc(room.floor.color, "floor color")
+	sanitizeMaterial(room.floor.material)
+	if room.windows ~= nil then
+		for k, f in room.windows :: { [number]: Types.WindowFinish } do
+			int(k, 1, 64, "window slot")
+			if not table.find(Codec.WINDOW_STYLES, f.style) then
+				f.style = "classic"
+			end
+			if not table.find(Codec.GLASS_TYPES, f.glass) then
+				f.glass = "clear"
+			end
+			hexc(f.frameColor, "frameColor")
+			if f.tint ~= nil then
+				hexc(f.tint :: string, "tint")
+			end
+			if f.treatment ~= nil and not table.find(Codec.TREATMENTS, f.treatment) then
+				f.treatment = nil
+			end
+			if f.treatmentColor ~= nil then
+				hexc(f.treatmentColor :: string, "treatmentColor")
+			end
+		end
+	end
 	do
 		local fl: any = room.floor
 		if fl.pattern ~= nil and not table.find(D.floorPatterns, fl.pattern) then

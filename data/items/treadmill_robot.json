@@ -1,0 +1,80 @@
+{
+  "id": "treadmill_robot",
+  "name": "Robo Treadmill",
+  "family": "treadmill",
+  "category": "props",
+  "footprint": [
+    2.5,
+    5.0
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "deck",
+    "frame",
+    "screen"
+  ],
+  "defaultColors": {
+    "deck": "#2E3742",
+    "frame": "#C9D3DC",
+    "screen": "#6FE8FF"
+  },
+  "materialOptions": {
+    "deck": [
+      "metal",
+      "wood"
+    ],
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "screen": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "robots": 1.0,
+    "sports": 1.0,
+    "scifi": 0.5,
+    "tech": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "sports",
+  "styles": [
+    "scifi",
+    "playful"
+  ],
+  "searchTerms": [
+    "gym",
+    "sport",
+    "fitness",
+    "robot",
+    "droid"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "treadmill"
+  }
+}

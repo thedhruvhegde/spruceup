@@ -1,0 +1,91 @@
+{
+  "id": "lantern_hanging_pirate",
+  "name": "Pirate Hanging Lantern",
+  "family": "lantern_hanging",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "chain",
+    "frame",
+    "glass"
+  ],
+  "defaultColors": {
+    "chain": "#3A2414",
+    "frame": "#7A4E2A",
+    "glass": "#FFB25A"
+  },
+  "materialOptions": {
+    "chain": [
+      "metal",
+      "wood"
+    ],
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "glass": [
+      "glass",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "pirate": 1.0,
+    "candlelight": 0.6,
+    "treasure": 0.5,
+    "ocean": 0.3,
+    "rustic": 0.3,
+    "vintage": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "fantasy",
+    "coastal"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp",
+    "ship",
+    "treasure"
+  ],
+  "collection": "Pirate Cove",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "lantern_hanging"
+  }
+}

@@ -81,6 +81,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "armchairs",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "recliner",
+    "seat"
+  ],
+  "collection": "Hearthside Hug",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "armchair"

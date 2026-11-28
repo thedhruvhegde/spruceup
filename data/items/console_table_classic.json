@@ -1,0 +1,116 @@
+{
+  "id": "console_table_classic",
+  "name": "Classic Console Table",
+  "family": "console_table",
+  "category": "tables",
+  "footprint": [
+    4.0,
+    1.5
+  ],
+  "height": 2.75,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "top",
+    "legs"
+  ],
+  "defaultColors": {
+    "top": "#7A2E35",
+    "legs": "#3D2A22"
+  },
+  "materialOptions": {
+    "top": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "legs": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.0,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        1.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.0,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "vintage": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "side_tables",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand"
+  ],
+  "collection": "Heirloom Parlour",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "console_table"
+  }
+}

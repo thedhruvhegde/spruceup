@@ -63,6 +63,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "neon_signs",
+  "styles": [
+    "scifi",
+    "retro"
+  ],
+  "searchTerms": [
+    "glow",
+    "cyberpunk"
+  ],
+  "collection": "Cyber Den",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "neon_sign"

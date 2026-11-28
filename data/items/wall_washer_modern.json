@@ -1,0 +1,76 @@
+{
+  "id": "wall_washer_modern",
+  "name": "Sleek Wall Washer",
+  "family": "wall_washer",
+  "category": "lighting",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "housing",
+    "glow"
+  ],
+  "defaultColors": {
+    "housing": "#2E2E33",
+    "glow": "#FFE2B8"
+  },
+  "materialOptions": {
+    "housing": [
+      "metal",
+      "wood"
+    ],
+    "glow": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "minimal": 0.5,
+    "glow": 0.4
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#FFE2B8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_lights",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "sconce",
+    "light",
+    "wall lamp"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_washer"
+  }
+}

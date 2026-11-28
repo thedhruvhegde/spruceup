@@ -56,6 +56,19 @@
   "cost": {
     "coins": 225
   },
+  "subcategory": "sports",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "gym",
+    "sport",
+    "fitness",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Sandy Toes",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "ball"

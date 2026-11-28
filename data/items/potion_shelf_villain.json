@@ -141,6 +141,19 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "display_cases",
+  "styles": [
+    "scifi",
+    "spooky"
+  ],
+  "searchTerms": [
+    "cabinet",
+    "showcase",
+    "evil",
+    "lair"
+  ],
+  "collection": "Evil Lair HQ",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "potion_shelf"

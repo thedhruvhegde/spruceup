@@ -1,0 +1,77 @@
+{
+  "id": "frame_lunar",
+  "name": "Moon Phases Print",
+  "family": "frame",
+  "category": "wall_decor",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "canvas",
+    "paint"
+  ],
+  "defaultColors": {
+    "frame": "#F2E3A0",
+    "canvas": "#9AA3D9",
+    "paint": "#3A3F6E"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal"
+    ],
+    "canvas": [
+      "fabric"
+    ],
+    "paint": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "art": 0.8,
+    "space": 0.7,
+    "glow": 0.5,
+    "sleep": 0.4,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "night"
+  ],
+  "collection": "Moonbeam Dreams",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "frame"
+  }
+}

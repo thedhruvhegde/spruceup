@@ -68,6 +68,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp",
+    "dance",
+    "roller"
+  ],
+  "collection": "Roller Disco",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "disco_ball"

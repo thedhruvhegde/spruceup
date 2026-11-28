@@ -1,0 +1,84 @@
+{
+  "id": "model_rocket_space",
+  "name": "Cosmic Model Rocket",
+  "family": "model_rocket",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "fins",
+    "nose"
+  ],
+  "defaultColors": {
+    "body": "#C8D0FF",
+    "fins": "#232B5A",
+    "nose": "#FFD25A"
+  },
+  "materialOptions": {
+    "body": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "fins": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "nose": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "decor_small"
+  ],
+  "themeTags": {
+    "space": 1.0,
+    "scifi": 0.6,
+    "toys": 0.5,
+    "glow": 0.3,
+    "science": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "hobby",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "hobby",
+    "craft",
+    "science",
+    "galaxy",
+    "stars"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "model_rocket"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "drape_swag_valentine",
+  "name": "Sweetheart Swag Drapes",
+  "family": "drape_swag",
+  "category": "textiles",
+  "footprint": [
+    5.0,
+    0.5
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric",
+    "tassel"
+  ],
+  "defaultColors": {
+    "rod": "#6B2A3A",
+    "fabric": "#E86A8A",
+    "tassel": "#C23B5A"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "tassel": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "cute": 0.7,
+    "pastel": 0.6,
+    "festive": 0.5,
+    "classic": 0.4,
+    "luxury": 0.4,
+    "soft": 0.4,
+    "floral": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "whimsical",
+    "seasonal"
+  ],
+  "searchTerms": [
+    "window",
+    "blind",
+    "love"
+  ],
+  "collection": "Sweetheart",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "drape_swag"
+  }
+}

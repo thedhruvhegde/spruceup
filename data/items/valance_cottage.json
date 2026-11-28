@@ -1,0 +1,83 @@
+{
+  "id": "valance_cottage",
+  "name": "Cottage Valance",
+  "family": "valance",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric",
+    "trim"
+  ],
+  "defaultColors": {
+    "rod": "#6A4E3A",
+    "fabric": "#C9A0A8",
+    "trim": "#7F9A6A"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "cozy": 0.6,
+    "floral": 0.6,
+    "vintage": 0.6,
+    "classic": 0.4,
+    "garden": 0.3,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "valance"
+  }
+}

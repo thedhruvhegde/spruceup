@@ -118,6 +118,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kitchenware",
+  "styles": [
+    "whimsical",
+    "seasonal"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "coffee",
+    "rack",
+    "love"
+  ],
+  "collection": "Sweetheart",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bakery_display"

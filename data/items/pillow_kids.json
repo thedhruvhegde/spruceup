@@ -54,6 +54,17 @@
   "cost": {
     "coins": 200
   },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "cushion",
+    "throw pillow",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "pillow"

@@ -52,6 +52,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "cushion",
+    "throw pillow"
+  ],
+  "collection": "Hearthside Hug",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "pillow"

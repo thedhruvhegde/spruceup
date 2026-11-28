@@ -53,6 +53,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curios",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity",
+    "magic",
+    "enchanted"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "crystal"

@@ -57,6 +57,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind",
+    "children",
+    "playroom"
+  ],
+  "collection": "Sleepover Club",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "curtain"

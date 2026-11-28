@@ -1,0 +1,79 @@
+{
+  "id": "neon_shape_space",
+  "name": "Neon Planet",
+  "family": "neon_shape",
+  "category": "lighting",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "backing",
+    "tube"
+  ],
+  "defaultColors": {
+    "backing": "#12162E",
+    "tube": "#8FA8FF"
+  },
+  "materialOptions": {
+    "backing": [
+      "metal",
+      "wood"
+    ],
+    "tube": [
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall",
+    "wall_art",
+    "sign"
+  ],
+  "themeTags": {
+    "neon": 1.0,
+    "space": 1.0,
+    "glow": 0.6,
+    "scifi": 0.6
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#8FA8FF",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "neon_signs",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "sign",
+    "glow",
+    "galaxy",
+    "stars"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "neon_shape"
+  }
+}

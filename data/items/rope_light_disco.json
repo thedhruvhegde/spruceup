@@ -1,0 +1,81 @@
+{
+  "id": "rope_light_disco",
+  "name": "Disco Rope Light",
+  "family": "rope_light",
+  "category": "lighting",
+  "footprint": [
+    6.0,
+    0.5
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rope",
+    "glow"
+  ],
+  "defaultColors": {
+    "rope": "#EDE8FF",
+    "glow": "#FF6FD0"
+  },
+  "materialOptions": {
+    "rope": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "glow": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "disco": 1.0,
+    "glow": 0.7,
+    "festive": 0.5,
+    "seventies": 0.5
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#FF6FD0",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 200
+  },
+  "cost": {
+    "coins": 200
+  },
+  "subcategory": "wall_lights",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "sconce",
+    "wall lamp",
+    "dance",
+    "roller"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "rope_light"
+  }
+}

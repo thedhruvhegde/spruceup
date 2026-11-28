@@ -1,0 +1,78 @@
+{
+  "id": "patio_umbrella_cafe",
+  "name": "Café Patio Umbrella",
+  "family": "patio_umbrella",
+  "category": "props",
+  "footprint": [
+    5.0,
+    5.0
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pole",
+    "canopy",
+    "fringe"
+  ],
+  "defaultColors": {
+    "pole": "#3B2A20",
+    "canopy": "#8A5A3C",
+    "fringe": "#3F6E5A"
+  },
+  "materialOptions": {
+    "pole": [
+      "metal",
+      "wood"
+    ],
+    "canopy": [
+      "fabric"
+    ],
+    "fringe": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "coffee": 1.0,
+    "outdoor": 1.0,
+    "summer": 0.6,
+    "cozy": 0.5,
+    "kitchen": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "outdoor",
+  "styles": [
+    "cozy",
+    "vintage",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "garden",
+    "yard",
+    "coffee"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "patio_umbrella"
+  }
+}

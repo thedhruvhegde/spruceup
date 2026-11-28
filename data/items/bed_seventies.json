@@ -107,6 +107,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "beds",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "70s"
+  ],
+  "collection": "Groovy Pad",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bed"

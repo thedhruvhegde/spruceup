@@ -95,6 +95,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "bath",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "vanity"

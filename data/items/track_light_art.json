@@ -1,0 +1,84 @@
+{
+  "id": "track_light_art",
+  "name": "Gallery Track Light",
+  "family": "track_light",
+  "category": "lighting",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rail",
+    "heads",
+    "bulbs"
+  ],
+  "defaultColors": {
+    "rail": "#5A4632",
+    "heads": "#E8E2D6",
+    "bulbs": "#FFF0D0"
+  },
+  "materialOptions": {
+    "rail": [
+      "metal",
+      "wood"
+    ],
+    "heads": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulbs": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "art": 1.0,
+    "modern": 0.5,
+    "colorful": 0.4
+  },
+  "light": {
+    "kind": "spot",
+    "defaultColor": "#FFF0D0",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "playful",
+    "modern"
+  ],
+  "searchTerms": [
+    "pendant",
+    "ceiling lamp"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "track_light"
+  }
+}

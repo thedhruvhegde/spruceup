@@ -1,0 +1,198 @@
+{
+  "id": "bookshelf_builtin_arcane",
+  "name": "Arcane Built-in Bookcase",
+  "family": "bookshelf_builtin",
+  "category": "storage",
+  "footprint": [
+    6.0,
+    1.5
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "shelves",
+    "books"
+  ],
+  "defaultColors": {
+    "frame": "#3E4A8C",
+    "shelves": "#DDE6FF",
+    "books": "#5FD3C7"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "shelves": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "books": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf_1",
+      "offset": [
+        0,
+        0.3,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        5.5,
+        1.0
+      ]
+    },
+    {
+      "name": "shelf_2",
+      "offset": [
+        0,
+        2.04,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        5.5,
+        1.0
+      ]
+    },
+    {
+      "name": "shelf_3",
+      "offset": [
+        0,
+        3.78,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        5.5,
+        1.0
+      ]
+    },
+    {
+      "name": "shelf_4",
+      "offset": [
+        0,
+        5.52,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        5.5,
+        1.0
+      ]
+    },
+    {
+      "name": "shelf_5",
+      "offset": [
+        0,
+        7.26,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        5.5,
+        1.0
+      ]
+    },
+    {
+      "name": "top",
+      "offset": [
+        0,
+        9.0,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        5.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "storage",
+    "shelf",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "arcane": 1.0,
+    "books": 1.0,
+    "fantasy": 0.5,
+    "study": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "bookshelves",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "shelves",
+    "library",
+    "wizard",
+    "magic"
+  ],
+  "collection": "Moonlight Library",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "bookshelf_builtin"
+  }
+}

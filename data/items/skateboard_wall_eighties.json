@@ -1,0 +1,79 @@
+{
+  "id": "skateboard_wall_eighties",
+  "name": "Radical Skateboard Rack",
+  "family": "skateboard_wall",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "deck",
+    "wheels"
+  ],
+  "defaultColors": {
+    "deck": "#2BC4B6",
+    "wheels": "#FFDE59"
+  },
+  "materialOptions": {
+    "deck": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "wheels": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "eighties": 1.0,
+    "retro": 0.8,
+    "sports": 0.8,
+    "colorful": 0.5,
+    "neon": 0.3,
+    "summer": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 11
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "80s",
+    "synthwave"
+  ],
+  "collection": "Synthwave",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "skateboard_wall"
+  }
+}

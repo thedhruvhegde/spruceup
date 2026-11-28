@@ -66,6 +66,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "bath",
+  "styles": [
+    "japanese",
+    "minimal"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa",
+    "zen",
+    "tatami"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bathtub"

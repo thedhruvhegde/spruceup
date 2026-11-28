@@ -59,6 +59,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curios",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity",
+    "coffee"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "umbrella_stand"

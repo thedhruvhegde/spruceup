@@ -52,6 +52,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "round_rugs",
+  "styles": [
+    "luxury",
+    "retro"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "lounge"
+  ],
+  "collection": "Velvet Jazz Club",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "rug_round"

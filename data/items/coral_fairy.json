@@ -54,6 +54,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "aquatic_plants",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "reef",
+    "fairytale",
+    "pixie"
+  ],
+  "collection": "Fairy Ring",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "coral"

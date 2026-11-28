@@ -67,6 +67,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "side_tables",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand",
+    "galaxy",
+    "stars"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "hologram_table"

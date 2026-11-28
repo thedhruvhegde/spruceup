@@ -1,0 +1,83 @@
+{
+  "id": "speaker_tower_disco",
+  "name": "Disco Speaker",
+  "family": "speaker_tower",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cabinet",
+    "cones",
+    "grille"
+  ],
+  "defaultColors": {
+    "cabinet": "#1E1730",
+    "cones": "#B9B6C9",
+    "grille": "#F2C14E"
+  },
+  "materialOptions": {
+    "cabinet": [
+      "metal",
+      "wood"
+    ],
+    "cones": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "grille": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item"
+  ],
+  "themeTags": {
+    "disco": 1.0,
+    "music": 0.8,
+    "festive": 0.5,
+    "seventies": 0.5,
+    "glow": 0.4,
+    "tech": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "subcategory": "music",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "dance",
+    "roller"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "speaker_tower"
+  }
+}

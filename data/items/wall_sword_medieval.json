@@ -1,0 +1,79 @@
+{
+  "id": "wall_sword_medieval",
+  "name": "Knight's Display Sword",
+  "family": "wall_sword",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "blade",
+    "hilt",
+    "plaque"
+  ],
+  "defaultColors": {
+    "blade": "#E3DCCB",
+    "hilt": "#7A2E35",
+    "plaque": "#4A4238"
+  },
+  "materialOptions": {
+    "blade": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "hilt": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "plaque": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "medieval": 1.0,
+    "fantasy": 0.4,
+    "metal": 0.4,
+    "stone": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "fantasy",
+    "classic"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "castle"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_sword"
+  }
+}

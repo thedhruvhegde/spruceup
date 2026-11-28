@@ -1,0 +1,78 @@
+{
+  "id": "dog_house_pets",
+  "name": "Pawsome Dog House",
+  "family": "dog_house",
+  "category": "props",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "walls",
+    "roof",
+    "door"
+  ],
+  "defaultColors": {
+    "walls": "#D9925B",
+    "roof": "#5B8FC4",
+    "door": "#5A4030"
+  },
+  "materialOptions": {
+    "walls": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "roof": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "door": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pet",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "pets": 1.0,
+    "cute": 0.6,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pets",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "pet",
+    "cat"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "dog_house"
+  }
+}

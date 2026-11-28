@@ -1,0 +1,79 @@
+{
+  "id": "craft_cart_rainbow",
+  "name": "Rainbow Craft Cart",
+  "family": "craft_cart",
+  "category": "props",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cart",
+    "bins",
+    "wheels"
+  ],
+  "defaultColors": {
+    "cart": "#F25C54",
+    "bins": "#06D6A0",
+    "wheels": "#3A3A7A"
+  },
+  "materialOptions": {
+    "cart": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bins": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "wheels": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "storage"
+  ],
+  "themeTags": {
+    "colorful": 1.0,
+    "crafts": 1.0,
+    "kids": 0.5,
+    "art": 0.4,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "hobby",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "hobby",
+    "science",
+    "bright"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "craft_cart"
+  }
+}

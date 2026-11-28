@@ -1,0 +1,83 @@
+{
+  "id": "hot_tub_patio_lagoon",
+  "name": "Patio Hot Tub (Lagoon)",
+  "family": "hot_tub",
+  "category": "kitchen_bath",
+  "footprint": [
+    6.0,
+    6.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "shell",
+    "water",
+    "trim"
+  ],
+  "defaultColors": {
+    "shell": "#2F7FB5",
+    "water": "#7FC8E8",
+    "trim": "#F2866B"
+  },
+  "materialOptions": {
+    "shell": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "water": [
+      "glass"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "bath",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "bath": 1.0,
+    "outdoor": 1.0,
+    "garden": 0.5,
+    "luxury": 0.4,
+    "summer": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "spa_day"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "hot_tub_patio",
+  "subcategory": "bath",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa",
+    "outdoor",
+    "terrace"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "hot_tub"
+  }
+}

@@ -172,11 +172,66 @@ def part_material(item: dict, p: dict, light_on: bool):
         elif kind == "neon":
             kind = "plastic"
     if kind == "neon":
-        emit = 1.5 if light_on or not p.get("emissive") else 0
+        emit = 1.2 if light_on or not p.get("emissive") else 0
+        if p.get("softGlow") and light_on:
+            # big glowing faces: Builder lights them as bright matte SmoothPlastic
+            kind, emit = "plastic", 0.35
+            hexv = _mix_hex(hexv, "#FFFFFF", 0.3)
     alpha = 1.0 - float(p.get("transparency") or 0)
     if kind == "glass" and alpha == 1.0:
-        alpha = 0.55
+        alpha = 0.6  # data/materials.json clear glass: transparency 0.55 -> render alpha ~0.45-0.6
     return material(hex_rgb(hexv), kind, emit, alpha)
+
+
+def _mix_hex(a: str, b: str, t: float) -> str:
+    a, b = a.lstrip("#"), b.lstrip("#")
+    ca = [int(a[i:i + 2], 16) for i in (0, 2, 4)]
+    cb = [int(b[i:i + 2], 16) for i in (0, 2, 4)]
+    return "#%02X%02X%02X" % tuple(round(x + (y - x) * t) for x, y in zip(ca, cb))
+
+
+_pat_cache: dict = {}
+
+
+def pattern_material(base_hex: str, print_hex: str | None, png: str, studs_per_tile: float, kind: str = "fabric"):
+    """Slot print preview: the PNG's alpha mixes the print colour over the slot colour,
+    box-projected in object space at studsPerTile (what a Roblox Texture per face does)."""
+    key = (base_hex, print_hex, png, studs_per_tile, kind)
+    if key in _pat_cache:
+        return _pat_cache[key]
+    m = bpy.data.materials.new(f"pat{len(_pat_cache)}")
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    rough, metal = MAT.get(kind, MAT["plastic"])
+    bsdf.inputs["Roughness"].default_value = rough
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    sc = 1.0 / max(0.1, studs_per_tile)
+    mp.inputs["Scale"].default_value = (sc, sc, sc)
+    img = nt.nodes.new("ShaderNodeTexImage")
+    img.image = bpy.data.images.load(str(Path(png).resolve()), check_existing=True)
+    img.projection = "BOX"
+    img.projection_blend = 0.15
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], img.inputs["Vector"])
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.inputs["A"].default_value = (*hex_rgb(base_hex), 1)
+    nt.links.new(img.outputs["Alpha"], mix.inputs["Factor"])
+    if print_hex:
+        mul = nt.nodes.new("ShaderNodeMix")
+        mul.data_type = "RGBA"
+        mul.blend_type = "MULTIPLY"
+        mul.inputs["Factor"].default_value = 1.0
+        nt.links.new(img.outputs["Color"], mul.inputs["A"])
+        mul.inputs["B"].default_value = (*hex_rgb(print_hex), 1)
+        nt.links.new(mul.outputs["Result"], mix.inputs["B"])
+    else:
+        nt.links.new(img.outputs["Color"], mix.inputs["B"])
+    nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
+    _pat_cache[key] = m
+    return m
 
 
 def build_item(item: dict, xform: Matrix | None = None, collection=None, light_on: bool | None = None):
@@ -184,10 +239,17 @@ def build_item(item: dict, xform: Matrix | None = None, collection=None, light_o
     xform = xform or Matrix.Identity(4)
     col = collection or bpy.context.scene.collection
     on = item.get("light", False) if light_on is None else light_on
+    patterns = item.get("patterns") or {}
     objs = []
     for i, p in enumerate(item["parts"]):
         ob = make_part(p, xform, i)
-        ob.data.materials.append(part_material(item, p, on))
+        pat = patterns.get(p["slot"]) if not p.get("emissive") and not p.get("fixedColor") else None
+        if pat:
+            base = (item.get("colors") or {}).get(p["slot"], "#D8D8D8")
+            kind = p.get("material") or (item.get("mats") or {}).get(p["slot"]) or "fabric"
+            ob.data.materials.append(pattern_material(base, pat.get("color"), pat["png"], pat["spt"], kind))
+        else:
+            ob.data.materials.append(part_material(item, p, on))
         col.objects.link(ob)
         objs.append(ob)
     return objs
@@ -212,6 +274,7 @@ def add_item_light(item: dict, xform: Matrix, energy: float = 40.0, collection=N
 def reset_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     _mat_cache.clear()
+    _pat_cache.clear()
 
 
 def setup_render(size: int, samples: int, square: bool = True, height: int | None = None):

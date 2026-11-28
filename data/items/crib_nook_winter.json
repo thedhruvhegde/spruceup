@@ -94,6 +94,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kids_beds",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "bunk",
+    "bed",
+    "sleep",
+    "christmas"
+  ],
+  "collection": "Snow Day",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "crib_nook"

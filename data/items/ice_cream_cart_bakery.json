@@ -65,6 +65,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "food",
+  "styles": [
+    "whimsical"
+  ],
+  "searchTerms": [
+    "snack",
+    "treat",
+    "food",
+    "cake",
+    "sweet"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "ice_cream_cart"

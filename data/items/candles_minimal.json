@@ -61,6 +61,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "candles",
+  "styles": [
+    "minimal",
+    "modern"
+  ],
+  "searchTerms": [
+    "flame",
+    "lantern"
+  ],
+  "collection": "Quiet Room",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "candle_cluster"

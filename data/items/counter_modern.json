@@ -110,6 +110,15 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kitchen",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "appliance",
+    "cook"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "counter"

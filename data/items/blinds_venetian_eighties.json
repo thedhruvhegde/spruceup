@@ -1,0 +1,75 @@
+{
+  "id": "blinds_venetian_eighties",
+  "name": "Radical Venetian Blind",
+  "family": "blinds_venetian",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rail",
+    "slats"
+  ],
+  "defaultColors": {
+    "rail": "#2A2A4A",
+    "slats": "#2BC4B6"
+  },
+  "materialOptions": {
+    "rail": [
+      "metal",
+      "wood"
+    ],
+    "slats": [
+      "wood",
+      "metal",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "eighties": 1.0,
+    "retro": 0.8,
+    "colorful": 0.5,
+    "modern": 0.3,
+    "neon": 0.3,
+    "office": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "80s",
+    "synthwave"
+  ],
+  "collection": "Arcade Weekend",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "blinds_venetian"
+  }
+}

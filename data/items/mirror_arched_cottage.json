@@ -1,0 +1,73 @@
+{
+  "id": "mirror_arched_cottage",
+  "name": "Cottage Arched Mirror",
+  "family": "mirror_arched",
+  "category": "wall_decor",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "glass"
+  ],
+  "defaultColors": {
+    "frame": "#7F9A6A",
+    "glass": "#FFFAF2"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "glass": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "mirror",
+    "wall_art"
+  ],
+  "themeTags": {
+    "mirror": 1.0,
+    "cozy": 0.6,
+    "floral": 0.6,
+    "vintage": 0.6,
+    "classic": 0.3,
+    "garden": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "mirrors",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "looking glass",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "mirror_arched"
+  }
+}

@@ -30,6 +30,21 @@
 	  Build:setAddMode(bool)            taps add to the selection (gamepad Start / UI toggle)
 	  Build:hasPerk(name) -> boolean    best-effort client view (the server decides)
 	  Build:getItemFocus(uid) -> (Vector3?, radius)   room-local centre (ViewCamera:focus)
+	  wave 3 (placement comfort):
+	  Build:setGridSize(0.5 | 1 | 2) / :getGridSize() / :getGridSizes()   ghost + drag grid (studs)
+	  Build:replaceSelected(itemId) -> OpResult       ReplaceItem per selected root ("unavailable" until
+	                                                  the remote exists)
+	  Build:copyStyle(fromUid, toUids?) -> OpResult   CopyStyle (default targets: the selection)
+	  Build:setEyedropper(bool) / :isEyedropper()     next tapped item lends its style to the selection
+	  Build:beginDragFromInventory(itemId, screenPos) -> boolean   ghost follows the pointer; release
+	                                                  over the room places once, over the UI cancels
+	  Build:endDragFromInventory(screenPos?, overUi?) -> boolean   optional explicit end (UI-driven)
+	  Build:isDraggingFromInventory() -> boolean
+	  Smart snapping (Shared/Input/Snap, while snap is on): wall-hug with auto face-out (until the
+	  player rotates), align-to-neighbour guide lines (edges / centres), centre on rugs, drag-over
+	  mount points (target highlighted), distance readouts in studs. Selected items show move
+	  handles: four arrows (drag = axis move, tap = one grid step) and a rotate ring (drag = turn,
+	  tap = clockwise quarter turn).
 	Signals:
 	  Build.SelectionChanged(sel)       sel = nil | { kind = "placing", itemId } | { kind = "moving", uid, itemId }
 	                                    | { kind = "item", uid, itemId, uids = {uid} }
@@ -39,7 +54,7 @@
 	  Build.Rejected(reason: string)    server (or local prediction) refused an op; mirror resynced
 	  Build.RadialRequested(uid?)       controller Y hook for the UI's radial menu
 	  Build.RoomChanged(room)           mirror replaced or mutated
-	  Build.ModeChanged(state)          { snap, fine, addMode }
+	  Build.ModeChanged(state)          { snap, fine, addMode, gridStuds, eyedropper }
 
 	Touch: tap selects, long-press adds to the selection, a drag on an item moves it (or the whole
 	selection), a drag on empty floor orbits (top view: lasso), pinch zooms, twist rotates the
@@ -68,11 +83,15 @@ local InputShared = Shared:WaitForChild("Input")
 local Gestures = require(InputShared:WaitForChild("Gestures")) :: any
 local SelectionSet = require(InputShared:WaitForChild("Selection")) :: any
 local GroupOps = require(InputShared:WaitForChild("GroupOps")) :: any
+local Snap = require(InputShared:WaitForChild("Snap")) :: any
+local Restyle = require(InputShared:WaitForChild("Restyle")) :: any
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
 -- Prefer the Rooms agent's authoritative group code (same as the server); fall back to ours.
 local Group: any = GroupOps
 do
 	local ok, G = pcall(function()
-		local m = RoomShared:FindFirstChild("Group")
+		local m = RoomShared:WaitForChild("Group", 5)
 		return if m then (require :: any)(m) else nil
 	end)
 	if ok and type(G) == "table" and type(G.selectionOp) == "function" then
@@ -143,6 +162,23 @@ local rotateHandle: Part? = nil
 local groupDrag: any = nil -- { uids, startCell, delta, pivots, valid }
 local rotDrag: any = nil -- { acc, free, lastMove, startAngle, centre2d, source }
 local SEL_COLOR = Color3.fromRGB(255, 214, 102)
+
+-- wave 3 state
+local gridStuds = 0.5
+local userRotated = false
+local lastSnap: any = nil
+local guidePool: { Part } = {}
+local readoutPool: { BillboardGui } = {}
+local snapAnchor: Part? = nil
+local mountHL: Highlight? = nil
+local eyedropper = false
+local invDrag: any = nil
+local arrowHandles: { Part } = {}
+local ringAnchor: Part? = nil
+local ringRadius: number? = nil
+local ringCentreLocal: Vector3? = nil
+local hideHandles: () -> () = function() end
+local clearSnapVisuals: () -> () = function() end
 
 local catalogCache: any = nil
 
@@ -398,9 +434,7 @@ local function hideGroupBox()
 	if groupBox then
 		groupBox.Visible = false
 	end
-	if rotateHandle then
-		rotateHandle.Parent = nil
-	end
+	hideHandles()
 end
 
 local function clearSelectionHighlight()
@@ -445,47 +479,164 @@ local function selectionBoxLocal(uids: { number }): (CFrame?, Vector3?)
 	return CFrame.new((mn + mx) / 2), mx - mn
 end
 
+local ARROWS = {
+	{ kind = "arrow_px", dir = Vector3.new(1, 0, 0), glyph = "▶" },
+	{ kind = "arrow_nx", dir = Vector3.new(-1, 0, 0), glyph = "◀" },
+	{ kind = "arrow_pz", dir = Vector3.new(0, 0, 1), glyph = "▼" },
+	{ kind = "arrow_nz", dir = Vector3.new(0, 0, -1), glyph = "▲" },
+}
+
+local function handlePart(name: string, glyph: string): Part
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Shape = Enum.PartType.Ball
+	p.Size = Vector3.new(1.1, 1.1, 1.1)
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanTouch = false
+	p.CanQuery = false
+	p.CastShadow = false
+	p.Material = Enum.Material.Neon
+	p.Color = SEL_COLOR
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "Icon"
+	bb.AlwaysOnTop = true
+	bb.Size = UDim2.fromOffset(44, 44) -- a thumb-sized target
+	bb.Adornee = p
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundTransparency = 1
+	label.Text = glyph
+	label.TextScaled = true
+	label.Font = Enum.Font.GothamBold
+	label.TextColor3 = Color3.new(1, 1, 1)
+	label.TextStrokeTransparency = 0.4
+	label.Parent = bb
+	bb.Parent = p
+	return p
+end
+
+hideHandles = function()
+	if rotateHandle then
+		rotateHandle.Parent = nil
+	end
+	for _, a in arrowHandles do
+		a.Parent = nil
+	end
+	if ringAnchor then
+		ringAnchor.Parent = nil
+	end
+end
+
+-- Move handles: four arrows (axis drag / tap = one grid step) and a rotate ring with a grip.
 local function placeHandle(uids: { number })
 	local o = origin()
 	local cf, size = selectionBoxLocal(uids)
 	if o == nil or cf == nil or size == nil or not Build:isActive() then
-		if rotateHandle then
-			rotateHandle.Parent = nil
-		end
+		hideHandles()
 		return
 	end
-	if rotateHandle == nil then
-		local p = Instance.new("Part")
-		p.Name = "RotateHandle"
-		p.Shape = Enum.PartType.Ball
-		p.Size = Vector3.new(1.4, 1.4, 1.4)
-		p.Anchored = true
-		p.CanCollide = false
-		p.CanTouch = false
-		p.CanQuery = true
-		p.CastShadow = false
-		p.Material = Enum.Material.Neon
-		p.Color = SEL_COLOR
-		local bb = Instance.new("BillboardGui")
-		bb.Name = "Icon"
-		bb.AlwaysOnTop = true
-		bb.Size = UDim2.fromOffset(44, 44) -- a thumb-sized target
-		bb.Adornee = p
-		local label = Instance.new("TextLabel")
-		label.Size = UDim2.fromScale(1, 1)
-		label.BackgroundTransparency = 1
-		label.Text = "⟳"
-		label.TextScaled = true
-		label.Font = Enum.Font.GothamBold
-		label.TextColor3 = Color3.new(1, 1, 1)
-		label.Parent = bb
-		bb.Parent = p
-		rotateHandle = p
-	end
-	local h = rotateHandle :: Part
+	local folder = getLocalFolder()
 	local c = (cf :: CFrame).Position
-	h.CFrame = (o :: CFrame) * CFrame.new(c.X + (size :: Vector3).X / 2 + 1.2, 0.7, c.Z)
-	h.Parent = getLocalFolder()
+	local sz = size :: Vector3
+	local radius = math.max(sz.X, sz.Z) / 2 + 1.6
+	ringRadius = radius
+	ringCentreLocal = Vector3.new(c.X, 0.15, c.Z)
+	-- ring
+	if ringAnchor == nil then
+		local a = Instance.new("Part")
+		a.Name = "RotateRing"
+		a.Anchored = true
+		a.CanCollide = false
+		a.CanQuery = false
+		a.CanTouch = false
+		a.Transparency = 1
+		a.Size = Vector3.new(0.2, 0.2, 0.2)
+		local ring = Instance.new("CylinderHandleAdornment")
+		ring.Name = "Ring"
+		ring.AlwaysOnTop = true
+		ring.ZIndex = 1
+		ring.Color3 = SEL_COLOR
+		ring.Transparency = 0.25
+		ring.Adornee = a
+		ring.CFrame = CFrame.Angles(math.rad(90), 0, 0) -- axis vertical
+		ring.Parent = a
+		ringAnchor = a
+	end
+	local anchor = ringAnchor :: Part
+	anchor.CFrame = (o :: CFrame) * CFrame.new(ringCentreLocal :: Vector3)
+	local ringAd = anchor:FindFirstChild("Ring") :: CylinderHandleAdornment?
+	if ringAd then
+		ringAd.Radius = radius
+		ringAd.InnerRadius = radius - 0.22
+		ringAd.Height = 0.06
+	end
+	anchor.Parent = folder
+	-- grip on the ring
+	if rotateHandle == nil then
+		rotateHandle = handlePart("RotateHandle", "⟳")
+	end
+	local grip = rotateHandle :: Part
+	grip.CFrame = (o :: CFrame) * CFrame.new(c.X + radius * 0.7071, 0.7, c.Z - radius * 0.7071)
+	grip.Parent = folder
+	-- arrows just outside the selection box
+	for i, a in ARROWS do
+		local part = arrowHandles[i]
+		if part == nil then
+			part = handlePart("Move_" .. a.kind, a.glyph)
+			arrowHandles[i] = part
+		end
+		local off = Vector3.new(a.dir.X * (sz.X / 2 + 1), 0.7, a.dir.Z * (sz.Z / 2 + 1))
+		part.CFrame = (o :: CFrame) * CFrame.new(c.X + off.X, off.Y, c.Z + off.Z)
+		part.Parent = folder
+	end
+end
+
+-- Which handle (if any) a screen point grabs: "ring" | "arrow_px" | ... | nil.
+local function handleAt(screen: Vector2): string?
+	local cam = Workspace.CurrentCamera
+	local o = origin()
+	if cam == nil or o == nil or mode ~= "item" then
+		return nil
+	end
+	local function near(pos: Vector3, px: number): boolean
+		local sp, onScreen = cam:WorldToScreenPoint(pos)
+		return onScreen and (Vector2.new(sp.X, sp.Y) - screen).Magnitude <= px
+	end
+	for i, a in ARROWS do
+		local part = arrowHandles[i]
+		if part and part.Parent and near(part.Position, 26) then
+			return a.kind
+		end
+	end
+	if rotateHandle and rotateHandle.Parent and near(rotateHandle.Position, 30) then
+		return "ring"
+	end
+	-- anywhere along the ring line (sampled; perspective makes it an ellipse on screen)
+	if ringAnchor and ringAnchor.Parent and ringCentreLocal and ringRadius then
+		for k = 0, 23 do
+			local t = k / 24 * 2 * math.pi
+			local lp = (ringCentreLocal :: Vector3)
+				+ Vector3.new(math.cos(t), 0, math.sin(t)) * (ringRadius :: number)
+			if near((o :: CFrame) * lp, 18) then
+				return "ring"
+			end
+		end
+	end
+	return nil
+end
+
+local function onHandle(screen: Vector2): boolean
+	return handleAt(screen) ~= nil
+end
+
+local function arrowAxis(kind: string): Vector3?
+	for _, a in ARROWS do
+		if a.kind == kind then
+			return a.dir
+		end
+	end
+	return nil
 end
 
 local function showSelection(tint: Color3?, fill: number?)
@@ -538,8 +689,8 @@ local function showSelection(tint: Color3?, fill: number?)
 	end
 	if #uids > 0 and mode == "item" then
 		placeHandle(uids)
-	elseif rotateHandle then
-		rotateHandle.Parent = nil
+	else
+		hideHandles()
 	end
 end
 
@@ -714,6 +865,8 @@ destroyGhost = function()
 		ghost = nil
 	end
 	ghostState = nil
+	lastSnap = nil
+	clearSnapVisuals()
 end
 
 local function makeGhost(def: any): Model
@@ -792,6 +945,268 @@ local function has(list: { any }, v: any): boolean
 end
 
 -- Hit point (room-local studs) + normal + hit instance -> candidate placement.
+-- ------------------------------------------------------------ wave 3: smart snapping
+
+local function snapCfg(): any
+	return inputCfg.snap or {}
+end
+
+local function isRugDef(def: any): boolean
+	return def.category == "rugs" or (def.tags ~= nil and table.find(def.tags, "rug") ~= nil)
+end
+
+-- Floor / ceiling footprints of the other items on the same layer (grid units).
+local function layerRects(surface: string, level: number, ignore: number?): ({ any }, { any })
+	local others, rugs = {}, {}
+	if room == nil then
+		return others, rugs
+	end
+	local u = limits().gridUnitStuds
+	for uid, it in room.items do
+		if uid ~= ignore and it.surface == surface and (surface ~= "floor" or it.cell.y == level) then
+			local def = catalog():get(it.itemId)
+			if def then
+				local w, d = Grid.footprint(def.footprint, it.rotation, u)
+				local r = { x = it.cell.x, z = it.cell.z, w = w, d = d }
+				if surface == "floor" and isRugDef(def) then
+					table.insert(rugs, r)
+				else
+					table.insert(others, r)
+				end
+			end
+		end
+	end
+	return others, rugs
+end
+
+-- Smart floor / ceiling spot for the ghost: grid size, wall hug + face-out, centre on rugs, align.
+local function snapSpot(
+	gx: number,
+	gz: number,
+	def: any,
+	surface: string,
+	level: number
+): (number, number, number)
+	local u = limits().gridUnitStuds
+	local rot = ghostRotation
+	local w, d = Grid.footprint(def.footprint, rot, u)
+	local fw, fd = Grid.footprint(def.footprint, 0, u)
+	local geo = geometry()
+	local others, rugs = layerRects(surface, level, if mode == "moving" then selectedUid else nil)
+	local rug = isRugDef(def)
+	local res = Snap.solve({
+		centre = { x = gx, z = gz },
+		w = w,
+		d = d,
+		rotation = rot,
+		footprint = { fw, fd },
+		allowed = def.rotations,
+		autoFace = snapCfg().autoFaceOut ~= false and not userRotated and surface == "floor" and not rug,
+		walls = if surface == "floor" and geo then geo.walls else {},
+		neighbours = if rug then rugs else others,
+		surfaces = if rug or surface ~= "floor" then {} else rugs,
+		enabled = snapOn,
+		step = Snap.gridStep(gridStuds, u),
+	}, snapCfg())
+	lastSnap = res
+	return res.cell.x, res.cell.z, res.rotation
+end
+
+-- Free, compatible mount points near the pointer (room-local studs), for drag-over-parent snapping.
+local function nearMount(localPos: Vector3, def: any): (number?, string?)
+	if room == nil or not snapOn then
+		return nil, nil
+	end
+	local geo = geometry()
+	if geo == nil then
+		return nil, nil
+	end
+	local u = limits().gridUnitStuds
+	local mounts = {}
+	for uid, it in room.items do
+		if uid ~= selectedUid then
+			local pdef = catalog():get(it.itemId)
+			if pdef and pdef.mountPoints and #pdef.mountPoints > 0 then
+				local pcf = Renderer.itemLocalCFrame(room, uid, geo, Config.items(), u)
+				if pcf then
+					for _, mp in pdef.mountPoints do
+						local ok = true
+						if mp.accepts and #mp.accepts > 0 then
+							ok = false
+							for _, tag in def.tags or {} do
+								if table.find(mp.accepts, tag) then
+									ok = true
+								end
+							end
+						end
+						if ok then
+							local free = true
+							for _, other in room.items do
+								if
+									other.parentUid == uid
+									and other.mountPoint == mp.name
+									and other.uid ~= selectedUid
+								then
+									free = false
+								end
+							end
+							local p = pcf * Vector3.new(mp.offset[1], mp.offset[2], mp.offset[3])
+							table.insert(mounts, {
+								parentUid = uid,
+								name = mp.name,
+								pos = { x = p.X, y = p.Y, z = p.Z },
+								free = free,
+							})
+						end
+					end
+				end
+			end
+		end
+	end
+	local best = Snap.mountTarget({ x = localPos.X, y = localPos.Y, z = localPos.Z }, mounts, snapCfg())
+	if best then
+		return best.parentUid, best.name
+	end
+	return nil, nil
+end
+
+-- Guide lines, distance labels and the mount-target highlight (pooled, local only).
+local function poolPart(i: number): Part
+	local p = guidePool[i]
+	if p == nil then
+		local np = Instance.new("Part")
+		np.Name = "SnapGuide" .. i
+		np.Anchored = true
+		np.CanCollide = false
+		np.CanQuery = false
+		np.CanTouch = false
+		np.CastShadow = false
+		np.Material = Enum.Material.Neon
+		np.Color = Color3.fromRGB(120, 200, 255)
+		np.Transparency = 0.2
+		guidePool[i] = np
+		p = np
+	end
+	return p
+end
+
+local function poolLabel(i: number): BillboardGui
+	local b = readoutPool[i]
+	if b == nil then
+		local bb = Instance.new("BillboardGui")
+		bb.Name = "SnapReadout" .. i
+		bb.AlwaysOnTop = true
+		bb.Size = UDim2.fromOffset(56, 22)
+		local t = Instance.new("TextLabel")
+		t.Name = "Text"
+		t.Size = UDim2.fromScale(1, 1)
+		t.BackgroundColor3 = Color3.fromRGB(30, 34, 48)
+		t.BackgroundTransparency = 0.25
+		t.TextColor3 = Color3.new(1, 1, 1)
+		t.Font = Enum.Font.GothamBold
+		t.TextScaled = true
+		local c = Instance.new("UICorner")
+		c.CornerRadius = UDim.new(0.4, 0)
+		c.Parent = t
+		t.Parent = bb
+		readoutPool[i] = bb
+		b = bb
+	end
+	return b
+end
+
+clearSnapVisuals = function()
+	for _, p in guidePool do
+		p.Parent = nil
+	end
+	for _, b in readoutPool do
+		b.Parent = nil
+	end
+	if mountHL then
+		mountHL.Enabled = false
+		mountHL.Adornee = nil
+	end
+end
+
+local function drawSnapVisuals(p: any)
+	clearSnapVisuals()
+	local o = origin()
+	if o == nil or p == nil then
+		return
+	end
+	local u = limits().gridUnitStuds
+	local folder = getLocalFolder()
+	if p.surface == "mount" and p.parentUid then
+		if mountHL == nil or mountHL.Parent == nil then
+			local h = Instance.new("Highlight")
+			h.Name = "MountTarget"
+			h.FillTransparency = 0.75
+			h.FillColor = Color3.fromRGB(120, 200, 255)
+			h.OutlineColor = Color3.fromRGB(120, 200, 255)
+			h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+			h.Parent = folder
+			mountHL = h
+		end
+		local hl = mountHL :: Highlight
+		hl.Adornee = itemModel(p.parentUid)
+		hl.Enabled = hl.Adornee ~= nil
+		return
+	end
+	local s = lastSnap
+	if s == nil or (p.surface ~= "floor" and p.surface ~= "ceiling") or not snapOn then
+		return
+	end
+	local y = if p.surface == "floor" then p.cell.y * u + 0.06 else 0.06
+	local maxG = snapCfg().maxGuides or 4
+	for i, g in s.guides do
+		if i > maxG then
+			break
+		end
+		local part = poolPart(i)
+		local len = math.max((g.to - g.from) * u, 0.2)
+		local mid = (g.from + g.to) / 2 * u
+		if g.axis == "x" then
+			part.Size = Vector3.new(0.08, 0.04, len)
+			part.CFrame = (o :: CFrame) * CFrame.new(g.value * u, y, mid)
+		else
+			part.Size = Vector3.new(len, 0.04, 0.08)
+			part.CFrame = (o :: CFrame) * CFrame.new(mid, y, g.value * u)
+		end
+		part.Parent = folder
+	end
+	local maxR = snapCfg().maxReadouts or 4
+	local n = 0
+	for _, r in s.readouts do
+		if n >= maxR then
+			break
+		end
+		if r.dist > 0 then
+			n += 1
+			local bb = poolLabel(n)
+			local mx, mz = (r.from.x + r.to.x) / 2 * u, (r.from.z + r.to.z) / 2 * u
+			if snapAnchor == nil then
+				local a = Instance.new("Part")
+				a.Name = "SnapAnchor"
+				a.Anchored = true
+				a.CanCollide = false
+				a.CanQuery = false
+				a.CanTouch = false
+				a.Transparency = 1
+				a.Size = Vector3.new(0.1, 0.1, 0.1)
+				snapAnchor = a
+			end
+			local anchor = snapAnchor :: Part
+			anchor.CFrame = CFrame.new((o :: CFrame).Position)
+			anchor.Parent = folder
+			bb.Adornee = anchor
+			bb.StudsOffsetWorldSpace = (o :: CFrame):VectorToWorldSpace(Vector3.new(mx, y + 0.3, mz))
+			local label = bb:FindFirstChild("Text") :: TextLabel
+			label.Text = string.format("%.1f", r.dist * u)
+			bb.Parent = folder
+		end
+	end
+end
+
 local function placementFrom(localPos: Vector3, localNormal: Vector3?, hit: Instance?, def: any): any
 	local geo = geometry()
 	if geo == nil then
@@ -837,6 +1252,19 @@ local function placementFrom(localPos: Vector3, localNormal: Vector3?, hit: Inst
 			end
 		end
 	end
+	-- 1b. drag over a parent: the nearest free compatible mount point within reach
+	if has(def.surfaces, "mount") then
+		local puid, point = nearMount(localPos, def)
+		if puid and point then
+			return {
+				surface = "mount",
+				cell = { x = 0, y = 0, z = 0 },
+				rotation = ghostRotation,
+				parentUid = puid,
+				mountPoint = point,
+			}
+		end
+	end
 	-- 2. wall (pointer on a wall face, or a wall-only item)
 	local onWall = localNormal ~= nil and math.abs(localNormal.Y) < 0.3
 	if
@@ -870,11 +1298,12 @@ local function placementFrom(localPos: Vector3, localNormal: Vector3?, hit: Inst
 		end
 	end
 	local w, d = Grid.footprint(def.footprint, ghostRotation, u)
-	local cx, cz = math.floor(gx - w / 2 + 0.5), math.floor(gz - d / 2 + 0.5)
+	local _ = w + d
 	-- 3. ceiling (pointer on the ceiling, or a ceiling-only item)
 	local onCeiling = localNormal ~= nil and localNormal.Y < -0.5
 	if has(def.surfaces, "ceiling") and (onCeiling or not has(def.surfaces, "floor")) then
-		return { surface = "ceiling", cell = { x = cx, y = 0, z = cz }, rotation = ghostRotation }
+		local sx, sz, srot = snapSpot(gx, gz, def, "ceiling", 0)
+		return { surface = "ceiling", cell = { x = sx, y = 0, z = sz }, rotation = srot }
 	end
 	-- 4. floor, or the mezzanine when the pointer is on it
 	if has(def.surfaces, "floor") then
@@ -883,7 +1312,8 @@ local function placementFrom(localPos: Vector3, localNormal: Vector3?, hit: Inst
 		if mz and gy >= mz.height - 1 and Geometry.cellInMezzanine(geo, math.floor(gx), math.floor(gz)) then
 			level = mz.height
 		end
-		return { surface = "floor", cell = { x = cx, y = level, z = cz }, rotation = ghostRotation }
+		local sx, sz, srot = snapSpot(gx, gz, def, "floor", level)
+		return { surface = "floor", cell = { x = sx, y = level, z = sz }, rotation = srot }
 	end
 	return nil
 end
@@ -923,6 +1353,7 @@ local function updateGhostAt(localPos: Vector3, localNormal: Vector3?, hit: Inst
 		end
 	end
 	paintGhost(valid)
+	drawSnapVisuals(p)
 	Build.GhostChanged:fire(valid, reason)
 end
 
@@ -996,6 +1427,12 @@ function Build:cancel()
 		end
 	end
 	groupDrag, rotDrag = nil, nil
+	if invDrag then
+		for _, c in invDrag.conns do
+			c:Disconnect()
+		end
+		invDrag = nil
+	end
 	sel:clear()
 	clearSelectionHighlight()
 	mode, placingId, selectedUid, cursor = nil, nil, nil, nil
@@ -1008,6 +1445,7 @@ function Build:selectItem(itemId: string)
 	end
 	Build:cancel()
 	mode, placingId, ghostRotation = "placing", itemId, 0
+	userRotated = false
 	fireSelection()
 	if Input and Input.lastDevice == "gamepad" then
 		local geo = geometry()
@@ -1101,6 +1539,7 @@ end
 
 local function rotateOnce(step: number)
 	if mode == "placing" or mode == "moving" then
+		userRotated = true -- the player chose a facing: wall-hug stops auto-facing
 		local def = currentDef()
 		if def == nil then
 			return
@@ -1363,7 +1802,13 @@ Build.Rejected:connect(function()
 end)
 
 local function fireModes()
-	Build.ModeChanged:fire({ snap = snapOn, fine = fineMode, addMode = addMode })
+	Build.ModeChanged:fire({
+		snap = snapOn,
+		fine = fineMode,
+		addMode = addMode,
+		gridStuds = gridStuds,
+		eyedropper = eyedropper,
+	})
 end
 
 function Build:getSelection(): { number }
@@ -1753,17 +2198,6 @@ local function uidAt(screen: Vector2): number?
 	return if uid and room and room.items[uid] then uid else nil
 end
 
-local function onHandle(screen: Vector2): boolean
-	local h = rotateHandle
-	local cam = Workspace.CurrentCamera
-	if h == nil or h.Parent == nil or cam == nil then
-		return false
-	end
-	-- generous screen-space target (44 px) instead of a precise ray hit
-	local sp, onScreen = cam:WorldToScreenPoint(h.Position)
-	return onScreen and (Vector2.new(sp.X, sp.Y) - screen).Magnitude <= 30
-end
-
 local function restorePivots(drag: any)
 	if drag and drag.pivots then
 		for uid, cf in drag.pivots do
@@ -1792,7 +2226,7 @@ local function capturePivots(uids: { number }): { [number]: CFrame }
 	return out
 end
 
-local function beginGroupDrag(screen: Vector2)
+local function beginGroupDrag(screen: Vector2, axis: Vector3?)
 	local p = floorPoint(screen)
 	if p == nil or room == nil then
 		return
@@ -1805,6 +2239,7 @@ local function beginGroupDrag(screen: Vector2)
 		delta = Vector3.zero,
 		pivots = capturePivots(Group.roots(room, uids)),
 		valid = true,
+		axis = axis,
 	}
 end
 
@@ -1816,7 +2251,13 @@ local function updateGroupDrag(screen: Vector2)
 		return
 	end
 	local u = gridU()
-	local d = Vector3.new(math.floor(p.X / u - g.start.X + 0.5), 0, math.floor(p.Z / u - g.start.Z + 0.5))
+	local step = Snap.gridStep(gridStuds, u)
+	local raw = Vector3.new(p.X / u - g.start.X, 0, p.Z / u - g.start.Z)
+	if g.axis then
+		local a = g.axis :: Vector3
+		raw = Vector3.new(math.abs(a.X), 0, math.abs(a.Z)) * raw -- arrow handles lock one axis
+	end
+	local d = Vector3.new(Snap.quantize(raw.X, step), 0, Snap.quantize(raw.Z, step))
 	if d == g.delta then
 		return
 	end
@@ -1847,7 +2288,9 @@ local function endGroupDrag(commit: boolean)
 	restorePivots(g)
 	showSelection()
 	if commit and g.delta ~= Vector3.zero then
-		if g.valid then
+		if g.valid and #g.uids == 1 then
+			moveOne(g.uids[1], g.delta.X, 0, g.delta.Z)
+		elseif g.valid then
 			groupMove({ x = g.delta.X, y = 0, z = g.delta.Z })
 		else
 			Build.Rejected:fire("overlap")
@@ -2113,9 +2556,14 @@ local function onGesture(g: any)
 				dragKind = "lasso"
 			else
 				local start = Vector2.new(g.start.x, g.start.y)
-				if mode == "item" and onHandle(start) then
+				local hk = if mode == "item" then handleAt(start) else nil
+				if hk == "ring" then
 					dragKind = "rotate"
 					beginRotate("handle", start)
+				elseif hk then
+					dragKind = "group" -- arrow handle: constrained move (one item or the group)
+					beginGroupDrag(start, arrowAxis(hk))
+					updateGroupDrag(pos)
 				else
 					local uid = uidAt(start)
 					if uid then
@@ -2348,7 +2796,24 @@ local function onTap(screen: Vector2)
 	if mode == "placing" or mode == "moving" or not Build:isActive() or canvasActive() then
 		return
 	end
+	-- arrow handle tap: one grid step (the chosen grid size) along that arrow
+	local hk = if mode == "item" then handleAt(screen) else nil
+	if hk and hk ~= "ring" then
+		local a = arrowAxis(hk) :: Vector3
+		local step = Snap.gridStep(gridStuds, gridU())
+		Build:nudge(a.X * step, a.Z * step)
+		return
+	elseif hk == "ring" then
+		Build:rotate(-1) -- tap the ring: a clockwise quarter turn
+		return
+	end
 	local uid = uidAt(screen)
+	if uid and eyedropper and mode == "item" then
+		-- eyedropper: the tapped item lends its style to the selection
+		Build:copyStyle(uid, sel:list())
+		Build:setEyedropper(false)
+		return
+	end
 	if uid and mode == "item" and (addMode or (Input and Input:isShift())) then
 		Build:toggleSelection(uid)
 	elseif uid then
@@ -2462,6 +2927,216 @@ local function wireInput()
 	end
 end
 
+-- ------------------------------------------------------------ wave 3: placement comfort API
+
+function Build:setGridSize(studs: number): boolean
+	local sizes = snapCfg().gridSizesStuds or { 0.5, 1, 2 }
+	if table.find(sizes, studs) == nil then
+		return false
+	end
+	gridStuds = studs
+	fireModes()
+	return true
+end
+
+function Build:getGridSize(): number
+	return gridStuds
+end
+
+function Build:getGridSizes(): { number }
+	return table.clone(snapCfg().gridSizesStuds or { 0.5, 1, 2 })
+end
+
+local function restyleCommand(kind: string, req: any): any
+	if kind == "replace" then
+		local f = Commands.replaceItem or Commands.replace
+		if type(f) == "function" then
+			return f(req, deps())
+		end
+		return Restyle.replace(req, deps())
+	end
+	if type(Commands.copyStyle) == "function" then
+		return Commands.copyStyle(req, deps())
+	end
+	return Restyle.copyStyle(req, deps())
+end
+
+-- "Replace with…": swaps every selected item for `itemId`, keeping transform, matching colours
+-- and the mounted children that still fit (ReplaceItem per item; one undo step each).
+function Build:replaceSelected(itemId: string): any
+	if room == nil or mode ~= "item" or sel:count() == 0 or not Build:isActive() then
+		return { ok = false, reason = "no_selection" }
+	end
+	if catalog():get(itemId) == nil then
+		return { ok = false, reason = "unknown_item" }
+	end
+	local okAll, lastReason = true, nil
+	for _, uid in Group.roots(room, sel:list()) do
+		local req = { uid = uid, itemId = itemId }
+		local ok, reason = optimistic(restyleCommand("replace", req), "ReplaceItem", req, function()
+			showSelection()
+		end, { rollback = true })
+		if not ok then
+			okAll, lastReason = false, reason
+			if reason == "unavailable" then
+				break
+			end
+		end
+	end
+	if okAll then
+		haptic("place")
+	end
+	return { ok = okAll, reason = lastReason }
+end
+
+-- "Copy style": colours, materials and patterns from `fromUid` onto `toUids` (CopyStyle).
+function Build:copyStyle(fromUid: number, toUids: { number }?): any
+	if room == nil or room.items[fromUid] == nil or not Build:isActive() then
+		return { ok = false, reason = "unknown_uid" }
+	end
+	local targets: { number } = {}
+	for _, u in toUids or sel:list() do
+		if u ~= fromUid and room.items[u] then
+			table.insert(targets, u)
+		end
+	end
+	if #targets == 0 then
+		return { ok = false, reason = "no_targets" }
+	end
+	local req = { fromUid = fromUid, toUids = targets }
+	local ok, reason = optimistic(restyleCommand("copy", req), "CopyStyle", req, function()
+		showSelection()
+	end, { rollback = true })
+	if ok then
+		haptic("place")
+	end
+	return { ok = ok, reason = reason }
+end
+
+-- Eyedropper: while on, the next tapped item lends its style to the current selection.
+function Build:setEyedropper(on: boolean)
+	eyedropper = on == true
+	fireModes()
+end
+
+function Build:isEyedropper(): boolean
+	return eyedropper
+end
+
+-- ------------------------------------------------------------ wave 3: drag from the inventory
+
+local function guiBlocksAt(screen: Vector2): boolean
+	local lp = Players.LocalPlayer
+	local pg = lp and lp:FindFirstChildOfClass("PlayerGui")
+	if pg == nil then
+		return false
+	end
+	local ok, list = pcall(function()
+		return (pg :: PlayerGui):GetGuiObjectsAtPosition(screen.X, screen.Y)
+	end)
+	if not ok or type(list) ~= "table" then
+		return false
+	end
+	for _, g in list do
+		if
+			g.Visible
+			and (g:IsA("GuiButton") or g:IsA("TextBox") or g.Active or g.BackgroundTransparency < 0.9)
+		then
+			return true
+		end
+	end
+	return false
+end
+
+local function stopInventoryDrag()
+	if invDrag then
+		for _, c in invDrag.conns do
+			c:Disconnect()
+		end
+	end
+	invDrag = nil
+end
+
+-- Starts placing `itemId` with the ghost under `screenPos` and follows the pointer until it is
+-- released: over the room it places (once), over the UI it cancels. The UI may also end it
+-- explicitly with Build:endDragFromInventory(screenPos, overUi?).
+function Build:beginDragFromInventory(itemId: string, screenPos: Vector2): boolean
+	stopInventoryDrag()
+	Build:selectItem(itemId)
+	if mode ~= "placing" then
+		return false
+	end
+	local function follow(screen: Vector2)
+		local p, n, hit = raycast(screen)
+		if p then
+			cursor = p
+			updateGhostAt(p, n, hit)
+		end
+	end
+	if typeof(screenPos) == "Vector2" then
+		follow(screenPos)
+	end
+	local drag = { conns = {} :: { RBXScriptConnection }, itemId = itemId }
+	invDrag = drag
+	table.insert(
+		drag.conns,
+		UserInputService.InputChanged:Connect(function(input: InputObject)
+			local t = input.UserInputType
+			if
+				invDrag == drag and (t == Enum.UserInputType.MouseMovement or t == Enum.UserInputType.Touch)
+			then
+				follow(Vector2.new(input.Position.X, input.Position.Y))
+			end
+		end)
+	)
+	table.insert(
+		drag.conns,
+		UserInputService.InputEnded:Connect(function(input: InputObject)
+			local t = input.UserInputType
+			if
+				invDrag == drag and (t == Enum.UserInputType.MouseButton1 or t == Enum.UserInputType.Touch)
+			then
+				Build:endDragFromInventory(Vector2.new(input.Position.X, input.Position.Y))
+			end
+		end)
+	)
+	return true
+end
+
+function Build:endDragFromInventory(screenPos: Vector2?, overUi: boolean?): boolean
+	if invDrag == nil then
+		return false
+	end
+	stopInventoryDrag()
+	if mode ~= "placing" then
+		return false
+	end
+	local blocked = overUi == true
+		or (overUi == nil and screenPos ~= nil and guiBlocksAt(screenPos :: Vector2))
+	if blocked then
+		Build:cancel()
+		return false
+	end
+	if screenPos then
+		local p, n, hit = raycast(screenPos :: Vector2)
+		if p then
+			updateGhostAt(p, n, hit)
+		end
+	end
+	local ok = Build:confirm()
+	if ok then
+		haptic("place")
+	elseif ghostState then
+		Build.Rejected:fire(ghostState.reason or "invalid")
+	end
+	Build:cancel() -- a drag places one item
+	return ok
+end
+
+function Build:isDraggingFromInventory(): boolean
+	return invDrag ~= nil
+end
+
 -- ------------------------------------------------------------ lifecycle
 
 local function onPhase(info: any)
@@ -2496,6 +3171,8 @@ function Build:Init(registry: any)
 	local ok, data = pcall(Config.get, "input")
 	inputCfg = if ok and type(data) == "table" then data else {}
 	buildCfg = inputCfg.build or {}
+	local sc = inputCfg.snap or {}
+	gridStuds = if type(sc.defaultGridStuds) == "number" then sc.defaultGridStuds else 0.5
 	sel = SelectionSet.new(buildCfg.maxSelection or 50)
 end
 

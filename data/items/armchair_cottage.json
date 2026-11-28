@@ -1,0 +1,102 @@
+{
+  "id": "armchair_cottage",
+  "name": "Cottage Wingback",
+  "family": "armchair",
+  "category": "seating",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "cushion",
+    "legs"
+  ],
+  "defaultColors": {
+    "frame": "#C9A0A8",
+    "cushion": "#F2E6D8",
+    "legs": "#6A4E3A"
+  },
+  "materialOptions": {
+    "frame": [
+      "fabric",
+      "leather",
+      "wood"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.5,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "cozy": 0.6,
+    "floral": 0.6,
+    "vintage": 0.6,
+    "soft": 0.5,
+    "garden": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "armchairs",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "chair",
+    "recliner",
+    "seat",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "collection": "Cottagecore",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "armchair"
+  }
+}

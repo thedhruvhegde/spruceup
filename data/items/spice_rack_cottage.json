@@ -1,0 +1,75 @@
+{
+  "id": "spice_rack_cottage",
+  "name": "Cottage Spice Rack",
+  "family": "spice_rack",
+  "category": "kitchen_bath",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "shelf",
+    "jars"
+  ],
+  "defaultColors": {
+    "shelf": "#C9A0A8",
+    "jars": "#7F9A6A"
+  },
+  "materialOptions": {
+    "shelf": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "jars": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "shelf"
+  ],
+  "themeTags": {
+    "kitchen": 1.0,
+    "cozy": 0.6,
+    "floral": 0.6,
+    "vintage": 0.6,
+    "garden": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "kitchenware",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "coffee",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "spice_rack"
+  }
+}

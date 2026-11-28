@@ -1,0 +1,88 @@
+{
+  "id": "spotlight_villain",
+  "name": "Searchlight",
+  "family": "spotlight",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "can",
+    "lens"
+  ],
+  "defaultColors": {
+    "stand": "#121216",
+    "can": "#2A2A30",
+    "lens": "#FF3B3B"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "can": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "lens": [
+      "glass",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_floor"
+  ],
+  "themeTags": {
+    "villain": 1.0,
+    "modern": 0.3,
+    "science": 0.3,
+    "tech": 0.3
+  },
+  "light": {
+    "kind": "spot",
+    "defaultColor": "#FF3B3B",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "subcategory": "floor_lamps",
+  "styles": [
+    "scifi",
+    "spooky"
+  ],
+  "searchTerms": [
+    "lamp",
+    "standing lamp",
+    "evil",
+    "lair"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "spotlight"
+  }
+}

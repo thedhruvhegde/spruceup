@@ -1,0 +1,75 @@
+{
+  "id": "bird_bath_cottage",
+  "name": "Cottage Bird Bath",
+  "family": "bird_bath",
+  "category": "props",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bowl",
+    "pedestal"
+  ],
+  "defaultColors": {
+    "bowl": "#C9A0A8",
+    "pedestal": "#FFFAF2"
+  },
+  "materialOptions": {
+    "bowl": [
+      "stone",
+      "marble",
+      "metal"
+    ],
+    "pedestal": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [],
+  "themeTags": {
+    "garden": 0.9,
+    "cozy": 0.6,
+    "floral": 0.6,
+    "outdoor": 0.6,
+    "vintage": 0.6,
+    "stone": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "outdoor",
+  "styles": [
+    "vintage",
+    "cozy",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "garden",
+    "patio",
+    "yard",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "bird_bath"
+  }
+}

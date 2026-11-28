@@ -1,0 +1,81 @@
+{
+  "id": "pottery_wheel_boho",
+  "name": "Boho Pottery Wheel",
+  "family": "pottery_wheel",
+  "category": "props",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "wheel",
+    "clay"
+  ],
+  "defaultColors": {
+    "base": "#5C3B28",
+    "wheel": "#F8EFE2",
+    "clay": "#C27A4E"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "wheel": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "clay": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "crafts": 1.0,
+    "art": 0.6,
+    "cozy": 0.4,
+    "plants": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "hobby",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "hobby",
+    "craft",
+    "science",
+    "bohemian",
+    "rattan"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pottery_wheel"
+  }
+}

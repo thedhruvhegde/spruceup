@@ -73,6 +73,17 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "wall_lights",
+  "styles": [
+    "fantasy",
+    "classic"
+  ],
+  "searchTerms": [
+    "light",
+    "wall lamp",
+    "knight"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "sconce"

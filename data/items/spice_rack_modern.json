@@ -1,0 +1,71 @@
+{
+  "id": "spice_rack_modern",
+  "name": "Sleek Spice Rack",
+  "family": "spice_rack",
+  "category": "kitchen_bath",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "shelf",
+    "jars"
+  ],
+  "defaultColors": {
+    "shelf": "#E8E4DE",
+    "jars": "#2F6F73"
+  },
+  "materialOptions": {
+    "shelf": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "jars": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "shelf"
+  ],
+  "themeTags": {
+    "kitchen": 1.0,
+    "modern": 1.0,
+    "minimal": 0.5
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "subcategory": "kitchenware",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "coffee"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "spice_rack"
+  }
+}

@@ -76,6 +76,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "benches",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "seat",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Surf Shack",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bench"

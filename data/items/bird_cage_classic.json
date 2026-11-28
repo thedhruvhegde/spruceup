@@ -57,6 +57,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curios",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bird_cage"

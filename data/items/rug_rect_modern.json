@@ -51,6 +51,17 @@
   "cost": {
     "coins": 275
   },
+  "subcategory": "rugs",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "runner"
+  ],
+  "collection": "Gallery White",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "rug_rect"

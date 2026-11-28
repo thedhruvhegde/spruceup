@@ -1,0 +1,79 @@
+{
+  "id": "stairs_rustic",
+  "name": "Rustic Staircase",
+  "family": "stairs",
+  "category": "structure",
+  "footprint": [
+    3.0,
+    6.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "treads",
+    "stringers",
+    "rail"
+  ],
+  "defaultColors": {
+    "treads": "#A0703F",
+    "stringers": "#4A3222",
+    "rail": "#6E8B4E"
+  },
+  "materialOptions": {
+    "treads": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "stringers": [
+      "metal",
+      "wood"
+    ],
+    "rail": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "rustic": 1.0,
+    "wood": 0.7,
+    "cozy": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "platforms_stairs",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "stairs",
+    "steps",
+    "stage"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "stairs"
+  }
+}

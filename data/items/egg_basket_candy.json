@@ -1,0 +1,78 @@
+{
+  "id": "egg_basket_candy",
+  "name": "Gumdrop Egg Basket",
+  "family": "egg_basket",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "basket",
+    "eggs"
+  ],
+  "defaultColors": {
+    "basket": "#FF7EB6",
+    "eggs": "#FFD166"
+  },
+  "materialOptions": {
+    "basket": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "eggs": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "candy": 1.0,
+    "spring": 1.0,
+    "colorful": 0.6,
+    "pastel": 0.6,
+    "cute": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 75
+  },
+  "cost": {
+    "coins": 75
+  },
+  "subcategory": "seasonal_decor",
+  "styles": [
+    "whimsical",
+    "playful"
+  ],
+  "searchTerms": [
+    "holiday",
+    "decoration",
+    "festive",
+    "sweet",
+    "sugar"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "egg_basket"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "curtain_rainbow",
+  "name": "Rainbow Curtains",
+  "family": "curtain",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric",
+    "tieback"
+  ],
+  "defaultColors": {
+    "rod": "#3A3A7A",
+    "fabric": "#F25C54",
+    "tieback": "#06D6A0"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "fabric"
+    ],
+    "tieback": [
+      "fabric",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "colorful": 1.0,
+    "kids": 0.5,
+    "soft": 0.5,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind",
+    "bright"
+  ],
+  "collection": "Rainbow Bright",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "curtain"
+  }
+}

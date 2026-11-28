@@ -1,0 +1,76 @@
+{
+  "id": "curtain_boho",
+  "name": "Boho Gauze Curtains",
+  "family": "curtain",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric",
+    "tieback"
+  ],
+  "defaultColors": {
+    "rod": "#5C3B28",
+    "fabric": "#C27A4E",
+    "tieback": "#7E9A6A"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "fabric"
+    ],
+    "tieback": [
+      "fabric",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "soft": 0.5,
+    "cozy": 0.4,
+    "plants": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind",
+    "bohemian",
+    "rattan"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "curtain"
+  }
+}

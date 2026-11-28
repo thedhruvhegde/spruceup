@@ -58,6 +58,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "banners",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "hanging",
+    "flag",
+    "banner",
+    "fairytale",
+    "pixie"
+  ],
+  "collection": "Toadstool Village",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "tapestry"

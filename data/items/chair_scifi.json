@@ -66,6 +66,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "chairs",
+  "styles": [
+    "scifi",
+    "modern"
+  ],
+  "searchTerms": [
+    "seat",
+    "dining chair",
+    "future",
+    "space"
+  ],
+  "collection": "Orbital Habitat",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "chair"

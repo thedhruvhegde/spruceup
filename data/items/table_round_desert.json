@@ -84,6 +84,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "side_tables",
+  "styles": [
+    "boho",
+    "rustic"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand"
+  ],
+  "collection": "Desert Sun",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "table_round"

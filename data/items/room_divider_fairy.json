@@ -65,6 +65,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "dividers",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "screen",
+    "wall",
+    "partition",
+    "fairytale",
+    "pixie"
+  ],
+  "collection": "Toadstool Village",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "room_divider"

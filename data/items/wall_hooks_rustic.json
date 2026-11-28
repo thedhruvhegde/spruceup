@@ -1,0 +1,92 @@
+{
+  "id": "wall_hooks_rustic",
+  "name": "Rustic Hook Rail",
+  "family": "wall_hooks",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "hooks"
+  ],
+  "defaultColors": {
+    "board": "#A0703F",
+    "hooks": "#6E8B4E"
+  },
+  "materialOptions": {
+    "board": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "hooks": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf",
+      "offset": [
+        0,
+        1.0,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        0.5
+      ]
+    }
+  ],
+  "tags": [
+    "shelf"
+  ],
+  "themeTags": {
+    "rustic": 1.0,
+    "wood": 0.7,
+    "cozy": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_shelves",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "shelf",
+    "ledge",
+    "rack"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_hooks"
+  }
+}

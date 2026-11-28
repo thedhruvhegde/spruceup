@@ -61,6 +61,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "toys",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids",
+    "haunted",
+    "creepy"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "plush"

@@ -1,0 +1,76 @@
+{
+  "id": "corkboard_crafts",
+  "name": "Crafty Corkboard",
+  "family": "corkboard",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "cork",
+    "notes"
+  ],
+  "defaultColors": {
+    "frame": "#4A4A5A",
+    "cork": "#F4E8D2",
+    "notes": "#D9534F"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "cork": [
+      "fabric",
+      "leather"
+    ],
+    "notes": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "crafts": 1.0,
+    "art": 0.6,
+    "study": 0.6,
+    "colorful": 0.4,
+    "office": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "boards",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "noticeboard",
+    "memo"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "corkboard"
+  }
+}

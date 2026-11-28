@@ -90,6 +90,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "music",
+  "styles": [
+    "luxury",
+    "retro"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "lounge",
+    "velvet"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "piano"

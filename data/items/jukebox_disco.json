@@ -77,6 +77,19 @@
   "cost": {
     "coins": 100
   },
+  "subcategory": "music",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "dance",
+    "roller"
+  ],
+  "collection": "Roller Disco",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "jukebox"

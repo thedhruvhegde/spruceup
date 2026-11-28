@@ -84,6 +84,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "chests",
+  "styles": [
+    "fantasy",
+    "coastal"
+  ],
+  "searchTerms": [
+    "trunk",
+    "box",
+    "storage",
+    "ship",
+    "treasure"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "toy_chest"

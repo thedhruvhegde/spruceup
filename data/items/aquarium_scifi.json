@@ -65,6 +65,20 @@
   "cost": {
     "coins": 200
   },
+  "subcategory": "curios",
+  "styles": [
+    "scifi",
+    "modern"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity",
+    "future",
+    "space"
+  ],
+  "collection": "Starfleet Quarters",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "aquarium"

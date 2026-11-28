@@ -1,0 +1,77 @@
+{
+  "id": "plant_tall_boho",
+  "name": "Pampas Vase",
+  "family": "plant_tall",
+  "category": "plants",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "trunk",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#7E9A6A",
+    "trunk": "#5C3B28",
+    "leaves": "#4E8F44"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "plastic",
+      "metal",
+      "tile"
+    ],
+    "trunk": [
+      "wood"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "plants": 1.0,
+    "nature": 0.5,
+    "cozy": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "tall_plants",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "tree",
+    "plant",
+    "palm",
+    "bohemian",
+    "rattan"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "plant_tall"
+  }
+}

@@ -98,6 +98,14 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "fireplaces",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "hearth"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "fireplace"

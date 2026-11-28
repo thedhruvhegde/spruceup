@@ -1,0 +1,69 @@
+{
+  "id": "blinds_roller_modern",
+  "name": "Sleek Roller Blind",
+  "family": "blinds_roller",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "roller",
+    "shade"
+  ],
+  "defaultColors": {
+    "roller": "#2E2E33",
+    "shade": "#E8E4DE"
+  },
+  "materialOptions": {
+    "roller": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "minimal": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window"
+  ],
+  "collection": "Gallery White",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "blinds_roller"
+  }
+}

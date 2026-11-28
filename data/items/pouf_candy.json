@@ -54,6 +54,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "stools_poufs",
+  "styles": [
+    "whimsical",
+    "playful"
+  ],
+  "searchTerms": [
+    "footstool",
+    "seat",
+    "hassock",
+    "sweet",
+    "sugar"
+  ],
+  "collection": "Gumdrop Land",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "pouf"

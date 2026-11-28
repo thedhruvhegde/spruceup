@@ -1,0 +1,70 @@
+{
+  "id": "porthole_mirror_yacht",
+  "name": "Yacht Porthole Mirror",
+  "family": "porthole_mirror",
+  "category": "wall_decor",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rim",
+    "glass"
+  ],
+  "defaultColors": {
+    "rim": "#C9A15A",
+    "glass": "#2F5D8A"
+  },
+  "materialOptions": {
+    "rim": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "glass": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "mirror",
+    "wall_art"
+  ],
+  "themeTags": {
+    "ocean": 0.8,
+    "luxury": 0.6,
+    "mirror": 0.6,
+    "modern": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "mirrors",
+  "styles": [
+    "luxury",
+    "coastal"
+  ],
+  "searchTerms": [
+    "looking glass"
+  ],
+  "collection": "Yacht Club",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "porthole_mirror"
+  }
+}

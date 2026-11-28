@@ -1,0 +1,80 @@
+{
+  "id": "dog_house_kids",
+  "name": "Playful Dog House",
+  "family": "dog_house",
+  "category": "props",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "walls",
+    "roof",
+    "door"
+  ],
+  "defaultColors": {
+    "walls": "#F25C54",
+    "roof": "#3FA7D6",
+    "door": "#2D5D7B"
+  },
+  "materialOptions": {
+    "walls": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "roof": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "door": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pet",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "pets": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pets",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "pet",
+    "cat",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "dog_house"
+  }
+}

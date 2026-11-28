@@ -1,0 +1,77 @@
+{
+  "id": "wreath_autumn",
+  "name": "Harvest Wreath",
+  "family": "wreath",
+  "category": "wall_decor",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "ring",
+    "bow"
+  ],
+  "defaultColors": {
+    "ring": "#C4622D",
+    "bow": "#8E3B2A"
+  },
+  "materialOptions": {
+    "ring": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bow": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "autumn": 1.0,
+    "holiday": 0.8,
+    "festive": 0.6,
+    "cozy": 0.5,
+    "plants": 0.3,
+    "rustic": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 75
+  },
+  "cost": {
+    "coins": 75
+  },
+  "subcategory": "banners",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "hanging",
+    "flag",
+    "banner"
+  ],
+  "collection": "Harvest Moon",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wreath"
+  }
+}

@@ -111,6 +111,19 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "kitchen",
+  "styles": [
+    "whimsical"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "appliance",
+    "cook",
+    "cake",
+    "sweet"
+  ],
+  "collection": "Sugar Bakery",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "counter"

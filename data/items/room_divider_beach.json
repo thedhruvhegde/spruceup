@@ -63,6 +63,18 @@
   "cost": {
     "coins": 275
   },
+  "subcategory": "dividers",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "screen",
+    "wall",
+    "partition",
+    "seaside",
+    "surf"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "room_divider"

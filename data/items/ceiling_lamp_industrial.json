@@ -71,6 +71,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "industrial"
+  ],
+  "searchTerms": [
+    "light",
+    "ceiling lamp"
+  ],
+  "collection": "Factory Loft",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "ceiling_lamp"

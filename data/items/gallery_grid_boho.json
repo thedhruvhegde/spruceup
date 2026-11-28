@@ -1,0 +1,82 @@
+{
+  "id": "gallery_grid_boho",
+  "name": "Boho Gallery Wall",
+  "family": "gallery_grid",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frames",
+    "prints",
+    "mats"
+  ],
+  "defaultColors": {
+    "frames": "#7E9A6A",
+    "prints": "#C27A4E",
+    "mats": "#F8EFE2"
+  },
+  "materialOptions": {
+    "frames": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "prints": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "mats": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "art": 1.0,
+    "boho": 1.0,
+    "cozy": 0.4,
+    "plants": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 100
+  },
+  "cost": {
+    "coins": 100
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "bohemian",
+    "rattan"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "gallery_grid"
+  }
+}

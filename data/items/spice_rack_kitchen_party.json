@@ -1,0 +1,70 @@
+{
+  "id": "spice_rack_kitchen_party",
+  "name": "Party Spice Rack",
+  "family": "spice_rack",
+  "category": "kitchen_bath",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "shelf",
+    "jars"
+  ],
+  "defaultColors": {
+    "shelf": "#E8875A",
+    "jars": "#5FAF6A"
+  },
+  "materialOptions": {
+    "shelf": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "jars": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "shelf"
+  ],
+  "themeTags": {
+    "kitchen": 1.0,
+    "festive": 0.4,
+    "colorful": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "kitchenware",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "coffee"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "spice_rack"
+  }
+}

@@ -123,6 +123,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "desks",
+  "styles": [
+    "scifi",
+    "retro"
+  ],
+  "searchTerms": [
+    "workstation",
+    "table",
+    "study",
+    "cyberpunk",
+    "glow"
+  ],
+  "collection": "Neon Nights",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "gaming_desk"

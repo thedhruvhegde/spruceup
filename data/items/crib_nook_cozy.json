@@ -94,6 +94,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kids_beds",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "bunk",
+    "sleep"
+  ],
+  "collection": "Rainy Sunday",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "crib_nook"

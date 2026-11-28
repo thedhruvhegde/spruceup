@@ -98,6 +98,17 @@
     "coins": 0
   },
   "variantOf": "bed_kids",
+  "subcategory": "beds",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bed"

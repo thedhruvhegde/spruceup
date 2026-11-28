@@ -58,6 +58,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind",
+    "fairytale",
+    "pixie"
+  ],
+  "collection": "Toadstool Village",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "curtain"

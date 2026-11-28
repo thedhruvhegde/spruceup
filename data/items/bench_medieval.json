@@ -74,6 +74,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "benches",
+  "styles": [
+    "fantasy",
+    "classic"
+  ],
+  "searchTerms": [
+    "seat",
+    "castle",
+    "knight"
+  ],
+  "collection": "Knight's Hall",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bench"

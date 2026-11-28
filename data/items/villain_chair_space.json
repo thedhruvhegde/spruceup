@@ -90,6 +90,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "armchairs",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "recliner",
+    "seat",
+    "galaxy"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "villain_chair"

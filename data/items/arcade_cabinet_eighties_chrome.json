@@ -77,6 +77,19 @@
     "coins": 0
   },
   "variantOf": "arcade_cabinet_eighties",
+  "subcategory": "tech_gaming",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "computer",
+    "screen",
+    "games",
+    "80s",
+    "synthwave"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "arcade_cabinet"

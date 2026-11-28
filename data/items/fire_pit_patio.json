@@ -1,0 +1,89 @@
+{
+  "id": "fire_pit_patio",
+  "name": "Patio Fire Pit",
+  "family": "fire_pit",
+  "category": "lighting",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "ring",
+    "stones",
+    "fire"
+  ],
+  "defaultColors": {
+    "ring": "#3B3A36",
+    "stones": "#4F7F6A",
+    "fire": "#FFD98A"
+  },
+  "materialOptions": {
+    "ring": [
+      "metal",
+      "wood"
+    ],
+    "stones": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "fire": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "fireplace",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "fire": 1.0,
+    "outdoor": 1.0,
+    "garden": 0.5,
+    "cozy": 0.4,
+    "summer": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": true
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "fireplaces",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "hearth",
+    "fireplace",
+    "outdoor",
+    "terrace"
+  ],
+  "collection": "Rooftop Terrace",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "fire_pit"
+  }
+}

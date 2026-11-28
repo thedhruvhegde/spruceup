@@ -62,6 +62,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "string_lights",
+  "styles": [
+    "seasonal",
+    "spooky"
+  ],
+  "searchTerms": [
+    "fairy lights",
+    "bulbs",
+    "trick or treat"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "string_lights"

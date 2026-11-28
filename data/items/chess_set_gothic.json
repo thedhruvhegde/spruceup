@@ -1,0 +1,77 @@
+{
+  "id": "chess_set_gothic",
+  "name": "Gothic Chess Set",
+  "family": "chess_set",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 0.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "pieces"
+  ],
+  "defaultColors": {
+    "board": "#D9C9C1",
+    "pieces": "#1C1014"
+  },
+  "materialOptions": {
+    "board": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "pieces": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "decor_small"
+  ],
+  "themeTags": {
+    "gothic": 1.0,
+    "gaming": 0.7,
+    "dark_wood": 0.5,
+    "spooky": 0.5,
+    "classic": 0.4,
+    "study": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "books_games",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "books",
+    "games",
+    "reading",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "chess_set"
+  }
+}

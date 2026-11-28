@@ -47,6 +47,10 @@ local Store = {
 		swatches = {} :: { string },
 		tutorialSeen = false,
 		loaded = false,
+		owned = {} :: { [string]: boolean }, -- wave 3: GetProfileView owned/packs/passes
+		packs = {} :: { [string]: boolean },
+		passes = {} :: { [string]: boolean },
+		judgeTier = nil :: number?,
 	},
 	settings = Settings.defaults(),
 	counts = { items = 0, lights = 0 },

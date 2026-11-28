@@ -1,0 +1,78 @@
+{
+  "id": "pillar_round_fantasy",
+  "name": "Enchanted Round Pillar",
+  "family": "pillar_round",
+  "category": "structure",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 10.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "shaft",
+    "capital"
+  ],
+  "defaultColors": {
+    "base": "#3A2A55",
+    "shaft": "#6A4C9C",
+    "capital": "#E8C25A"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "shaft": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "capital": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "classic": 0.5,
+    "stone": 0.5,
+    "arcane": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "columns",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "column",
+    "post",
+    "magic"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pillar_round"
+  }
+}

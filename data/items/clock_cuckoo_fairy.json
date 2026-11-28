@@ -1,0 +1,86 @@
+{
+  "id": "clock_cuckoo_fairy",
+  "name": "Fairy Cuckoo Clock",
+  "family": "clock_cuckoo",
+  "category": "wall_decor",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "house",
+    "face",
+    "roof"
+  ],
+  "defaultColors": {
+    "house": "#8FC9A0",
+    "face": "#FFF6FA",
+    "roof": "#4E6B4A"
+  },
+  "materialOptions": {
+    "house": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "face": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "roof": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "clock",
+    "wall_art"
+  ],
+  "themeTags": {
+    "clock": 1.0,
+    "fantasy": 1.0,
+    "cute": 0.5,
+    "vintage": 0.5,
+    "forest": 0.4,
+    "pastel": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 100
+  },
+  "cost": {
+    "coins": 100
+  },
+  "subcategory": "clocks",
+  "styles": [
+    "fantasy",
+    "whimsical",
+    "vintage"
+  ],
+  "searchTerms": [
+    "time",
+    "watch",
+    "fairytale",
+    "pixie"
+  ],
+  "collection": "Fairy Ring",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "clock_cuckoo"
+  }
+}

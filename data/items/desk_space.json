@@ -119,6 +119,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "desks",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "workstation",
+    "table",
+    "study",
+    "galaxy",
+    "stars"
+  ],
+  "collection": "Cosmic Voyage",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "desk"

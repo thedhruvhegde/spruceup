@@ -1,0 +1,75 @@
+{
+  "id": "mask_wall_jungle",
+  "name": "Jungle Wall Mask",
+  "family": "mask_wall",
+  "category": "wall_decor",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "face",
+    "paint"
+  ],
+  "defaultColors": {
+    "face": "#3F7F4A",
+    "paint": "#E8A33A"
+  },
+  "materialOptions": {
+    "face": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "paint": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "tropical": 1.0,
+    "art": 0.6,
+    "plants": 0.6,
+    "nature": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "nature"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "tropical",
+    "rainforest"
+  ],
+  "collection": "Jungle Canopy",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "mask_wall"
+  }
+}

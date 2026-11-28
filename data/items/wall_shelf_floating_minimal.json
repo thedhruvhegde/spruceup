@@ -74,6 +74,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "wall_shelves",
+  "styles": [
+    "minimal",
+    "modern"
+  ],
+  "searchTerms": [
+    "shelf",
+    "rack"
+  ],
+  "collection": "Quiet Room",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "wall_shelf_floating"

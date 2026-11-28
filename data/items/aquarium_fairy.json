@@ -64,6 +64,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curios",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity",
+    "fairytale",
+    "pixie"
+  ],
+  "collection": "Toadstool Village",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "aquarium"

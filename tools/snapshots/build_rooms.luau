@@ -36,6 +36,7 @@ local Canvas = require(SRC .. "Decor/Canvas")
 local Color = require(SRC .. "Decor/Color")
 local Lighting = require(SRC .. "Decor/Lighting")
 local Pipes = require(SRC .. "Decor/Pipes")
+local Finishes = require(SRC .. "Decor/Finishes")
 local ThemeMatch = require(SRC .. "Scoring/ThemeMatch")
 local Craft = require(SRC .. "Scoring/Craft")
 local CameraRig = require(SRC .. "Input/CameraRig")
@@ -142,6 +143,7 @@ local ROOMS = {
 		template = "square_small",
 		size = "L",
 		seed = 11,
+		heroCorner = 1,
 		ambient = { timeOfDay = 19, preset = "cozy" },
 		wall = {
 			paint = "#C99A6B",
@@ -267,7 +269,6 @@ local ROOMS = {
 			{ "auto", "tables", 2 },
 			{ "auto", "seating", 3 },
 			{ "auto", "lighting", 6 },
-			{ "auto", "beds", 1 },
 			{ "auto", "plants", 2 },
 			{ "auto", "textiles", 2 },
 			{ "auto", "props", 9 },
@@ -471,15 +472,17 @@ local ROOMS = {
 		},
 		plan = {
 			{ "auto", "rugs", 1 },
-			{ "auto", "plants", 9 },
-			{ "auto", "tables", 2 },
+			{ "auto", "plants", 14 },
+			{ "ids", { "counter_grandma", "table_round_tablecloth", "bench_spring" } },
+			{ "extra", "plants", 10 },
+			{ "auto", "tables", 3 },
 			{ "auto", "seating", 3 },
-			{ "auto", "storage", 2 },
-			{ "auto", "lighting", 4 },
-			{ "auto", "textiles", 1 },
-			{ "auto", "props", 8 },
-			{ "auto", "wall_decor", 2 },
-			{ "mounts", 12 },
+			{ "auto", "storage", 3 },
+			{ "auto", "lighting", 5 },
+			{ "auto", "textiles", 2 },
+			{ "auto", "props", 10 },
+			{ "auto", "wall_decor", 3 },
+			{ "mounts", 14 },
 		},
 	},
 	{
@@ -527,6 +530,7 @@ local ROOMS = {
 		template = "attic_slanted",
 		size = "M",
 		seed = 13,
+		heroCorner = 1,
 		ambient = { timeOfDay = 21, preset = "candlelit" },
 		wall = {
 			paint = "#3A3348",
@@ -747,8 +751,50 @@ function Placer.new(room, template, geo)
 		geo = geo,
 		deps = { catalog = catalog, template = template, limits = limits },
 		avoidWall = {}, -- [wallIndex] = { {x0,x1,y0,y1} } grid, canvases
+		doorZones = Placer.doorZones(geo),
 		log = {},
 	}, Placer)
+end
+
+-- A good builder keeps the doorway clear: a zone the door's width (+1 each side)
+-- and 10 grid (5 studs) deep in front of every door. (Placement/Validate itself has
+-- no doorway rule, so the game would accept items here.)
+function Placer.doorZones(geo)
+	local out = {}
+	for _, w in geo.walls do
+		for _, o in w.openings do
+			if o.kind == "door" then
+				local mid = Geometry.wallPoint(w, o.offset + o.width / 2)
+				local depth = 10
+				table.insert(out, {
+					cx = mid.x + w.normal.x * depth / 2,
+					cz = mid.z + w.normal.z * depth / 2,
+					ax = w.dir.x,
+					az = w.dir.z,
+					hw = o.width / 2 + 1,
+					hd = depth / 2,
+				})
+			end
+		end
+	end
+	return out
+end
+
+function Placer:blocksDoor(req)
+	if req.surface ~= "floor" then
+		return false
+	end
+	local def = catalog:get(req.itemId)
+	if isRug(def) then
+		return false
+	end
+	local sh = Validate.shapeOf(req, def, limits)
+	for _, z in self.doorZones do
+		if Grid.shapesOverlap(sh, z) then
+			return true
+		end
+	end
+	return false
 end
 
 function Placer:try(req)
@@ -783,13 +829,15 @@ function Placer:best(cands)
 	end)
 	local tried = 0
 	for _, c in cands do
-		tried += 1
-		if tried > 600 then
-			break
-		end
-		local ok, uid = self:try(c.req)
-		if ok then
-			return uid
+		if not self:blocksDoor(c.req) then
+			tried += 1
+			if tried > 600 then
+				break
+			end
+			local ok, uid = self:try(c.req)
+			if ok then
+				return uid
+			end
 		end
 	end
 	return nil
@@ -1364,16 +1412,13 @@ local function wallsExport(room, geo, dgeo)
 		end
 		local openings = {}
 		for _, o in w.openings do
-			table.insert(
-				openings,
-				{
-					kind = o.kind,
-					offset = o.offset * U,
-					width = o.width * U,
-					sill = o.sill * U,
-					height = o.height * U,
-				}
-			)
+			table.insert(openings, {
+				kind = o.kind,
+				offset = o.offset * U,
+				width = o.width * U,
+				sill = o.sill * U,
+				height = o.height * U,
+			})
 		end
 		local W, H = w.length * U, dw.height * U
 		local spec = WallSpec.wall(finish, W, H, { along = 0, bottom = 0, w = W, h = H }, rc, stamps)
@@ -1506,16 +1551,13 @@ local function pipesExport(room)
 			local shape = Pipes.shape(seg)
 			local first, last = shape.cells[1], shape.cells[#shape.cells]
 			if seg.kind == "straight" then
-				table.insert(
-					out,
-					{
-						kind = "cyl",
-						a = add(centre(first), dv(shape.ports[1].dir), u / 2),
-						b = add(centre(last), dv(shape.ports[2].dir), u / 2),
-						d = d,
-						color = color,
-					}
-				)
+				table.insert(out, {
+					kind = "cyl",
+					a = add(centre(first), dv(shape.ports[1].dir), u / 2),
+					b = add(centre(last), dv(shape.ports[2].dir), u / 2),
+					d = d,
+					color = color,
+				})
 			elseif seg.kind == "board" then
 				local long = dv(Pipes.rotate({ x = 1, y = 0, z = 0 }, seg.rotation))
 				local pd = dv(shape.ports[1].dir)
@@ -1523,17 +1565,45 @@ local function pipesExport(room)
 				local c0, c1 = centre(first), centre(last)
 				local mid = { (c0[1] + c1[1]) / 2, (c0[2] + c1[2]) / 2, (c0[3] + c1[3]) / 2 }
 				mid = add(mid, normal, -(u / 2 - rc.boardThickness / 2))
-				table.insert(
-					out,
-					{
-						kind = "board",
-						c = mid,
-						long = long,
-						up = normal,
-						size = { #shape.cells * u, rc.boardThickness, rc.boardDepth },
-						color = color,
-					}
-				)
+				table.insert(out, {
+					kind = "board",
+					c = mid,
+					long = long,
+					up = normal,
+					size = { #shape.cells * u, rc.boardThickness, rc.boardDepth },
+					color = color,
+				})
+			else
+				local c = centre(first)
+				local ports = shape.ports
+				local function cyl(a, b2, dd, col)
+					table.insert(out, { kind = "cyl", a = a, b = b2, d = dd, color = col or color })
+				end
+				local straightThrough = #ports == 2
+					and ports[1].dir.x == -ports[2].dir.x
+					and ports[1].dir.y == -ports[2].dir.y
+					and ports[1].dir.z == -ports[2].dir.z
+				if straightThrough then
+					cyl(add(c, dv(ports[1].dir), u / 2), add(c, dv(ports[2].dir), u / 2), d)
+				else
+					for _, port in ports do
+						cyl(c, add(c, dv(port.dir), u / 2), d)
+					end
+				end
+				if seg.kind == "elbow" or seg.kind == "tee" or seg.kind == "cross" then
+					table.insert(out, { kind = "ball", c = c, d = d * 1.25, color = color })
+				elseif seg.kind == "valve" then
+					local dir = dv(ports[1].dir)
+					local up = if math.abs(dir[2]) < 0.9 then { 0, 1, 0 } else { 1, 0, 0 }
+					cyl(c, add(c, up, u * 0.45), d * 0.4)
+					cyl(add(c, up, u * 0.4), add(c, up, u * 0.5), d * 2, "#B23A2E")
+				elseif seg.kind == "end_cap" then
+					local dir = dv(ports[1].dir)
+					cyl(add(c, dir, -u * 0.15), add(c, dir, u * 0.1), d * 1.3)
+				elseif seg.kind == "bracket" then
+					local dir = dv(ports[1].dir)
+					cyl(add(c, dir, -u / 2), add(c, dir, -(u / 2 - 0.08)), u * 0.7)
+				end
 			end
 		end
 	end
@@ -1555,8 +1625,17 @@ local function cameraPoses(geo, room)
 	for k = 0, 3 do
 		poses["corner" .. k] = CameraRig.preset("corner", bounds, cfg, { corner = k })
 	end
+	-- the corner preset after a few pinch-zooms in (still clamped by CameraRig.clamp)
+	for k = 0, 3 do
+		local z = CameraRig.copy(poses["corner" .. k])
+		z.distance *= 0.8
+		poses["cornerzoom" .. k] = CameraRig.clamp("corner", z, bounds, cfg)
+	end
 	poses.top = CameraRig.preset("top", bounds, cfg, { aspect = 16 / 9 })
-	poses.showcase = CameraRig.preset("showcase", bounds, cfg, {})
+	local hero = (room.__hero or 0) % 4
+	poses.hero = CameraRig.copy(poses["cornerzoom" .. hero])
+	poses.heroCorner = hero
+	poses.showcase = CameraRig.preset("showcase", bounds, cfg, { from = poses["corner" .. hero] })
 	-- walk: stand near the door wall looking across the room toward the far corner
 	local cx, cz = (bounds.minX + bounds.maxX) / 2, (bounds.minZ + bounds.maxZ) / 2
 	local fx, fz =
@@ -1567,7 +1646,21 @@ local function cameraPoses(geo, room)
 	local walk = CameraRig.preset("walk", bounds, cfg, { from = from })
 	walk.pitch = math.rad(-8) -- looking slightly down, within walkMin/MaxPitch
 	poses.walk = CameraRig.clamp("walk", walk, bounds, cfg)
+	-- "wall" mode facing the painted canvas (ViewCamera.wallFor + CameraRig.wallPose), phone landscape
+	local cw = room.canvases and room.canvases[1]
+	if cw then
+		local w = geo.walls[cw.wallIndex]
+		poses.wall = CameraRig.wallPose({
+			a = { x = w.a.x * U, z = w.a.z * U },
+			b = { x = w.b.x * U, z = w.b.z * U },
+			normal = { x = w.normal.x, z = w.normal.z },
+			height = math.min(w.height, w.heightEnd) * U,
+		}, bounds, cfg, 844 / 390)
+	end
 	for name, p in poses do
+		if type(p) ~= "table" then
+			continue
+		end
 		p.position = CameraRig.position(p)
 		p.look = CameraRig.look(p.yaw, p.pitch)
 	end
@@ -1636,6 +1729,43 @@ for _, spec in ROOMS do
 		if step[1] == "auto" then
 			for _, def in pickAuto(theme, step[2], step[3], used) do
 				placeDef(def, step[2])
+			end
+		elseif step[1] == "ids" then
+			for _, id in step[2] do
+				placeDef(assert(catalog:get(id), id), "pick")
+			end
+		elseif step[1] == "extra" then
+			-- more of the best on-theme items of a category (a second copy at most)
+			local pool = {}
+			for _, def in catalog:all() do
+				if
+					def.category == step[2]
+					and EARN[def.unlock.type]
+					and RemixSeed.relevance(def, theme) > 0
+				then
+					table.insert(pool, { def = def, s = RemixSeed.relevance(def, theme) })
+				end
+			end
+			table.sort(pool, function(a, b)
+				if a.s ~= b.s then
+					return a.s > b.s
+				end
+				return a.def.id < b.def.id
+			end)
+			local n = 0
+			for _, e in pool do
+				if n >= step[3] then
+					break
+				end
+				local have = 0
+				for _, it in room.items do
+					if it.itemId == e.def.id then
+						have += 1
+					end
+				end
+				if have < 2 and placeDef(e.def, "extra") then
+					n += 1
+				end
 			end
 		elseif step[1] == "mounts" then
 			-- small mountable items (books, candles, potted plants...) on shelves and tables
@@ -1738,7 +1868,9 @@ for _, spec in ROOMS do
 		end
 		hf.rows[j + 1] = row
 	end
+	room.__hero = spec.heroCorner
 	local poses, camBounds, camCfg = cameraPoses(geo, room)
+	room.__hero = nil
 	local look = Presets.resolve(visuals, theme, "build", { themes = themes })
 	local amb = decor.lighting.presets[room.ambient.preset] or decor.lighting.presets.custom
 	local data = {
@@ -1804,17 +1936,264 @@ for _, spec in ROOMS do
 			print("    " .. line)
 		end
 	end
-	table.insert(
-		index,
-		{
-			id = spec.id,
-			theme = spec.theme,
-			template = spec.template,
-			items = room.itemCount,
-			lights = room.lightCount,
-			themeMatch = tm.total,
-			craft = craft,
-		}
-	)
+	table.insert(index, {
+		id = spec.id,
+		theme = spec.theme,
+		template = spec.template,
+		items = room.itemCount,
+		lights = room.lightCount,
+		themeMatch = tm.total,
+		craft = craft,
+	})
 end
 fs.writeFile(OUT .. "/index.json", serde.encode("json", index, true))
+
+-- ------------------------------------------------------------ element sheet data
+-- Every swatch below goes through the same Decor ops / pure modules as the rooms.
+do
+	local LightFx = require(SRC .. "Decor/LightFx")
+	local els = { walls = {}, floors = {}, canvases = {}, lights = {}, pipes = {}, temperature = {} }
+	local rc = decor.render
+	local W, H = 6, 4.5 -- studs, one wall swatch
+	local base = {
+		paint = "#F3E3CF",
+		patternColor = "#C9785B",
+		secondColor = "#7FA38A",
+		patternScale = 1,
+		wainscoting = false,
+		baseboard = false,
+		crownMolding = false,
+	}
+	local function wallSwatch(name, patch)
+		local f = table.clone(base)
+		for k, v in patch do
+			f[k] = v
+		end
+		local ok, why = Finishes.validateWall2(f, decor.finishes, stamps)
+		assert(ok, name .. ": " .. tostring(why))
+		table.insert(
+			els.walls,
+			{
+				name = name,
+				paint = ok.paint,
+				spec = WallSpec.wall(ok, W, H, { along = 0, bottom = 0, w = W, h = H }, rc, stamps),
+			}
+		)
+	end
+	for _, p in decor.finishes.wall2.patterns do
+		wallSwatch(p, { pattern = p })
+	end
+	wallSwatch(
+		"two-tone (split)",
+		{ pattern = "plain", treatment = "split", secondColor = "#7FA38A", splitHeight = 0.4 }
+	)
+	wallSwatch(
+		"ombre",
+		{ pattern = "plain", treatment = "ombre", paint = "#F6D186", secondColor = "#D9825B" }
+	)
+	wallSwatch(
+		"stencil (heart)",
+		{ pattern = "plain", stencil = "heart", stencilSpacing = 6, patternColor = "#E07A5F" }
+	)
+	wallSwatch(
+		"split + stripes",
+		{
+			pattern = "stripes",
+			treatment = "split",
+			secondColor = "#F6EFE6",
+			splitHeight = 0.45,
+			patternColor = "#7FA38A",
+		}
+	)
+	wallSwatch(
+		"ombre + polka",
+		{
+			pattern = "polka",
+			treatment = "ombre",
+			paint = "#A3C4DC",
+			secondColor = "#2E3F6E",
+			patternColor = "#FFFFFF",
+		}
+	)
+
+	-- floors: a 10 x 7 stud room (square_small S polygon clipped by the real Decor floor maths)
+	local fTemplate = templates.square_small
+	local fRoom = State.new(1, "square_small", "S", fTemplate)
+	local fGeo = Geometry.cached(fTemplate, "S", nil, limits)
+	local fctx = decorCtx(fRoom, fGeo)
+	local function floorSwatch(name, finish)
+		fRoom.floor = Finishes.defaultFloor(decor.finishes)
+		local ok, why = Ops.setFloorFinish2(fRoom, { finish = finish }, fctx)
+		assert(ok, name .. ": " .. tostring(why))
+		local fe = floorExport(fRoom, fGeo)
+		fe.name = name
+		table.insert(els.floors, fe)
+	end
+	floorSwatch(
+		"planks",
+		{ style = "planks", color = "#B98A5E", material = { material = "wood", wood = "oak" } }
+	)
+	floorSwatch(
+		"herringbone",
+		{ style = "herringbone", color = "#9C6B45", material = { material = "wood", wood = "walnut" } }
+	)
+	floorSwatch("tiles", { style = "tiles", color = "#E9E4DA", material = { material = "tile" } })
+	floorSwatch("stone", { style = "stone", color = "#A89C8C", material = { material = "stone" } })
+	floorSwatch("carpet", { style = "carpet", color = "#7FA38A", material = { material = "fabric" } })
+	floorSwatch("concrete", { style = "concrete", color = "#B8B4AC", material = { material = "stone" } })
+	floorSwatch(
+		"checker + border",
+		{
+			style = "tiles",
+			color = "#F5EFE6",
+			material = { material = "tile" },
+			pattern = "checker",
+			patternColor = "#2E3F6E",
+			border = { color = "#C9A227", width = 0.5, inset = 0.5 },
+		}
+	)
+	floorSwatch(
+		"terrazzo",
+		{
+			style = "stone",
+			color = "#EDE3D6",
+			material = { material = "stone" },
+			pattern = "terrazzo",
+			patternColor = "#D9825B",
+		}
+	)
+	floorSwatch(
+		"chevron",
+		{
+			style = "planks",
+			color = "#C49A6C",
+			material = { material = "wood", wood = "oak" },
+			pattern = "chevron",
+			patternColor = "#8B5E3C",
+		}
+	)
+
+	-- canvases: one 32 x 32 canvas per palette set, painted with stamps in ONE CanvasBatch
+	local cRoom = State.new(1, "square_small", "M", fTemplate)
+	local cGeo = Geometry.cached(fTemplate, "M", nil, limits)
+	local cctx = decorCtx(cRoom, cGeo)
+	local sets = {
+		{
+			"classic",
+			9,
+			{ { "rainbow", 16, 9 }, { "cloud", 8, 22 }, { "cat_face", 22, 22 }, { "sparkle", 5, 4 } },
+		},
+		{
+			"pastel_dream",
+			10,
+			{ { "fantasy_unicorn", 16, 15 }, { "heart", 5, 5 }, { "star", 27, 5 }, { "flower", 26, 26 } },
+		},
+		{
+			"ocean_deep",
+			9,
+			{
+				{ "ocean_octopus", 16, 17 },
+				{ "ocean_fish", 6, 6 },
+				{ "ocean_shell", 27, 27 },
+				{ "ocean_wave", 5, 27 },
+			},
+		},
+		{
+			"cosmic_night",
+			1,
+			{
+				{ "space_astronaut", 16, 16 },
+				{ "space_planet", 26, 6 },
+				{ "star", 5, 26 },
+				{ "space_comet", 7, 6 },
+			},
+		},
+	}
+	for i, s in sets do
+		local ops = { { op = "fill", at = { 0, 0 }, paletteIndex = s[2] } }
+		for _, st in s[3] do
+			table.insert(ops, { op = "stamp", stampId = st[1], at = { st[2], st[3] } })
+		end
+		local ok, why = Ops.canvasBatch(cRoom, { wallIndex = i, ops = ops, palette = s[1] }, cctx)
+		assert(ok, "canvas " .. s[1] .. ": " .. tostring(why))
+	end
+	for i, cv in canvasesExport(cRoom, cctx.geometry) do
+		cv.name = sets[i][1]
+		table.insert(els.canvases, cv)
+	end
+
+	-- light animations: LightFx.factor sampled over 4 s for 5 lights in a row (index drives chase)
+	local fx = decor.lighting.fx
+	for _, anim in fx.anims do
+		local rows = {}
+		for idx = 1, 5 do
+			local samples = {}
+			for k = 0, 79 do
+				table.insert(samples, LightFx.factor(anim, 1, k * 0.05, idx * 11, idx, fx.minFactor))
+			end
+			rows[idx] = samples
+		end
+		table.insert(els.lights, { anim = anim, rows = rows })
+	end
+	for k = 0, 20 do
+		table.insert(els.temperature, Lighting.temperatureToHex(k / 20, decor.lighting.temperatureStops))
+	end
+	els.presets = {}
+	for _, name in { "cozy", "bright", "moody", "neon", "candlelit" } do
+		local p = decor.lighting.presets[name]
+		table.insert(els.presets, {
+			name = name,
+			color = if p.colors
+				then p.colors[1]
+				elseif p.temperature then Lighting.temperatureToHex(
+					p.temperature,
+					decor.lighting.temperatureStops
+				)
+				else "#FFFFFF",
+			colors = p.colors,
+			ambient = p.ambient,
+		})
+	end
+
+	-- pipe kit: a wall-mounted two-shelf unit made of every segment kind, through Ops.pipe
+	local pRoom = State.new(1, "square_small", "S", fTemplate)
+	local pctx = decorCtx(pRoom, fGeo)
+	local segs = {
+		{ kind = "end_cap", cell = { x = 4, y = 0, z = 1 }, rotation = { 0, 0, 3 } }, -- port -X rotated to point up
+		{ kind = "straight", length = 3, cell = { x = 4, y = 1, z = 1 }, rotation = { 0, 0, 1 } },
+		{ kind = "valve", cell = { x = 4, y = 4, z = 1 }, rotation = { 0, 0, 1 } },
+		{ kind = "tee", cell = { x = 4, y = 5, z = 1 }, rotation = { 1, 0, 1 } }, -- ports down, up, +X
+		{ kind = "straight", length = 4, cell = { x = 5, y = 5, z = 1 }, rotation = { 0, 0, 0 } },
+		{ kind = "elbow", cell = { x = 9, y = 5, z = 1 }, rotation = { 3, 0, 0 } }, -- ports -X, up
+		{ kind = "board", length = 6, cell = { x = 4, y = 6, z = 1 }, rotation = { 0, 0, 0 } },
+	}
+	local sid
+	for i, sg in segs do
+		local ok, why = Ops.pipe(pRoom, { op = "add", structureId = sid, segment = sg }, pctx)
+		if not ok then
+			print("  element pipe seg " .. i .. " (" .. sg.kind .. ") rejected: " .. tostring(why))
+		elseif sid == nil then
+			sid = pRoom.pipes[#pRoom.pipes].id
+		end
+	end
+	if sid then
+		Ops.pipe(
+			pRoom,
+			{ op = "set_finish", structureId = sid, finish = { material = "metal" }, color = "#B87333" },
+			pctx
+		)
+	end
+	els.pipes = pipesExport(pRoom)
+	els.pipeStructures = pRoom.pipes
+	-- the shelf from the cozy cabin as well
+	fs.writeFile(OUT .. "/elements.json", serde.encode("json", els, false))
+	print(
+		string.format(
+			"elements: %d wall swatches, %d floors, %d canvases, %d pipe primitives",
+			#els.walls,
+			#els.floors,
+			#els.canvases,
+			#els.pipes
+		)
+	)
+end

@@ -30,7 +30,8 @@ local fakeRun = {
 	end,
 }
 
-local modules = { Config = Config, Shapes = Shapes, MaterialMap = MaterialMap }
+local Patterns = require("../../src/shared/Catalog/Patterns")
+local modules = { Config = Config, Shapes = Shapes, MaterialMap = MaterialMap, Patterns = Patterns }
 local function fakeChild(name)
 	return { Name = name }
 end
@@ -119,8 +120,9 @@ for _, def in Config.items() do
 			for _, d in model:GetDescendants() do
 				if
 					d:IsA("BasePart")
-					and d.Material == roblox.Enum.Material.Neon
 					and d:GetAttribute("Emissive")
+					and d:GetAttribute("Lit")
+					and (d.Material == roblox.Enum.Material.Neon or d:GetAttribute("SoftGlow"))
 				then
 					anyNeon = true
 				end
@@ -170,6 +172,32 @@ for _, def in Config.items() do
 		parts += #model:GetDescendants()
 		count += 1
 	end
+end
+-- wave 3: slot print fallback (assetId 0 -> tint + attributes) and glass looks
+do
+	local def = Config.items().sofa_round_cozy
+	local m = Builder.build(def, {
+		uid = 9,
+		colors = {},
+		materials = {},
+		patterns = { cushion = { id = "stripes", color = "#FF0000", scale = 1 } },
+	})
+	local c = m:FindFirstChild("cushion")
+	local bp = if c:IsA("BasePart") then c else c:FindFirstChildWhichIsA("BasePart")
+	assert(bp:GetAttribute("Pattern") == "stripes", "pattern attribute")
+	assert(
+		bp.Color:ToHex():upper() ~= string.upper(string.sub(def.defaultColors.cushion, 2)),
+		"pattern tint shift"
+	)
+	local aq = Config.items().aquarium_ocean
+	local g = Builder.build(
+		aq,
+		{ uid = 10, colors = {}, materials = { water = { material = "glass", glass = "frosted" } } }
+	)
+	local w = g:FindFirstChild("water")
+	local wp = if w:IsA("BasePart") then w else w:FindFirstChildWhichIsA("BasePart")
+	assert(wp:GetAttribute("Glass") == "frosted", "glass attribute")
+	assert(wp.Material == roblox.Enum.Material.SmoothPlastic, "frosted glass material")
 end
 -- approved mesh that cannot be loaded falls back to procedural geometry
 local approved = table.clone(Config.items().sofa_round_cozy)

@@ -1,0 +1,81 @@
+{
+  "id": "scarecrow_rustic",
+  "name": "Rustic Scarecrow",
+  "family": "scarecrow",
+  "category": "props",
+  "footprint": [
+    2.0,
+    1.0
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "hat",
+    "straw"
+  ],
+  "defaultColors": {
+    "body": "#A0703F",
+    "hat": "#4A3222",
+    "straw": "#6E8B4E"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "hat": [
+      "metal",
+      "wood"
+    ],
+    "straw": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "autumn": 1.0,
+    "rustic": 1.0,
+    "wood": 0.7,
+    "cozy": 0.4,
+    "halloween": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "subcategory": "seasonal_decor",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "holiday",
+    "decoration",
+    "festive"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "scarecrow"
+  }
+}

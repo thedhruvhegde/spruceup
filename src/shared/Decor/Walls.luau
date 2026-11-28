@@ -28,7 +28,20 @@
 	  Walls.fitCanvas(wall, scales, canvasSize, gridUnit, cfg, avoid?) -> (origin?, scale?)
 ]]
 
-export type Opening = { along: number, width: number, sill: number, height: number, kind: string }
+-- offset: template-direction offset (Room/Geometry order, used for window slot
+-- numbering); finish: the template's WindowFinish, if any (wave 3).
+export type Opening = {
+	along: number,
+	width: number,
+	sill: number,
+	height: number,
+	kind: string,
+	offset: number?,
+	finish: any?,
+}
+-- Ceiling window slot (Rooms adds these to Room/Geometry as geo.skylights):
+-- rect min corner (x, z), size (width along x, depth along z), ceiling height, grid units.
+export type Skylight = { x: number, z: number, width: number, depth: number, height: number, finish: any? }
 export type WallSpan = {
 	index: number,
 	a: { number }, -- {x, z} left end (seen from inside)
@@ -39,7 +52,12 @@ export type WallSpan = {
 	flipped: boolean,
 	openings: { Opening },
 }
-export type Geometry = { polygon: { { number } }, height: number, walls: { WallSpan } }
+export type Geometry = {
+	polygon: { { number } },
+	height: number,
+	walls: { WallSpan },
+	skylights: { Skylight }?,
+}
 export type Rect2 = { x0: number, y0: number, x1: number, y1: number }
 export type FitCfg = { defaultUpFraction: number, minUpGrid: number, fitStepGrid: number }
 
@@ -166,6 +184,8 @@ function Walls.fromTemplate(template: any, size: string, tweaks: any?): Geometry
 						sill = s.sill or 0,
 						height = s.height,
 						kind = s.kind,
+						offset = s.offset,
+						finish = s.finish,
 					})
 				end
 			end
@@ -209,6 +229,8 @@ function Walls.fromRoomGeometry(geo: any): Geometry
 				sill = o.sill or 0,
 				height = o.height,
 				kind = o.kind,
+				offset = o.offset,
+				finish = o.finish,
 			})
 		end
 		table.insert(walls, {
@@ -222,7 +244,23 @@ function Walls.fromRoomGeometry(geo: any): Geometry
 			openings = openings,
 		})
 	end
-	return { polygon = poly, height = geo.ceilingHeight or 0, walls = walls }
+	local skylights: { Skylight }? = nil
+	local src = geo.skylights or geo.ceilingSlots
+	if type(src) == "table" then
+		local list: { Skylight } = {}
+		for _, k in src do
+			table.insert(list, {
+				x = k.x,
+				z = k.z,
+				width = k.width,
+				depth = k.depth,
+				height = k.height or geo.ceilingHeight or 0,
+				finish = k.finish,
+			})
+		end
+		skylights = list
+	end
+	return { polygon = poly, height = geo.ceilingHeight or 0, walls = walls, skylights = skylights }
 end
 
 -- Best available Decor Geometry for a room:

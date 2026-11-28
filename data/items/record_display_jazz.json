@@ -1,0 +1,73 @@
+{
+  "id": "record_display_jazz",
+  "name": "Jazz Record Wall",
+  "family": "record_display",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "records",
+    "labels"
+  ],
+  "defaultColors": {
+    "records": "#1A1218",
+    "labels": "#D4A93A"
+  },
+  "materialOptions": {
+    "records": [
+      "metal",
+      "wood"
+    ],
+    "labels": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "luxury": 0.6,
+    "velvet": 0.5,
+    "retro": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "luxury",
+    "retro"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "lounge",
+    "velvet"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "record_display"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "track_light_cafe",
+  "name": "Café Track Light",
+  "family": "track_light",
+  "category": "lighting",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rail",
+    "heads",
+    "bulbs"
+  ],
+  "defaultColors": {
+    "rail": "#3B2A20",
+    "heads": "#8A5A3C",
+    "bulbs": "#FFC98A"
+  },
+  "materialOptions": {
+    "rail": [
+      "metal",
+      "wood"
+    ],
+    "heads": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulbs": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "coffee": 1.0,
+    "cozy": 0.5,
+    "modern": 0.5,
+    "kitchen": 0.3
+  },
+  "light": {
+    "kind": "spot",
+    "defaultColor": "#FFC98A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 125
+  },
+  "cost": {
+    "coins": 125
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "pendant",
+    "ceiling lamp",
+    "coffee"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "track_light"
+  }
+}

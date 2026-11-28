@@ -63,6 +63,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "whimsical",
+    "seasonal"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "pot",
+    "heart",
+    "love"
+  ],
+  "collection": "Sweetheart",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "flower_vase"

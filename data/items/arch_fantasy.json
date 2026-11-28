@@ -56,6 +56,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "arches",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "doorway",
+    "magic"
+  ],
+  "collection": "Enchanted Keep",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "arch"

@@ -1,0 +1,68 @@
+{
+  "id": "pet_bowl_modern",
+  "name": "Sleek Pet Bowl",
+  "family": "pet_bowl",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bowl",
+    "food"
+  ],
+  "defaultColors": {
+    "bowl": "#E8E4DE",
+    "food": "#2F6F73"
+  },
+  "materialOptions": {
+    "bowl": [
+      "glass",
+      "plastic"
+    ],
+    "food": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pet"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "pets": 0.8,
+    "minimal": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pets",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "cat",
+    "dog"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pet_bowl"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "rug_oval_cottage",
+  "name": "Cottage Oval Rug",
+  "family": "rug_oval",
+  "category": "rugs",
+  "footprint": [
+    6.0,
+    4.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "pattern",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#C9A0A8",
+    "pattern": "#7F9A6A",
+    "border": "#FFFAF2"
+  },
+  "materialOptions": {
+    "field": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "pattern": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "border": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "rug": 1.0,
+    "cozy": 0.6,
+    "floral": 0.6,
+    "vintage": 0.6,
+    "garden": 0.3,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "rugs",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "runner",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "collection": "Cottagecore",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_oval"
+  }
+}

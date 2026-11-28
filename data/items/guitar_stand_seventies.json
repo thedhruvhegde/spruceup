@@ -62,6 +62,18 @@
   "cost": {
     "coins": 225
   },
+  "subcategory": "music",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "70s"
+  ],
+  "collection": "Shag Lounge",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "guitar_stand"

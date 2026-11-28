@@ -1,0 +1,63 @@
+{
+  "id": "spring_egg_hunt",
+  "title": "A Spring Egg Hunt",
+  "blurb": "Painted eggs, blossoms and a bunny-sized picnic.",
+  "family": "seasonal",
+  "requiredTags": {
+    "spring": 1.0,
+    "pastel": 0.7,
+    "garden": 0.5
+  },
+  "bonusTags": {
+    "floral": 0.3,
+    "outdoor": 0.3
+  },
+  "offThemeTags": {
+    "spooky": -0.5,
+    "winter": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        90,
+        140
+      ],
+      [
+        320,
+        350
+      ],
+      [
+        45,
+        60
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.6,
+      0.95
+    ],
+    "warmth": [
+      0.45,
+      0.8
+    ]
+  },
+  "difficulty": 1,
+  "template": "hex_gazebo",
+  "availability": {
+    "recurring": {
+      "month": 3,
+      "dayFrom": 20,
+      "monthTo": 4,
+      "dayTo": 30
+    }
+  },
+  "twists": [
+    "flower_power",
+    "think_pink"
+  ]
+}

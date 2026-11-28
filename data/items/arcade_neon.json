@@ -68,6 +68,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tech_gaming",
+  "styles": [
+    "scifi",
+    "retro"
+  ],
+  "searchTerms": [
+    "computer",
+    "screen",
+    "games",
+    "cyberpunk",
+    "glow"
+  ],
+  "collection": "Neon Nights",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "arcade"

@@ -99,6 +99,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "fireplaces",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "hearth"
+  ],
+  "collection": "Grand Library",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "fireplace"

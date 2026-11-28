@@ -63,6 +63,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "toys",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids",
+    "80s",
+    "synthwave"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "toy_blocks"

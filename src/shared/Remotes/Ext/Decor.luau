@@ -43,6 +43,21 @@ local FLOOR_PATTERNS = {
 	"scallop",
 }
 local FLOOR_STYLES = { "planks", "herringbone", "tiles", "carpet", "concrete", "stone" }
+local WINDOW_STYLES = {
+	"classic",
+	"grid",
+	"arched",
+	"round",
+	"bay",
+	"french",
+	"stained",
+	"shuttered",
+	"slim_modern",
+	"gothic",
+	"skylight",
+}
+local GLASS_TYPES = { "clear", "frosted", "tinted", "stained", "rippled", "mirror", "smoked", "rainbow" }
+local WINDOW_TREATMENTS = { "none", "curtains", "blinds", "shutters", "valance" }
 local LIGHT_ANIMS = { "none", "flicker", "pulse", "chase", "twinkle" }
 
 local materialChoice = Guard.struct({
@@ -157,6 +172,44 @@ local defs: { [string]: any } = {
 		}),
 		notes = "Patch merged onto the current floor (Finishes.mergeFloor + validateFloor2). "
 			.. "border.enabled = false removes the inlay. Material unlocks are checked like SetFloorFinish.",
+	},
+	-- ===== wave 3
+	SetWindowFinish = {
+		kind = "Function",
+		direction = "ClientToServer",
+		payload = "{ slot: 1..16, finish: WindowFinish } -> OpResult",
+		phases = BUILD_PHASES,
+		rate = { capacity = 10, refillPerSecond = 4 },
+		schema = Guard.struct({
+			slot = Guard.int(1, 16),
+			finish = Guard.struct({
+				style = Guard.enum(WINDOW_STYLES),
+				glass = Guard.enum(GLASS_TYPES),
+				frameColor = Guard.hexColor,
+				tint = Guard.optional(Guard.hexColor),
+				treatment = Guard.optional(Guard.enum(WINDOW_TREATMENTS)),
+				treatmentColor = Guard.optional(Guard.hexColor),
+			}),
+		}),
+		notes = "Writes room.windows[slot] through Room:apply (undoable). Slots are numbered by "
+			.. "Decor/Windows.slots(geometry): wall windows in wall order then offset, then skylights. "
+			.. "'skylight' style only (and only it) fits ceiling slots; skylights take no treatment.",
+	},
+	SetSlotPattern = {
+		kind = "Function",
+		direction = "ClientToServer",
+		payload = "{ uid, slot, pattern: PatternId | 'none', color: HexColor?, scale: 0.5..2? } -> OpResult",
+		phases = BUILD_PHASES,
+		rate = { capacity = 20, refillPerSecond = 8 },
+		schema = Guard.struct({
+			uid = uid,
+			slot = Guard.string(32, "^[a-z][a-z0-9_]*$"),
+			pattern = Guard.id,
+			color = Guard.optional(Guard.hexColor),
+			scale = Guard.optional(Guard.number(0.5, 2)),
+		}),
+		notes = "Slot must be in ItemDef.colorSlots; pattern must be a data/patterns.json id (Art) "
+			.. "or 'none' (removes it); color is required unless 'none'. Writes PlacedItem.patterns[slot]; undoable.",
 	},
 	SetLightFx = {
 		kind = "Function",

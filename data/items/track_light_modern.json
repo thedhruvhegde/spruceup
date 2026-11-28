@@ -1,0 +1,82 @@
+{
+  "id": "track_light_modern",
+  "name": "Sleek Track Light",
+  "family": "track_light",
+  "category": "lighting",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rail",
+    "heads",
+    "bulbs"
+  ],
+  "defaultColors": {
+    "rail": "#2E2E33",
+    "heads": "#E8E4DE",
+    "bulbs": "#FFE2B8"
+  },
+  "materialOptions": {
+    "rail": [
+      "metal",
+      "wood"
+    ],
+    "heads": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulbs": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "minimal": 0.5
+  },
+  "light": {
+    "kind": "spot",
+    "defaultColor": "#FFE2B8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "pendant",
+    "ceiling lamp"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "track_light"
+  }
+}

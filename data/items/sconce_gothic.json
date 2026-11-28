@@ -72,6 +72,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "wall_lights",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "light",
+    "wall lamp",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "sconce"

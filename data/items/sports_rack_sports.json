@@ -1,0 +1,75 @@
+{
+  "id": "sports_rack_sports",
+  "name": "Champion Sports Rack",
+  "family": "sports_rack",
+  "category": "props",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rack",
+    "balls",
+    "bats"
+  ],
+  "defaultColors": {
+    "rack": "#2A2A2A",
+    "balls": "#E8582F",
+    "bats": "#2F5DA8"
+  },
+  "materialOptions": {
+    "rack": [
+      "metal",
+      "wood"
+    ],
+    "balls": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bats": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "storage"
+  ],
+  "themeTags": {
+    "sports": 1.0,
+    "colorful": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "sports",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "gym",
+    "fitness"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "sports_rack"
+  }
+}

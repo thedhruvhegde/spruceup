@@ -1,0 +1,76 @@
+{
+  "id": "shield_crest_gothic",
+  "name": "Gothic Crest Shield",
+  "family": "shield_crest",
+  "category": "wall_decor",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "shield",
+    "crest"
+  ],
+  "defaultColors": {
+    "shield": "#4A1F2E",
+    "crest": "#B89B5E"
+  },
+  "materialOptions": {
+    "shield": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "crest": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "gothic": 1.0,
+    "medieval": 1.0,
+    "dark_wood": 0.5,
+    "spooky": 0.5,
+    "fantasy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "shield_crest"
+  }
+}

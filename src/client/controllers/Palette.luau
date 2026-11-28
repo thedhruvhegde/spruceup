@@ -22,6 +22,11 @@
 	new patterns, floor patterns + inlay borders and a Pipe kit button
 	(PipeKit controller); light items get FX (anim + speed, perk light_anim).
 	Palette.CollapsedChanged(collapsed), Palette:isCollapsed(), Palette:wallCount().
+	Wave 3: the Items tab hosts the Inventory controller; the sheet has peek /
+	half / full snap points (drag the header grabber, or the ▲▼ button cycles
+	them: also the gamepad path). Palette:setSnap(s), Palette:getSnap(),
+	Palette:getFrame(). Room view adds Windows (style, glass, frame, tint,
+	treatment) and the item context adds slot prints (patterns).
 	Floating column (thumb side): undo, redo, rotate room view, room name.
 	Gamepad: Y (via Input/Build.RadialRequested) opens the radial menu;
 	View/Select button jumps into the palette. LB/RB stay with Input (view turn).
@@ -86,6 +91,7 @@ local state = {
 	tab = "seating",
 	query = "",
 	collapsed = false,
+	snap = "half", -- wave 3 bottom sheet: "peek" | "half" | "full"
 	selectedUid = nil :: number?,
 	slot = nil :: string?,
 	lastCatalogId = nil :: string?,
@@ -587,6 +593,9 @@ end
 -- ------------------------------------------------------------------ items view
 
 function Palette:refreshGrid()
+	if refs.inventoryMounted then
+		return -- the Inventory controller owns the Items tab
+	end
 	gridMaid:clean()
 	local grid = refs.grid
 	local items = allItems()
@@ -987,6 +996,72 @@ function Palette:showContext(uid: number?)
 		add(swatchGrid.instance)
 		add(sectionLabel(view, "Material", 6))
 		renderSlot()
+
+		-- wave 3: fabric/surface print for the current slot (data/patterns.json)
+		local prints = Palette.patternList()
+		add(sectionLabel(view, "Print", 9))
+		if #prints == 0 then
+			add(EmptyState.new("patterns", { parent = view, layoutOrder = 10 }))
+		else
+			local function curPattern(): any
+				local cur = placed(uid)
+				return cur and cur.patterns and cur.patterns[state.slot :: string]
+			end
+			local pp = curPattern()
+			local pr = {
+				id = pp and pp.id or "none",
+				color = pp and pp.color or "#FFFFFF",
+				scale = pp and pp.scale or 1,
+			}
+			local function send()
+				local slot = state.slot :: string
+				task.spawn(viaDecor, "setSlotPattern", { uid, slot, pr.id, pr.color, pr.scale }, function()
+					return remote(
+						"SetSlotPattern",
+						{ uid = uid, slot = slot, pattern = pr.id, color = pr.color, scale = pr.scale }
+					)
+				end)
+			end
+			local ids = { "none" }
+			for _, p in prints do
+				table.insert(ids, p.id)
+			end
+			add(choiceRow(view, 10, ids, pr.id, function(id)
+				pr.id = id
+				send()
+			end).instance)
+			add(ColorSwatchGrid.new({
+				title = "Print colour",
+				colors = tokens().palette.curatedSwatches,
+				selected = pr.color,
+				layoutOrder = 11,
+				parent = view,
+				onPicked = function(hex)
+					pr.color = hex
+					if pr.id ~= "none" then
+						send()
+					end
+				end,
+			}).instance)
+			add(Slider.new({
+				label = "Print size",
+				min = 0.5,
+				max = 2,
+				step = 0.25,
+				value = pr.scale,
+				format = function(v: number): string
+					return string.format("×%.2g", v)
+				end,
+				layoutOrder = 12,
+				parent = view,
+				onChanged = function(v, final)
+					pr.scale = v
+					if final and pr.id ~= "none" then
+						send()
+					end
+				end,
+			}).instance)
+		end
 	end
 
 	-- light controls
@@ -1306,13 +1381,217 @@ local function wallStyleOf(f: any): string
 	return "plain"
 end
 
+-- ------------------------------------------------------------------ windows (wave 3)
+
+-- Window openings of the current template: { {slot = index in template.slots, wall} }.
+local function windowSlots(): { any }
+	local okD, fromDecor = Util.call(decorTools(), "windowSlots")
+	if okD and type(fromDecor) == "table" and #fromDecor > 0 then
+		local out = {}
+		for _, s in fromDecor do
+			table.insert(out, { slot = s.slot, wall = s.wallIndex, finish = s.finish, kind = s.kind })
+		end
+		return out
+	end
+	local r = room()
+	local okT, templates = pcall(Config.templates)
+	local t = r and okT and templates and templates[r.templateId]
+	local out = {}
+	for i, s in (t and t.slots) or {} do
+		if s.kind == "window" then
+			table.insert(out, { slot = i, wall = s.wallIndex, finish = s.finish })
+		end
+	end
+	return out
+end
+
+local function windowOptions(method: string, key: string): { string }
+	local okD, list = Util.call(decorTools(), method)
+	local out = {}
+	if okD and type(list) == "table" then
+		for _, v in list do
+			table.insert(out, if type(v) == "table" then v.id else v)
+		end
+	end
+	if #out == 0 then
+		local okW, w = pcall(Config.get, "windows")
+		local src = okW and type(w) == "table" and (w[key] or w[key .. "s"])
+		if type(src) == "table" then
+			for k, v in src do
+				table.insert(out, if type(k) == "string" then k else (if type(v) == "table" then v.id else v))
+			end
+			table.sort(out)
+		end
+	end
+	if #out == 0 then
+		out = table.clone(tokens().windows[key] or {})
+	end
+	return out
+end
+
+local windowLocal: { [number]: any } = {}
+local windowPick = 0 -- 0 = all windows
+
+local function windowFinish(slot: number, templateFinish: any?): any
+	local r = room()
+	local cur = windowLocal[slot]
+		or (r and r.windows and (r.windows[slot] or r.windows[tostring(slot)]))
+		or templateFinish
+	local f = table.clone(tokens().windows.default)
+	for k, v in cur or {} do
+		f[k] = v
+	end
+	return f
+end
+
+local function applyWindow(slots: { any }, change: (any) -> ())
+	local targets = {}
+	for _, s in slots do
+		if windowPick == 0 or windowPick == s.slot then
+			table.insert(targets, s)
+		end
+	end
+	task.spawn(function()
+		for _, s in targets do
+			local f = windowFinish(s.slot, s.finish)
+			change(f)
+			if f.treatment == "none" then
+				f.treatmentColor = nil
+			end
+			windowLocal[s.slot] = f
+			viaDecor("setWindowFinish", { s.slot, f }, function()
+				return remote("SetWindowFinish", { slot = s.slot, finish = f })
+			end)
+			task.wait(0.25)
+		end
+	end)
+end
+
+function Palette:renderWindows(view: Instance, add: (Instance) -> (), swatches: { string })
+	local slots = windowSlots()
+	if #slots == 0 then
+		add(EmptyState.new("windows", { parent = view, layoutOrder = 2 }))
+		return
+	end
+	local pickRow = hScroll(view, 2, 44)
+	add(pickRow)
+	local pickBtns = {}
+	local opts = { { 0, "All windows" } }
+	for i, s in slots do
+		table.insert(opts, {
+			s.slot,
+			if s.kind == "ceiling" then `Skylight {i}` else `Window {i} · wall {s.wall or "?"}`,
+		})
+	end
+	for i, o in opts do
+		pickBtns[o[1]] = Button.new({
+			text = o[2],
+			role = "caption",
+			height = 44,
+			layoutOrder = i,
+			parent = pickRow,
+			onActivated = function()
+				windowPick = o[1]
+				self:renderRoomView()
+			end,
+		})
+		pickBtns[o[1]]:setSelected(o[1] == windowPick)
+	end
+	local first = slots[1]
+	for _, s in slots do
+		if s.slot == windowPick then
+			first = s
+		end
+	end
+	local cur = windowFinish(first.slot, first.finish)
+	local function rerender()
+		task.delay(0.1, function()
+			self:renderRoomView()
+		end)
+	end
+	add(sectionLabel(view, "Window style", 3))
+	add(choiceRow(view, 4, windowOptions("windowStyles", "styles"), cur.style, function(v)
+		applyWindow(slots, function(f)
+			f.style = v
+		end)
+	end).instance)
+	add(sectionLabel(view, "Glass", 5))
+	add(choiceRow(view, 6, windowOptions("glassTypes", "glass"), cur.glass, function(v)
+		applyWindow(slots, function(f)
+			f.glass = v
+			if table.find(tokens().windows.tinted, v) and f.tint == nil then
+				f.tint = swatches[10]
+			end
+		end)
+		rerender()
+	end).instance)
+	add(ColorSwatchGrid.new({
+		title = "Frame colour",
+		colors = swatches,
+		selected = cur.frameColor,
+		layoutOrder = 7,
+		parent = view,
+		onPicked = function(hex)
+			applyWindow(slots, function(f)
+				f.frameColor = hex
+			end)
+		end,
+	}).instance)
+	if table.find(tokens().windows.tinted, cur.glass) then
+		add(ColorSwatchGrid.new({
+			title = "Glass tint",
+			colors = swatches,
+			selected = cur.tint,
+			layoutOrder = 8,
+			parent = view,
+			onPicked = function(hex)
+				applyWindow(slots, function(f)
+					f.tint = hex
+				end)
+			end,
+		}).instance)
+	end
+	add(sectionLabel(view, "Curtains & blinds", 9))
+	add(
+		choiceRow(
+			view,
+			10,
+			windowOptions("windowTreatments", "treatments"),
+			cur.treatment or "none",
+			function(v)
+				applyWindow(slots, function(f)
+					f.treatment = v
+					if v ~= "none" and f.treatmentColor == nil then
+						f.treatmentColor = swatches[1]
+					end
+				end)
+				rerender()
+			end
+		).instance
+	)
+	if cur.treatment and cur.treatment ~= "none" then
+		add(ColorSwatchGrid.new({
+			title = "Curtain colour",
+			colors = swatches,
+			selected = cur.treatmentColor,
+			layoutOrder = 11,
+			parent = view,
+			onPicked = function(hex)
+				applyWindow(slots, function(f)
+					f.treatmentColor = hex
+				end)
+			end,
+		}).instance)
+	end
+end
+
 function Palette:renderRoomView()
 	roomMaid:clean()
 	local view = refs.roomView
 	local function add(i: Instance)
 		roomMaid:give(i)
 	end
-	local part = choiceRow(view, 1, { "walls", "floor" }, state.roomPart, function(v)
+	local part = choiceRow(view, 1, { "walls", "floor", "windows" }, state.roomPart, function(v)
 		state.roomPart = v
 		self:renderRoomView()
 	end)
@@ -1552,6 +1831,8 @@ function Palette:renderRoomView()
 				}).instance)
 			end
 		end
+	elseif state.roomPart == "windows" then
+		self:renderWindows(view, add, swatches)
 	else
 		local r = room()
 		local fl = floorLocal or (r and r.floor) or tokens().palette.defaultFloorFinish
@@ -1963,12 +2244,79 @@ function Palette:wallCount(): number
 	return wallCount()
 end
 
+-- Prints from DecorTools:patterns() when present, else data/patterns.json
+-- ({ patterns = {...} }, a list, or a map by id). {} when neither exists yet.
+function Palette.patternList(): { any }
+	local okD, list = Util.call(decorTools(), "patterns")
+	local src: any = if okD and type(list) == "table" then list else nil
+	if src == nil then
+		local okC, data = pcall(Config.get, "patterns")
+		src = if okC and type(data) == "table" then (data.patterns or data) else nil
+	end
+	local out = {}
+	for k, p in src or {} do
+		if type(p) == "table" and (p.id or type(k) == "string") then
+			table.insert(out, { id = p.id or k, name = p.name or Format.prettyId(p.id or k) })
+		elseif type(p) == "string" then
+			table.insert(out, { id = p, name = Format.prettyId(p) })
+		end
+	end
+	table.sort(out, function(a, b)
+		return a.id < b.id
+	end)
+	return out
+end
+
+function Palette.gridLabel(studs: number): string
+	return if studs == 0.5 then "½" else tostring(studs)
+end
+
+function Palette:setSnap(s: string)
+	if s ~= "peek" and s ~= "half" and s ~= "full" then
+		return
+	end
+	state.snap = s
+	if s == "peek" then
+		self:setCollapsed(true)
+	else
+		if state.collapsed then
+			state.collapsed = false
+			refs.body.Visible = true
+			refs.collapse:setGlyph("▼")
+			Palette.CollapsedChanged:fire(false)
+		end
+		self:layout()
+	end
+end
+
+function Palette:getSnap(): string
+	return if state.collapsed then "peek" else state.snap
+end
+
+function Palette:getFrame(): GuiObject?
+	return refs.root
+end
+
+local function sheetHeight(snap: string): number
+	local bp = Root.breakpoint()
+	local headerH = tokens().layout.paletteCollapsedHeight
+	if snap == "peek" then
+		return headerH
+	elseif snap == "full" then
+		local cam = workspace.CurrentCamera
+		local h = if cam then cam.ViewportSize.Y else 640
+		local frac = (tokens().inventory and tokens().inventory.sheetFull) or 0.88
+		return math.max(bp.paletteSize, math.floor(h * frac) - tokens().layout.hudTopHeight)
+	end
+	return bp.paletteSize
+end
+
 function Palette:layout()
 	local bp = Root.breakpoint()
 	local frame = refs.root
 	local headerH = tokens().layout.paletteCollapsedHeight
 	if bp.paletteDock == "bottom" then
-		local h = if state.collapsed then headerH else bp.paletteSize
+		local h = if state.collapsed then headerH else sheetHeight(state.snap)
 		Anim.tween(frame, "normal", { Size = UDim2.new(1, -16, 0, h) })
 		frame.Position = UDim2.new(0.5, 0, 1, -8)
 		frame.AnchorPoint = Vector2.new(0.5, 1)
@@ -1982,7 +2330,7 @@ function Palette:layout()
 		frame.AnchorPoint = Vector2.new(1, 1)
 		refs.floating.Position = UDim2.new(1, -(w + 16), 1, -8)
 	end
-	if state.mode == "items" then
+	if state.mode == "items" and not refs.inventoryMounted then
 		self:refreshGrid()
 	end
 end
@@ -2230,15 +2578,80 @@ local function buildShell()
 	})
 	refs.collapse = IconButton.new({
 		glyph = "▼",
-		label = "Collapse palette",
+		label = "Resize palette",
 		size = 48,
 		parent = header,
 		onActivated = function()
-			Palette:setCollapsed(not state.collapsed)
+			-- cycles the sheet: peek -> half -> full -> peek (side dock: open/closed)
+			if Root.breakpoint().paletteDock ~= "bottom" then
+				Palette:setCollapsed(not state.collapsed)
+				return
+			end
+			local cur = Palette:getSnap()
+			Palette:setSnap(if cur == "peek" then "half" elseif cur == "half" then "full" else "peek")
 		end,
 	})
 	refs.collapse.instance.Position = UDim2.new(0, 0, 0.5, 0)
 	refs.collapse.instance.AnchorPoint = Vector2.new(0, 0.5)
+
+	-- bottom-sheet grabber: drag the header, release snaps to the nearest point
+	local grab = Util.create("Frame", {
+		Name = "Grabber",
+		BorderSizePixel = 0,
+		Size = UDim2.fromOffset(44, 5),
+		Position = UDim2.new(0.5, 0, 0, 4),
+		AnchorPoint = Vector2.new(0.5, 0),
+		Parent = frame,
+	})
+	Theme.paint(grab, "BackgroundColor3", "stroke")
+	Util.corner(3).Parent = grab
+	local dragIn: InputObject? = nil
+	local dragY0, h0 = 0, 0
+	header.InputBegan:Connect(function(input)
+		local t = input.UserInputType
+		if
+			(t == Enum.UserInputType.Touch or t == Enum.UserInputType.MouseButton1)
+			and Root.breakpoint().paletteDock == "bottom"
+		then
+			dragIn, dragY0, h0 = input, input.Position.Y, frame.AbsoluteSize.Y
+		end
+	end)
+	UserInputService.InputChanged:Connect(function(input)
+		local d = dragIn
+		if d == nil then
+			return
+		end
+		if
+			input == d
+			or (
+				d.UserInputType == Enum.UserInputType.MouseButton1
+				and input.UserInputType == Enum.UserInputType.MouseMovement
+			)
+		then
+			local h = math.max(tokens().layout.paletteCollapsedHeight, h0 - (input.Position.Y - dragY0))
+			frame.Size = UDim2.new(1, -16, 0, math.min(h, sheetHeight("full")))
+		end
+	end)
+	UserInputService.InputEnded:Connect(function(input)
+		local d = dragIn
+		if d == nil or not (input == d or input.UserInputType == Enum.UserInputType.MouseButton1) then
+			return
+		end
+		dragIn = nil
+		if math.abs(input.Position.Y - dragY0) < 8 then
+			Palette:layout() -- a tap, not a drag
+			return
+		end
+		local h = frame.AbsoluteSize.Y
+		local best, bestD = "half", math.huge
+		for _, s in { "peek", "half", "full" } do
+			local dd = math.abs(sheetHeight(s) - h)
+			if dd < bestD then
+				best, bestD = s, dd
+			end
+		end
+		Palette:setSnap(best)
+	end)
 	local tabsHolder = Util.create("Frame", {
 		BackgroundTransparency = 1,
 		Size = UDim2.new(1, -56, 1, 0),
@@ -2275,6 +2688,27 @@ local function buildShell()
 	})
 	refs.body = body
 	buildItemsView(body)
+	local inv = registry.Inventory
+	if inv and type(inv.mount) == "function" then
+		local legacy = refs.itemsView
+		local host = Util.create("Frame", {
+			Name = "Inventory",
+			BackgroundTransparency = 1,
+			Size = UDim2.fromScale(1, 1),
+			Parent = body,
+		})
+		Util.list(Enum.FillDirection.Vertical, 6).Parent = host
+		local ok, err = pcall(inv.mount, inv, host, frame)
+		if ok then
+			legacy.Visible = false
+			legacy.Parent = nil
+			refs.itemsView = host
+			refs.inventoryMounted = true
+		else
+			warn("[Palette] Inventory:mount failed: " .. tostring(err))
+			host:Destroy()
+		end
+	end
 	refs.contextView = vScroll(body, "Context")
 	refs.roomView = vScroll(body, "Room")
 	refs.moodView = vScroll(body, "Mood")
@@ -2309,6 +2743,31 @@ local function buildShell()
 		layoutOrder = 3,
 		parent = floating,
 		onActivated = rotateView,
+	})
+	-- wave 3: grid size chip (Build:getGridSizes / setGridSize; 0.5 / 1 / 2 studs)
+	refs.gridBtn = IconButton.new({
+		glyph = "▦",
+		label = "Grid size",
+		layoutOrder = 5,
+		parent = floating,
+		onActivated = function()
+			local b = build()
+			local okS, sizes = Util.call(b, "getGridSizes")
+			local okC, cur = Util.call(b, "getGridSize")
+			if not okS or type(sizes) ~= "table" or #sizes == 0 then
+				Toast.show(tokens().notices.unavailable, "info", 2)
+				return
+			end
+			local i = (okC and table.find(sizes, cur)) or 0
+			local nextSize = sizes[(i % #sizes) + 1]
+			local _, res = Util.call(b, "setGridSize", nextSize)
+			if res == false or (type(res) == "table" and res.ok == false) then
+				Toast.show(reasonText(if type(res) == "table" then res.reason else "unavailable"), "warn")
+				return
+			end
+			refs.gridBtn:setBadge(Palette.gridLabel(nextSize))
+			Toast.show(`Grid: {Palette.gridLabel(nextSize)} studs`, "info", 1.5)
+		end,
 	})
 	refs.nameBtn = IconButton.new({
 		glyph = "✎",
@@ -2368,6 +2827,18 @@ function Palette:Start()
 				return -- keep the panel while the item is being dragged
 			end
 			self:showContext(if type(uid) == "number" then uid else nil)
+		end)
+		local okG, g = Util.call(build(), "getGridSize")
+		if refs.gridBtn then
+			refs.gridBtn.instance.Visible = okG
+			if okG and type(g) == "number" then
+				refs.gridBtn:setBadge(Palette.gridLabel(g))
+			end
+		end
+		Util.connect(build(), "ModeChanged", function(m: any)
+			if type(m) == "table" and type(m.gridStuds) == "number" and refs.gridBtn then
+				refs.gridBtn:setBadge(Palette.gridLabel(m.gridStuds))
+			end
 		end)
 		local hooked = Util.connect(build(), "RadialRequested", function(uid: any)
 			openRadial(if type(uid) == "number" then uid else nil)

@@ -1,0 +1,78 @@
+{
+  "id": "dog_house_modern",
+  "name": "Sleek Dog House",
+  "family": "dog_house",
+  "category": "props",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "walls",
+    "roof",
+    "door"
+  ],
+  "defaultColors": {
+    "walls": "#E8E4DE",
+    "roof": "#2F6F73",
+    "door": "#2E2E33"
+  },
+  "materialOptions": {
+    "walls": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "roof": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "door": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pet",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "pets": 1.0,
+    "minimal": 0.5,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pets",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "pet",
+    "cat"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "dog_house"
+  }
+}

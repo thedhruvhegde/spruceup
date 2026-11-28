@@ -1,0 +1,72 @@
+{
+  "id": "mask_wall_fantasy",
+  "name": "Enchanted Wall Mask",
+  "family": "mask_wall",
+  "category": "wall_decor",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "face",
+    "paint"
+  ],
+  "defaultColors": {
+    "face": "#6A4C9C",
+    "paint": "#E8C25A"
+  },
+  "materialOptions": {
+    "face": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "paint": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "art": 0.6,
+    "arcane": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "magic"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "mask_wall"
+  }
+}

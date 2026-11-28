@@ -1,0 +1,78 @@
+{
+  "id": "wall_sword_fantasy",
+  "name": "Enchanted Display Sword",
+  "family": "wall_sword",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "blade",
+    "hilt",
+    "plaque"
+  ],
+  "defaultColors": {
+    "blade": "#EDE3FF",
+    "hilt": "#E8C25A",
+    "plaque": "#3A2A55"
+  },
+  "materialOptions": {
+    "blade": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "hilt": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "plaque": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "medieval": 0.9,
+    "arcane": 0.4,
+    "metal": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "magic"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_sword"
+  }
+}

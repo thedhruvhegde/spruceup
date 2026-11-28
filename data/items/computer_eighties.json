@@ -62,6 +62,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tech_gaming",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "screen",
+    "games",
+    "80s",
+    "synthwave"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "computer"

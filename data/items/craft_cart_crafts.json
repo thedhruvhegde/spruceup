@@ -1,0 +1,77 @@
+{
+  "id": "craft_cart_crafts",
+  "name": "Crafty Craft Cart",
+  "family": "craft_cart",
+  "category": "props",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cart",
+    "bins",
+    "wheels"
+  ],
+  "defaultColors": {
+    "cart": "#E0B23E",
+    "bins": "#D9534F",
+    "wheels": "#4A4A5A"
+  },
+  "materialOptions": {
+    "cart": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bins": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "wheels": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "storage"
+  ],
+  "themeTags": {
+    "crafts": 1.0,
+    "art": 0.6,
+    "colorful": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "hobby",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "hobby",
+    "science"
+  ],
+  "collection": "Craft Corner",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "craft_cart"
+  }
+}

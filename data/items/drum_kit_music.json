@@ -71,6 +71,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "music",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "drum_kit"

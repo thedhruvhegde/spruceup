@@ -95,6 +95,17 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "kids_beds",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "sleep",
+    "galaxy",
+    "stars"
+  ],
+  "collection": "Cosmic Voyage",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bunk_bed"

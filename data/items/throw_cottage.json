@@ -1,0 +1,71 @@
+{
+  "id": "throw_cottage",
+  "name": "Patchwork Quilt",
+  "family": "throw",
+  "category": "textiles",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "stripe"
+  ],
+  "defaultColors": {
+    "fabric": "#C9A0A8",
+    "stripe": "#FFFAF2"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric"
+    ],
+    "stripe": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "throw"
+  ],
+  "themeTags": {
+    "soft": 1.0,
+    "cozy": 0.6,
+    "floral": 0.6,
+    "vintage": 0.6,
+    "garden": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "throws",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "blanket",
+    "throw",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "throw"
+  }
+}

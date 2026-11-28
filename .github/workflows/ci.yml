@@ -37,8 +37,10 @@ jobs:
         run: ./tools/typecheck.sh
       - name: Data (catalog validator + theme schema)
         run: python3 tools/validate_data.py
-      - name: Catalog generator is in sync
-        run: python3 tools/catalog/generate.py --check
+      - name: Catalog + theme generators are in sync
+        run: |
+          python3 tools/catalog/generate.py --check
+          python3 tools/catalog/themes_gen.py --check
       - name: Unit, integration and exploit tests
         run: lune run tests/run
       - name: Scoring simulator (full)

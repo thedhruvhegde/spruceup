@@ -63,6 +63,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "outdoor",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "garden",
+    "patio",
+    "yard",
+    "fairytale",
+    "pixie"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "fountain"

@@ -1,0 +1,73 @@
+{
+  "id": "chalkboard_classic",
+  "name": "Classic Chalkboard",
+  "family": "chalkboard",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "board"
+  ],
+  "defaultColors": {
+    "frame": "#7A2E35",
+    "board": "#3D2A22"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "board": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "study": 0.6,
+    "vintage": 0.5,
+    "kids": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "subcategory": "boards",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "noticeboard",
+    "memo"
+  ],
+  "collection": "Heirloom Parlour",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "chalkboard"
+  }
+}

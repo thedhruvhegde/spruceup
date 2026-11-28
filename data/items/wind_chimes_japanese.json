@@ -1,0 +1,72 @@
+{
+  "id": "wind_chimes_japanese",
+  "name": "Zen Wind Chimes",
+  "family": "wind_chimes",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "top",
+    "tubes"
+  ],
+  "defaultColors": {
+    "top": "#3E342C",
+    "tubes": "#F7F1E3"
+  },
+  "materialOptions": {
+    "top": [
+      "metal",
+      "wood"
+    ],
+    "tubes": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [],
+  "themeTags": {
+    "japanese": 1.0,
+    "zen": 0.7,
+    "outdoor": 0.6,
+    "minimal": 0.4,
+    "music": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "outdoor",
+  "styles": [
+    "japanese",
+    "minimal",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "garden",
+    "patio",
+    "yard",
+    "tatami"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wind_chimes"
+  }
+}

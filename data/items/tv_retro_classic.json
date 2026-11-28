@@ -91,6 +91,18 @@
   "cost": {
     "coins": 275
   },
+  "subcategory": "tech_gaming",
+  "styles": [
+    "classic",
+    "vintage",
+    "retro"
+  ],
+  "searchTerms": [
+    "computer",
+    "screen",
+    "games"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "tv_retro"

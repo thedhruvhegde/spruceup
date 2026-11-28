@@ -67,6 +67,17 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "candles",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "flame",
+    "lantern"
+  ],
+  "collection": "Heirloom Parlour",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "candelabra"

@@ -55,6 +55,17 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "wall_art",
+  "styles": [
+    "luxury",
+    "coastal"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "ship_wheel"

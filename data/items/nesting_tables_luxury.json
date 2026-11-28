@@ -1,0 +1,97 @@
+{
+  "id": "nesting_tables_luxury",
+  "name": "Regal Nesting Tables",
+  "family": "nesting_tables",
+  "category": "tables",
+  "footprint": [
+    2.5,
+    2.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "tops",
+    "legs"
+  ],
+  "defaultColors": {
+    "tops": "#1F5C4B",
+    "legs": "#1B1E24"
+  },
+  "materialOptions": {
+    "tops": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "legs": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        2.0,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        1.5
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "gold": 0.6,
+    "modern": 0.4,
+    "velvet": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 2
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "side_tables",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "nesting_tables"
+  }
+}

@@ -37,7 +37,7 @@
 
 	Keyboard: R / E rotate cw, Q rotate ccw, Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z) undo/redo, Ctrl+C / Ctrl+V,
 	  Ctrl+D duplicate, Ctrl+A select all, Del / Backspace delete, G snap, T fine mode, F focus,
-	  Enter confirm, Esc cancel, 1..6 camera modes, arrows nudge (fine nudge in fine mode),
+	  Enter confirm, Esc cancel, Shift+1..6 camera modes, V next camera mode (plain 1..9 = inventory hotbar), arrows nudge (fine nudge in fine mode),
 	  WASD walk (walk mode only), Shift+drag lasso multi-select.
 	Gamepad: A confirm/select, B cancel, X rotate, Y radial, R1 view right, L1 tap = view left,
 	  L1 held = chord (L1+X copy, L1+Y paste, L1+A duplicate, L1+B delete, L1+R1 select all),
@@ -292,6 +292,7 @@ local KEY_ACTIONS: { [Enum.KeyCode]: string } = {
 	[Enum.KeyCode.G] = "snap_toggle",
 	[Enum.KeyCode.T] = "fine_toggle",
 	[Enum.KeyCode.F] = "focus",
+	[Enum.KeyCode.V] = "camera_next", -- Ctrl+V stays paste (CTRL_ACTIONS is checked first)
 	[Enum.KeyCode.Up] = "nudge_up",
 	[Enum.KeyCode.Down] = "nudge_down",
 	[Enum.KeyCode.Left] = "nudge_left",
@@ -362,7 +363,8 @@ local function onKey(_name: string, state: Enum.UserInputState, input: InputObje
 		end
 		return Enum.ContextActionResult.Pass
 	end
-	if MODE_KEYS[k] then
+	-- Plain 1..9 belong to the inventory hotbar; camera modes are Shift+1..6.
+	if MODE_KEYS[k] and Input:isShift() then
 		Input.CameraMode:fire(MODE_KEYS[k])
 		return Enum.ContextActionResult.Sink
 	end

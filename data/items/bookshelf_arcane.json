@@ -166,6 +166,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "bookshelves",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "bookcase",
+    "shelves",
+    "library",
+    "wizard",
+    "magic"
+  ],
+  "collection": "Moonlight Library",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bookshelf"

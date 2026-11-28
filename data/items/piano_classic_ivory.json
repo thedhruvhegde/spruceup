@@ -91,6 +91,17 @@
     "coins": 0
   },
   "variantOf": "piano_classic",
+  "subcategory": "music",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "piano"

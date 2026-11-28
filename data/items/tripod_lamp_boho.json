@@ -1,0 +1,87 @@
+{
+  "id": "tripod_lamp_boho",
+  "name": "Boho Tripod Lamp",
+  "family": "tripod_lamp",
+  "category": "lighting",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "legs",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "legs": "#5C3B28",
+    "shade": "#C27A4E",
+    "bulb": "#FFC27A"
+  },
+  "materialOptions": {
+    "legs": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulb": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_floor"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "cozy": 0.4,
+    "modern": 0.3,
+    "plants": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFC27A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "subcategory": "floor_lamps",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "light",
+    "standing lamp",
+    "bohemian",
+    "rattan"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "tripod_lamp"
+  }
+}

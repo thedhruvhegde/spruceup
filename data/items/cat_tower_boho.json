@@ -1,0 +1,83 @@
+{
+  "id": "cat_tower_boho",
+  "name": "Boho Cat Tower",
+  "family": "cat_tower",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "posts",
+    "platforms",
+    "toy"
+  ],
+  "defaultColors": {
+    "posts": "#F8EFE2",
+    "platforms": "#C27A4E",
+    "toy": "#7E9A6A"
+  },
+  "materialOptions": {
+    "posts": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "platforms": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "toy": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pet",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "pets": 1.0,
+    "cozy": 0.4,
+    "cute": 0.4,
+    "plants": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pets",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "pet",
+    "dog",
+    "bohemian",
+    "rattan"
+  ],
+  "collection": "Rattan Retreat",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "cat_tower"
+  }
+}

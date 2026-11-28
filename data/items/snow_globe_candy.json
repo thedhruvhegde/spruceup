@@ -1,0 +1,84 @@
+{
+  "id": "snow_globe_candy",
+  "name": "Gumdrop Snow Globe",
+  "family": "snow_globe",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "globe",
+    "scene"
+  ],
+  "defaultColors": {
+    "base": "#FF7EB6",
+    "globe": "#B8F2E6",
+    "scene": "#FFD166"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "globe": [
+      "glass"
+    ],
+    "scene": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "candy": 1.0,
+    "winter": 0.9,
+    "colorful": 0.6,
+    "holiday": 0.5,
+    "cute": 0.4,
+    "glass": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "subcategory": "seasonal_decor",
+  "styles": [
+    "whimsical",
+    "playful"
+  ],
+  "searchTerms": [
+    "holiday",
+    "decoration",
+    "festive",
+    "sweet",
+    "sugar"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "snow_globe"
+  }
+}

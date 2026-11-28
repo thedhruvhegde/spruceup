@@ -62,6 +62,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "outdoor",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "garden",
+    "patio",
+    "yard",
+    "fancy",
+    "glam"
+  ],
+  "collection": "Velvet Penthouse",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "fountain"

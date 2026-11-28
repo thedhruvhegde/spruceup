@@ -1,0 +1,74 @@
+{
+  "id": "mirror_arched_gothic",
+  "name": "Gothic Arched Mirror",
+  "family": "mirror_arched",
+  "category": "wall_decor",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "glass"
+  ],
+  "defaultColors": {
+    "frame": "#B89B5E",
+    "glass": "#D9C9C1"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "glass": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "mirror",
+    "wall_art"
+  ],
+  "themeTags": {
+    "gothic": 1.0,
+    "mirror": 1.0,
+    "dark_wood": 0.5,
+    "spooky": 0.5,
+    "classic": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 4
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "mirrors",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "looking glass",
+    "vampire",
+    "dark"
+  ],
+  "collection": "Midnight Cathedral",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "mirror_arched"
+  }
+}

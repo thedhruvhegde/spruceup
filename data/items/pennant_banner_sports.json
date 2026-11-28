@@ -1,0 +1,77 @@
+{
+  "id": "pennant_banner_sports",
+  "name": "Team Pennants",
+  "family": "pennant_banner",
+  "category": "wall_decor",
+  "footprint": [
+    6.0,
+    0.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "string",
+    "flags",
+    "flags_alt"
+  ],
+  "defaultColors": {
+    "string": "#2A2A2A",
+    "flags": "#E8582F",
+    "flags_alt": "#2F5DA8"
+  },
+  "materialOptions": {
+    "string": [
+      "metal",
+      "wood"
+    ],
+    "flags": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "flags_alt": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "sports": 1.0,
+    "festive": 0.7,
+    "colorful": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "banners",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "hanging",
+    "flag",
+    "banner"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pennant_banner"
+  }
+}

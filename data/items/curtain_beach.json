@@ -57,6 +57,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Sandy Toes",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "curtain"

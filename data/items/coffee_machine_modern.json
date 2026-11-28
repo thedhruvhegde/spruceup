@@ -70,6 +70,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kitchenware",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "rack"
+  ],
+  "collection": "Clean Lines",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "coffee_machine"

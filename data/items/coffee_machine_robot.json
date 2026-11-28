@@ -72,6 +72,20 @@
   "cost": {
     "coins": 125
   },
+  "subcategory": "kitchenware",
+  "styles": [
+    "scifi",
+    "playful"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "coffee",
+    "rack",
+    "robot",
+    "droid"
+  ],
+  "collection": "Robot Workshop",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "coffee_machine"

@@ -96,6 +96,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "beds",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "sea",
+    "nautical"
+  ],
+  "collection": "Coral Reef",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bed"

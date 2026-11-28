@@ -1,0 +1,76 @@
+{
+  "id": "clock_digital_kids",
+  "name": "Playful Alarm Clock",
+  "family": "clock_digital",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 0.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "case",
+    "digits"
+  ],
+  "defaultColors": {
+    "case": "#F25C54",
+    "digits": "#FFE08A"
+  },
+  "materialOptions": {
+    "case": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "digits": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "clock",
+    "decor_small"
+  ],
+  "themeTags": {
+    "clock": 1.0,
+    "kids": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4,
+    "tech": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 75
+  },
+  "cost": {
+    "coins": 75
+  },
+  "subcategory": "clocks",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "time",
+    "watch",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "clock_digital"
+  }
+}

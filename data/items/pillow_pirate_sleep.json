@@ -55,6 +55,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "fantasy",
+    "coastal"
+  ],
+  "searchTerms": [
+    "cushion",
+    "throw pillow",
+    "ship",
+    "treasure"
+  ],
+  "collection": "Pirate Cove",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "pillow"

@@ -82,6 +82,15 @@
     "coins": 0
   },
   "variantOf": "egg_chair_modern",
+  "subcategory": "armchairs",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "recliner",
+    "seat"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "egg_chair"

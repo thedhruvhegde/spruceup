@@ -1,6 +1,7 @@
 --!strict
 -- Kitchen & bath, props and structure pieces.
 local Kit = require("./Kit")
+local Playthings = require("./Playthings")
 
 type Kit = Kit.Kit
 
@@ -8,6 +9,14 @@ local B: { [string]: Kit.Builder } = {}
 
 local DARK: Kit.Opts = { fixed = "#2A1F2E" }
 local GLOWY: Kit.Opts = { emissive = true }
+
+-- reuse a builder under another slot naming (wave-1 keys keep their slots)
+local function remap(k: Kit, from: number, map: { [string]: string })
+	for i = from, #k.parts do
+		local p = k.parts[i]
+		p.slot = map[p.slot] or p.slot
+	end
+end
 
 -- ------------------------------------------------------------------ kitchen & bath
 
@@ -112,20 +121,34 @@ end
 
 B.books = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
+	-- three chunky books: rounded spines, cream page blocks, slightly offset
 	local h = H / 3
-	k.box("cover_a", -W / 2, 0, -D / 2, W / 2 - 0.1, h, D / 2)
-	k.box("cover_b", -W / 2 + 0.15, h, -D / 2 + 0.05, W / 2, 2 * h, D / 2 - 0.1)
-	k.box("cover_c", -W / 2 + 0.05, 2 * h, -D / 2 + 0.1, W / 2 - 0.2, H, D / 2 - 0.05)
-	k.box(
-		"cover_a",
-		-W / 2 + 0.02,
-		h * 0.2,
-		-D / 2 + 0.05,
-		W / 2 - 0.15,
-		h * 0.8,
-		D / 2 + 0,
-		{ fixed = "#F4ECD8" }
-	) -- pages
+	local PAGES: Kit.Opts = { fixed = "#F4ECD8" }
+	local slots = { "cover_a", "cover_b", "cover_c" }
+	local specs: { { number } } = {
+		{ -W / 2, W / 2 - 0.1, -D / 2, D / 2 },
+		{ -W / 2 + 0.15, W / 2, -D / 2 + 0.05, D / 2 - 0.1 },
+		{ -W / 2 + 0.05, W / 2 - 0.2, -D / 2 + 0.1, D / 2 - 0.05 },
+	}
+	for i, sp in specs do
+		local y0 = (i - 1) * h
+		local slot = slots[i]
+		local x0, x1, z0, z1 = sp[1], sp[2], sp[3], sp[4]
+		k.box(slot, x0 + 0.08, y0, z0, x1, y0 + 0.06, z1)
+		k.box(slot, x0 + 0.08, y0 + h - 0.06, z0, x1, y0 + h, z1)
+		k.rbox(slot, x0, y0, z0, x0 + 0.2, y0 + h, z1, math.min(0.1, h / 2), "z")
+		k.box(slot, x0 + 0.1, y0 + 0.06, z0 + 0.05, x1 - 0.06, y0 + h - 0.06, z1 - 0.05, PAGES)
+		k.box(
+			slot,
+			x0 + 0.02,
+			y0 + h * 0.3,
+			z0 - 0,
+			x0 + 0.06,
+			y0 + h * 0.7,
+			z0 + 0.02,
+			{ fixed = "#E8C25A" }
+		)
+	end
 end
 
 B.globe = function(k: Kit)
@@ -351,39 +374,40 @@ B.record_player = function(k: Kit)
 end
 
 B.arcade = function(k: Kit)
-	local W, D, H = k.W, k.D, k.H
-	k.box("cabinet", -W / 2, 0, -D / 2 + 0.6, W / 2, H - 0.9, D / 2)
-	k.box("cabinet", -W / 2, H - 0.9, -D / 2 + 0.3, W / 2, H, D / 2) -- marquee hood
-	k.box("cabinet", -W / 2 + 0.1, H * 0.42, -D / 2, W / 2 - 0.1, H * 0.48, -D / 2 + 0.6) -- control deck
-	k.box("screen", -W / 2 + 0.3, H * 0.55, -D / 2 + 0.5, W / 2 - 0.3, H - 1.1, -D / 2 + 0.6, GLOWY)
-	k.box("buttons", -W / 2 + 0.3, H - 0.75, -D / 2 + 0.2, W / 2 - 0.3, H - 0.15, -D / 2 + 0.3, GLOWY)
-	k.cyl("buttons", -W * 0.2, -D / 2 + 0.3, H * 0.48, H * 0.48 + 0.35, 0.12)
-	k.ball("buttons", -W * 0.2, H * 0.48 + 0.4, -D / 2 + 0.3, 0.25)
-	for i = 0, 2 do
-		k.cyl("buttons", W * 0.05 + i * 0.3, -D / 2 + 0.3, H * 0.48, H * 0.48 + 0.1, 0.2)
-	end
+	local n = #k.parts + 1
+	Playthings.arcade_cabinet(k)
+	remap(k, n, { trim = "cabinet" })
 end
 
 B.computer = function(k: Kit)
 	local W, D, H = k.W, k.D, k.H
-	k.box("monitor", -W / 2 + 0.1, 0.35, 0, W / 2 - 0.1, H, D / 2 - 0.05)
-	k.box("screen", -W / 2 + 0.2, 0.45, -0.05, W / 2 - 0.2, H - 0.1, 0, GLOWY)
-	k.box("monitor", -0.2, 0, 0.1, 0.2, 0.35, D / 2 - 0.2)
-	k.box("keyboard", -W / 2 + 0.2, 0, -D / 2, W / 2 - 0.2, 0.12, -D / 2 + 0.5)
+	-- a chunky monitor on a neck, a rounded keyboard and a mouse
+	local mz0, mz1 = 0.05, math.min(0.45, D / 2 - 0.05)
+	k.rbox("monitor", -W / 2 + 0.05, 0.45, mz0, W / 2 - 0.05, H, mz1, 0.18, "z")
+	k.rbox("screen", -W / 2 + 0.2, 0.6, mz0 - 0.05, W / 2 - 0.2, H - 0.15, mz0, 0.12, "z", GLOWY)
+	k.cyl("monitor", 0, (mz0 + mz1) / 2 + 0.05, 0.08, 0.5, 0.22)
+	k.rbox("monitor", -0.45, 0, mz0 - 0.1, 0.45, 0.1, mz1 + 0.05, 0.2, "y")
+	k.rbox("keyboard", -W / 2 + 0.25, 0, -D / 2 + 0.05, W / 2 - 0.55, 0.14, -D / 2 + 0.55, 0.08, "y")
+	for r = 0, 2 do
+		k.box(
+			"keyboard",
+			-W / 2 + 0.35,
+			0.14,
+			-D / 2 + 0.12 + r * 0.13,
+			W / 2 - 0.65,
+			0.17,
+			-D / 2 + 0.2 + r * 0.13,
+			{ fixed = "#E8E4DE" }
+		)
+	end
+	k.rbox("keyboard", W / 2 - 0.42, 0, -D / 2 + 0.15, W / 2 - 0.12, 0.14, -D / 2 + 0.5, 0.13, "y")
 end
 
 B.console = function(k: Kit)
-	local W, D, H = k.W, k.D, k.H
-	local low = H * 0.55
-	k.box("body", -W / 2, 0, -D / 2, W / 2, low, D / 2)
-	k.wedge("body", -W / 2, low, -D / 2 + 0.4, W / 2, low + 0.5, 0, 0)
-	k.box("body", -W / 2, low, 0, W / 2, H, D / 2)
-	k.box("panel", -W / 2 + 0.3, low + 0.6, -0.1, W / 2 - 0.3, H - 0.2, 0, GLOWY)
-	for i = 0, 3 do
-		local x = -W / 2 + 0.5 + i * (W - 1) / 3
-		k.cbox("buttons", x, low + 0.06, -D / 2 + 0.2, 0.3, 0.12, 0.3, GLOWY)
-	end
-	k.cbox("buttons", 0, low + 0.15, -D / 2 + 0.2, 0.35, 0.3, 0.35, { fixed = "#D7263D" })
+	local n = #k.parts + 1
+	Playthings.control_console(k)
+	-- wave-1 slots: the dark panel becomes body trim, the screens become the glowing panel
+	remap(k, n, { panel = "body", screens = "panel" })
 end
 
 B.telescope = function(k: Kit)

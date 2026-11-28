@@ -1,0 +1,92 @@
+{
+  "id": "nesting_tables_modern",
+  "name": "Sleek Nesting Tables",
+  "family": "nesting_tables",
+  "category": "tables",
+  "footprint": [
+    2.5,
+    2.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "tops",
+    "legs"
+  ],
+  "defaultColors": {
+    "tops": "#E8E4DE",
+    "legs": "#2E2E33"
+  },
+  "materialOptions": {
+    "tops": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "legs": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        2.0,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        1.5
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "minimal": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "side_tables",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "nesting_tables"
+  }
+}

@@ -68,6 +68,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "chairs",
+  "styles": [
+    "whimsical"
+  ],
+  "searchTerms": [
+    "seat",
+    "dining chair",
+    "cake",
+    "sweet"
+  ],
+  "collection": "Sugar Bakery",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "chair"

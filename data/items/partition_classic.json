@@ -52,6 +52,16 @@
   "cost": {
     "coins": 225
   },
+  "subcategory": "dividers",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "wall",
+    "partition"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "partition"

@@ -1,0 +1,68 @@
+{
+  "id": "record_display_music",
+  "name": "Rockin' Record Wall",
+  "family": "record_display",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "records",
+    "labels"
+  ],
+  "defaultColors": {
+    "records": "#3A2A22",
+    "labels": "#2A2A2A"
+  },
+  "materialOptions": {
+    "records": [
+      "metal",
+      "wood"
+    ],
+    "labels": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "retro": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "record_display"
+  }
+}

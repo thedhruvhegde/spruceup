@@ -70,6 +70,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "toys",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids",
+    "christmas",
+    "snow"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "rocking_horse"

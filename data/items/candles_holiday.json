@@ -62,6 +62,19 @@
   "cost": {
     "coins": 200
   },
+  "subcategory": "candles",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "flame",
+    "lantern",
+    "christmas",
+    "snow"
+  ],
+  "collection": "Snow Day",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "candle_cluster"

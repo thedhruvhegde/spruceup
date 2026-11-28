@@ -1,0 +1,79 @@
+{
+  "id": "drape_swag_classic",
+  "name": "Classic Swag Drapes",
+  "family": "drape_swag",
+  "category": "textiles",
+  "footprint": [
+    5.0,
+    0.5
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric",
+    "tassel"
+  ],
+  "defaultColors": {
+    "rod": "#3D2A22",
+    "fabric": "#7A2E35",
+    "tassel": "#C9A15A"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "tassel": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "vintage": 0.5,
+    "luxury": 0.4,
+    "soft": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 200
+  },
+  "cost": {
+    "coins": 200
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "window",
+    "blind"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "drape_swag"
+  }
+}

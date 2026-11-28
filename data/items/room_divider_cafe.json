@@ -63,6 +63,19 @@
   "cost": {
     "coins": 275
   },
+  "subcategory": "dividers",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "screen",
+    "wall",
+    "partition",
+    "coffee"
+  ],
+  "collection": "Espresso Bar",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "room_divider"

@@ -1,0 +1,82 @@
+{
+  "id": "cat_tower_candy",
+  "name": "Gumdrop Cat Tower",
+  "family": "cat_tower",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "posts",
+    "platforms",
+    "toy"
+  ],
+  "defaultColors": {
+    "posts": "#FFF5FB",
+    "platforms": "#FF7EB6",
+    "toy": "#FFD166"
+  },
+  "materialOptions": {
+    "posts": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "platforms": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "toy": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pet",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "candy": 1.0,
+    "pets": 1.0,
+    "colorful": 0.6,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pets",
+  "styles": [
+    "whimsical",
+    "playful"
+  ],
+  "searchTerms": [
+    "pet",
+    "dog",
+    "sweet",
+    "sugar"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "cat_tower"
+  }
+}

@@ -141,6 +141,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "display_cases",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "cabinet",
+    "showcase",
+    "shelf",
+    "haunted",
+    "creepy"
+  ],
+  "collection": "Haunted Hollow",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "potion_shelf"

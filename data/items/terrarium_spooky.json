@@ -61,6 +61,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "pot",
+    "haunted"
+  ],
+  "collection": "Creaky Manor",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "terrarium"

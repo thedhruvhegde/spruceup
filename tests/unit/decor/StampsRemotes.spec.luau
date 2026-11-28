@@ -91,6 +91,24 @@ return function(T)
 				},
 			},
 			SetLightFx = { uid = 4, anim = "chase", animSpeed = 1.5 },
+			SetWindowFinish = {
+				slot = 2,
+				finish = {
+					style = "bay",
+					glass = "stained",
+					frameColor = "#FFFFFF",
+					tint = "#AA3366",
+					treatment = "curtains",
+					treatmentColor = "#EEDDCC",
+				},
+			},
+			SetSlotPattern = {
+				uid = 7,
+				slot = "cushion",
+				pattern = "stripes",
+				color = "#112233",
+				scale = 1.5,
+			},
 		}
 
 		T.it("every remote has a schema, a rate limit and build phases; fixtures pass", function()

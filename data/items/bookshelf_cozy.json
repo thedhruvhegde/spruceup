@@ -166,6 +166,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "bookshelves",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "bookcase",
+    "shelves",
+    "library"
+  ],
+  "collection": "Rainy Sunday",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bookshelf"

@@ -1,0 +1,82 @@
+{
+  "id": "board_games_cozy",
+  "name": "Cozy Board Game Stack",
+  "family": "board_games",
+  "category": "props",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 0.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "box_a",
+    "box_b",
+    "box_c"
+  ],
+  "defaultColors": {
+    "box_a": "#C98B5A",
+    "box_b": "#B5523B",
+    "box_c": "#E9D3B4"
+  },
+  "materialOptions": {
+    "box_a": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "box_b": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "box_c": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "decor_small"
+  ],
+  "themeTags": {
+    "cozy": 1.0,
+    "gaming": 0.8,
+    "soft": 0.5,
+    "warm": 0.5,
+    "toys": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "books_games",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "books",
+    "games",
+    "reading"
+  ],
+  "collection": "Rainy Sunday",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "board_games"
+  }
+}

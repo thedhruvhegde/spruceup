@@ -1,0 +1,80 @@
+{
+  "id": "planter_box_spring",
+  "name": "Blossom Planter Box",
+  "family": "planter_box",
+  "category": "plants",
+  "footprint": [
+    4.0,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "box",
+    "leaves",
+    "blooms"
+  ],
+  "defaultColors": {
+    "box": "#F7D774",
+    "leaves": "#F2A7B5",
+    "blooms": "#CDE8B8"
+  },
+  "materialOptions": {
+    "box": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "leaves": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "blooms": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "plants": 1.0,
+    "spring": 1.0,
+    "garden": 0.6,
+    "floral": 0.5,
+    "outdoor": 0.4,
+    "pastel": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "planters",
+  "styles": [
+    "seasonal",
+    "nature"
+  ],
+  "searchTerms": [
+    "window box",
+    "flower box"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "planter_box"
+  }
+}

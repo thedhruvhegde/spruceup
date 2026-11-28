@@ -77,6 +77,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "stools_poufs",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "footstool",
+    "seat",
+    "hassock",
+    "fancy",
+    "glam"
+  ],
+  "collection": "Velvet Penthouse",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "ottoman"

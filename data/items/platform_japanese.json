@@ -57,6 +57,18 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "platforms_stairs",
+  "styles": [
+    "japanese",
+    "minimal"
+  ],
+  "searchTerms": [
+    "stairs",
+    "steps",
+    "stage",
+    "zen"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "platform"

@@ -111,6 +111,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "dressers",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "drawers",
+    "cabinet",
+    "closet",
+    "fancy",
+    "glam"
+  ],
+  "collection": "Gilded Salon",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "dresser"

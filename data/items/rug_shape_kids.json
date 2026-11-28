@@ -1,0 +1,73 @@
+{
+  "id": "rug_shape_kids",
+  "name": "Star Rug",
+  "family": "rug_shape",
+  "category": "rugs",
+  "footprint": [
+    5.0,
+    4.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#F25C54",
+    "border": "#3FA7D6"
+  },
+  "materialOptions": {
+    "field": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "border": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "rug": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "round_rugs",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_shape"
+  }
+}

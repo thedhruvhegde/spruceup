@@ -60,6 +60,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "hanging_plants",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "plant",
+    "vine",
+    "fairytale",
+    "pixie"
+  ],
+  "collection": "Toadstool Village",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "hanging_plant"

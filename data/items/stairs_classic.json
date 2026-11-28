@@ -1,0 +1,79 @@
+{
+  "id": "stairs_classic",
+  "name": "Classic Staircase",
+  "family": "stairs",
+  "category": "structure",
+  "footprint": [
+    3.0,
+    6.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "treads",
+    "stringers",
+    "rail"
+  ],
+  "defaultColors": {
+    "treads": "#7A2E35",
+    "stringers": "#3D2A22",
+    "rail": "#C9A15A"
+  },
+  "materialOptions": {
+    "treads": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "stringers": [
+      "metal",
+      "wood"
+    ],
+    "rail": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "vintage": 0.5,
+    "wood": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "platforms_stairs",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "stairs",
+    "steps",
+    "stage"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "stairs"
+  }
+}

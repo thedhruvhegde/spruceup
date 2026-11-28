@@ -71,6 +71,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "table_lamps",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "lamp",
+    "night light",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "table_lamp"

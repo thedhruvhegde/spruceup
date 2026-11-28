@@ -1,0 +1,74 @@
+{
+  "id": "plate_wall_desert",
+  "name": "Desert Plate Wall",
+  "family": "plate_wall",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "plates",
+    "pattern"
+  ],
+  "defaultColors": {
+    "plates": "#FBF1E0",
+    "pattern": "#D9A066"
+  },
+  "materialOptions": {
+    "plates": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "pattern": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "summer": 0.7,
+    "rustic": 0.6,
+    "kitchen": 0.5,
+    "nature": 0.5,
+    "vintage": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "boho",
+    "rustic"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "plate_wall"
+  }
+}

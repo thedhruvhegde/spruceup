@@ -74,6 +74,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tech_gaming",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "computer",
+    "screen",
+    "games",
+    "galaxy"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "control_console"

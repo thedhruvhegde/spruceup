@@ -1,0 +1,85 @@
+{
+  "id": "fish_bowl_fairy",
+  "name": "Fairy Fish Bowl",
+  "family": "fish_bowl",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bowl",
+    "fish",
+    "gravel"
+  ],
+  "defaultColors": {
+    "bowl": "#F6D6E8",
+    "fish": "#F2B84B",
+    "gravel": "#FFF6FA"
+  },
+  "materialOptions": {
+    "bowl": [
+      "glass"
+    ],
+    "fish": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "gravel": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pet",
+    "decor_small"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "pets": 0.8,
+    "underwater": 0.6,
+    "cute": 0.5,
+    "forest": 0.4,
+    "ocean": 0.4,
+    "pastel": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 15
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pets",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "pet",
+    "cat",
+    "dog",
+    "fairytale",
+    "pixie"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "fish_bowl"
+  }
+}

@@ -54,6 +54,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "cushion",
+    "throw pillow",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "pillow"

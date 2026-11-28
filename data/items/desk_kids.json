@@ -98,6 +98,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "desks",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "workstation",
+    "table",
+    "study",
+    "children",
+    "playroom"
+  ],
+  "collection": "Playroom Pals",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "desk"

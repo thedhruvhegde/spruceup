@@ -108,6 +108,19 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "beds",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "bed",
+    "sleep",
+    "mattress",
+    "fancy",
+    "glam"
+  ],
+  "collection": "Gilded Salon",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bed"

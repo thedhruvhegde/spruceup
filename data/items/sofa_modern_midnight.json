@@ -95,6 +95,16 @@
     "coins": 0
   },
   "variantOf": "sofa_modern",
+  "subcategory": "sofas",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "couch",
+    "settee",
+    "loveseat"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "sofa_box"

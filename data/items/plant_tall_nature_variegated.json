@@ -60,6 +60,17 @@
     "coins": 0
   },
   "variantOf": "plant_tall_nature",
+  "subcategory": "tall_plants",
+  "styles": [
+    "nature",
+    "rustic"
+  ],
+  "searchTerms": [
+    "tree",
+    "plant",
+    "palm"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "plant_tall"

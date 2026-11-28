@@ -1,0 +1,79 @@
+{
+  "id": "clock_wall_boho",
+  "name": "Boho Wall Clock",
+  "family": "clock_wall",
+  "category": "wall_decor",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rim",
+    "face",
+    "hands"
+  ],
+  "defaultColors": {
+    "rim": "#7E9A6A",
+    "face": "#F8EFE2",
+    "hands": "#5C3B28"
+  },
+  "materialOptions": {
+    "rim": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "face": [
+      "plastic",
+      "glass"
+    ],
+    "hands": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "clock",
+    "wall_art"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "clock": 1.0,
+    "cozy": 0.4,
+    "plants": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 125
+  },
+  "cost": {
+    "coins": 125
+  },
+  "subcategory": "clocks",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "time",
+    "watch",
+    "bohemian",
+    "rattan"
+  ],
+  "collection": "Boho Bungalow",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "clock_wall"
+  }
+}

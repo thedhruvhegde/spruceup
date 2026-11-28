@@ -1,0 +1,51 @@
+{
+  "id": "witchy_pet_shop",
+  "title": "A Witchy Pet Shop",
+  "blurb": "Black-cat beds, a crystal ball and potions for pets.",
+  "family": "spooky",
+  "requiredTags": {
+    "pets": 1.0,
+    "spooky": 0.7,
+    "arcane": 0.5
+  },
+  "bonusTags": {
+    "candlelight": 0.3,
+    "crystal": 0.3
+  },
+  "offThemeTags": {
+    "beach": -0.5,
+    "office": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        260,
+        300
+      ],
+      [
+        20,
+        40
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.65
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.15,
+      0.4
+    ],
+    "warmth": [
+      0.35,
+      0.75
+    ]
+  },
+  "difficulty": 3,
+  "template": "cozy_nook",
+  "twists": [
+    "pet_pals",
+    "candle_glow"
+  ]
+}

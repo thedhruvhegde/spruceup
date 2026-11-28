@@ -1,0 +1,75 @@
+{
+  "id": "mask_wall_spooky",
+  "name": "Masquerade Mask",
+  "family": "mask_wall",
+  "category": "wall_decor",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "face",
+    "paint"
+  ],
+  "defaultColors": {
+    "face": "#3A2E3F",
+    "paint": "#8BC34A"
+  },
+  "materialOptions": {
+    "face": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "paint": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "spooky": 1.0,
+    "art": 0.6,
+    "halloween": 0.4,
+    "gothic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "haunted",
+    "creepy"
+  ],
+  "collection": "Creaky Manor",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "mask_wall"
+  }
+}

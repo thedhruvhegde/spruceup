@@ -53,6 +53,19 @@
   "cost": {
     "coins": 50
   },
+  "subcategory": "seasonal_decor",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "holiday",
+    "decoration",
+    "festive",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "tombstone"

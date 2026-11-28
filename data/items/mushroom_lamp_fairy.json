@@ -1,0 +1,89 @@
+{
+  "id": "mushroom_lamp_fairy",
+  "name": "Toadstool Lamp",
+  "family": "mushroom_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stem",
+    "cap",
+    "spots"
+  ],
+  "defaultColors": {
+    "stem": "#FFF6FA",
+    "cap": "#8FC9A0",
+    "spots": "#FFE89A"
+  },
+  "materialOptions": {
+    "stem": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "cap": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "spots": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "cute": 0.5,
+    "forest": 0.4,
+    "pastel": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE89A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "table_lamps",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "light",
+    "night light",
+    "fairytale",
+    "pixie"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "mushroom_lamp"
+  }
+}

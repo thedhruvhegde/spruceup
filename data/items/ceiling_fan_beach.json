@@ -1,0 +1,87 @@
+{
+  "id": "ceiling_fan_beach",
+  "name": "Palm Leaf Fan",
+  "family": "ceiling_fan",
+  "category": "lighting",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "motor",
+    "blades",
+    "bulb"
+  ],
+  "defaultColors": {
+    "motor": "#8A6B4A",
+    "blades": "#F1DDB0",
+    "bulb": "#FFE3A8"
+  },
+  "materialOptions": {
+    "motor": [
+      "metal",
+      "wood"
+    ],
+    "blades": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulb": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "summer": 0.6,
+    "tropical": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE3A8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Surf Shack",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "ceiling_fan"
+  }
+}

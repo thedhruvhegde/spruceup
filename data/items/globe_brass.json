@@ -1,0 +1,75 @@
+{
+  "id": "globe_brass",
+  "name": "Clockwork Globe",
+  "family": "globe",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "sphere"
+  ],
+  "defaultColors": {
+    "stand": "#3A2E24",
+    "sphere": "#8A6A3A"
+  },
+  "materialOptions": {
+    "stand": [
+      "wood",
+      "metal"
+    ],
+    "sphere": [
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "globe": 1.0,
+    "vintage": 0.7,
+    "gold": 0.6,
+    "industrial": 0.6,
+    "study": 0.5,
+    "clock": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "hobby",
+  "styles": [
+    "industrial",
+    "vintage"
+  ],
+  "searchTerms": [
+    "hobby",
+    "craft",
+    "science",
+    "steampunk"
+  ],
+  "collection": "Clockwork Workshop",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "globe"
+  }
+}

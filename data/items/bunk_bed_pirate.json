@@ -96,6 +96,18 @@
   "cost": {
     "coins": 100
   },
+  "subcategory": "kids_beds",
+  "styles": [
+    "fantasy",
+    "coastal"
+  ],
+  "searchTerms": [
+    "bed",
+    "sleep",
+    "treasure"
+  ],
+  "collection": "Pirate Cove",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bunk_bed"

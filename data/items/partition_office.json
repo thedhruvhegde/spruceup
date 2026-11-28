@@ -53,6 +53,15 @@
   "cost": {
     "coins": 100
   },
+  "subcategory": "dividers",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "screen",
+    "partition"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "partition"

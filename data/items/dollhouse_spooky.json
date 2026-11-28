@@ -70,6 +70,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "toys",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids",
+    "creepy"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "dollhouse"

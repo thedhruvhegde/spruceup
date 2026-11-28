@@ -52,6 +52,18 @@
   "cost": {
     "coins": 100
   },
+  "subcategory": "rugs",
+  "styles": [
+    "japanese",
+    "minimal"
+  ],
+  "searchTerms": [
+    "carpet",
+    "runner",
+    "zen"
+  ],
+  "collection": "Tea House",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "rug_rect"

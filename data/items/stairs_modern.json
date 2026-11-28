@@ -1,0 +1,78 @@
+{
+  "id": "stairs_modern",
+  "name": "Sleek Staircase",
+  "family": "stairs",
+  "category": "structure",
+  "footprint": [
+    3.0,
+    6.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "treads",
+    "stringers",
+    "rail"
+  ],
+  "defaultColors": {
+    "treads": "#E8E4DE",
+    "stringers": "#2E2E33",
+    "rail": "#2F6F73"
+  },
+  "materialOptions": {
+    "treads": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "stringers": [
+      "metal",
+      "wood"
+    ],
+    "rail": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "minimal": 0.5,
+    "wood": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "platforms_stairs",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "stairs",
+    "steps",
+    "stage"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "stairs"
+  }
+}

@@ -494,6 +494,60 @@
         "tag": "gaming",
         "min": 2
       }
+    },
+    {
+      "id": "pet_pals",
+      "text": "Pet pals: make room for 2 pet beds, bowls or homes.",
+      "check": {
+        "type": "tag",
+        "tag": "pet",
+        "min": 2
+      }
+    },
+    {
+      "id": "outdoor_living",
+      "text": "Outdoor living: add 3 patio or garden pieces.",
+      "check": {
+        "type": "tag",
+        "tag": "outdoor",
+        "min": 3
+      }
+    },
+    {
+      "id": "craft_time",
+      "text": "Craft time: add 2 crafty items.",
+      "check": {
+        "type": "tag",
+        "tag": "crafts",
+        "min": 2
+      }
+    },
+    {
+      "id": "boho_vibes",
+      "text": "Boho vibes: 3 bohemian touches.",
+      "check": {
+        "type": "tag",
+        "tag": "boho",
+        "min": 3
+      }
+    },
+    {
+      "id": "moon_glow",
+      "text": "Moon glow: add a moon lamp.",
+      "check": {
+        "type": "count",
+        "family": "moon_lamp",
+        "min": 1
+      }
+    },
+    {
+      "id": "window_dressing",
+      "text": "Dress the windows: 2 curtains or blinds.",
+      "check": {
+        "type": "category",
+        "category": "textiles",
+        "min": 2
+      }
     }
   ]
 }

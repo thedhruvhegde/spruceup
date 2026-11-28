@@ -63,6 +63,19 @@
   "cost": {
     "coins": 275
   },
+  "subcategory": "books_games",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "books",
+    "games",
+    "reading",
+    "fairytale",
+    "pixie"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "books"

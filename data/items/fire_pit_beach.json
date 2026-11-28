@@ -1,0 +1,91 @@
+{
+  "id": "fire_pit_beach",
+  "name": "Beachy Fire Pit",
+  "family": "fire_pit",
+  "category": "lighting",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "ring",
+    "stones",
+    "fire"
+  ],
+  "defaultColors": {
+    "ring": "#8A6B4A",
+    "stones": "#F1DDB0",
+    "fire": "#FFE3A8"
+  },
+  "materialOptions": {
+    "ring": [
+      "metal",
+      "wood"
+    ],
+    "stones": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "fire": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "fireplace",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "fire": 1.0,
+    "outdoor": 0.8,
+    "summer": 0.6,
+    "cozy": 0.4,
+    "tropical": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": true
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "fireplaces",
+  "styles": [
+    "coastal",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "hearth",
+    "fireplace",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Sandy Toes",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "fire_pit"
+  }
+}

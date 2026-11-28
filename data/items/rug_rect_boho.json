@@ -1,0 +1,71 @@
+{
+  "id": "rug_rect_boho",
+  "name": "Boho Kilim Runner",
+  "family": "rug_rect",
+  "category": "rugs",
+  "footprint": [
+    6.0,
+    4.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#C27A4E",
+    "border": "#7E9A6A"
+  },
+  "materialOptions": {
+    "field": [
+      "fabric"
+    ],
+    "border": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "rug": 1.0,
+    "cozy": 0.4,
+    "plants": 0.3,
+    "soft": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 75
+  },
+  "cost": {
+    "coins": 75
+  },
+  "subcategory": "rugs",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "bohemian",
+    "rattan"
+  ],
+  "collection": "Rattan Retreat",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_rect"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "teddy_giant_winter",
+  "name": "Frosty Giant Teddy",
+  "family": "teddy_giant",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.0
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "belly",
+    "bow"
+  ],
+  "defaultColors": {
+    "body": "#B8322F",
+    "belly": "#FFFFFF",
+    "bow": "#2F7D4A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "belly": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "bow": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plush",
+    "toy",
+    "seat"
+  ],
+  "themeTags": {
+    "plush": 1.0,
+    "winter": 1.0,
+    "cute": 0.6,
+    "holiday": 0.6,
+    "toys": 0.6,
+    "festive": 0.5,
+    "soft": 0.5
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 75
+  },
+  "cost": {
+    "coins": 75
+  },
+  "subcategory": "toys",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids",
+    "christmas",
+    "snow"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "teddy_giant"
+  }
+}

@@ -85,6 +85,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "side_tables",
+  "styles": [
+    "whimsical",
+    "playful"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand",
+    "sweet",
+    "sugar"
+  ],
+  "collection": "Gumdrop Land",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "table_round"

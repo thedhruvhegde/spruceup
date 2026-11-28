@@ -1,0 +1,85 @@
+{
+  "id": "teddy_giant_kids",
+  "name": "Playful Giant Teddy",
+  "family": "teddy_giant",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.0
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "belly",
+    "bow"
+  ],
+  "defaultColors": {
+    "body": "#F25C54",
+    "belly": "#FFF4E0",
+    "bow": "#3FA7D6"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "belly": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "bow": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plush",
+    "toy",
+    "seat"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "plush": 1.0,
+    "colorful": 0.8,
+    "cute": 0.6,
+    "toys": 0.6,
+    "soft": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "toys",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "toy",
+    "kids",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "teddy_giant"
+  }
+}

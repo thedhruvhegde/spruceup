@@ -61,6 +61,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tall_plants",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "plant",
+    "palm",
+    "haunted",
+    "creepy"
+  ],
+  "collection": "Creaky Manor",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "tree_indoor"

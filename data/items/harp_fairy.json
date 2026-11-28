@@ -1,0 +1,77 @@
+{
+  "id": "harp_fairy",
+  "name": "Fairy Harp",
+  "family": "harp",
+  "category": "props",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "strings"
+  ],
+  "defaultColors": {
+    "frame": "#8FC9A0",
+    "strings": "#FFF6FA"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "strings": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "music": 1.0,
+    "cute": 0.5,
+    "forest": 0.4,
+    "pastel": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "music",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "fairytale",
+    "pixie"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "harp"
+  }
+}

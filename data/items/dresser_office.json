@@ -91,6 +91,16 @@
   "cost": {
     "coins": 225
   },
+  "subcategory": "dressers",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "drawers",
+    "closet"
+  ],
+  "collection": "Nine to Five",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "dresser"

@@ -1,0 +1,82 @@
+{
+  "id": "wall_sword_pirate",
+  "name": "Cutlass Plaque",
+  "family": "wall_sword",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "blade",
+    "hilt",
+    "plaque"
+  ],
+  "defaultColors": {
+    "blade": "#F0E2C0",
+    "hilt": "#B8322F",
+    "plaque": "#3A2414"
+  },
+  "materialOptions": {
+    "blade": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "hilt": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "plaque": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "pirate": 1.0,
+    "medieval": 0.9,
+    "treasure": 0.5,
+    "metal": 0.4,
+    "ocean": 0.3,
+    "rustic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "fantasy",
+    "coastal"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "ship",
+    "treasure"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_sword"
+  }
+}

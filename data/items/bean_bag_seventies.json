@@ -54,6 +54,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "lounge_seats",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "chill",
+    "lounger",
+    "seat",
+    "70s"
+  ],
+  "collection": "Groovy Pad",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bean_bag"

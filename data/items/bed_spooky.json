@@ -97,6 +97,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "beds",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "haunted",
+    "creepy"
+  ],
+  "collection": "Haunted Hollow",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bed"

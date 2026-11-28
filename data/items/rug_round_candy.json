@@ -51,6 +51,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "round_rugs",
+  "styles": [
+    "whimsical",
+    "playful"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "sweet",
+    "sugar"
+  ],
+  "collection": "Gumdrop Land",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "rug_round"

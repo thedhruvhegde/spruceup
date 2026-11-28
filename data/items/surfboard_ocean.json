@@ -54,6 +54,18 @@
   "cost": {
     "coins": 250
   },
+  "subcategory": "sports",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "gym",
+    "sport",
+    "fitness",
+    "sea",
+    "nautical"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "surfboard"

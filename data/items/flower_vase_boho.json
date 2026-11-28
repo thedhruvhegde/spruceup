@@ -1,0 +1,82 @@
+{
+  "id": "flower_vase_boho",
+  "name": "Dried Flower Vase",
+  "family": "flower_vase",
+  "category": "plants",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "vase",
+    "stems",
+    "blooms"
+  ],
+  "defaultColors": {
+    "vase": "#7E9A6A",
+    "stems": "#4E8F44",
+    "blooms": "#C27A4E"
+  },
+  "materialOptions": {
+    "vase": [
+      "glass",
+      "stone",
+      "plastic",
+      "metal"
+    ],
+    "stems": [
+      "plastic"
+    ],
+    "blooms": [
+      "fabric",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "plant_small",
+    "decor_small"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "floral": 1.0,
+    "plants": 0.5,
+    "cozy": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "potted_plants",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "pot",
+    "bohemian",
+    "rattan"
+  ],
+  "collection": "Boho Bungalow",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "flower_vase"
+  }
+}

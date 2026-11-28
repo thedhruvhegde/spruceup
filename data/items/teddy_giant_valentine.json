@@ -1,0 +1,87 @@
+{
+  "id": "teddy_giant_valentine",
+  "name": "Sweetheart Giant Teddy",
+  "family": "teddy_giant",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.0
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "belly",
+    "bow"
+  ],
+  "defaultColors": {
+    "body": "#E86A8A",
+    "belly": "#FFF0F3",
+    "bow": "#C23B5A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "belly": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "bow": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plush",
+    "toy",
+    "seat"
+  ],
+  "themeTags": {
+    "plush": 1.0,
+    "cute": 0.7,
+    "pastel": 0.6,
+    "toys": 0.6,
+    "festive": 0.5,
+    "soft": 0.5,
+    "floral": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "toys",
+  "styles": [
+    "whimsical",
+    "seasonal"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids",
+    "love"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "teddy_giant"
+  }
+}

@@ -68,6 +68,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "chandelier"

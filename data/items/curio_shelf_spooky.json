@@ -1,0 +1,101 @@
+{
+  "id": "curio_shelf_spooky",
+  "name": "Creepy Curio Shelf",
+  "family": "curio_shelf",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    1.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "back",
+    "curios"
+  ],
+  "defaultColors": {
+    "frame": "#3A2E3F",
+    "back": "#CFC3D6",
+    "curios": "#8BC34A"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "back": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "curios": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf",
+      "offset": [
+        0,
+        3.0,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "shelf",
+    "wall_art"
+  ],
+  "themeTags": {
+    "spooky": 1.0,
+    "halloween": 0.4,
+    "vintage": 0.4,
+    "gothic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_shelves",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "ledge",
+    "rack",
+    "haunted"
+  ],
+  "collection": "Haunted Hollow",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "curio_shelf"
+  }
+}

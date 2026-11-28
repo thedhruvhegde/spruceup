@@ -1,0 +1,141 @@
+{
+  "id": "desk_cottage",
+  "name": "Cottage Writing Desk",
+  "family": "desk",
+  "category": "tables",
+  "footprint": [
+    4.5,
+    2.5
+  ],
+  "height": 2.75,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "top",
+    "body",
+    "legs",
+    "handles"
+  ],
+  "defaultColors": {
+    "top": "#C9A0A8",
+    "body": "#C9A0A8",
+    "legs": "#6A4E3A",
+    "handles": "#7F9A6A"
+  },
+  "materialOptions": {
+    "top": [
+      "wood",
+      "metal",
+      "glass",
+      "plastic"
+    ],
+    "body": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.12,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.12,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "desk"
+  ],
+  "themeTags": {
+    "study": 1.0,
+    "cozy": 0.6,
+    "floral": 0.6,
+    "vintage": 0.6,
+    "garden": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "desks",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "workstation",
+    "table",
+    "study",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "collection": "Cottagecore",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "desk"
+  }
+}

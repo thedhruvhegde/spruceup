@@ -1,0 +1,92 @@
+{
+  "id": "deck_chair_beach",
+  "name": "Beachy Deck Chair",
+  "family": "deck_chair",
+  "category": "seating",
+  "footprint": [
+    2.5,
+    3.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "slats"
+  ],
+  "defaultColors": {
+    "frame": "#F1DDB0",
+    "slats": "#FFF8EA"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "slats": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.5,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "outdoor": 0.7,
+    "summer": 0.6,
+    "wood": 0.5,
+    "tropical": 0.4,
+    "rustic": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "subcategory": "chairs",
+  "styles": [
+    "coastal",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "seat",
+    "dining chair",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Sandy Toes",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "deck_chair"
+  }
+}

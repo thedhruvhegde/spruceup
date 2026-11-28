@@ -1,0 +1,70 @@
+{
+  "id": "mirror_round_minimal",
+  "name": "Simple Round Mirror",
+  "family": "mirror_round",
+  "category": "wall_decor",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "glass"
+  ],
+  "defaultColors": {
+    "frame": "#9AA59A",
+    "glass": "#FFFFFF"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "glass": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "mirror",
+    "wall_art"
+  ],
+  "themeTags": {
+    "minimal": 1.0,
+    "mirror": 1.0,
+    "modern": 0.5,
+    "zen": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "mirrors",
+  "styles": [
+    "minimal",
+    "modern"
+  ],
+  "searchTerms": [
+    "looking glass"
+  ],
+  "collection": "Quiet Room",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "mirror_round"
+  }
+}

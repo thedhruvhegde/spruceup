@@ -129,6 +129,19 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "bookshelves",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "bookcase",
+    "shelves",
+    "library",
+    "children",
+    "playroom"
+  ],
+  "collection": "Playroom Pals",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bookshelf"

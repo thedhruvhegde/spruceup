@@ -24,6 +24,23 @@ export type Spec = {
 
 local Shapes = {}
 
+-- Emissive parts with a face bigger than this (studs²) are flagged softGlow: a
+-- big flat Neon area blows out to white in Roblox, so the Builder lights them
+-- as a bright matte surface instead (small bulbs, flames and tubes stay Neon).
+Shapes.SOFT_GLOW_AREA = 1.2
+
+local function markSoftGlow(parts: { PartSpec })
+	for _, p in parts do
+		if p.emissive and p.material ~= "neon" then
+			local a, b, c = p.size[1], p.size[2], p.size[3]
+			local big = math.max(a * b, b * c, a * c)
+			if big > Shapes.SOFT_GLOW_AREA then
+				p.softGlow = true
+			end
+		end
+	end
+end
+
 -- Parts whose slot the item does not declare (data drift between Content and
 -- Art) take the declared slots no builder part uses yet, in order of first
 -- appearance, then the first declared slot. Declared slots are never renamed.
@@ -90,6 +107,7 @@ function Shapes.build(def: Types.ItemDef): Spec
 	else
 		remapSlots(k.parts, def.colorSlots)
 	end
+	markSoftGlow(k.parts)
 	return {
 		key = if used then "box" else key,
 		fallbackUsed = used,

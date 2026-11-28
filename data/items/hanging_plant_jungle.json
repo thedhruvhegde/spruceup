@@ -1,0 +1,76 @@
+{
+  "id": "hanging_plant_jungle",
+  "name": "Hanging Vines",
+  "family": "hanging_plant",
+  "category": "plants",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cord",
+    "pot",
+    "leaves"
+  ],
+  "defaultColors": {
+    "cord": "#2E3A24",
+    "pot": "#E8A33A",
+    "leaves": "#5E9B4A"
+  },
+  "materialOptions": {
+    "cord": [
+      "fabric",
+      "metal"
+    ],
+    "pot": [
+      "stone",
+      "plastic",
+      "metal"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "plants": 1.0,
+    "tropical": 1.0,
+    "nature": 0.5
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "subcategory": "hanging_plants",
+  "styles": [
+    "nature"
+  ],
+  "searchTerms": [
+    "plant",
+    "tropical",
+    "rainforest"
+  ],
+  "collection": "Jungle Canopy",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "hanging_plant"
+  }
+}

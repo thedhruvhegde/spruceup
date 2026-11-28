@@ -1,0 +1,84 @@
+{
+  "id": "bbq_grill_rustic",
+  "name": "Rustic Grill",
+  "family": "bbq_grill",
+  "category": "kitchen_bath",
+  "footprint": [
+    3.0,
+    2.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "lid",
+    "handles"
+  ],
+  "defaultColors": {
+    "body": "#4A3222",
+    "lid": "#A0703F",
+    "handles": "#6E8B4E"
+  },
+  "materialOptions": {
+    "body": [
+      "metal",
+      "wood"
+    ],
+    "lid": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "handles": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "appliance",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "rustic": 1.0,
+    "wood": 0.7,
+    "kitchen": 0.6,
+    "summer": 0.5,
+    "cozy": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "kitchen",
+  "styles": [
+    "rustic",
+    "cozy",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "appliance",
+    "cook"
+  ],
+  "collection": "Log Cabin Lodge",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "bbq_grill"
+  }
+}

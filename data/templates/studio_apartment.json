@@ -54,5 +54,8 @@
     "ceilingHeight": [20, 30],
     "maxWindows": 4,
     "doorMovable": true
-  }
+  },
+  "skylights": [
+    [24, 14, 8, 8]
+  ]
 }

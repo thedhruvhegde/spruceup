@@ -1,0 +1,47 @@
+{
+  "id": "ice_palace",
+  "title": "An Ice Palace Throne Room",
+  "blurb": "Frosted columns, ice crystals and a chilly throne.",
+  "family": "fantasy",
+  "requiredTags": {
+    "crystal": 1.0,
+    "winter": 0.7,
+    "glass": 0.5
+  },
+  "bonusTags": {
+    "fantasy": 0.3,
+    "glow": 0.3
+  },
+  "offThemeTags": {
+    "fire": -0.5,
+    "beach": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        180,
+        220
+      ]
+    ],
+    "saturation": [
+      0.15,
+      0.55
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.55,
+      0.9
+    ],
+    "warmth": [
+      0.2,
+      0.6
+    ]
+  },
+  "difficulty": 3,
+  "template": "castle_hall",
+  "twists": [
+    "something_blue",
+    "sparkle_glow"
+  ]
+}

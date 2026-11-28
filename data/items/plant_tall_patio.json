@@ -1,0 +1,79 @@
+{
+  "id": "plant_tall_patio",
+  "name": "Potted Bay Tree",
+  "family": "plant_tall",
+  "category": "plants",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "trunk",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#E07A4E",
+    "trunk": "#3B3A36",
+    "leaves": "#4E8F44"
+  },
+  "materialOptions": {
+    "pot": [
+      "stone",
+      "plastic",
+      "metal",
+      "tile"
+    ],
+    "trunk": [
+      "wood"
+    ],
+    "leaves": [
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "plants": 1.0,
+    "garden": 0.5,
+    "nature": 0.5,
+    "summer": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 125
+  },
+  "cost": {
+    "coins": 125
+  },
+  "subcategory": "tall_plants",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "plant",
+    "palm",
+    "outdoor",
+    "terrace"
+  ],
+  "collection": "Backyard Bash",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "plant_tall"
+  }
+}

@@ -84,6 +84,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "chests",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "trunk",
+    "box",
+    "storage",
+    "christmas",
+    "snow"
+  ],
+  "collection": "Holiday Hearth",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "toy_chest"

@@ -114,6 +114,18 @@
     "coins": 0
   },
   "variantOf": "canopy_bed_fairy",
+  "subcategory": "beds",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "fairytale",
+    "pixie"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "canopy_bed"

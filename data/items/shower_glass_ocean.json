@@ -66,6 +66,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "bath",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa",
+    "sea",
+    "nautical"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "shower_glass"

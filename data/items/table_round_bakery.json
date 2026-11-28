@@ -86,6 +86,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "side_tables",
+  "styles": [
+    "whimsical"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand",
+    "cake",
+    "sweet"
+  ],
+  "collection": "Sugar Bakery",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "table_round"

@@ -69,6 +69,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kitchenware",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "coffee",
+    "rack",
+    "café"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "coffee_machine"

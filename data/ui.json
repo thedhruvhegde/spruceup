@@ -205,12 +205,12 @@
     "gold": ["#F6D186", "#E0A526"]
   },
   "cameraModes": [
-    { "id": "orbit", "label": "Orbit", "icon": "🔄", "key": "1", "hint": "Drag to spin around your room" },
-    { "id": "corner", "label": "Corner", "icon": "📐", "key": "2", "hint": "Tap again to hop to the next corner" },
-    { "id": "top", "label": "Top", "icon": "🗺", "key": "3", "hint": "Blueprint view: drag to lasso items" },
-    { "id": "walk", "label": "Walk", "icon": "🚶", "key": "4", "hint": "Stroll around at eye level" },
-    { "id": "wall", "label": "Wall", "icon": "🧱", "key": "5", "hint": "Face a wall to paint it" },
-    { "id": "showcase", "label": "Show", "icon": "🎬", "key": "6", "hint": "Sit back and admire your room" }
+    { "id": "orbit", "label": "Orbit", "icon": "🔄", "key": "⇧1", "hint": "Drag to spin around your room" },
+    { "id": "corner", "label": "Corner", "icon": "📐", "key": "⇧2", "hint": "Tap again to hop to the next corner" },
+    { "id": "top", "label": "Top", "icon": "🗺", "key": "⇧3", "hint": "Blueprint view: drag to lasso items" },
+    { "id": "walk", "label": "Walk", "icon": "🚶", "key": "⇧4", "hint": "Stroll around at eye level" },
+    { "id": "wall", "label": "Wall", "icon": "🧱", "key": "⇧5", "hint": "Face a wall to paint it" },
+    { "id": "showcase", "label": "Show", "icon": "🎬", "key": "⇧6", "hint": "Sit back and admire your room" }
   ],
   "toolbar": {
     "button": 48,
@@ -340,10 +340,47 @@
     "standings": { "icon": "🏁", "title": "No scores yet", "body": "Standings appear after the first round." },
     "pipes": { "icon": "🔧", "title": "No pipes yet", "body": "Pick a segment, then tap a wall or the floor to start a run." },
     "favorites": { "icon": "❤", "title": "No favourites yet", "body": "Tap the heart on any item to keep it here." },
-    "recents": { "icon": "🕘", "title": "Nothing recent", "body": "Items you place show up here for quick reuse." }
+    "recents": { "icon": "🕘", "title": "Nothing recent", "body": "Items you place show up here for quick reuse." },
+    "collections": { "icon": "📚", "title": "No collections yet", "body": "Matching sets of items arrive with the next content drop." },
+    "patterns": { "icon": "🧵", "title": "No prints yet", "body": "Fabric prints are on their way. Plain colours still look great!" },
+    "windows": { "icon": "🪟", "title": "No windows here", "body": "This room has no window openings. Try another room shape!" }
+  },
+  "inventory": {
+    "pageSize": 48,
+    "gridCard": 96,
+    "listRow": 64,
+    "favoritesMax": 60,
+    "maxFolders": 8,
+    "recentsMax": 24,
+    "dragHoldSeconds": 0.3,
+    "dragSlopPixels": 12,
+    "spinSpeed": 0.6,
+    "sheetFull": 0.88,
+    "colorFamilies": [
+      { "id": "red", "hex": "#E5484D" }, { "id": "orange", "hex": "#F28C28" }, { "id": "yellow", "hex": "#F7D046" },
+      { "id": "green", "hex": "#2E9E5B" }, { "id": "teal", "hex": "#2BB3B1" }, { "id": "blue", "hex": "#3D63DD" },
+      { "id": "purple", "hex": "#8E5BD9" }, { "id": "pink", "hex": "#F07AB8" }, { "id": "brown", "hex": "#8A5A3B" },
+      { "id": "white", "hex": "#FFFFFF" }, { "id": "grey", "hex": "#8F96A3" }, { "id": "black", "hex": "#1E1E24" }
+    ],
+    "accessLabels": { "available": "Can use", "owned": "Owned", "free": "Free", "buy": "Buy", "locked": "Locked" },
+    "surfaceLabels": { "floor": "Floor", "wall": "Wall", "ceiling": "Ceiling", "on_top": "On top of things" },
+    "sizeLabels": { "small": "Small", "medium": "Medium", "large": "Large" },
+    "tagLabels": { "seat": "Seat", "focal_candidate": "Eye-catcher", "lamp_small": "Small lamp", "book": "Books" },
+    "newSince": 3
+  },
+  "windows": {
+    "styles": ["classic", "grid", "arched", "round", "bay", "french", "stained", "shuttered", "slim_modern", "gothic", "skylight"],
+    "glass": ["clear", "frosted", "tinted", "stained", "rippled", "mirror", "smoked", "rainbow"],
+    "treatments": ["none", "curtains", "blinds", "shutters", "valance"],
+    "tinted": ["tinted", "stained", "smoked"],
+    "default": { "style": "classic", "glass": "clear", "frameColor": "#F2EEE6", "treatment": "none" }
   },
   "notices": {
     "default": "Something happened.",
+    "favorites_full": "Your favourites are full. Remove one to add another.",
+    "perk_required": "That needs a perk you haven't unlocked yet. Keep building to level up!",
+    "too_many_folders": "That's the most folders you can make.",
+    "duplicate_name": "You already have a folder with that name.",
     "perk_locked": "That unlocks at level {1}.",
     "not_host": "Only the server owner can change these.",
     "clipboard_empty": "Copy something first, then paste it.",

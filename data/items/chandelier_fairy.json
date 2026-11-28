@@ -68,6 +68,20 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp",
+    "fairytale",
+    "pixie"
+  ],
+  "collection": "Fairy Ring",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "chandelier"

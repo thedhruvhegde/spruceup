@@ -1,0 +1,106 @@
+{
+  "id": "bar_cart_seventies",
+  "name": "Groovy Tea Cart",
+  "family": "bar_cart",
+  "category": "tables",
+  "footprint": [
+    2.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "trays",
+    "bottles"
+  ],
+  "defaultColors": {
+    "frame": "#8E5A2E",
+    "trays": "#D9822B",
+    "bottles": "#F2DDB0"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "trays": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bottles": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        3.0,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface"
+  ],
+  "themeTags": {
+    "retro": 1.0,
+    "seventies": 1.0,
+    "kitchen": 0.4,
+    "luxury": 0.3,
+    "vintage": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "subcategory": "side_tables",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand",
+    "70s"
+  ],
+  "collection": "Groovy Pad",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "bar_cart"
+  }
+}

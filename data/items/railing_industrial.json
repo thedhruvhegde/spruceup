@@ -51,6 +51,15 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "railings",
+  "styles": [
+    "industrial"
+  ],
+  "searchTerms": [
+    "banister"
+  ],
+  "collection": "Factory Loft",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "railing"

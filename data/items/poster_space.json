@@ -56,6 +56,18 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "wall_art",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "galaxy",
+    "stars"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "poster"

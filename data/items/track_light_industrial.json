@@ -1,0 +1,84 @@
+{
+  "id": "track_light_industrial",
+  "name": "Factory Track Light",
+  "family": "track_light",
+  "category": "lighting",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rail",
+    "heads",
+    "bulbs"
+  ],
+  "defaultColors": {
+    "rail": "#2F3236",
+    "heads": "#6B6F73",
+    "bulbs": "#FFC170"
+  },
+  "materialOptions": {
+    "rail": [
+      "metal",
+      "wood"
+    ],
+    "heads": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulbs": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "industrial": 1.0,
+    "metal": 0.6,
+    "modern": 0.5,
+    "pipes": 0.3
+  },
+  "light": {
+    "kind": "spot",
+    "defaultColor": "#FFC170",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "industrial"
+  ],
+  "searchTerms": [
+    "pendant",
+    "ceiling lamp"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "track_light"
+  }
+}

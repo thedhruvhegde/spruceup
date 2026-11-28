@@ -68,6 +68,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "candles",
+  "styles": [
+    "seasonal",
+    "nature"
+  ],
+  "searchTerms": [
+    "candle",
+    "flame"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "lantern"

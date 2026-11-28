@@ -49,6 +49,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curios",
+  "styles": [
+    "fantasy",
+    "coastal"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity",
+    "ship",
+    "treasure"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bones"

@@ -1,0 +1,71 @@
+{
+  "id": "blinds_roller_office",
+  "name": "Office Roller Blind",
+  "family": "blinds_roller",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "roller",
+    "shade"
+  ],
+  "defaultColors": {
+    "roller": "#3A3F46",
+    "shade": "#B9C1CA"
+  },
+  "materialOptions": {
+    "roller": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "office": 1.0,
+    "minimal": 0.4,
+    "study": 0.4,
+    "modern": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window"
+  ],
+  "collection": "Nine to Five",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "blinds_roller"
+  }
+}

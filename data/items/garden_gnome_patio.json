@@ -1,0 +1,81 @@
+{
+  "id": "garden_gnome_patio",
+  "name": "Patio Garden Gnome",
+  "family": "garden_gnome",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "hat",
+    "beard"
+  ],
+  "defaultColors": {
+    "body": "#4F7F6A",
+    "hat": "#E07A4E",
+    "beard": "#FBF7EE"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "hat": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "beard": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "garden": 0.8,
+    "cute": 0.5,
+    "summer": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "outdoor",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "yard",
+    "outdoor",
+    "terrace"
+  ],
+  "collection": "Backyard Bash",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "garden_gnome"
+  }
+}

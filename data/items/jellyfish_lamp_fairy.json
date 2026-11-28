@@ -1,0 +1,84 @@
+{
+  "id": "jellyfish_lamp_fairy",
+  "name": "Fairy Jellyfish Lamp",
+  "family": "jellyfish_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bell",
+    "tentacles"
+  ],
+  "defaultColors": {
+    "bell": "#FFE89A",
+    "tentacles": "#F6D6E8"
+  },
+  "materialOptions": {
+    "bell": [
+      "neon",
+      "glass"
+    ],
+    "tentacles": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "underwater": 0.9,
+    "glow": 0.6,
+    "ocean": 0.6,
+    "cute": 0.5,
+    "forest": 0.4,
+    "pastel": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE89A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp",
+    "fairytale",
+    "pixie"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "jellyfish_lamp"
+  }
+}

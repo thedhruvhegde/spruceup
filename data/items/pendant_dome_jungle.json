@@ -1,0 +1,87 @@
+{
+  "id": "pendant_dome_jungle",
+  "name": "Jungle Dome Pendant",
+  "family": "pendant_dome",
+  "category": "lighting",
+  "footprint": [
+    2.5,
+    2.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cord",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "cord": "#2E3A24",
+    "shade": "#3F7F4A",
+    "bulb": "#FFE08A"
+  },
+  "materialOptions": {
+    "cord": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulb": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "tropical": 1.0,
+    "plants": 0.6,
+    "nature": 0.5,
+    "modern": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE08A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "nature"
+  ],
+  "searchTerms": [
+    "light",
+    "ceiling lamp",
+    "tropical",
+    "rainforest"
+  ],
+  "collection": "Jungle Canopy",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pendant_dome"
+  }
+}

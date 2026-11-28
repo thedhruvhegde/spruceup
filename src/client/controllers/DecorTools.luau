@@ -29,6 +29,12 @@
 	  DecorTools:setFloorFinish2(patch)                                 patterns + inlay border
 	  DecorTools:setAmbient({timeOfDay, preset})    DecorTools:applyPreset(name)
 	  DecorTools:pipeOp(PipeOpRequest)
+	Windows & patterns (wave 3)
+	  DecorTools:setWindowFinish(slot, finish) -> OpResult    finish = WindowFinish (style, glass, frameColor, ...)
+	  DecorTools:windowSlots() -> { {slot, kind "wall"|"ceiling", wallIndex?, finish} }  own room, current finishes
+	  DecorTools:windowStyles() -> { {id, name, ceilingOnly} }   DecorTools:glassTypes() -> { {id, label} }
+	  DecorTools:windowTreatments() -> { string }
+	  DecorTools:setSlotPattern(uid, slot, pattern | "none", color?, scale?) -> OpResult
 	Pipe kit
 	  DecorTools:enterPipes() -> (ok, reason?)      ghost segment follows the pointer, snaps to open ports
 	  DecorTools:pipeSetKind(kind)                  straight | elbow | tee | cross | valve | end_cap | bracket | board
@@ -77,6 +83,7 @@ local Render = require(DecorShared:WaitForChild("Render")) :: any
 local Strokes = require(DecorShared:WaitForChild("Strokes")) :: any
 local Tools = require(DecorShared:WaitForChild("Tools")) :: any
 local Walls = require(DecorShared:WaitForChild("Walls")) :: any
+local Windows = require(DecorShared:WaitForChild("Windows")) :: any
 local Net = require(script.Parent.Parent:WaitForChild("Net")) :: any
 
 local FLUSH_SECONDS = 0.25 -- ≤ 4 CanvasBatch/s, under its 5/s refill
@@ -105,6 +112,7 @@ local DecorTools = {
 }
 
 local decor: any, limits: any
+local windowsCfg: any
 local stamps: { [string]: any } = {}
 local room: any = nil
 local roomModel: Instance? = nil
@@ -941,6 +949,7 @@ function DecorTools:Init(registry: any)
 	end
 	decor = Config.get("decor")
 	limits = Config.get("limits")
+	windowsCfg = Config.get("windows")
 	Lighting.configure(decor, limits)
 	stamps = Canvas.loadStamps(Config.stamps(), decor.canvas.stampMaxSize, limits.canvasPaletteSize)
 	history = Strokes.new(decor.canvas.tools.historyDepth)
@@ -1264,6 +1273,78 @@ end
 
 function DecorTools:pipeOp(req: any): any
 	return Net.invoke("PipeOp", req)
+end
+
+-- ------------------------------------------------------------ windows & slot patterns
+
+function DecorTools:setWindowFinish(slot: number, finish: any): any
+	local info = nil
+	for _, s in Windows.slots(ctx().geometry) do
+		if s.slot == slot then
+			info = s
+		end
+	end
+	if info == nil then
+		return { ok = false, reason = "no_slot" }
+	end
+	local clean, reason = Windows.validate(finish, windowsCfg, info.kind == "ceiling")
+	if clean == nil then
+		return { ok = false, reason = reason }
+	end
+	return Net.invoke("SetWindowFinish", { slot = slot, finish = clean })
+end
+
+function DecorTools:windowSlots(): { any }
+	local out = {}
+	if room == nil then
+		return out
+	end
+	for _, s in Windows.slots(ctx().geometry) do
+		table.insert(out, {
+			slot = s.slot,
+			kind = s.kind,
+			wallIndex = s.wallIndex,
+			finish = Windows.finishFor(room, s, windowsCfg),
+		})
+	end
+	return out
+end
+
+function DecorTools:windowStyles(): { any }
+	local out = {}
+	for _, s in windowsCfg.styles do
+		table.insert(out, { id = s.id, name = s.name, ceilingOnly = s.ceilingOnly == true })
+	end
+	return out
+end
+
+function DecorTools:glassTypes(): { any }
+	local looks = (Config.get("materials") :: any).glass or {}
+	local out = {}
+	for _, id in windowsCfg.glassTypes do
+		table.insert(out, { id = id, label = (looks[id] and looks[id].label) or id })
+	end
+	return out
+end
+
+function DecorTools:windowTreatments(): { string }
+	return table.clone(windowsCfg.treatments)
+end
+
+function DecorTools:setSlotPattern(
+	uid: number,
+	slot: string,
+	pattern: string,
+	color: string?,
+	scale: number?
+): any
+	return Net.invoke("SetSlotPattern", {
+		uid = uid,
+		slot = slot,
+		pattern = pattern,
+		color = if pattern == "none" then nil else color,
+		scale = if pattern == "none" then nil else scale,
+	})
 end
 
 -- ------------------------------------------------------------ pipe kit API

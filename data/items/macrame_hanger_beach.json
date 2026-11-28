@@ -1,0 +1,75 @@
+{
+  "id": "macrame_hanger_beach",
+  "name": "Beachy Macramé Hanging",
+  "family": "macrame_hanger",
+  "category": "wall_decor",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cord",
+    "beads"
+  ],
+  "defaultColors": {
+    "cord": "#FFF8EA",
+    "beads": "#F28C6B"
+  },
+  "materialOptions": {
+    "cord": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "beads": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "boho": 0.8,
+    "summer": 0.6,
+    "seventies": 0.4,
+    "tropical": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "banners",
+  "styles": [
+    "coastal",
+    "boho"
+  ],
+  "searchTerms": [
+    "flag",
+    "banner",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Surf Shack",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "macrame_hanger"
+  }
+}

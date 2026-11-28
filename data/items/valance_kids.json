@@ -1,0 +1,82 @@
+{
+  "id": "valance_kids",
+  "name": "Playful Valance",
+  "family": "valance",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric",
+    "trim"
+  ],
+  "defaultColors": {
+    "rod": "#2D5D7B",
+    "fabric": "#F25C54",
+    "trim": "#3FA7D6"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "colorful": 0.8,
+    "classic": 0.4,
+    "cute": 0.4,
+    "soft": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 12
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "valance"
+  }
+}

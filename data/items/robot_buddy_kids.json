@@ -69,6 +69,18 @@
   "cost": {
     "coins": 250
   },
+  "subcategory": "tech_gaming",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "computer",
+    "screen",
+    "games",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "robot_buddy"

@@ -82,6 +82,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "lounge_seats",
+  "styles": [
+    "seasonal",
+    "nature"
+  ],
+  "searchTerms": [
+    "chill",
+    "lounger"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "swing_chair"

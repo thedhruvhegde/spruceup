@@ -1,0 +1,108 @@
+{
+  "id": "window_seat_boho",
+  "name": "Boho Window Seat",
+  "family": "window_seat",
+  "category": "seating",
+  "footprint": [
+    5.0,
+    2.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "cushion",
+    "pillows"
+  ],
+  "defaultColors": {
+    "base": "#C27A4E",
+    "cushion": "#EBD9C1",
+    "pillows": "#7E9A6A"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ],
+    "pillows": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat_left",
+      "offset": [
+        -1.25,
+        1.06,
+        0.2
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    },
+    {
+      "name": "seat_right",
+      "offset": [
+        1.25,
+        1.06,
+        0.2
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "cozy": 0.7,
+    "soft": 0.6,
+    "books": 0.3,
+    "plants": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 4
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "benches",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "bench",
+    "bohemian",
+    "rattan"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "window_seat"
+  }
+}

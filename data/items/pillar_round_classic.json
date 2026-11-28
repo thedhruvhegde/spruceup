@@ -1,0 +1,77 @@
+{
+  "id": "pillar_round_classic",
+  "name": "Classic Round Pillar",
+  "family": "pillar_round",
+  "category": "structure",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 10.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "shaft",
+    "capital"
+  ],
+  "defaultColors": {
+    "base": "#3D2A22",
+    "shaft": "#7A2E35",
+    "capital": "#C9A15A"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "shaft": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "capital": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "stone": 0.5,
+    "vintage": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "columns",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "column",
+    "post"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pillar_round"
+  }
+}

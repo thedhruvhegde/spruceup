@@ -1,0 +1,51 @@
+{
+  "id": "zero_g_arcade",
+  "title": "A Zero-G Space Arcade",
+  "blurb": "Pinball among the stars and a neon portal.",
+  "family": "scifi",
+  "requiredTags": {
+    "gaming": 1.0,
+    "space": 0.7,
+    "neon": 0.5
+  },
+  "bonusTags": {
+    "glow": 0.3,
+    "retro": 0.3
+  },
+  "offThemeTags": {
+    "rustic": -0.5,
+    "floral": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        220,
+        260
+      ],
+      [
+        300,
+        330
+      ]
+    ],
+    "saturation": [
+      0.4,
+      0.85
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.2,
+      0.55
+    ],
+    "warmth": [
+      0.15,
+      0.45
+    ]
+  },
+  "difficulty": 3,
+  "template": "spaceship_cabin",
+  "twists": [
+    "game_on",
+    "screen_time"
+  ]
+}

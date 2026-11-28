@@ -18,6 +18,10 @@
 	  Ops.setWallFinish2(room, p, ctx)   -> (ok, reason?, undo?)   SetWallFinish2 (patch + scope)
 	  Ops.setFloorFinish2(room, p, ctx)  -> (ok, reason?, undo?)   SetFloorFinish2 (patch)
 	  Ops.muralCount(room, ctx) -> number
+	Wave 3
+	  Ops.setWindowFinish(room, p, ctx)  -> (ok, reason?, undo?)   SetWindowFinish { slot, finish }
+	  Ops.setSlotPattern(room, p, ctx)   -> (ok, reason?, undo?, uid?)  SetSlotPattern
+	  Ops.patternIds(patternsData) -> { [id]: true }   accepts { patterns = {...} }, a list or an id map
 
 	ctx = { decor = data/decor.json, limits = data/limits.json,
 	        stamps = { [id]: Canvas.Stamp }, catalog = Catalog | {[id]: ItemDef},
@@ -33,6 +37,8 @@
 ]]
 
 local Canvas = require("./Canvas")
+local Color = require("./Color")
+local Windows = require("./Windows")
 local LightFx = require("./LightFx")
 local Finishes = require("./Finishes")
 local Lighting = require("./Lighting")
@@ -46,6 +52,8 @@ export type Ctx = {
 	catalog: any,
 	geometry: Walls.Geometry?,
 	perks: { [string]: boolean }?,
+	windows: any?, -- data/windows.json (wave 3)
+	patterns: { [string]: boolean }?, -- valid SlotPattern ids (Ops.patternIds of data/patterns.json)
 }
 export type Undo = (room: any) -> ()
 
@@ -261,6 +269,94 @@ function Ops.setFloorFinish2(room: any, p: any, ctx: Ctx): (boolean, string?, Un
 	return true, nil, function(r: any)
 		r.floor = old
 	end
+end
+
+-- --------------------------------------------------------------- windows / slot patterns
+
+-- SetWindowFinish: p = { slot, finish }. `slot` numbers windows as
+-- Windows.slots(geometry) does; skylight slots only take the skylight style.
+function Ops.setWindowFinish(room: any, p: any, ctx: Ctx): (boolean, string?, Undo?)
+	local cfg = ctx.windows
+	if cfg == nil then
+		return false, "no_windows_cfg", nil
+	end
+	local info: Windows.SlotInfo? = nil
+	for _, s in Windows.slots(ctx.geometry) do
+		if s.slot == p.slot then
+			info = s
+		end
+	end
+	if info == nil then
+		return false, "no_slot", nil
+	end
+	local finish, reason = Windows.validate(p.finish, cfg, info.kind == "ceiling")
+	if not finish then
+		return false, reason, nil
+	end
+	local old = room.windows
+	local windows = table.clone(old or {})
+	windows[p.slot] = finish
+	room.windows = windows
+	return true, nil, function(r: any)
+		r.windows = old
+	end
+end
+
+function Ops.patternIds(data: any): { [string]: boolean }
+	local out: { [string]: boolean } = {}
+	if type(data) ~= "table" then
+		return out
+	end
+	local list = if type(data.patterns) == "table" then data.patterns else data
+	for k, v in list do
+		if type(v) == "table" and type(v.id) == "string" then
+			out[v.id] = true
+		elseif type(k) == "string" and type(v) == "table" and k ~= "version" then
+			out[k] = true
+		end
+	end
+	out["none"] = nil
+	return out
+end
+
+-- SetSlotPattern: p = { uid, slot, pattern = id | "none", color?, scale? }.
+-- The slot must be one of the ItemDef's colorSlots; the id one of ctx.patterns
+-- (until data/patterns.json exists only "none" is accepted).
+function Ops.setSlotPattern(room: any, p: any, ctx: Ctx): (boolean, string?, Undo?, number?)
+	local item = room.items[p.uid]
+	if item == nil then
+		return false, "no_item", nil, nil
+	end
+	local def = catalogGet(ctx.catalog, item.itemId)
+	if def == nil or type(def.colorSlots) ~= "table" or not table.find(def.colorSlots, p.slot) then
+		return false, "bad_slot", nil, nil
+	end
+	local entry: any = nil
+	if p.pattern ~= "none" then
+		if type(p.pattern) ~= "string" or not (ctx.patterns or {})[p.pattern] then
+			return false, "bad_pattern", nil, nil
+		end
+		local color = Color.normalize(p.color)
+		if not color then
+			return false, "bad_color", nil, nil
+		end
+		local scale = if type(p.scale) == "number" and p.scale == p.scale then p.scale else 1
+		entry = { id = p.pattern, color = color, scale = math.clamp(scale, 0.5, 2) }
+	end
+	local old = item.patterns
+	local patterns = table.clone(old or {})
+	patterns[p.slot] = entry
+	item.patterns = if next(patterns) then patterns else nil
+	local uid = p.uid
+	return true,
+		nil,
+		function(r: any)
+			local it = r.items[uid]
+			if it then
+				it.patterns = old
+			end
+		end,
+		uid
 end
 
 -- --------------------------------------------------------------- canvas

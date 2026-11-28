@@ -60,6 +60,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "fantasy",
+    "japanese"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "pot",
+    "magic"
+  ],
+  "collection": "Enchanted Keep",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bonsai"

@@ -1,0 +1,70 @@
+{
+  "id": "pot_rack_modern",
+  "name": "Sleek Pot Rack",
+  "family": "pot_rack",
+  "category": "kitchen_bath",
+  "footprint": [
+    4.0,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rack",
+    "pots"
+  ],
+  "defaultColors": {
+    "rack": "#2E2E33",
+    "pots": "#E8E4DE"
+  },
+  "materialOptions": {
+    "rack": [
+      "metal",
+      "wood"
+    ],
+    "pots": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "appliance"
+  ],
+  "themeTags": {
+    "kitchen": 1.0,
+    "modern": 1.0,
+    "minimal": 0.5,
+    "metal": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "kitchenware",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "coffee"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pot_rack"
+  }
+}

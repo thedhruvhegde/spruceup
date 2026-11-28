@@ -422,6 +422,8 @@ local function profileView(player: Player)
 		packs = packs,
 		flair = flair,
 		favourites = p.favourites,
+		hotbar = p.hotbar,
+		favouriteFolders = p.favouriteFolders,
 		recents = p.recents,
 		swatches = p.swatches,
 		settings = p.settings,
@@ -523,6 +525,32 @@ local function setFavourite(player: Player, payload: any)
 	return { ok = ok, reason = reason }
 end
 
+local function saveInventoryLayout(player: Player, payload: any)
+	local items = Config.items()
+	local hotbar: { string } = {}
+	for i = 1, 9 do
+		local id = payload.hotbar[i]
+		hotbar[i] = if type(id) == "string" and items[id] ~= nil then id else ""
+	end
+	local folders = {}
+	for _, f in payload.folders do
+		local list, seen = {}, {}
+		for _, id in f.items do
+			if items[id] ~= nil and not seen[id] then
+				seen[id] = true
+				table.insert(list, id)
+			end
+		end
+		table.insert(folders, { name = f.name, items = list })
+	end
+	local ok = data():update(player, function(p)
+		p.hotbar = hotbar
+		p.favouriteFolders = folders
+		return true
+	end)
+	return { ok = ok }
+end
+
 local function addSwatch(player: Player, payload: any)
 	local color = string.upper(payload.color)
 	local ok = data():update(player, function(p)
@@ -586,6 +614,7 @@ function Economy:Init()
 	Net.handle("BuyItemWithCoins", buyItem)
 	Net.handle("SaveSettings", saveSettings)
 	Net.handle("SetFavourite", setFavourite)
+	Net.handle("SaveInventoryLayout", saveInventoryLayout)
 	Net.handle("AddSwatch", addSwatch)
 	Net.handle("ClaimSeasonReward", claimSeason)
 end

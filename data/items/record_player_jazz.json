@@ -59,6 +59,20 @@
   "cost": {
     "coins": 225
   },
+  "subcategory": "music",
+  "styles": [
+    "luxury",
+    "retro",
+    "vintage"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "lounge",
+    "velvet"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "record_player"

@@ -61,6 +61,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "wall_lights",
+  "styles": [
+    "scifi",
+    "retro"
+  ],
+  "searchTerms": [
+    "sconce",
+    "light",
+    "wall lamp",
+    "cyberpunk"
+  ],
+  "collection": "Neon Nights",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "light_strip"

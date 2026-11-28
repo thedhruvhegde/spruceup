@@ -1,0 +1,81 @@
+{
+  "id": "wall_washer_scifi",
+  "name": "Orbital Wall Washer",
+  "family": "wall_washer",
+  "category": "lighting",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "housing",
+    "glow"
+  ],
+  "defaultColors": {
+    "housing": "#3B4654",
+    "glow": "#5CE1FF"
+  },
+  "materialOptions": {
+    "housing": [
+      "metal",
+      "wood"
+    ],
+    "glow": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "scifi": 1.0,
+    "tech": 0.5,
+    "glow": 0.4,
+    "modern": 0.4,
+    "chrome": 0.3
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#5CE1FF",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_lights",
+  "styles": [
+    "scifi",
+    "modern"
+  ],
+  "searchTerms": [
+    "sconce",
+    "light",
+    "wall lamp",
+    "future",
+    "space"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_washer"
+  }
+}

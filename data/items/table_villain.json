@@ -108,6 +108,18 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "dining_tables",
+  "styles": [
+    "scifi",
+    "spooky"
+  ],
+  "searchTerms": [
+    "dining",
+    "kitchen table",
+    "evil",
+    "lair"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "table"

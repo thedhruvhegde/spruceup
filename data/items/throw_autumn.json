@@ -52,6 +52,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "throws",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "blanket",
+    "quilt"
+  ],
+  "collection": "Harvest Moon",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "throw"

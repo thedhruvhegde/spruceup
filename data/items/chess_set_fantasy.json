@@ -1,0 +1,76 @@
+{
+  "id": "chess_set_fantasy",
+  "name": "Enchanted Chess Set",
+  "family": "chess_set",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 0.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "pieces"
+  ],
+  "defaultColors": {
+    "board": "#EDE3FF",
+    "pieces": "#3A2A55"
+  },
+  "materialOptions": {
+    "board": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "pieces": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "decor_small"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "gaming": 0.7,
+    "arcane": 0.4,
+    "classic": 0.4,
+    "study": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 3
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "books_games",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "books",
+    "games",
+    "reading",
+    "magic"
+  ],
+  "collection": "Enchanted Keep",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "chess_set"
+  }
+}

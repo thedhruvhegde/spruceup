@@ -1,0 +1,75 @@
+{
+  "id": "arch_round_jungle",
+  "name": "Jungle Round Arch",
+  "family": "arch_round",
+  "category": "structure",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "trim"
+  ],
+  "defaultColors": {
+    "frame": "#3F7F4A",
+    "trim": "#E8A33A"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "tropical": 1.0,
+    "plants": 0.6,
+    "nature": 0.5,
+    "classic": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "subcategory": "arches",
+  "styles": [
+    "nature"
+  ],
+  "searchTerms": [
+    "doorway",
+    "archway",
+    "tropical",
+    "rainforest"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "arch_round"
+  }
+}

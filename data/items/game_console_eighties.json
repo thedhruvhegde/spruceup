@@ -1,0 +1,85 @@
+{
+  "id": "game_console_eighties",
+  "name": "Radical Game Console",
+  "family": "game_console",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "console",
+    "controller",
+    "light"
+  ],
+  "defaultColors": {
+    "console": "#2BC4B6",
+    "controller": "#FFDE59",
+    "light": "#FF5FA8"
+  },
+  "materialOptions": {
+    "console": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "controller": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "light": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "screen",
+    "decor_small"
+  ],
+  "themeTags": {
+    "eighties": 1.0,
+    "gaming": 1.0,
+    "retro": 0.8,
+    "colorful": 0.5,
+    "tech": 0.5,
+    "neon": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "tech_gaming",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "computer",
+    "screen",
+    "games",
+    "80s",
+    "synthwave"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "game_console"
+  }
+}

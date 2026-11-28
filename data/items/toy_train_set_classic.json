@@ -1,0 +1,79 @@
+{
+  "id": "toy_train_set_classic",
+  "name": "Classic Toy Train Set",
+  "family": "toy_train_set",
+  "category": "props",
+  "footprint": [
+    4.0,
+    3.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "track",
+    "train",
+    "cars"
+  ],
+  "defaultColors": {
+    "track": "#3D2A22",
+    "train": "#7A2E35",
+    "cars": "#C9A15A"
+  },
+  "materialOptions": {
+    "track": [
+      "metal",
+      "wood"
+    ],
+    "train": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cars": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "toys": 1.0,
+    "kids": 0.5,
+    "vintage": 0.5
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 7
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "toys",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "play",
+    "kids"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "toy_train_set"
+  }
+}

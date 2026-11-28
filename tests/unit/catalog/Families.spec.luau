@@ -70,6 +70,13 @@ return function(T)
 			end
 		end)
 
+		it("implements every wave-3 family key (tools/catalog/WAVE3_FAMILIES.md)", function()
+			expect(#Families.WAVE3 >= 120).toBeTruthy()
+			for _, key in Families.WAVE3 do
+				assert(Shapes.has(key), "missing wave-3 builder " .. key)
+			end
+		end)
+
 		it("every family stays in bounds and covers its slots at several sizes", function()
 			for key, fam in Families.families do
 				for _, s in { { 1, 1, 1 }, { 0.75, 0.75, 0.8 }, { 1.3, 1.25, 1.2 }, { 1, 1, 0.85 } } do

@@ -1,0 +1,82 @@
+{
+  "id": "pendant_dome_modern",
+  "name": "Sleek Dome Pendant",
+  "family": "pendant_dome",
+  "category": "lighting",
+  "footprint": [
+    2.5,
+    2.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cord",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "cord": "#2E2E33",
+    "shade": "#E8E4DE",
+    "bulb": "#FFE2B8"
+  },
+  "materialOptions": {
+    "cord": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulb": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "minimal": 0.5
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE2B8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "light",
+    "ceiling lamp"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pendant_dome"
+  }
+}

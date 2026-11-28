@@ -1,0 +1,70 @@
+{
+  "id": "porthole_mirror_ocean",
+  "name": "Coral Porthole Mirror",
+  "family": "porthole_mirror",
+  "category": "wall_decor",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rim",
+    "glass"
+  ],
+  "defaultColors": {
+    "rim": "#F2866B",
+    "glass": "#7FC8E8"
+  },
+  "materialOptions": {
+    "rim": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "glass": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "mirror",
+    "wall_art"
+  ],
+  "themeTags": {
+    "ocean": 1.0,
+    "mirror": 0.6,
+    "underwater": 0.6,
+    "beach": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "mirrors",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "looking glass",
+    "sea",
+    "nautical"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "porthole_mirror"
+  }
+}

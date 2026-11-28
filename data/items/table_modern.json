@@ -105,6 +105,14 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "dining_tables",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "kitchen table"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "table"

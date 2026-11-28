@@ -51,6 +51,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "round_rugs",
+  "styles": [
+    "seasonal",
+    "spooky"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "trick or treat"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "rug_round"

@@ -79,6 +79,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "chests",
+  "styles": [
+    "fantasy",
+    "coastal"
+  ],
+  "searchTerms": [
+    "trunk",
+    "box",
+    "storage",
+    "ship"
+  ],
+  "collection": "Pirate Cove",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "chest"

@@ -65,6 +65,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tech_gaming",
+  "styles": [
+    "scifi",
+    "modern"
+  ],
+  "searchTerms": [
+    "computer",
+    "screen",
+    "games",
+    "future",
+    "space"
+  ],
+  "collection": "Starfleet Quarters",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "console"

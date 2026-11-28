@@ -58,6 +58,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "arches",
+  "styles": [
+    "seasonal",
+    "nature"
+  ],
+  "searchTerms": [
+    "arch",
+    "doorway",
+    "archway"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "arch"

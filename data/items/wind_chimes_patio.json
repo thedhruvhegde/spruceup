@@ -1,0 +1,70 @@
+{
+  "id": "wind_chimes_patio",
+  "name": "Patio Wind Chimes",
+  "family": "wind_chimes",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "top",
+    "tubes"
+  ],
+  "defaultColors": {
+    "top": "#3B3A36",
+    "tubes": "#FBF7EE"
+  },
+  "materialOptions": {
+    "top": [
+      "metal",
+      "wood"
+    ],
+    "tubes": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [],
+  "themeTags": {
+    "outdoor": 1.0,
+    "garden": 0.5,
+    "summer": 0.4,
+    "zen": 0.4,
+    "music": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "outdoor",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "garden",
+    "yard",
+    "outdoor",
+    "terrace"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wind_chimes"
+  }
+}

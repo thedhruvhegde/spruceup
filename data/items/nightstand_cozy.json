@@ -85,6 +85,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "dressers",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "drawers",
+    "cabinet",
+    "closet"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "nightstand"

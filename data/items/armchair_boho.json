@@ -1,0 +1,98 @@
+{
+  "id": "armchair_boho",
+  "name": "Rattan Peacock Chair",
+  "family": "armchair",
+  "category": "seating",
+  "footprint": [
+    3.0,
+    3.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "cushion",
+    "legs"
+  ],
+  "defaultColors": {
+    "frame": "#C27A4E",
+    "cushion": "#EBD9C1",
+    "legs": "#5C3B28"
+  },
+  "materialOptions": {
+    "frame": [
+      "fabric",
+      "leather",
+      "wood"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.5,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "soft": 0.5,
+    "cozy": 0.4,
+    "plants": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "armchairs",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "recliner",
+    "seat",
+    "bohemian"
+  ],
+  "collection": "Boho Bungalow",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "armchair"
+  }
+}

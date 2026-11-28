@@ -1,0 +1,72 @@
+{
+  "id": "plate_wall_classic",
+  "name": "Classic Plate Wall",
+  "family": "plate_wall",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "plates",
+    "pattern"
+  ],
+  "defaultColors": {
+    "plates": "#F5EDE0",
+    "pattern": "#7A2E35"
+  },
+  "materialOptions": {
+    "plates": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "pattern": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "kitchen": 0.5,
+    "vintage": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "plate_wall"
+  }
+}

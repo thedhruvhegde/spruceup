@@ -1,0 +1,81 @@
+{
+  "id": "garden_light_spring",
+  "name": "Blossom Path Light",
+  "family": "garden_light",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "post",
+    "lamp"
+  ],
+  "defaultColors": {
+    "post": "#6E8B4E",
+    "lamp": "#FFF0B8"
+  },
+  "materialOptions": {
+    "post": [
+      "metal",
+      "wood"
+    ],
+    "lamp": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_floor"
+  ],
+  "themeTags": {
+    "spring": 1.0,
+    "garden": 0.7,
+    "outdoor": 0.7,
+    "floral": 0.5,
+    "pastel": 0.4,
+    "glow": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFF0B8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "floor_lamps",
+  "styles": [
+    "seasonal",
+    "nature",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "lamp",
+    "standing lamp"
+  ],
+  "collection": "Blossom Garden",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "garden_light"
+  }
+}

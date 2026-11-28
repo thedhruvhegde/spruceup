@@ -1,0 +1,83 @@
+{
+  "id": "rug_oval_boho",
+  "name": "Boho Oval Rug",
+  "family": "rug_oval",
+  "category": "rugs",
+  "footprint": [
+    6.0,
+    4.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "pattern",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#C27A4E",
+    "pattern": "#7E9A6A",
+    "border": "#F8EFE2"
+  },
+  "materialOptions": {
+    "field": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "pattern": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "border": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "rug": 1.0,
+    "cozy": 0.4,
+    "plants": 0.3,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "rugs",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "runner",
+    "bohemian",
+    "rattan"
+  ],
+  "collection": "Boho Bungalow",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_oval"
+  }
+}

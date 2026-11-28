@@ -1,0 +1,80 @@
+{
+  "id": "fairy_curtain_cozy_rose",
+  "name": "Fairy Light Curtain (Rose)",
+  "family": "fairy_curtain",
+  "category": "lighting",
+  "footprint": [
+    6.0,
+    0.5
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "wire",
+    "bulbs"
+  ],
+  "defaultColors": {
+    "wire": "#6B2A3A",
+    "bulbs": "#FF9AB8"
+  },
+  "materialOptions": {
+    "wire": [
+      "metal",
+      "wood"
+    ],
+    "bulbs": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "cozy": 1.0,
+    "glow": 0.8,
+    "festive": 0.5,
+    "soft": 0.5,
+    "warm": 0.5
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FF9AB8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "dreamy_bedroom"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "fairy_curtain_cozy",
+  "subcategory": "string_lights",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "fairy lights",
+    "bulbs",
+    "lights"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "fairy_curtain"
+  }
+}

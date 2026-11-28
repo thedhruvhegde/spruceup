@@ -1,0 +1,77 @@
+{
+  "id": "curtain_cafe_cottage",
+  "name": "Cottage Café Curtain",
+  "family": "curtain_cafe",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric"
+  ],
+  "defaultColors": {
+    "rod": "#6A4E3A",
+    "fabric": "#C9A0A8"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "cozy": 0.6,
+    "floral": 0.6,
+    "vintage": 0.6,
+    "kitchen": 0.4,
+    "garden": 0.3,
+    "soft": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 9
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "curtain_cafe"
+  }
+}

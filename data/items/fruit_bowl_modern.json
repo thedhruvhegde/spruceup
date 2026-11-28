@@ -1,0 +1,71 @@
+{
+  "id": "fruit_bowl_modern",
+  "name": "Sleek Fruit Bowl",
+  "family": "fruit_bowl",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 0.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bowl",
+    "fruit"
+  ],
+  "defaultColors": {
+    "bowl": "#E8E4DE",
+    "fruit": "#2F6F73"
+  },
+  "materialOptions": {
+    "bowl": [
+      "glass",
+      "plastic"
+    ],
+    "fruit": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "food",
+    "decor_small"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "kitchen": 0.6,
+    "minimal": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "food",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "snack",
+    "treat",
+    "food"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "fruit_bowl"
+  }
+}

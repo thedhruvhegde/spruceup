@@ -20,9 +20,15 @@
 	Falls back to the Rooms remotes SelectionOp / Paste / SetFineTransform
 	through SafeNet when Build lacks a method.
 	Effects: Fx.play("place") after duplicate / paste succeed.
+
+	Wave 3: [🔁 Replace with…] opens the Inventory in picker mode (same
+	category) -> Build:replaceSelected(itemId); [🖌 Copy style] copies the
+	first selected item's look onto the rest (Build:copyStyle), or with one
+	item turns on the eyedropper (Build:setEyedropper); [🎨 Match colours]
+	recolours the selection from the room's own palette
+	(Shared/UI/Inventory/MatchColors).
 ]]
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local ContextActionService = game:GetService("ContextActionService")
 
 local Client = script.Parent.Parent
 local UI = Client:WaitForChild("ui")
@@ -48,6 +54,7 @@ local Toolbar = require(SharedUI:WaitForChild("Toolbar")) :: any
 local Perks = require(SharedUI:WaitForChild("Perks")) :: any
 local AngleDial = require(SharedUI:WaitForChild("AngleDial")) :: any
 local Format = require(SharedUI:WaitForChild("Format")) :: any
+local MatchColors = require(SharedUI:WaitForChild("Inventory"):WaitForChild("MatchColors")) :: any
 
 local SelectionBar = { Priority = 46 }
 
@@ -280,6 +287,99 @@ function actions.recolor()
 		end,
 		actions = { { text = "Cancel" } },
 	})
+end
+
+function actions.replace()
+	if not groupAllowed() then
+		return
+	end
+	local inv = registry.Inventory
+	local first = placed(uids[1])
+	if inv == nil or type(inv.pick) ~= "function" then
+		Toast.show(Theme.tokens.notices.not_implemented, "info", 2)
+		return
+	end
+	local okI, items = pcall(Config.items)
+	local def = okI and first and items[first.itemId]
+	local n = #uids
+	inv:pick(
+		if n == 1 then "🔁 Replace with…" else `🔁 Replace {n} items with…`,
+		if def then { category = def.category } else nil,
+		function(itemId: string)
+			local res = via("replaceSelected", { itemId }, function()
+				local last
+				for _, u in uids do
+					last = SafeNet.invoke("ReplaceItem", { uid = u, itemId = itemId })
+				end
+				return last
+			end)
+			if ok(res) then
+				Fx.play("place", nil, { replace = true })
+				Toast.show("Swapped! Colours carried over where they fit.", "good", 2)
+			end
+		end
+	)
+end
+
+function actions.style()
+	if #uids >= 2 then
+		local res = via("copyStyle", { uids[1], { table.unpack(uids, 2) } }, function()
+			return SafeNet.invoke("CopyStyle", { fromUid = uids[1], toUids = { table.unpack(uids, 2) } })
+		end)
+		if ok(res) then
+			Toast.show(`Copied the first item's look onto {#uids - 1} more.`, "good", 2)
+		end
+		return
+	end
+	local b = build()
+	if b and type(b.setEyedropper) == "function" then
+		local okE, on = Util.call(b, "isEyedropper")
+		local turnOn = not (okE and on == true)
+		local _, res = Util.call(b, "setEyedropper", turnOn)
+		if type(res) == "table" and res.ok == false then
+			report(res)
+			return
+		end
+		if turnOn then
+			Toast.show("🖌 Tap the item whose look you want to copy.", "info", 3)
+		end
+	else
+		Toast.show("Select two or more items: the first lends its look to the rest.", "info", 3)
+	end
+end
+
+function actions.match()
+	local okR, room = Util.call(build(), "getRoom")
+	local okI, items = pcall(Config.items)
+	if not okR or type(room) ~= "table" or not okI then
+		Toast.show(Theme.tokens.notices.no_room, "info", 2)
+		return
+	end
+	local palette = MatchColors.roomPalette(room, items, 6)
+	if #palette == 0 then
+		Toast.show("Paint a wall or the floor first, then match to it.", "info", 2)
+		return
+	end
+	local list = table.clone(uids)
+	task.spawn(function()
+		for _, u in list do
+			local it = room.items and room.items[u]
+			local def = it and items[it.itemId]
+			if def then
+				local colors = MatchColors.assign(def, palette, it.colors)
+				for slot, hex in colors do
+					if #list == 1 then
+						via("recolorSelected", { slot, hex })
+					else
+						report(SafeNet.invoke("SetItemSlot", { uid = u, slot = slot, color = hex }))
+						task.wait(0.12)
+					end
+				end
+			end
+		end
+		Store.emit("recolor", palette[1])
+		Toast.show("🎨 Matched to your room's colours.", "good", 2)
+	end)
 end
 
 function actions.clear()
@@ -521,7 +621,7 @@ local function render()
 	end
 	local group = #uids > 1
 	local multi = gate("multi_select")
-	for _, id in { "move", "rotate", "duplicate", "copy", "delete", "recolor" } do
+	for _, id in { "move", "rotate", "duplicate", "copy", "delete", "recolor", "match", "replace" } do
 		refs.buttons[id]:setEnabled(not group or not multi.locked)
 	end
 	refs.buttons.fine:setEnabled(not group)
@@ -552,6 +652,9 @@ local BUTTONS = {
 	{ "copy", "📋", "Copy" },
 	{ "paste", "📥", "Paste" },
 	{ "recolor", "🎨", "Recolour all" },
+	{ "match", "🪄", "Match colours" },
+	{ "style", "🖌", "Copy style" },
+	{ "replace", "🔁", "Replace with…" },
 	{ "delete", "🗑", "Delete" },
 	{ "fine", "🎯", "Fine" },
 	{ "clear", "✕", "Done" },
@@ -683,18 +786,20 @@ function SelectionBar:Start()
 			end
 		end)
 		Util.connect(registry.Palette, "CollapsedChanged", layout)
+		-- eyedropper on/off (copy style) shows on the Copy style button
+		Util.connect(build(), "ModeChanged", function(m: any)
+			if type(m) == "table" and refs.buttons.style then
+				refs.buttons.style:setSelected(m.eyedropper == true)
+				if m.eyedropper == false and refs.eyedropperWasOn then
+					Toast.show("🖌 Style copied!", "good", 1.5)
+				end
+				refs.eyedropperWasOn = m.eyedropper == true
+			end
+		end)
 		local b = build()
 		refs.buttons.paste:setEnabled(b ~= nil and type(b.paste) == "function")
 	end)
-	-- Gamepad: left-stick click toggles fine mode while something is selected
-	-- (face buttons belong to Interaction).
-	ContextActionService:BindAction("SpruceFineMode", function(_, st)
-		if st ~= Enum.UserInputState.Begin or #uids == 0 then
-			return Enum.ContextActionResult.Pass
-		end
-		actions.fine()
-		return Enum.ContextActionResult.Sink
-	end, false, Enum.KeyCode.ButtonL3)
+	-- Gamepad fine-mode toggle belongs to Interaction (ButtonSelect -> Build:setFineMode).
 end
 
 return SelectionBar

@@ -57,6 +57,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "wall_art",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "haunted",
+    "creepy"
+  ],
+  "collection": "Creaky Manor",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "frame"

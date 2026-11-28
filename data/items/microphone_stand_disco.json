@@ -1,0 +1,73 @@
+{
+  "id": "microphone_stand_disco",
+  "name": "Disco Microphone",
+  "family": "microphone_stand",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "mic"
+  ],
+  "defaultColors": {
+    "stand": "#1E1730",
+    "mic": "#F2C14E"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "mic": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item"
+  ],
+  "themeTags": {
+    "disco": 1.0,
+    "music": 0.9,
+    "festive": 0.5,
+    "seventies": 0.5,
+    "glow": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "music",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "dance",
+    "roller"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "microphone_stand"
+  }
+}

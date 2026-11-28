@@ -63,6 +63,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "toys",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "toy",
+    "kids",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "snowman_plush"

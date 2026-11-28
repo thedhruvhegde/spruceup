@@ -82,6 +82,18 @@
   "cost": {
     "coins": 225
   },
+  "subcategory": "armchairs",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "recliner",
+    "seat",
+    "children",
+    "playroom"
+  ],
+  "collection": "Playroom Pals",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "armchair"

@@ -1,0 +1,73 @@
+{
+  "id": "macrame_hanger_seventies",
+  "name": "Groovy Macramé Hanging",
+  "family": "macrame_hanger",
+  "category": "wall_decor",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cord",
+    "beads"
+  ],
+  "defaultColors": {
+    "cord": "#F2DDB0",
+    "beads": "#8E5A2E"
+  },
+  "materialOptions": {
+    "cord": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "beads": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "retro": 1.0,
+    "seventies": 1.0,
+    "boho": 0.8,
+    "vintage": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "banners",
+  "styles": [
+    "retro",
+    "boho"
+  ],
+  "searchTerms": [
+    "flag",
+    "banner",
+    "70s"
+  ],
+  "collection": "Groovy Pad",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "macrame_hanger"
+  }
+}

@@ -61,6 +61,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "books_games",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "books",
+    "games",
+    "reading",
+    "galaxy",
+    "stars"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "books"

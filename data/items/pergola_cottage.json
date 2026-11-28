@@ -1,0 +1,84 @@
+{
+  "id": "pergola_cottage",
+  "name": "Cottage Pergola",
+  "family": "pergola",
+  "category": "structure",
+  "footprint": [
+    8.0,
+    8.0
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "posts",
+    "slats",
+    "vines"
+  ],
+  "defaultColors": {
+    "posts": "#C9A0A8",
+    "slats": "#6A4E3A",
+    "vines": "#5E9B4A"
+  },
+  "materialOptions": {
+    "posts": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "slats": [
+      "metal",
+      "wood"
+    ],
+    "vines": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "garden": 0.8,
+    "cozy": 0.6,
+    "floral": 0.6,
+    "vintage": 0.6,
+    "wood": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "beams",
+  "styles": [
+    "vintage",
+    "cozy",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "beam",
+    "rafter",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pergola"
+  }
+}

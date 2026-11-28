@@ -62,6 +62,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "toys",
+  "styles": [
+    "nature",
+    "rustic"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids"
+  ],
+  "collection": "Mossy Woodland",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "toy_blocks"

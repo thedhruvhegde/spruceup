@@ -1,0 +1,87 @@
+{
+  "id": "tea_set_cottage",
+  "name": "Cottage Tea Set",
+  "family": "tea_set",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 0.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "tray",
+    "pot",
+    "cups"
+  ],
+  "defaultColors": {
+    "tray": "#C9A0A8",
+    "pot": "#FFFAF2",
+    "cups": "#7F9A6A"
+  },
+  "materialOptions": {
+    "tray": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "pot": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "cups": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "kitchen_item",
+    "decor_small"
+  ],
+  "themeTags": {
+    "cozy": 0.6,
+    "floral": 0.6,
+    "kitchen": 0.6,
+    "vintage": 0.6,
+    "classic": 0.3,
+    "garden": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 7
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "food",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "snack",
+    "treat",
+    "food",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "tea_set"
+  }
+}

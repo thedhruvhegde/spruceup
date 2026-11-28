@@ -1,0 +1,80 @@
+{
+  "id": "pillar_round_castle_stone",
+  "name": "Castle Round Pillar",
+  "family": "pillar_round",
+  "category": "structure",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 10.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "shaft",
+    "capital"
+  ],
+  "defaultColors": {
+    "base": "#4A4238",
+    "shaft": "#9A9488",
+    "capital": "#7A2E35"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "shaft": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "capital": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "medieval": 0.9,
+    "stone": 0.8,
+    "classic": 0.5,
+    "fantasy": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 12
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "columns",
+  "styles": [
+    "fantasy",
+    "classic"
+  ],
+  "searchTerms": [
+    "column",
+    "post"
+  ],
+  "collection": "Castle Keep",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pillar_round"
+  }
+}

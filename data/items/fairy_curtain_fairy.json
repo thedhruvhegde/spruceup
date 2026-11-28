@@ -1,0 +1,84 @@
+{
+  "id": "fairy_curtain_fairy",
+  "name": "Firefly Curtain",
+  "family": "fairy_curtain",
+  "category": "lighting",
+  "footprint": [
+    6.0,
+    0.5
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "wire",
+    "bulbs"
+  ],
+  "defaultColors": {
+    "wire": "#4E6B4A",
+    "bulbs": "#FFE89A"
+  },
+  "materialOptions": {
+    "wire": [
+      "metal",
+      "wood"
+    ],
+    "bulbs": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "glow": 0.8,
+    "cute": 0.5,
+    "festive": 0.5,
+    "forest": 0.4,
+    "pastel": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE89A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 8
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "string_lights",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "fairy lights",
+    "bulbs",
+    "lights",
+    "fairytale",
+    "pixie"
+  ],
+  "collection": "Toadstool Village",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "fairy_curtain"
+  }
+}

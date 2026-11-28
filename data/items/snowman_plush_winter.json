@@ -64,6 +64,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "toys",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids",
+    "christmas"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "snowman_plush"

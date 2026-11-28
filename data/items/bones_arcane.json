@@ -48,6 +48,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curios",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity",
+    "wizard",
+    "magic"
+  ],
+  "collection": "Moonlight Library",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bones"

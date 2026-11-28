@@ -55,6 +55,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "whimsical",
+    "seasonal"
+  ],
+  "searchTerms": [
+    "cushion",
+    "throw pillow",
+    "love"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "pillow"

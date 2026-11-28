@@ -68,6 +68,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "chairs",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "seat",
+    "dining chair"
+  ],
+  "collection": "Nine to Five",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "chair"

@@ -1,0 +1,95 @@
+{
+  "id": "wall_hooks_kids",
+  "name": "Playful Hook Rail",
+  "family": "wall_hooks",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "hooks"
+  ],
+  "defaultColors": {
+    "board": "#F25C54",
+    "hooks": "#3FA7D6"
+  },
+  "materialOptions": {
+    "board": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "hooks": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf",
+      "offset": [
+        0,
+        1.0,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        0.5
+      ]
+    }
+  ],
+  "tags": [
+    "shelf"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4,
+    "rustic": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 15
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_shelves",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "shelf",
+    "ledge",
+    "rack",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_hooks"
+  }
+}

@@ -54,6 +54,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "cushion",
+    "throw pillow",
+    "70s"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "pillow"

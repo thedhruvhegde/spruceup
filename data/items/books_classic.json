@@ -60,6 +60,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "books_games",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "books",
+    "games",
+    "reading"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "books"

@@ -1,0 +1,97 @@
+{
+  "id": "wall_hooks_cottage",
+  "name": "Cottage Hook Rail",
+  "family": "wall_hooks",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "hooks"
+  ],
+  "defaultColors": {
+    "board": "#C9A0A8",
+    "hooks": "#7F9A6A"
+  },
+  "materialOptions": {
+    "board": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "hooks": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf",
+      "offset": [
+        0,
+        1.0,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        0.5
+      ]
+    }
+  ],
+  "tags": [
+    "shelf"
+  ],
+  "themeTags": {
+    "cozy": 0.6,
+    "floral": 0.6,
+    "vintage": 0.6,
+    "garden": 0.3,
+    "rustic": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 50
+  },
+  "cost": {
+    "coins": 50
+  },
+  "subcategory": "wall_shelves",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "shelf",
+    "ledge",
+    "rack",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_hooks"
+  }
+}

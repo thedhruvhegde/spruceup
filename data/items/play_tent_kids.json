@@ -1,0 +1,77 @@
+{
+  "id": "play_tent_kids",
+  "name": "Playful Play Tent",
+  "family": "play_tent",
+  "category": "props",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "canvas",
+    "flag"
+  ],
+  "defaultColors": {
+    "frame": "#2D5D7B",
+    "canvas": "#F25C54",
+    "flag": "#3FA7D6"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "canvas": [
+      "fabric"
+    ],
+    "flag": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "colorful": 0.8,
+    "toys": 0.6,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "toys",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "toy",
+    "kids",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "play_tent"
+  }
+}

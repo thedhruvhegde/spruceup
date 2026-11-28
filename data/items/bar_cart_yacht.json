@@ -1,0 +1,105 @@
+{
+  "id": "bar_cart_yacht",
+  "name": "Yacht Tea Cart",
+  "family": "bar_cart",
+  "category": "tables",
+  "footprint": [
+    2.5,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "trays",
+    "bottles"
+  ],
+  "defaultColors": {
+    "frame": "#C9A15A",
+    "trays": "#F4F4F0",
+    "bottles": "#FFFFFF"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "trays": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bottles": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top",
+      "offset": [
+        0,
+        3.0,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface"
+  ],
+  "themeTags": {
+    "ocean": 0.8,
+    "luxury": 0.6,
+    "kitchen": 0.4,
+    "modern": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "subcategory": "side_tables",
+  "styles": [
+    "luxury",
+    "coastal"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand"
+  ],
+  "collection": "Yacht Club",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "bar_cart"
+  }
+}

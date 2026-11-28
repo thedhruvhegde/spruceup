@@ -1,0 +1,71 @@
+{
+  "id": "blinds_venetian_classic",
+  "name": "Classic Venetian Blind",
+  "family": "blinds_venetian",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rail",
+    "slats"
+  ],
+  "defaultColors": {
+    "rail": "#3D2A22",
+    "slats": "#7A2E35"
+  },
+  "materialOptions": {
+    "rail": [
+      "metal",
+      "wood"
+    ],
+    "slats": [
+      "wood",
+      "metal",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "vintage": 0.5,
+    "modern": 0.3,
+    "office": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window"
+  ],
+  "collection": "Heirloom Parlour",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "blinds_venetian"
+  }
+}

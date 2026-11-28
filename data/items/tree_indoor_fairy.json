@@ -62,6 +62,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tall_plants",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "plant",
+    "palm",
+    "fairytale",
+    "pixie"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "tree_indoor"

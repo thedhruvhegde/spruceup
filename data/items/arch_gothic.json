@@ -58,6 +58,17 @@
   "cost": {
     "coins": 225
   },
+  "subcategory": "arches",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "doorway",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "arch"

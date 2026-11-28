@@ -69,6 +69,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "toys",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids",
+    "magic",
+    "enchanted"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "rocking_horse"

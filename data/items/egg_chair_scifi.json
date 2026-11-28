@@ -83,6 +83,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "armchairs",
+  "styles": [
+    "scifi",
+    "modern"
+  ],
+  "searchTerms": [
+    "chair",
+    "recliner",
+    "seat",
+    "future",
+    "space"
+  ],
+  "collection": "Starfleet Quarters",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "egg_chair"

@@ -4,27 +4,177 @@
   "defaultWood": "oak",
   "variantPrefix": "SpruceUp_",
   "materials": {
-    "wood": { "enum": "Wood", "label": "Wood" },
-    "metal": { "enum": "Metal", "label": "Metal" },
-    "glass": { "enum": "Glass", "label": "Glass", "transparency": 0.35 },
-    "fabric": { "enum": "Fabric", "label": "Fabric" },
-    "stone": { "enum": "Slate", "label": "Stone" },
-    "brick": { "enum": "Brick", "label": "Brick" },
-    "plaster": { "enum": "Plaster", "label": "Plaster" },
-    "tile": { "enum": "CeramicTiles", "label": "Tile" },
-    "marble": { "enum": "Marble", "label": "Marble" },
-    "leather": { "enum": "Leather", "label": "Leather" },
-    "plastic": { "enum": "SmoothPlastic", "label": "Plastic" },
-    "neon": { "enum": "Neon", "label": "Glow" }
+    "wood": {
+      "enum": "Wood",
+      "label": "Wood"
+    },
+    "metal": {
+      "enum": "Metal",
+      "label": "Metal"
+    },
+    "glass": {
+      "enum": "Glass",
+      "label": "Glass",
+      "transparency": 0.35
+    },
+    "fabric": {
+      "enum": "Fabric",
+      "label": "Fabric"
+    },
+    "stone": {
+      "enum": "Slate",
+      "label": "Stone"
+    },
+    "brick": {
+      "enum": "Brick",
+      "label": "Brick"
+    },
+    "plaster": {
+      "enum": "Plaster",
+      "label": "Plaster"
+    },
+    "tile": {
+      "enum": "CeramicTiles",
+      "label": "Tile"
+    },
+    "marble": {
+      "enum": "Marble",
+      "label": "Marble"
+    },
+    "leather": {
+      "enum": "Leather",
+      "label": "Leather"
+    },
+    "plastic": {
+      "enum": "SmoothPlastic",
+      "label": "Plastic"
+    },
+    "neon": {
+      "enum": "Neon",
+      "label": "Glow"
+    }
   },
   "woods": {
-    "oak": { "label": "Oak", "baseMaterial": "Wood", "variant": "Wood_Oak", "defaultColor": "#C98B5A", "studsPerTile": 4, "colorMap": null, "normalMap": null, "roughnessMap": null },
-    "walnut": { "label": "Walnut", "baseMaterial": "Wood", "variant": "Wood_Walnut", "defaultColor": "#6B4630", "studsPerTile": 4, "colorMap": null, "normalMap": null, "roughnessMap": null },
-    "pine": { "label": "Pine", "baseMaterial": "WoodPlanks", "variant": "Wood_Pine", "defaultColor": "#E2B97E", "studsPerTile": 4, "colorMap": null, "normalMap": null, "roughnessMap": null },
-    "ebony": { "label": "Ebony", "baseMaterial": "Wood", "variant": "Wood_Ebony", "defaultColor": "#2E211C", "studsPerTile": 4, "colorMap": null, "normalMap": null, "roughnessMap": null },
-    "birch": { "label": "Birch", "baseMaterial": "Wood", "variant": "Wood_Birch", "defaultColor": "#EAD7B5", "studsPerTile": 4, "colorMap": null, "normalMap": null, "roughnessMap": null },
-    "painted": { "label": "Painted", "baseMaterial": "SmoothPlastic", "variant": "Wood_Painted", "defaultColor": "#F2EEE6", "studsPerTile": 4, "colorMap": null, "normalMap": null, "roughnessMap": null }
+    "oak": {
+      "label": "Oak",
+      "baseMaterial": "Wood",
+      "variant": "Wood_Oak",
+      "defaultColor": "#C98B5A",
+      "studsPerTile": 4,
+      "colorMap": null,
+      "normalMap": null,
+      "roughnessMap": null
+    },
+    "walnut": {
+      "label": "Walnut",
+      "baseMaterial": "Wood",
+      "variant": "Wood_Walnut",
+      "defaultColor": "#6B4630",
+      "studsPerTile": 4,
+      "colorMap": null,
+      "normalMap": null,
+      "roughnessMap": null
+    },
+    "pine": {
+      "label": "Pine",
+      "baseMaterial": "WoodPlanks",
+      "variant": "Wood_Pine",
+      "defaultColor": "#E2B97E",
+      "studsPerTile": 4,
+      "colorMap": null,
+      "normalMap": null,
+      "roughnessMap": null
+    },
+    "ebony": {
+      "label": "Ebony",
+      "baseMaterial": "Wood",
+      "variant": "Wood_Ebony",
+      "defaultColor": "#2E211C",
+      "studsPerTile": 4,
+      "colorMap": null,
+      "normalMap": null,
+      "roughnessMap": null
+    },
+    "birch": {
+      "label": "Birch",
+      "baseMaterial": "Wood",
+      "variant": "Wood_Birch",
+      "defaultColor": "#EAD7B5",
+      "studsPerTile": 4,
+      "colorMap": null,
+      "normalMap": null,
+      "roughnessMap": null
+    },
+    "painted": {
+      "label": "Painted",
+      "baseMaterial": "SmoothPlastic",
+      "variant": "Wood_Painted",
+      "defaultColor": "#F2EEE6",
+      "studsPerTile": 4,
+      "colorMap": null,
+      "normalMap": null,
+      "roughnessMap": null
+    }
   },
   "emissiveMaterial": "neon",
-  "notes": "Enum names are Enum.Material item names. Wood variants are created under MaterialService by Materials.ensureVariants(); a variant is only assigned to parts once its colorMap is set (an empty MaterialVariant would flatten the base material's built-in grain). Painted wood is SmoothPlastic so the tint reads as paint."
+  "notes": "Enum names are Enum.Material item names. Wood variants are created under MaterialService by Materials.ensureVariants(); a variant is only assigned to parts once its colorMap is set (an empty MaterialVariant would flatten the base material's built-in grain). Painted wood is SmoothPlastic so the tint reads as paint. Glass looks (MaterialChoice.glass) are shared with window glass: color overrides the slot colour unless useTint (then the slot/tint colour is used, optionally saturated).",
+  "defaultGlass": "clear",
+  "glass": {
+    "clear": {
+      "label": "Clear",
+      "enum": "Glass",
+      "transparency": 0.55,
+      "reflectance": 0.1
+    },
+    "frosted": {
+      "label": "Frosted",
+      "enum": "SmoothPlastic",
+      "transparency": 0.35,
+      "reflectance": 0.0,
+      "color": "#EEF4F8"
+    },
+    "tinted": {
+      "label": "Tinted",
+      "enum": "Glass",
+      "transparency": 0.45,
+      "reflectance": 0.1,
+      "useTint": true
+    },
+    "stained": {
+      "label": "Stained",
+      "enum": "Glass",
+      "transparency": 0.3,
+      "reflectance": 0.05,
+      "useTint": true,
+      "saturate": 0.25
+    },
+    "rippled": {
+      "label": "Rippled",
+      "enum": "Glass",
+      "transparency": 0.45,
+      "reflectance": 0.2,
+      "color": "#DDEFF7"
+    },
+    "mirror": {
+      "label": "Mirror",
+      "enum": "Glass",
+      "transparency": 0.0,
+      "reflectance": 0.6,
+      "color": "#CFD8DE"
+    },
+    "smoked": {
+      "label": "Smoked",
+      "enum": "Glass",
+      "transparency": 0.4,
+      "reflectance": 0.15,
+      "color": "#4A4E57",
+      "useTint": true
+    },
+    "rainbow": {
+      "label": "Rainbow",
+      "enum": "ForceField",
+      "transparency": 0.2,
+      "reflectance": 0.0
+    }
+  }
 }

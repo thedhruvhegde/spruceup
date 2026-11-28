@@ -223,7 +223,25 @@ local function loadProfile()
 	local p = Store.profile
 	p.favorites = if type(res.favourites) == "table" then res.favourites else p.favorites
 	p.recents = if type(res.recents) == "table" then res.recents else p.recents
+	p.hotbar = if type(res.hotbar) == "table" then res.hotbar else nil
+	p.favoriteFolders = if type(res.favouriteFolders) == "table" then res.favouriteFolders else nil
 	p.swatches = if type(res.swatches) == "table" then res.swatches else p.swatches
+	-- wave 3 inventory: ownership sets (owned items, packs, passes, judge tier)
+	local function set(list: any): { [string]: boolean }
+		local out = {}
+		for k, v in (if type(list) == "table" then list else {}) do
+			if type(v) == "string" then
+				out[v] = true
+			elseif type(k) == "string" and v then
+				out[k] = true
+			end
+		end
+		return out
+	end
+	p.owned = set(res.owned)
+	p.packs = set(res.packs)
+	p.passes = set(res.passes)
+	p.judgeTier = type(res.judge) == "table" and res.judge.tier or nil
 	if type(res.tutorialSeen) == "boolean" then
 		p.tutorialSeen = res.tutorialSeen
 	end

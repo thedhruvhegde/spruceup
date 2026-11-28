@@ -20,7 +20,7 @@
 	boolean, ViewCamera.ModeChanged(mode, previous), ViewCamera:faceWall(i),
 	ViewCamera:getMode(), ViewCamera:rotateStep(dir), ViewCamera:isEnabled()
 	(the bar shows only while Build has the builder camera on). Defers to Camera:isOwned() (tour / photo) by hiding itself.
-	Keyboard 1–6 belongs to Interaction; the bar just mirrors ModeChanged.
+	Keyboard Shift+1–6 (and V to cycle) belong to Interaction; the bar just mirrors ModeChanged.
 	Gamepad: every button is Selectable; the bar is a SelectionGroup.
 ]]
 local ReplicatedStorage = game:GetService("ReplicatedStorage")

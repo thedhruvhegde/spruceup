@@ -58,6 +58,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "window",
+    "blind",
+    "vampire",
+    "dark"
+  ],
+  "collection": "Midnight Cathedral",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "curtain"

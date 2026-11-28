@@ -1018,6 +1018,8 @@ LEGACY: list[dict] = [
     },
 ]
 
+WAVE_MARKS = {"items_w1": len(ITEMS), "variants_w1": len(VARIANTS)}
+
 # =========================================================================== wave 2
 # Content agent, wave 2 (docs/WAVE2.md). Everything below only APPENDS: wave-1
 # families, flavors, items and variants keep their order, so every wave-1 id,
@@ -1608,10 +1610,783 @@ VARIANTS += [
     ("jukebox_seventies", "cherry", "Groovy Jukebox (Cherry)", "classic", {"type": "product_pack", "packKey": "arcade_night"}),
 ]
 
+# =========================================================================== wave 3
+# Content agent, wave 3 (docs/WAVE3.md). Appends only, like wave 2. The family
+# contract below is mirrored to tools/catalog/WAVE3_FAMILIES.md for Art (and
+# --check keeps it in sync); once Art lands a key in Families.luau, that file wins.
+
+N_ITEMS_W1, N_ITEMS_W2 = WAVE_MARKS["items_w1"], len(ITEMS)
+N_VARIANTS_W1, N_VARIANTS_W2 = WAVE_MARKS["variants_w1"], len(VARIANTS)
+
+W3_TABLE = """
+track_light|lighting|6|1|1|ceiling|rail:dark heads:main bulbs:glow|1|ceiling rail with 3 spot heads
+spotlight|lighting|1.5|1.5|3|floor|stand:dark can:main lens:glow|1|tripod stage spot
+wall_washer|lighting|3|0.5|1|wall|housing:dark glow:glow|1|slim up-light bar
+fairy_curtain|lighting|6|0.5|8|wall|wire:dark bulbs:glow|1|vertical strands of tiny bulbs
+star_projector|lighting|1|1|1|floor mount|base:main dome:glow|1|domed night projector
+moon_lamp|lighting|1.5|1.5|2|floor mount|stand:dark moon:glow|1|glowing moon sphere on a stand
+mushroom_lamp|lighting|1|1|1.5|floor mount|stem:light cap:main spots:glow|1|toadstool lamp
+neon_shape|lighting|2.5|0.5|2.5|wall|backing:dark tube:glow|1|neon heart/star/cloud outline
+pendant_dome|lighting|2.5|2.5|2.5|ceiling|cord:dark shade:main bulb:glow|1|big dome pendant
+lantern_hanging|lighting|1.5|1.5|2.5|ceiling|chain:dark frame:main glass:glow|1|hanging lantern on chain
+desk_lamp_arm|lighting|1.5|1|2.5|floor mount|base:dark arm:main bulb:glow|1|anglepoise lamp
+globe_lamp|lighting|1.5|1.5|2|floor mount|base:dark globe:glow|1|frosted ball lamp
+candle_jar|lighting|1|1|0.5|floor mount|jar:light wax:main flame:glow|1|candle in a jar
+torch_stand|lighting|1.5|1.5|6|floor|pole:dark bowl:accent flame:glow|1|standing brazier torch
+led_panel|lighting|4|0.5|3|wall|frame:dark panel:glow|1|glowing wall panel
+tripod_lamp|lighting|2|2|6|floor|legs:dark shade:main bulb:glow|1|tripod floor lamp
+tiki_torch|lighting|1|1|6|floor|pole:main cup:accent flame:glow|1|outdoor tiki torch
+rope_light|lighting|6|0.5|0.5|floor wall|rope:light glow:glow|1|glowing rope
+lightbox_sign|lighting|3|0.5|2|wall|frame:dark face:glow letters:main|1|cinema lightbox
+ceiling_fan|lighting|4|4|2|ceiling|motor:dark blades:main bulb:glow|1|fan with light kit
+jellyfish_lamp|lighting|1.5|1.5|3|ceiling|bell:glow tentacles:soft|1|hanging jellyfish
+fire_pit|lighting|4|4|1.5|floor|ring:dark stones:main fire:glow|1|outdoor fire pit
+garden_light|lighting|1|1|1.5|floor|post:dark lamp:glow|1|path light post
+blinds_roller|textiles|4|0.5|6|wall|roller:dark shade:main|0|roller blind
+blinds_venetian|textiles|4|0.5|6|wall|rail:dark slats:main|0|slatted blind
+curtain_cafe|textiles|4|0.5|4|wall|rod:dark fabric:main|0|half-height café curtain
+valance|textiles|4|0.5|1.5|wall|rod:dark fabric:main trim:accent|0|pelmet/valance
+curtain_beaded|textiles|3|0.5|7|wall|rod:dark beads:main accent:accent|0|bead curtain
+drape_swag|textiles|5|0.5|7|wall|rod:dark fabric:main tassel:accent|0|swagged drapes
+shutters|wall_decor|4|0.5|6|wall|frame:main louvres:light|0|pair of louvred shutters
+sill_planter|plants|3|1|1.5|floor mount|box:accent leaves:main blooms:soft|0|windowsill planter box
+wall_planter|plants|1.5|1|1.5|wall|pot:accent leaves:main|0|wall-hung pot
+planter_box|plants|4|1.5|2.5|floor|box:accent leaves:main blooms:soft|0|long outdoor planter
+curio_shelf|wall_decor|3|1|3|wall|frame:main back:light curios:accent|0|shadow-box shelf of curios
+map_wall|wall_decor|4|0.5|3|wall|frame:dark map:light ink:main|0|framed map
+mirror_round|wall_decor|2.5|0.5|2.5|wall|frame:accent glass:light|0|round mirror
+mirror_arched|wall_decor|2.5|0.5|5|wall|frame:accent glass:light|0|arched mirror
+mirror_sunburst|wall_decor|3|0.5|3|wall|rays:accent glass:light|0|sunburst mirror
+plate_wall|wall_decor|3|0.5|2|wall|plates:light pattern:main|0|plate cluster
+mask_wall|wall_decor|1.5|0.5|2|wall|face:main paint:accent|0|decorative mask
+pennant_banner|wall_decor|6|0.5|1.5|wall|string:dark flags:main flags_alt:accent|0|bunting
+clock_cuckoo|wall_decor|1.5|1|2.5|wall|house:main face:light roof:dark|0|cuckoo clock
+wall_hooks|wall_decor|3|0.5|1|wall|board:main hooks:accent|0|hook rail
+gallery_grid|wall_decor|4|0.5|3|wall|frames:accent prints:main mats:light|0|grid of small frames
+wall_sword|wall_decor|3|0.5|3|wall|blade:light hilt:accent plaque:dark|0|prop sword plaque (blunt, decor)
+shield_crest|wall_decor|2|0.5|2.5|wall|shield:main crest:accent|0|heraldic shield
+corkboard|wall_decor|3|0.5|2|wall|frame:dark cork:soft notes:accent|0|pin board
+chalkboard|wall_decor|4|0.5|3|wall|frame:main board:dark|0|chalkboard
+record_display|wall_decor|3|0.5|3|wall|records:dark labels:accent|0|wall of records
+macrame_hanger|wall_decor|2|0.5|4|wall|cord:light beads:accent|0|macramé hanging
+porthole_mirror|wall_decor|2|0.5|2|wall|rim:accent glass:soft|0|porthole
+skateboard_wall|wall_decor|3|0.5|1|wall|deck:main wheels:accent|0|skateboard rack
+stocking_set|wall_decor|4|0.5|2|wall|hooks:dark stockings:main cuffs:light|0|holiday stockings
+wreath|wall_decor|2|0.5|2|wall|ring:main bow:accent|0|door wreath
+clock_digital|props|1.5|1|0.75|floor mount|case:main digits:glow|0|alarm clock
+board_games|props|2|1.5|0.75|floor mount|box_a:main box_b:accent box_c:soft|0|stack of game boxes
+chess_set|props|1.5|1.5|0.75|floor mount|board:light pieces:dark|0|chess board
+harp|props|2|1.5|5|floor|frame:main strings:light|0|harp
+keyboard_synth|props|4|1.5|3|floor|stand:dark body:main keys:light|0|keyboard on stand
+microphone_stand|props|1|1|5|floor|stand:dark mic:accent|0|mic stand
+toy_train_set|props|4|3|1|floor|track:dark train:main cars:accent|0|train on oval track
+teddy_giant|props|2.5|2|4|floor|body:main belly:light bow:accent|0|giant teddy
+play_tent|props|4|4|5|floor|frame:dark canvas:main flag:accent|0|teepee play tent
+ball_pit|props|4|4|1.5|floor|tub:main balls:accent|0|ball pit
+laptop|props|1.5|1|1|floor mount|base:dark screen:glow lid:main|0|open laptop
+game_console|props|1.5|1|0.5|floor mount|console:main controller:accent light:glow|0|console + pad
+speaker_tower|props|1.5|1.5|4|floor|cabinet:dark cones:main grille:accent|0|speaker
+food_platter|props|1.5|1|0.75|floor mount|plate:light food:main garnish:accent|0|plate of snacks
+fruit_bowl|props|1|1|0.75|floor mount|bowl:main fruit:accent|0|fruit bowl
+tea_set|props|1.5|1|0.75|floor mount|tray:main pot:light cups:accent|0|teapot and cups
+rubber_ducks|props|1|1|0.5|floor mount|ducks:main beaks:accent|0|bath ducks
+sports_rack|props|3|1.5|4|floor|rack:dark balls:main bats:accent|0|ball/bat rack
+treadmill|props|2.5|5|4|floor|deck:dark frame:main screen:glow|0|treadmill
+sewing_machine|props|1.5|1|1|floor mount|body:main wheel:accent|0|sewing machine
+craft_cart|props|2|1.5|3|floor|cart:main bins:accent wheels:dark|0|rolling craft cart
+pottery_wheel|props|2|2|2.5|floor|base:dark wheel:light clay:main|0|pottery wheel
+model_rocket|props|1|1|3|floor mount|body:light fins:main nose:accent|0|model rocket
+snow_globe|props|1|1|1|floor mount|base:main globe:soft scene:accent|0|snow globe
+scarecrow|props|2|1|6|floor|body:main hat:dark straw:accent|0|friendly scarecrow
+egg_basket|props|1.5|1.5|1|floor mount|basket:main eggs:accent|0|basket of painted eggs
+pet_bed|props|3|2.5|1|floor|base:main cushion:soft|0|pet bed
+fish_bowl|props|1|1|1.5|floor mount|bowl:soft fish:accent gravel:light|0|fish bowl
+cat_tower|props|2.5|2.5|6|floor|posts:light platforms:main toy:accent|0|cat tree
+dog_house|props|3|3|3.5|floor|walls:main roof:accent door:dark|0|indoor dog house
+hamster_habitat|props|2.5|1.5|2|floor|base:main cage:light tubes:accent|0|hamster cage with tubes
+pet_bowl|props|1|1|0.5|floor|bowl:main food:accent|0|pet bowl
+patio_umbrella|props|5|5|8|floor|pole:dark canopy:main fringe:accent|0|patio umbrella
+garden_gnome|props|1|1|2|floor|body:main hat:accent beard:light|0|garden gnome
+bird_bath|props|2|2|3|floor|bowl:main pedestal:light|0|bird bath
+wind_chimes|props|1|1|2.5|ceiling|top:dark tubes:light|0|wind chimes
+pot_rack|kitchen_bath|4|1.5|2|ceiling|rack:dark pots:main|0|hanging pot rack
+spice_rack|kitchen_bath|2|0.5|2|wall|shelf:main jars:accent|0|wall spice rack
+dish_rack|kitchen_bath|1.5|1|1|floor mount|rack:dark dishes:light|0|dish drainer
+towel_rack|kitchen_bath|2|0.5|3|wall|rail:dark towels:main|0|towel rail
+laundry_basket|kitchen_bath|1.5|1.5|2|floor|basket:main laundry:soft|0|laundry basket
+bbq_grill|kitchen_bath|3|2|3.5|floor|body:dark lid:main handles:accent|0|outdoor grill
+hot_tub|kitchen_bath|6|6|3|floor|shell:main water:soft trim:accent|0|hot tub
+stairs|structure|3|6|5|floor|treads:main stringers:dark rail:accent|0|straight stair run
+half_wall|structure|4|0.5|3.5|floor|wall:main cap:light|0|pony wall
+balustrade|structure|4|1|3.5|floor|rail:main balusters:light|0|balustrade
+pillar_round|structure|1.5|1.5|10|floor|base:dark shaft:main capital:accent|0|round pillar
+arch_round|structure|6|1|9|floor|frame:main trim:accent|0|round-top arch
+pergola|structure|8|8|9|floor|posts:main slats:dark vines:accent|0|outdoor pergola
+step_platform|structure|4|4|1.5|floor|deck:main edge:dark|0|raised step
+fence_picket|structure|4|0.5|3|floor|pickets:light rails:main|0|picket fence
+trellis|structure|4|1|8|floor wall|frame:light vines:main|0|vine trellis
+bookshelf_builtin|storage|6|1.5|9|floor|frame:main shelves:light books:accent|0|floor-to-ceiling shelves
+cubby_shelf|storage|4|1.5|3|floor|frame:main bins:accent|0|cubby storage with bins
+locker|storage|2|2|7|floor|body:main vents:dark|0|school locker
+window_seat|seating|5|2|2|floor|base:main cushion:soft pillows:accent|0|bench seat under a window
+lounge_chair|seating|2.5|6|2|floor|frame:main cushion:soft|0|sun lounger
+deck_chair|seating|2.5|3|3|floor|frame:main slats:light|0|Adirondack chair
+daybed|beds|6|3|2.5|floor|frame:main mattress:light bolsters:soft|0|daybed
+loft_bed|beds|4|7.5|8|floor|frame:main mattress:light blanket:soft desk:accent|0|loft bed with desk
+console_table|tables|4|1.5|2.75|floor|top:main legs:dark|0|slim hall table
+nesting_tables|tables|2.5|2|2|floor|tops:main legs:dark|0|nest of side tables
+bar_cart|tables|2.5|1.5|3|floor|frame:accent trays:main bottles:light|0|drinks/tea trolley
+picnic_table|tables|5|5|2.5|floor|top:main benches:dark|0|picnic table with benches
+rug_shape|rugs|5|4|0.1|floor|field:main border:accent|0|shaped rug (star/cloud/heart)
+rug_oval|rugs|6|4|0.1|floor|field:main pattern:accent border:light|0|oval rug
+"""
+
+TAGS.update({
+    "pets": ("object", "pet beds, fish bowls, cat towers"),
+    "outdoor": ("nature", "patio, terrace and garden pieces"),
+    "crafts": ("object", "sewing, pottery, craft supplies"),
+    "boho": ("style", "bohemian: macramé, rattan, layered textiles"),
+})
+
+FLAVORS.update({
+    "boho": dict(adj="Boho", pal=pal("#C27A4E", "#EBD9C1", "#7E9A6A", "#5C3B28", "#F8EFE2", "#FFC27A"),
+                 tags={"boho": 1.0, "cozy": 0.4, "plants": 0.3}),
+    "patio": dict(adj="Patio", pal=pal("#4F7F6A", "#E9DFC9", "#E07A4E", "#3B3A36", "#FBF7EE", "#FFD98A"),
+                  tags={"outdoor": 1.0, "garden": 0.5, "summer": 0.4}),
+    "pets": dict(adj="Pawsome", pal=pal("#D9925B", "#F4E1C6", "#5B8FC4", "#5A4030", "#FFF8EE", "#FFD38A"),
+                 tags={"pets": 1.0, "cute": 0.6, "cozy": 0.3}),
+    "crafts": dict(adj="Crafty", pal=pal("#E0B23E", "#F4E8D2", "#D9534F", "#4A4A5A", "#FFFDF6", "#FFE7A0"),
+                   tags={"crafts": 1.0, "art": 0.6, "colorful": 0.4}),
+    "cottage": dict(adj="Cottage", pal=pal("#C9A0A8", "#F2E6D8", "#7F9A6A", "#6A4E3A", "#FFFAF2", "#FFD9A8"),
+                    tags={"floral": 0.6, "vintage": 0.6, "cozy": 0.6, "garden": 0.3}),
+    "brass": dict(adj="Clockwork", pal=pal("#8A6A3A", "#D9C39A", "#B5652E", "#3A2E24", "#EFE3CC", "#FFC170"),
+                  tags={"industrial": 0.6, "vintage": 0.7, "gold": 0.6, "clock": 0.3}),
+    "rainbow": dict(adj="Rainbow", pal=pal("#F25C54", "#FFD166", "#06D6A0", "#3A3A7A", "#FFF8E8", "#FFB0E0"),
+                    tags={"colorful": 1.0, "kids": 0.5, "cute": 0.4}),
+    "ice": dict(adj="Ice", pal=pal("#BFE3F2", "#EAF6FB", "#7FB8E0", "#3E5C7A", "#FFFFFF", "#CFF4FF"),
+                tags={"winter": 1.0, "crystal": 0.5, "glass": 0.4}),
+    "jungle": dict(adj="Jungle", pal=pal("#3F7F4A", "#A9D18E", "#E8A33A", "#2E3A24", "#EAF3DC", "#FFE08A"),
+                   tags={"tropical": 1.0, "plants": 0.6, "nature": 0.5}),
+    "lunar": dict(adj="Moonlit", pal=pal("#3A3F6E", "#9AA3D9", "#F2E3A0", "#1C1F38", "#E6E9FF", "#FFF3C2"),
+                  tags={"space": 0.7, "glow": 0.5, "sleep": 0.4, "cozy": 0.3}),
+})
+
+# functional tags, base themeTags, mount points and material tweaks per wave-3 key
+W3_META: dict[str, dict] = {
+    "track_light": dict(tt={"modern": 0.5}, kind="spot"),
+    "spotlight": dict(tt={"modern": 0.3}, kind="spot", tags=["light", "lamp_floor"]),
+    "wall_washer": dict(tt={"modern": 0.4, "glow": 0.4}, kind="surface"),
+    "fairy_curtain": dict(tt={"glow": 0.8, "festive": 0.5}),
+    "star_projector": dict(tt={"space": 0.8, "glow": 0.6, "sleep": 0.4}, mats={"dome": ["glass", "plastic"]}),
+    "moon_lamp": dict(tt={"space": 0.7, "glow": 0.7, "sleep": 0.4}),
+    "mushroom_lamp": dict(tt={"fantasy": 0.6, "cute": 0.5, "forest": 0.4}),
+    "neon_shape": dict(tt={"neon": 1.0, "glow": 0.6}, kind="surface", tags=["light", "lamp_wall", "wall_art", "sign"], mats={"tube": ["neon"]}),
+    "pendant_dome": dict(tt={"modern": 0.4}),
+    "lantern_hanging": dict(tt={"candlelight": 0.6, "vintage": 0.3}),
+    "desk_lamp_arm": dict(tt={"study": 0.7}),
+    "globe_lamp": dict(tt={"glow": 0.5, "modern": 0.3}, mats={"globe": ["glass", "plastic"]}),
+    "candle_jar": dict(tt={"candlelight": 1.0, "cozy": 0.5}, tags=["light", "candle", "lamp_small"], mats={"jar": ["glass"]}),
+    "torch_stand": dict(tt={"fire": 0.8, "candlelight": 0.6, "medieval": 0.4}),
+    "led_panel": dict(tt={"tech": 0.6, "glow": 0.6}, kind="surface"),
+    "tripod_lamp": dict(tt={"modern": 0.3}),
+    "tiki_torch": dict(tt={"tropical": 0.8, "fire": 0.6, "outdoor": 0.5}),
+    "rope_light": dict(tt={"glow": 0.7}, kind="surface"),
+    "lightbox_sign": dict(tt={"glow": 0.5, "retro": 0.3}, kind="surface", tags=["light", "lamp_wall", "wall_art", "sign"]),
+    "ceiling_fan": dict(tt={"summer": 0.3}),
+    "jellyfish_lamp": dict(tt={"underwater": 0.9, "ocean": 0.6, "glow": 0.6}),
+    "fire_pit": dict(tt={"fire": 1.0, "outdoor": 0.8, "cozy": 0.4}, tags=["light", "fireplace", "focal_candidate"], shadows=True),
+    "garden_light": dict(tt={"garden": 0.7, "outdoor": 0.7, "glow": 0.3}, tags=["light", "lamp_floor"]),
+    "blinds_roller": dict(tt={"minimal": 0.4, "modern": 0.3}),
+    "blinds_venetian": dict(tt={"modern": 0.3, "office": 0.3}, mats={"slats": ["wood", "metal", "plastic"]}),
+    "curtain_cafe": dict(tt={"kitchen": 0.4, "vintage": 0.3, "soft": 0.3}),
+    "valance": dict(tt={"classic": 0.4, "soft": 0.3}),
+    "curtain_beaded": dict(tt={"boho": 0.6, "seventies": 0.4}, mats={"beads": ["wood", "glass", "plastic"]}),
+    "drape_swag": dict(tt={"luxury": 0.4, "classic": 0.4, "soft": 0.4}),
+    "shutters": dict(tags=["wall_art"], tt={"vintage": 0.3, "wood": 0.3}),
+    "sill_planter": dict(tags=["plant", "plant_small"], tt={"plants": 1.0, "floral": 0.4}, fixed_pal={"leaves": "#5E9B4A"}),
+    "wall_planter": dict(tags=["plant"], tt={"plants": 1.0, "nature": 0.3}, fixed_pal={"leaves": "#5E9B4A"}),
+    "planter_box": dict(tags=["plant"], tt={"plants": 1.0, "garden": 0.6, "outdoor": 0.4}, fixed_pal={"leaves": "#4E8F44"}),
+    "curio_shelf": dict(tags=["shelf", "wall_art"], tt={"vintage": 0.4}, mounts=m_wall_shelf),
+    "map_wall": dict(tt={"study": 0.4, "globe": 0.3, "vintage": 0.3}),
+    "mirror_round": dict(tags=["mirror", "wall_art"], tt={"mirror": 1.0, "modern": 0.3}, mats={"glass": ["glass"]}),
+    "mirror_arched": dict(tags=["mirror", "wall_art"], tt={"mirror": 1.0, "classic": 0.3}, mats={"glass": ["glass"]}),
+    "mirror_sunburst": dict(tags=["mirror", "wall_art"], tt={"mirror": 1.0, "gold": 0.4}, mats={"glass": ["glass"]}),
+    "plate_wall": dict(tt={"kitchen": 0.5, "vintage": 0.4}),
+    "mask_wall": dict(tt={"art": 0.6}),
+    "pennant_banner": dict(tt={"festive": 0.7, "colorful": 0.4}),
+    "clock_cuckoo": dict(tags=["clock", "wall_art"], tt={"clock": 1.0, "vintage": 0.5}),
+    "wall_hooks": dict(tags=["shelf"], tt={"rustic": 0.3}, mounts=m_wall_shelf),
+    "gallery_grid": dict(tt={"art": 1.0}),
+    "wall_sword": dict(tt={"medieval": 0.9, "metal": 0.4}),
+    "shield_crest": dict(tt={"medieval": 1.0, "fantasy": 0.3}),
+    "corkboard": dict(tt={"study": 0.6, "office": 0.4}),
+    "chalkboard": dict(tt={"study": 0.6, "kids": 0.3}),
+    "record_display": dict(tt={"music": 1.0, "retro": 0.4}),
+    "macrame_hanger": dict(tt={"boho": 0.8, "seventies": 0.4}),
+    "porthole_mirror": dict(tags=["mirror", "wall_art"], tt={"ocean": 0.8, "mirror": 0.6}, mats={"glass": ["glass"]}),
+    "skateboard_wall": dict(tt={"sports": 0.8, "summer": 0.3}),
+    "stocking_set": dict(tt={"holiday": 1.0, "festive": 0.6, "winter": 0.4}),
+    "wreath": dict(tt={"holiday": 0.8, "festive": 0.6, "plants": 0.3}),
+    "clock_digital": dict(tags=["clock", "decor_small"], tt={"clock": 1.0, "tech": 0.3}),
+    "board_games": dict(tags=["toy", "decor_small"], tt={"gaming": 0.8, "toys": 0.4}),
+    "chess_set": dict(tags=["toy", "decor_small"], tt={"gaming": 0.7, "classic": 0.4, "study": 0.3}),
+    "harp": dict(tags=["music_item", "focal_candidate"], tt={"music": 1.0, "fantasy": 0.3}),
+    "keyboard_synth": dict(tags=["music_item", "focal_candidate"], tt={"music": 1.0, "tech": 0.3}),
+    "microphone_stand": dict(tags=["music_item"], tt={"music": 0.9}),
+    "toy_train_set": dict(tags=["toy"], tt={"toys": 1.0, "kids": 0.5}),
+    "teddy_giant": dict(tags=["plush", "toy", "seat"], tt={"plush": 1.0, "toys": 0.6, "cute": 0.6, "soft": 0.5}),
+    "play_tent": dict(tags=["toy", "focal_candidate"], tt={"kids": 0.8, "toys": 0.6}, mats={"canvas": ["fabric"]}),
+    "ball_pit": dict(tags=["toy", "focal_candidate"], tt={"kids": 0.9, "toys": 0.7, "colorful": 0.5}),
+    "laptop": dict(tags=["screen", "decor_small"], tt={"tech": 1.0, "study": 0.4}),
+    "game_console": dict(tags=["screen", "decor_small"], tt={"gaming": 1.0, "tech": 0.5}),
+    "speaker_tower": dict(tags=["music_item"], tt={"music": 0.8, "tech": 0.4}),
+    "food_platter": dict(tags=["food", "decor_small"], tt={"kitchen": 0.6}),
+    "fruit_bowl": dict(tags=["food", "decor_small"], tt={"kitchen": 0.6}),
+    "tea_set": dict(tags=["kitchen_item", "decor_small"], tt={"kitchen": 0.6, "classic": 0.3}),
+    "rubber_ducks": dict(tags=["toy", "decor_small"], tt={"bath": 0.8, "cute": 0.6, "toys": 0.4}),
+    "sports_rack": dict(tags=["storage"], tt={"sports": 1.0}),
+    "treadmill": dict(tags=["focal_candidate"], tt={"sports": 1.0, "tech": 0.3}),
+    "sewing_machine": dict(tags=["decor_small"], tt={"crafts": 1.0, "vintage": 0.3}),
+    "craft_cart": dict(tags=["storage"], tt={"crafts": 1.0, "art": 0.4}),
+    "pottery_wheel": dict(tags=["focal_candidate"], tt={"crafts": 1.0, "art": 0.6}),
+    "model_rocket": dict(tags=["toy", "decor_small"], tt={"space": 0.8, "toys": 0.5, "science": 0.3}),
+    "snow_globe": dict(tags=["decor_small"], tt={"winter": 0.9, "holiday": 0.5, "glass": 0.3}, mats={"globe": ["glass"]}),
+    "scarecrow": dict(tags=["focal_candidate"], tt={"autumn": 1.0, "rustic": 0.5, "halloween": 0.3}),
+    "egg_basket": dict(tags=["decor_small"], tt={"spring": 1.0, "pastel": 0.6}),
+    "pet_bed": dict(tags=["pet"], tt={"pets": 1.0, "soft": 0.5, "cozy": 0.3}),
+    "fish_bowl": dict(tags=["pet", "decor_small"], tt={"pets": 0.8, "underwater": 0.6, "ocean": 0.4}, mats={"bowl": ["glass"]}),
+    "cat_tower": dict(tags=["pet", "focal_candidate"], tt={"pets": 1.0, "cute": 0.4}),
+    "dog_house": dict(tags=["pet", "focal_candidate"], tt={"pets": 1.0, "cute": 0.4}),
+    "hamster_habitat": dict(tags=["pet"], tt={"pets": 1.0, "kids": 0.4, "cute": 0.4}),
+    "pet_bowl": dict(tags=["pet"], tt={"pets": 0.8}),
+    "patio_umbrella": dict(tags=["focal_candidate"], tt={"outdoor": 1.0, "summer": 0.6}, mats={"canopy": ["fabric"]}),
+    "garden_gnome": dict(tags=["decor_small"], tt={"garden": 0.8, "outdoor": 0.6, "cute": 0.5}),
+    "bird_bath": dict(tags=[], tt={"garden": 0.9, "outdoor": 0.6, "stone": 0.4}, mats={"bowl": ["stone", "marble", "metal"]}),
+    "wind_chimes": dict(tags=[], tt={"outdoor": 0.6, "zen": 0.4, "music": 0.3}),
+    "pot_rack": dict(tags=["appliance"], tt={"kitchen": 1.0, "metal": 0.4}),
+    "spice_rack": dict(tags=["shelf"], tt={"kitchen": 1.0}),
+    "dish_rack": dict(tags=["kitchen_item"], tt={"kitchen": 0.9}),
+    "towel_rack": dict(tags=["bath"], tt={"bath": 1.0, "soft": 0.3}),
+    "laundry_basket": dict(tags=["storage"], tt={"bath": 0.5, "soft": 0.3}),
+    "bbq_grill": dict(tags=["appliance", "focal_candidate"], tt={"outdoor": 1.0, "kitchen": 0.6, "summer": 0.5}),
+    "hot_tub": dict(tags=["bath", "focal_candidate"], tt={"bath": 1.0, "outdoor": 0.6, "luxury": 0.4}, mats={"water": ["glass"]}),
+    "stairs": dict(tags=["structure", "focal_candidate"], tt={"wood": 0.4}),
+    "half_wall": dict(tags=["structure", "table_surface"], tt={}, mounts=m_top),
+    "balustrade": dict(tags=["structure"], tt={"classic": 0.5, "stone": 0.4}),
+    "pillar_round": dict(tags=["structure"], tt={"classic": 0.5, "stone": 0.5}),
+    "arch_round": dict(tags=["structure", "focal_candidate"], tt={"classic": 0.4}),
+    "pergola": dict(tags=["structure", "focal_candidate"], tt={"outdoor": 1.0, "garden": 0.8, "wood": 0.4}, fixed_pal={"vines": "#5E9B4A"}),
+    "step_platform": dict(tags=["structure"], tt={}),
+    "fence_picket": dict(tags=["structure"], tt={"garden": 0.7, "outdoor": 0.6, "rustic": 0.3}),
+    "trellis": dict(tags=["structure", "plant"], tt={"garden": 0.9, "plants": 0.6, "outdoor": 0.4}, fixed_pal={"vines": "#5E9B4A"}),
+    "bookshelf_builtin": dict(tags=["storage", "shelf", "focal_candidate"], tt={"books": 1.0, "study": 0.5}, mounts=m_shelves),
+    "cubby_shelf": dict(tags=["storage", "table_surface"], tt={"kids": 0.3}, mounts=m_top),
+    "locker": dict(tags=["storage"], tt={"sports": 0.5, "metal": 0.5}),
+    "window_seat": dict(tags=["seat", "focal_candidate"], tt={"cozy": 0.7, "soft": 0.6, "books": 0.3}, mounts=m_sofa),
+    "lounge_chair": dict(tags=["seat"], tt={"summer": 0.6, "outdoor": 0.5}, mounts=m_seat),
+    "deck_chair": dict(tags=["seat"], tt={"outdoor": 0.7, "wood": 0.5, "rustic": 0.3}, mounts=m_seat),
+    "daybed": dict(tags=["bed", "seat", "focal_candidate"], tt={"sleep": 0.8, "soft": 0.5}, mounts=m_bed),
+    "loft_bed": dict(tags=["bed", "desk", "focal_candidate"], tt={"sleep": 1.0, "study": 0.5, "kids": 0.3}, mounts=m_bed),
+    "console_table": dict(tags=["table_surface"], tt={"classic": 0.3}, mounts=m_top),
+    "nesting_tables": dict(tags=["table_surface"], tt={"modern": 0.4}, mounts=m_top_one),
+    "bar_cart": dict(tags=["table_surface"], tt={"luxury": 0.3, "kitchen": 0.4}, mounts=m_top_one),
+    "picnic_table": dict(tags=["table_surface", "seat", "focal_candidate"], tt={"outdoor": 0.9, "garden": 0.5, "wood": 0.4}, mounts=m_top),
+    "rug_shape": dict(tags=["rug"], tt={"rug": 1.0, "cute": 0.4}),
+    "rug_oval": dict(tags=["rug"], tt={"rug": 1.0, "soft": 0.3}),
+}
+
+DEFAULT_TAGS = {"seating": ["seat"], "beds": ["bed", "focal_candidate"], "tables": ["table_surface"], "storage": ["storage"],
+                "rugs": ["rug"], "wall_decor": ["wall_art"], "plants": ["plant"], "textiles": ["curtain"],
+                "kitchen_bath": ["appliance"], "structure": ["structure"], "props": []}
+GLASSY = {"glass", "lens", "dome", "jar", "globe", "bowl", "water"}
+
+
+def _w3_families() -> dict[str, dict]:
+    out = {}
+    for line in W3_TABLE.strip().splitlines():
+        key, cat, w, d, h, surf, slots, light, _note = line.split("|")
+        meta = W3_META.get(key, {})
+        sl = [tuple(s.split(":")) for s in slots.split()]
+        surfaces = [s for s in surf.split() if s != "mount"]
+        tags = list(meta["tags"]) if "tags" in meta else list(DEFAULT_TAGS.get(cat, []))
+        lt = None
+        if light == "1":
+            if "tags" not in meta:
+                kind = ("lamp_ceiling" if "ceiling" in surfaces else "lamp_wall" if surfaces == ["wall"] or "wall" in surfaces
+                        else "lamp_small" if float(h) <= 2.5 else "lamp_floor")
+                tags = ["light", kind]
+            lt = L(meta.get("kind", "point"), 1.2, 14, meta.get("shadows", False))
+        mats = {s: (["glass", "plastic"] if s in GLASSY else list(ROLE_MATS[r])) for s, r in sl}
+        mats.update(meta.get("mats", {}))
+        fam = fam2(cat, (float(w), float(d)), float(h), _note_noun(key), sl, tags, dict(meta.get("tt", {})),
+                   mats=mats, mounts=meta.get("mounts", m_none))
+        fam["surf"] = surfaces
+        if lt:
+            fam["light"] = lt
+        if meta.get("fixed_pal"):
+            fam["fixed_pal"] = meta["fixed_pal"]
+        fam["fb"] = key
+        out[key] = fam
+    return out
+
+
+def _note_noun(key: str) -> str:
+    return NOUNS.get(key, key.replace("_", " ").title())
+
+
+NOUNS = {
+    "track_light": "Track Light", "wall_washer": "Wall Washer", "fairy_curtain": "Fairy Light Curtain", "star_projector": "Star Projector",
+    "moon_lamp": "Moon Lamp", "mushroom_lamp": "Mushroom Lamp", "neon_shape": "Neon Shape", "pendant_dome": "Dome Pendant",
+    "lantern_hanging": "Hanging Lantern", "desk_lamp_arm": "Desk Lamp", "globe_lamp": "Globe Lamp", "candle_jar": "Jar Candle",
+    "torch_stand": "Torch Stand", "led_panel": "LED Panel", "tripod_lamp": "Tripod Lamp", "tiki_torch": "Tiki Torch",
+    "rope_light": "Rope Light", "lightbox_sign": "Lightbox Sign", "ceiling_fan": "Ceiling Fan", "jellyfish_lamp": "Jellyfish Lamp",
+    "fire_pit": "Fire Pit", "garden_light": "Path Light", "blinds_roller": "Roller Blind", "blinds_venetian": "Venetian Blind",
+    "curtain_cafe": "Café Curtain", "valance": "Valance", "curtain_beaded": "Bead Curtain", "drape_swag": "Swag Drapes",
+    "shutters": "Shutters", "sill_planter": "Windowsill Planter", "wall_planter": "Wall Planter", "planter_box": "Planter Box",
+    "curio_shelf": "Curio Shelf", "map_wall": "Wall Map", "mirror_round": "Round Mirror", "mirror_arched": "Arched Mirror",
+    "mirror_sunburst": "Sunburst Mirror", "plate_wall": "Plate Wall", "mask_wall": "Wall Mask", "pennant_banner": "Pennant Bunting",
+    "clock_cuckoo": "Cuckoo Clock", "wall_hooks": "Hook Rail", "gallery_grid": "Gallery Wall", "wall_sword": "Display Sword",
+    "shield_crest": "Crest Shield", "corkboard": "Corkboard", "chalkboard": "Chalkboard", "record_display": "Record Wall",
+    "macrame_hanger": "Macramé Hanging", "porthole_mirror": "Porthole Mirror", "skateboard_wall": "Skateboard Rack",
+    "stocking_set": "Stocking Set", "wreath": "Wreath", "clock_digital": "Alarm Clock", "board_games": "Board Game Stack",
+    "chess_set": "Chess Set", "harp": "Harp", "keyboard_synth": "Keyboard", "microphone_stand": "Microphone",
+    "toy_train_set": "Toy Train Set", "teddy_giant": "Giant Teddy", "play_tent": "Play Tent", "ball_pit": "Ball Pit",
+    "laptop": "Laptop", "game_console": "Game Console", "speaker_tower": "Speaker", "food_platter": "Snack Platter",
+    "fruit_bowl": "Fruit Bowl", "tea_set": "Tea Set", "rubber_ducks": "Rubber Ducks", "sports_rack": "Sports Rack",
+    "treadmill": "Treadmill", "sewing_machine": "Sewing Machine", "craft_cart": "Craft Cart", "pottery_wheel": "Pottery Wheel",
+    "model_rocket": "Model Rocket", "snow_globe": "Snow Globe", "scarecrow": "Scarecrow", "egg_basket": "Egg Basket",
+    "pet_bed": "Pet Bed", "fish_bowl": "Fish Bowl", "cat_tower": "Cat Tower", "dog_house": "Dog House",
+    "hamster_habitat": "Hamster Habitat", "pet_bowl": "Pet Bowl", "patio_umbrella": "Patio Umbrella", "garden_gnome": "Garden Gnome",
+    "bird_bath": "Bird Bath", "wind_chimes": "Wind Chimes", "pot_rack": "Pot Rack", "spice_rack": "Spice Rack",
+    "dish_rack": "Dish Rack", "towel_rack": "Towel Rail", "laundry_basket": "Laundry Basket", "bbq_grill": "Grill",
+    "hot_tub": "Hot Tub", "stairs": "Staircase", "half_wall": "Half Wall", "balustrade": "Balustrade", "pillar_round": "Round Pillar",
+    "arch_round": "Round Arch", "pergola": "Pergola", "step_platform": "Step Platform", "fence_picket": "Picket Fence",
+    "trellis": "Trellis", "bookshelf_builtin": "Built-in Bookcase", "cubby_shelf": "Cubby Shelf", "locker": "Locker",
+    "window_seat": "Window Seat", "lounge_chair": "Sun Lounger", "deck_chair": "Deck Chair", "daybed": "Daybed",
+    "loft_bed": "Loft Bed", "console_table": "Console Table", "nesting_tables": "Nesting Tables", "bar_cart": "Tea Cart",
+    "picnic_table": "Picnic Table", "rug_shape": "Shaped Rug", "rug_oval": "Oval Rug", "spotlight": "Spotlight",
+}
+
+W3_FAMILIES = _w3_families()
+for _k in W3_FAMILIES:
+    assert _k not in FAMILIES, _k
+FAMILIES.update(W3_FAMILIES)
+FLAME_FAMILIES |= {"candle_jar", "torch_stand", "tiki_torch", "fire_pit"}
+
+# Wave-3 items: family -> "flavor[:Name][+tag=w,tag=w][!]" entries (! = always free).
+W3_ITEMS: dict[str, str] = {
+    "track_light": "modern, industrial, art:Gallery Track Light, cafe",
+    "spotlight": "modern:Studio Spotlight, music:Stage Spotlight, villain:Searchlight",
+    "wall_washer": "modern, luxury, scifi",
+    "fairy_curtain": "cozy:Fairy Light Curtain!, winter:Icicle Light Curtain, fairy:Firefly Curtain, valentine",
+    "star_projector": "space:Galaxy Projector!, kids:Starry Night Projector, lunar:Moonbeam Projector",
+    "moon_lamp": "lunar:Full Moon Lamp!, kids:Sleepy Moon Lamp, space:Crater Moon Lamp, fantasy",
+    "mushroom_lamp": "fairy:Toadstool Lamp!, nature:Forest Mushroom Lamp, kids, spooky:Glowcap Lamp",
+    "neon_shape": "neon:Neon Heart, eighties:Neon Palm, kids:Neon Cloud, disco:Neon Star, cafe:Neon Coffee Cup, space:Neon Planet",
+    "pendant_dome": "modern, industrial, boho:Rattan Dome Pendant, cottage, jungle",
+    "lantern_hanging": "japanese:Hanging Paper Lantern, rustic, medieval:Iron Hanging Lantern, pirate, patio",
+    "desk_lamp_arm": "office!, modern, crafts, robot",
+    "globe_lamp": "modern, lunar:Moon Globe Lamp, candy, minimal",
+    "candle_jar": "cozy!, autumn:Spiced Jar Candle, winter:Pine Jar Candle, boho, valentine, spooky",
+    "torch_stand": "medieval:Castle Brazier!, gothic, fantasy",
+    "led_panel": "scifi, neon, robot, eighties",
+    "tripod_lamp": "modern, boho, art:Studio Tripod Lamp",
+    "tiki_torch": "beach:Tiki Torch!, jungle, patio",
+    "rope_light": "neon, patio, disco",
+    "lightbox_sign": "cafe:Menu Lightbox, music:Showtime Lightbox, kids",
+    "ceiling_fan": "beach:Palm Leaf Fan, modern, rustic, boho",
+    "jellyfish_lamp": "ocean:Jellyfish Lamp!, fairy, neon",
+    "fire_pit": "patio:Patio Fire Pit!, rustic:Camp Fire Pit, beach",
+    "garden_light": "patio!, spring, fairy",
+    "blinds_roller": "minimal!, modern, office, beach",
+    "blinds_venetian": "office, modern, eighties, classic",
+    "curtain_cafe": "classic:Gingham Café Curtain!, cottage, cafe, spring",
+    "valance": "classic, cottage, luxury, kids",
+    "curtain_beaded": "boho!, seventies, disco, jungle",
+    "drape_swag": "luxury, gothic, classic, valentine",
+    "shutters": "cottage, beach, classic, rustic",
+    "sill_planter": "cottage!, spring, japanese, desert, boho",
+    "wall_planter": "boho!, modern, jungle, minimal",
+    "planter_box": "patio!, spring, desert, jungle, garden_party",
+    "curio_shelf": "arcane:Curiosity Cabinet!, classic, spooky, pirate, brass",
+    "map_wall": "pirate:Treasure Map!, classic:World Map, space:Star Map, fantasy:Realm Map",
+    "mirror_round": "modern!, boho, minimal, yacht",
+    "mirror_arched": "classic, luxury, gothic, cottage",
+    "mirror_sunburst": "luxury, seventies, boho, desert",
+    "plate_wall": "cottage!, classic, desert, cafe",
+    "mask_wall": "jungle, spooky:Masquerade Mask, art, fantasy",
+    "pennant_banner": "kids:Party Bunting!, sports:Team Pennants, beach, rainbow, valentine",
+    "clock_cuckoo": "rustic:Cuckoo Clock!, classic, fairy, brass",
+    "wall_hooks": "rustic!, modern, cottage, kids",
+    "gallery_grid": "art!, modern, classic, kids, boho",
+    "wall_sword": "medieval:Knight's Display Sword!, fantasy, pirate:Cutlass Plaque",
+    "shield_crest": "medieval!, fantasy, gothic, sports:Team Crest",
+    "corkboard": "office!, kids, crafts, study_hall",
+    "chalkboard": "kids!, cafe:Café Specials Board, classic, crafts",
+    "record_display": "music!, seventies, jazz, eighties",
+    "macrame_hanger": "boho!, seventies, beach",
+    "porthole_mirror": "ocean!, pirate, yacht, scifi",
+    "skateboard_wall": "sports, eighties, beach, rainbow",
+    "stocking_set": "winter:Holiday Stockings!, candy, rustic",
+    "wreath": "winter:Holiday Wreath!, autumn:Harvest Wreath, spring:Blossom Wreath, halloween:Spooky Wreath",
+    "clock_digital": "modern, eighties, kids, robot",
+    "board_games": "kids!, classic, cozy, eighties",
+    "chess_set": "classic!, gothic, fantasy, modern",
+    "harp": "fantasy!, classic, fairy",
+    "keyboard_synth": "eighties!, music, neon",
+    "microphone_stand": "music!, jazz, disco",
+    "toy_train_set": "kids!, winter:Holiday Train Set, classic",
+    "teddy_giant": "kids!, valentine, winter, candy",
+    "play_tent": "kids!, space:Rocket Play Tent, fairy:Fairy Play Tent, pirate",
+    "ball_pit": "kids!, rainbow, candy",
+    "laptop": "office!, modern, scifi, villain",
+    "game_console": "eighties!, neon, kids, space",
+    "speaker_tower": "music!, disco, eighties, neon",
+    "food_platter": "kitchen_party!, bakery:Pastry Platter, classic:Tea Sandwiches, beach:Fruit Platter",
+    "fruit_bowl": "kitchen_party!, modern, beach, rustic",
+    "tea_set": "classic!, japanese:Matcha Set, cottage, fairy, luxury",
+    "rubber_ducks": "kids!, ocean, rainbow",
+    "sports_rack": "sports!, kids, beach",
+    "treadmill": "sports!, modern, robot",
+    "sewing_machine": "crafts!, cottage, classic",
+    "craft_cart": "crafts!, kids, rainbow",
+    "pottery_wheel": "crafts!, boho, desert",
+    "model_rocket": "space!, kids, robot",
+    "snow_globe": "winter!, candy, fairy, ice",
+    "scarecrow": "autumn!, halloween, rustic",
+    "egg_basket": "spring!, rainbow, candy",
+    "pet_bed": "pets!, cozy, luxury, boho, kids, modern",
+    "fish_bowl": "pets!, ocean, kids, fairy",
+    "cat_tower": "pets!, modern, boho, candy",
+    "dog_house": "pets!, rustic, kids, modern",
+    "hamster_habitat": "pets!, kids, rainbow",
+    "pet_bowl": "pets!, modern, kids",
+    "patio_umbrella": "patio!, beach, jungle, cafe",
+    "garden_gnome": "patio!, fairy, spring, winter",
+    "bird_bath": "patio!, classic, cottage",
+    "wind_chimes": "patio!, japanese, boho, beach",
+    "pot_rack": "rustic!, modern, cottage",
+    "spice_rack": "rustic!, modern, cottage, kitchen_party",
+    "dish_rack": "modern!, cottage, cafe",
+    "towel_rack": "modern!, classic, luxury, beach",
+    "laundry_basket": "cozy!, boho, kids",
+    "bbq_grill": "patio!, rustic, modern",
+    "hot_tub": "patio, luxury, modern, ice",
+    "stairs": "modern!, rustic, classic, industrial, castle_stone",
+    "half_wall": "modern!, rustic, classic, castle_stone",
+    "balustrade": "classic!, luxury, gothic, patio",
+    "pillar_round": "classic!, luxury, fantasy, castle_stone",
+    "arch_round": "classic!, cottage, jungle, castle_stone",
+    "pergola": "patio!, spring, cottage, beach",
+    "step_platform": "modern!, japanese, rustic",
+    "fence_picket": "patio!, cottage, spring",
+    "trellis": "patio!, spring, cottage, fairy",
+    "bookshelf_builtin": "cozy!, classic, arcane, modern, gothic",
+    "cubby_shelf": "kids!, modern, crafts, rainbow",
+    "locker": "sports!, office, eighties, rainbow",
+    "window_seat": "cozy!, cottage, classic, boho, modern",
+    "lounge_chair": "patio!, beach, luxury, yacht",
+    "deck_chair": "patio!, beach, rustic, rainbow",
+    "daybed": "boho!, luxury, cottage, modern",
+    "loft_bed": "kids!, modern, space, crafts",
+    "console_table": "classic!, modern, boho, luxury",
+    "nesting_tables": "modern!, seventies, boho, luxury",
+    "bar_cart": "luxury!, cafe:Tea Trolley, seventies, yacht",
+    "picnic_table": "patio!, rustic, spring, kids",
+    "rug_shape": "kids:Star Rug!, valentine:Heart Rug, lunar:Cloud Rug, rainbow:Rainbow Rug, pets:Paw Print Rug, space:Planet Rug",
+    "rug_oval": "classic!, cottage, boho, luxury, modern, jungle",
+    # more flavours on wave-1/2 families
+    "sofa": "boho:Boho Daybed Sofa, cottage:Cottage Loveseat, pets:Pet-Friendly Sofa, rainbow:Rainbow Modular Sofa, patio:Patio Sofa",
+    "armchair": "boho:Rattan Peacock Chair, cottage:Cottage Wingback, lunar:Moonlit Reading Chair",
+    "chair": "patio:Bistro Chair, boho:Woven Chair, crafts:Craft Stool Chair",
+    "bed": "boho:Boho Low Bed, cottage:Cottage Iron Bed, lunar:Moonlit Cloud Bed, pets:Pet Pile Bed",
+    "table": "boho:Boho Coffee Table, cottage:Cottage Kitchen Table, crafts:Craft Table, patio:Patio Dining Table",
+    "bookshelf": "boho:Ladder Shelf, cottage, brass:Clockwork Bookshelf",
+    "plant_pot": "boho:Trailing Pothos!, jungle:Monstera Pot, cottage:Herb Trio",
+    "plant_tall": "jungle:Bird of Paradise!, boho:Pampas Vase, patio:Potted Bay Tree",
+    "hanging_plant": "boho:Macramé Plant Hanger, jungle:Hanging Vines, cottage",
+    "flower_vase": "cottage:Wildflower Jar!, boho:Dried Flower Vase, patio",
+    "pillow": "boho:Tassel Pillow, cottage:Ruffle Pillow, pets:Paw Pillow, rainbow:Rainbow Pillow, lunar:Moon Pillow",
+    "throw": "boho:Fringe Throw, cottage:Patchwork Quilt, lunar:Starry Throw",
+    "curtain": "cottage:Cottage Floral Curtains, boho:Boho Gauze Curtains, lunar:Midnight Curtains, rainbow:Rainbow Curtains",
+    "floor_cushion": "boho:Boho Floor Cushion!, jungle, lunar",
+    "rug_rect": "boho:Boho Kilim Runner, cottage:Rag Rug, patio:Outdoor Rug!, pets:Pet Mat",
+    "rug_round": "boho:Jute Braided Rug, lunar:Moon Phase Rug, rainbow:Rainbow Round Rug",
+    "string_lights": "patio:Patio Bulb Lights!, boho:Pom-Pom Lights, lunar:Star String Lights",
+    "table_lamp": "boho:Rattan Table Lamp, cottage:Cottage Table Lamp, brass:Edison Lamp",
+    "floor_lamp": "boho:Boho Floor Lamp, brass:Clockwork Floor Lamp",
+    "sconce": "brass:Gearwork Sconce, cottage:Cottage Sconce",
+    "wall_shelf": "boho:Boho Plant Shelf, cottage:Teacup Shelf, pets:Cat Climbing Shelf",
+    "frame": "boho:Boho Print, cottage:Botanical Print, pets:Pet Portrait, lunar:Moon Phases Print",
+    "clock_wall": "brass:Clockwork Wall Clock, boho, pets:Cat Tail Clock",
+    "counter": "cottage:Cottage Counter, patio:Outdoor Kitchen Counter",
+    "desk": "crafts:Craft Desk, cottage:Cottage Writing Desk, brass:Inventor's Desk",
+    "dresser": "boho:Boho Dresser, cottage:Painted Dresser",
+    "bench": "patio:Garden Bench!, boho:Boho Bench",
+    "telescope": "brass:Brass Orrery Telescope, lunar:Moonwatch Telescope",
+    "globe": "brass:Clockwork Globe, lunar:Moon Globe",
+    "crystal": "ice:Ice Crystal Cluster, lunar:Moonstone Cluster",
+    "column": "ice:Ice Column, jungle:Vine Column",
+    "arch": "ice:Ice Archway, jungle:Jungle Ruin Arch",
+}
+
+# kitchen_party, garden_party, study_hall and castle_stone are item-only flavours
+FLAVORS.update({
+    "kitchen_party": dict(adj="Party", pal=pal("#E8875A", "#FFF1DE", "#5FAF6A", "#5A3B28", "#FFFFFF", "#FFD58A"),
+                          tags={"kitchen": 0.8, "festive": 0.4, "colorful": 0.3}),
+    "garden_party": dict(adj="Garden", pal=pal("#6FA05A", "#F4E9D4", "#E8789A", "#3E4A2E", "#FFFBF2", "#FFE5A0"),
+                         tags={"garden": 1.0, "floral": 0.5, "outdoor": 0.4}),
+    "study_hall": dict(adj="Study", pal=pal("#7A5A3A", "#E8DCC4", "#3E6FB0", "#3A2E24", "#FAF5EA", "#FFE2A8"),
+                       tags={"study": 1.0, "books": 0.4, "classic": 0.3}),
+    "castle_stone": dict(adj="Castle", pal=pal("#9A9488", "#C9C0AC", "#7A2E35", "#4A4238", "#E3DCCB", "#FFAA55"),
+                         tags={"medieval": 0.9, "stone": 0.8, "fantasy": 0.3}),
+})
+
+
+def _w3_rows() -> list[tuple[str, str, dict]]:
+    rows = []
+    for fam, spec in W3_ITEMS.items():
+        for entry in [e.strip() for e in spec.split(",")]:
+            free = entry.endswith("!")
+            entry = entry.rstrip("!")
+            flavor, _, name = entry.partition(":")
+            fl = FLAVORS[flavor]
+            ov: dict = {"name": name or f"{fl['adj']} {FAMILIES[fam]['noun']}"}
+            if free:
+                ov["free"] = True
+            rows.append((fam, flavor, ov))
+    return rows
+
+
+ITEMS += _w3_rows()
+# theme-fit free items requested by the wave-3 theme linter (thin required tags)
+ITEMS += [
+    it("stool", "classic", "Chrome Diner Stool", {"chrome": 0.9, "retro": 0.8, "kitchen": 0.5}, free=True, id="stool_chrome_diner"),
+    it("coffee_machine", "classic", "Chrome Milkshake Mixer", {"chrome": 0.9, "retro": 0.7}, free=True, id="coffee_machine_milkshake"),
+    it("coffee_machine", "space", "Astro Espresso Pod", {"coffee": 1.0, "space": 0.6}, free=True),
+    it("coffee_machine", "pets", "Cat Café Latte Machine", {"coffee": 1.0}, free=True),
+]
+
+VARIANTS += [
+    ("pet_bed_pets", "royal", "Pawsome Pet Bed (Royal)", "luxury", {"type": "product_pack", "packKey": "dreamy_bedroom"}),
+    ("cat_tower_pets", "pastel", "Pawsome Cat Tower (Pastel)", "candy", {"type": "product_pack", "packKey": "dreamy_bedroom"}),
+    ("moon_lamp_lunar", "golden", "Full Moon Lamp (Golden)", "luxury", {"type": "gamepass", "passKey": "vip"}),
+    ("neon_shape_neon", "sunset", "Neon Heart (Sunset)", "eighties", {"type": "product_pack", "packKey": "arcade_night"}),
+    ("daybed_boho", "sage", "Boho Daybed (Sage)", "nature", {"type": "product_pack", "packKey": "reading_nook"}),
+    ("window_seat_cozy", "velvet", "Cozy Window Seat (Velvet)", "jazz", {"type": "product_pack", "packKey": "velvet_lounge"}),
+    ("hot_tub_patio", "lagoon", "Patio Hot Tub (Lagoon)", "ocean", {"type": "product_pack", "packKey": "spa_day"}),
+    ("pergola_patio", "blossom", "Patio Pergola (Blossom)", "spring", {"type": "product_pack", "packKey": "greenhouse"}),
+    ("play_tent_kids", "dino", "Playful Play Tent (Dino)", "nature", {"type": "product_pack", "packKey": "dreamy_bedroom"}),
+    ("star_projector_space", "aurora", "Galaxy Projector (Aurora)", "ice", {"type": "gamepass", "passKey": "vip"}),
+    ("lounge_chair_patio", "sunset", "Patio Sun Lounger (Sunset)", "eighties", {"type": "product_pack", "packKey": "spa_day"}),
+    ("fairy_curtain_cozy", "rose", "Fairy Light Curtain (Rose)", "valentine", {"type": "product_pack", "packKey": "dreamy_bedroom"}),
+    ("bookshelf_builtin_cozy", "walnut", "Cozy Built-in Bookcase (Walnut)", "gothic", {"type": "product_pack", "packKey": "reading_nook"}),
+    ("chess_set_classic", "marble", "Classic Chess Set (Marble)", "minimal", {"type": "gamepass", "passKey": "vip"}),
+]
+
+# --------------------------------------------------------------------------- wave-3 browse metadata
+# subcategory -> families (every family must appear exactly once)
+SUBCATEGORIES: dict[str, tuple[str, list[str]]] = {
+    "sofas": ("Sofas and loveseats", ["sofa"]),
+    "armchairs": ("Armchairs, thrones and statement chairs", ["armchair", "egg_chair", "villain_chair", "throne"]),
+    "chairs": ("Dining, desk and deck chairs", ["chair", "deck_chair"]),
+    "stools_poufs": ("Stools, poufs and ottomans", ["stool", "pouf", "ottoman", "ottoman_round"]),
+    "benches": ("Benches and window seats", ["bench", "window_seat"]),
+    "lounge_seats": ("Bean bags, hammocks, swings and loungers", ["bean_bag", "hammock", "swing_chair", "lounge_chair"]),
+    "beds": ("Beds and daybeds", ["bed", "canopy_bed", "daybed"]),
+    "kids_beds": ("Bunks, nooks and loft beds", ["bunk_bed", "crib_nook", "loft_bed"]),
+    "desks": ("Desks", ["desk", "gaming_desk"]),
+    "dining_tables": ("Dining and picnic tables", ["table", "picnic_table"]),
+    "side_tables": ("Side, console and coffee tables", ["table_round", "nesting_tables", "console_table", "bar_cart", "hologram_table"]),
+    "bookshelves": ("Bookshelves and cubbies", ["bookshelf", "bookshelf_builtin", "cubby_shelf"]),
+    "dressers": ("Dressers, wardrobes and lockers", ["dresser", "nightstand", "wardrobe", "locker"]),
+    "chests": ("Chests and crates", ["chest", "crate", "toy_chest", "treasure_chest"]),
+    "display_cases": ("Display cases", ["potion_shelf", "trophy_case"]),
+    "floor_lamps": ("Floor lamps, torches and spotlights", ["floor_lamp", "tripod_lamp", "torch_stand", "spotlight", "tiki_torch", "garden_light"]),
+    "table_lamps": ("Table and novelty lamps", ["table_lamp", "lava_lamp", "desk_lamp_arm", "globe_lamp", "moon_lamp", "mushroom_lamp", "star_projector"]),
+    "ceiling_lights": ("Pendants, chandeliers and fans", ["ceiling_lamp", "chandelier", "paper_lantern", "pendant_cluster", "pendant_dome",
+                                                         "lantern_hanging", "track_light", "ceiling_fan", "jellyfish_lamp", "disco_ball"]),
+    "wall_lights": ("Sconces, strips and panels", ["sconce", "light_strip", "wall_washer", "led_panel", "rope_light"]),
+    "neon_signs": ("Neon and lightbox signs", ["neon_sign", "neon_arch", "neon_shape", "lightbox_sign"]),
+    "string_lights": ("String and curtain lights", ["string_lights", "fairy_curtain"]),
+    "candles": ("Candles and lanterns", ["candle", "candle_cluster", "candelabra", "lantern", "candle_jar"]),
+    "fireplaces": ("Fireplaces and fire pits", ["fireplace", "fire_pit"]),
+    "rugs": ("Rectangular and oval rugs", ["rug_rect", "rug_oval"]),
+    "round_rugs": ("Round and shaped rugs", ["rug_round", "rug_shape"]),
+    "mirrors": ("Mirrors", ["mirror", "mirror_round", "mirror_arched", "mirror_sunburst", "porthole_mirror"]),
+    "wall_art": ("Paintings, posters, maps and plaques", ["frame", "poster", "gallery_grid", "map_wall", "mask_wall", "plate_wall",
+                                                         "record_display", "skateboard_wall", "ship_wheel", "monitor_wall", "shield_crest", "wall_sword"]),
+    "clocks": ("Clocks", ["clock_wall", "clock_cuckoo", "clock_tall", "clock_digital"]),
+    "banners": ("Tapestries, bunting and wreaths", ["tapestry", "pennant_banner", "macrame_hanger", "wreath", "stocking_set"]),
+    "wall_shelves": ("Wall shelves, hooks and pegboards", ["wall_shelf", "wall_shelf_floating", "curio_shelf", "wall_hooks", "pegboard"]),
+    "boards": ("Cork and chalk boards", ["corkboard", "chalkboard"]),
+    "shutters": ("Shutters", ["shutters"]),
+    "curtains_blinds": ("Curtains, blinds and valances", ["curtain", "blinds_roller", "blinds_venetian", "curtain_cafe", "valance",
+                                                         "curtain_beaded", "drape_swag"]),
+    "potted_plants": ("Small potted plants and vases", ["plant_pot", "cactus", "bonsai", "terrarium", "flower_vase"]),
+    "tall_plants": ("Tall plants and trees", ["plant_tall", "tree_indoor", "tree_cone", "holiday_tree"]),
+    "hanging_plants": ("Hanging and wall plants", ["hanging_plant", "wall_planter"]),
+    "planters": ("Windowsill and outdoor planters", ["sill_planter", "planter_box"]),
+    "aquatic_plants": ("Coral and sea plants", ["coral"]),
+    "pillows_cushions": ("Pillows and floor cushions", ["pillow", "floor_cushion"]),
+    "throws": ("Throws and quilts", ["throw"]),
+    "kitchen": ("Counters and appliances", ["counter", "kitchen_island", "fridge", "stove", "bbq_grill"]),
+    "kitchenware": ("Coffee, racks and bakery cases", ["coffee_machine", "pot_rack", "spice_rack", "dish_rack", "bakery_display"]),
+    "bath": ("Tubs, showers, sinks and towels", ["sink", "bathtub", "clawfoot_tub", "shower_glass", "vanity", "towel_rack", "laundry_basket", "hot_tub"]),
+    "books_games": ("Books and board games", ["books", "board_games", "chess_set", "magazine_rack"]),
+    "music": ("Instruments and audio", ["guitar", "guitar_stand", "piano", "drum_kit", "jukebox", "record_player", "harp", "keyboard_synth",
+                                       "microphone_stand", "speaker_tower"]),
+    "tech_gaming": ("Screens, consoles and arcades", ["computer", "console", "control_console", "server_rack", "arcade", "arcade_cabinet",
+                                                     "pinball", "tv_retro", "laptop", "game_console", "robot_buddy"]),
+    "toys": ("Toys and plushies", ["toy_blocks", "plush", "rocking_horse", "dollhouse", "toy_train_set", "teddy_giant", "play_tent",
+                                  "ball_pit", "snowman_plush", "rubber_ducks"]),
+    "food": ("Food and tea", ["cake_stand", "food_platter", "fruit_bowl", "tea_set", "ice_cream_cart"]),
+    "sports": ("Sports and fitness", ["ball", "dumbbell", "trophy", "sports_rack", "treadmill", "surfboard"]),
+    "hobby": ("Hobbies, crafts and science", ["easel", "sewing_machine", "craft_cart", "pottery_wheel", "model_rocket", "telescope", "globe"]),
+    "curios": ("Curios and oddities", ["crystal", "crystal_ball", "bones", "cauldron", "sculpture_abstract", "bird_cage", "aquarium",
+                                      "coat_rack", "umbrella_stand"]),
+    "seasonal_decor": ("Seasonal decorations", ["pumpkin", "pumpkin_stack", "gift", "snowman", "snow_globe", "scarecrow", "egg_basket", "tombstone"]),
+    "pets": ("Pet beds, bowls and homes", ["pet_bed", "fish_bowl", "cat_tower", "dog_house", "hamster_habitat", "pet_bowl"]),
+    "outdoor": ("Patio and garden pieces", ["patio_umbrella", "garden_gnome", "bird_bath", "wind_chimes", "fountain"]),
+    "columns": ("Columns and pillars", ["column", "pillar_round", "pipe_column"]),
+    "arches": ("Arches", ["arch", "arch_round"]),
+    "dividers": ("Dividers, half walls, fences and trellises", ["partition", "room_divider", "half_wall", "fence_picket", "trellis"]),
+    "platforms_stairs": ("Platforms and stairs", ["platform", "step_platform", "stairs"]),
+    "railings": ("Railings and balustrades", ["railing", "balustrade"]),
+    "beams": ("Beams and pergolas", ["beam", "pergola"]),
+}
+SUBCAT_OF = {f: s for s, (_d, fams) in SUBCATEGORIES.items() for f in fams}
+
+# browse styles (inventory filter chips) per flavour
+STYLES: dict[str, str] = {
+    "cozy": "warm, snug and soft", "rustic": "farmhouse and cabin", "modern": "clean and sleek", "minimal": "calm and simple",
+    "classic": "traditional and timeless", "vintage": "antique and retro-old", "retro": "50s to 80s revival", "luxury": "rich and glam",
+    "fantasy": "magic and fairy tale", "scifi": "space and future tech", "spooky": "eerie and gothic", "playful": "kids, toys and bright colour",
+    "nature": "plants, wood and garden", "coastal": "beach and ocean", "japanese": "zen and Japanese", "industrial": "metal and pipes",
+    "seasonal": "holidays and seasons", "whimsical": "sweet, cute and quirky", "boho": "bohemian and layered", "outdoor": "patio and terrace",
+}
+FLAVOR_STYLES: dict[str, list[str]] = {
+    "cozy": ["cozy"], "rustic": ["rustic", "cozy"], "fantasy": ["fantasy"], "arcane": ["fantasy"], "scifi": ["scifi", "modern"],
+    "neon": ["scifi", "retro"], "modern": ["modern"], "minimal": ["minimal", "modern"], "luxury": ["luxury"], "spooky": ["spooky"],
+    "gothic": ["spooky", "luxury"], "nature": ["nature", "rustic"], "kids": ["playful"], "seventies": ["retro"], "eighties": ["retro", "playful"],
+    "classic": ["classic"], "beach": ["coastal"], "ocean": ["coastal"], "japanese": ["japanese", "minimal"], "industrial": ["industrial"],
+    "winter": ["seasonal", "cozy"], "autumn": ["seasonal", "cozy"], "spring": ["seasonal", "nature"], "bakery": ["whimsical"],
+    "villain": ["scifi", "spooky"], "office": ["modern"], "space": ["scifi"], "pirate": ["fantasy", "coastal"], "medieval": ["fantasy", "classic"],
+    "halloween": ["seasonal", "spooky"], "sports": ["playful"], "music": ["retro"], "art": ["playful", "modern"], "fairy": ["fantasy", "whimsical"],
+    "disco": ["retro"], "robot": ["scifi", "playful"], "cafe": ["cozy", "vintage"], "desert": ["boho", "rustic"], "valentine": ["whimsical", "seasonal"],
+    "jazz": ["luxury", "retro"], "yacht": ["luxury", "coastal"], "candy": ["whimsical", "playful"], "boho": ["boho"], "patio": ["outdoor"],
+    "pets": ["whimsical", "cozy"], "crafts": ["playful"], "cottage": ["vintage", "cozy"], "brass": ["industrial", "vintage"],
+    "rainbow": ["playful"], "ice": ["seasonal", "fantasy"], "jungle": ["nature"], "lunar": ["whimsical", "cozy"],
+    "kitchen_party": ["cozy"], "garden_party": ["nature", "outdoor"], "study_hall": ["classic"], "castle_stone": ["fantasy", "classic"],
+}
+STYLE_FROM_TAG = {"vintage": "vintage", "retro": "retro", "outdoor": "outdoor", "boho": "boho", "japanese": "japanese", "luxury": "luxury"}
+
+SUBCAT_SYNONYMS: dict[str, list[str]] = {
+    "sofas": ["couch", "settee", "loveseat"], "armchairs": ["chair", "recliner", "seat"], "chairs": ["seat", "dining chair"],
+    "stools_poufs": ["footstool", "seat", "hassock"], "benches": ["seat", "bench"], "lounge_seats": ["chill", "lounger", "seat"],
+    "beds": ["bed", "sleep", "mattress"], "kids_beds": ["bunk", "bed", "sleep"], "desks": ["workstation", "table", "study"],
+    "dining_tables": ["table", "dining", "kitchen table"], "side_tables": ["end table", "coffee table", "nightstand"],
+    "bookshelves": ["bookcase", "shelves", "library"], "dressers": ["drawers", "cabinet", "closet"], "chests": ["trunk", "box", "storage"],
+    "display_cases": ["cabinet", "showcase", "shelf"], "floor_lamps": ["lamp", "light", "standing lamp"],
+    "table_lamps": ["lamp", "light", "night light"], "ceiling_lights": ["pendant", "light", "ceiling lamp"],
+    "wall_lights": ["sconce", "light", "wall lamp"], "neon_signs": ["neon", "sign", "glow"], "string_lights": ["fairy lights", "bulbs", "lights"],
+    "candles": ["candle", "flame", "lantern"], "fireplaces": ["hearth", "fire", "fireplace"], "rugs": ["carpet", "mat", "runner"],
+    "round_rugs": ["carpet", "mat", "rug"], "mirrors": ["looking glass", "mirror"], "wall_art": ["painting", "picture", "art"],
+    "clocks": ["clock", "time", "watch"], "banners": ["hanging", "flag", "banner"], "wall_shelves": ["shelf", "ledge", "rack"],
+    "boards": ["noticeboard", "memo", "board"], "shutters": ["window", "louvre", "shutter"],
+    "curtains_blinds": ["drapes", "window", "blind"], "potted_plants": ["plant", "houseplant", "pot"], "tall_plants": ["tree", "plant", "palm"],
+    "hanging_plants": ["plant", "vine", "hanging"], "planters": ["window box", "plant", "flower box"], "aquatic_plants": ["coral", "reef", "sea"],
+    "pillows_cushions": ["cushion", "pillow", "throw pillow"], "throws": ["blanket", "quilt", "throw"], "kitchen": ["kitchen", "appliance", "cook"],
+    "kitchenware": ["kitchen", "coffee", "rack"], "bath": ["bathroom", "wash", "spa"], "books_games": ["books", "games", "reading"],
+    "music": ["instrument", "music", "band"], "tech_gaming": ["computer", "screen", "games"], "toys": ["toy", "play", "kids"],
+    "food": ["snack", "treat", "food"], "sports": ["gym", "sport", "fitness"], "hobby": ["hobby", "craft", "science"],
+    "curios": ["decor", "ornament", "oddity"], "seasonal_decor": ["holiday", "decoration", "festive"], "pets": ["pet", "cat", "dog"],
+    "outdoor": ["garden", "patio", "yard"], "columns": ["pillar", "column", "post"], "arches": ["arch", "doorway", "archway"],
+    "dividers": ["screen", "wall", "partition"], "platforms_stairs": ["stairs", "steps", "stage"], "railings": ["rail", "banister", "railing"],
+    "beams": ["beam", "rafter", "pergola"],
+}
+FLAVOR_SYNONYMS: dict[str, list[str]] = {
+    "spooky": ["haunted", "creepy"], "gothic": ["vampire", "dark"], "fantasy": ["magic", "enchanted"], "arcane": ["wizard", "magic"],
+    "scifi": ["future", "space"], "space": ["galaxy", "stars"], "kids": ["children", "playroom"], "beach": ["seaside", "surf"],
+    "ocean": ["sea", "nautical"], "winter": ["christmas", "snow"], "halloween": ["pumpkin", "trick or treat"], "seventies": ["70s", "groovy"],
+    "eighties": ["80s", "synthwave"], "japanese": ["zen", "tatami"], "luxury": ["fancy", "glam"], "villain": ["evil", "lair"],
+    "pirate": ["ship", "treasure"], "medieval": ["castle", "knight"], "neon": ["cyberpunk", "glow"], "bakery": ["cake", "sweet"],
+    "candy": ["sweet", "sugar"], "fairy": ["fairytale", "pixie"], "disco": ["dance", "roller"], "robot": ["robot", "droid"],
+    "cafe": ["coffee", "café"], "boho": ["bohemian", "rattan"], "patio": ["outdoor", "terrace"], "pets": ["pet", "paw"],
+    "lunar": ["moon", "night"], "jungle": ["tropical", "rainforest"], "ice": ["frozen", "frost"], "cottage": ["cottagecore", "farmhouse"],
+    "brass": ["steampunk", "clockwork"], "rainbow": ["rainbow", "bright"], "valentine": ["heart", "love"], "jazz": ["lounge", "velvet"],
+}
+
+# Named sets. Each flavour's items are interleaved across categories and dealt
+# into its collections in order, 8 per set at most (min 4). Items beyond that
+# have no collection.
+COLLECTIONS: dict[str, list[str]] = {
+    "cozy": ["Hearthside Hug", "Rainy Sunday"], "rustic": ["Log Cabin Lodge", "Barn Loft"], "fantasy": ["Enchanted Keep"],
+    "arcane": ["Moonlight Library"], "scifi": ["Orbital Habitat", "Starfleet Quarters"], "neon": ["Neon Nights", "Cyber Den"],
+    "modern": ["Urban Loft", "Gallery White", "Clean Lines"], "minimal": ["Quiet Room"], "luxury": ["Gilded Salon", "Velvet Penthouse"],
+    "spooky": ["Haunted Hollow", "Creaky Manor"], "gothic": ["Midnight Cathedral"], "nature": ["Mossy Woodland"],
+    "kids": ["Playroom Pals", "Sleepover Club"], "seventies": ["Groovy Pad", "Shag Lounge"], "eighties": ["Arcade Weekend", "Synthwave"],
+    "classic": ["Heirloom Parlour", "Grand Library"], "beach": ["Surf Shack", "Sandy Toes"], "ocean": ["Coral Reef"],
+    "japanese": ["Tea House"], "industrial": ["Factory Loft"], "winter": ["Holiday Hearth", "Snow Day"], "autumn": ["Harvest Moon"],
+    "spring": ["Blossom Garden"], "bakery": ["Sugar Bakery"], "villain": ["Evil Lair HQ"], "office": ["Nine to Five"],
+    "space": ["Cosmic Voyage"], "pirate": ["Pirate Cove"], "medieval": ["Knight's Hall"], "fairy": ["Fairy Ring", "Toadstool Village"],
+    "disco": ["Roller Disco"], "robot": ["Robot Workshop"], "cafe": ["Corner Café", "Espresso Bar"], "desert": ["Desert Sun"],
+    "valentine": ["Sweetheart"], "jazz": ["Velvet Jazz Club"], "yacht": ["Yacht Club"], "candy": ["Gumdrop Land"],
+    "boho": ["Boho Bungalow", "Rattan Retreat"], "patio": ["Rooftop Terrace", "Backyard Bash"], "pets": ["Pet Paradise"],
+    "crafts": ["Craft Corner"], "cottage": ["Cottagecore"], "brass": ["Clockwork Workshop"], "rainbow": ["Rainbow Bright"],
+    "lunar": ["Moonbeam Dreams"], "jungle": ["Jungle Canopy"], "castle_stone": ["Castle Keep"],
+}
+CATEGORY_ORDER = ["seating", "tables", "lighting", "rugs", "beds", "storage", "wall_decor", "plants", "textiles", "kitchen_bath", "props", "structure"]
+
+
+def annotate(items: list[dict], meta: dict[str, tuple[str, int]]) -> None:
+    """Adds subcategory, styles, searchTerms, collection and addedIn to every item."""
+    by_id = {it["id"]: it for it in items}
+    for it in items:
+        flavor, wave = meta[it["id"]]
+        base = by_id[it["variantOf"]] if "variantOf" in it else it
+        bflavor = meta[base["id"]][0]
+        sub = SUBCAT_OF[it["family"]]
+        styles = list(FLAVOR_STYLES[bflavor])
+        for tag, style in STYLE_FROM_TAG.items():
+            if base["themeTags"].get(tag, 0) >= 0.5 and style not in styles:
+                styles.append(style)
+        terms: list[str] = []
+        for t in SUBCAT_SYNONYMS[sub] + FLAVOR_SYNONYMS.get(bflavor, []):
+            if t not in terms and t not in it["name"].lower():
+                terms.append(t)
+        it["subcategory"] = sub
+        it["styles"] = styles[:3]
+        it["searchTerms"] = terms[:6]
+        it["addedIn"] = wave
+    # collections: non-variant items of a flavour, interleaved by category
+    by_flavor: dict[str, list[dict]] = {}
+    for it in items:
+        if "variantOf" not in it:
+            by_flavor.setdefault(meta[it["id"]][0], []).append(it)
+    for flavor, names in COLLECTIONS.items():
+        pool = sorted(by_flavor.get(flavor, []), key=lambda i: (CATEGORY_ORDER.index(i["category"]), i["id"]))
+        buckets: dict[str, list[dict]] = {}
+        for i in pool:
+            buckets.setdefault(i["category"], []).append(i)
+        order: list[dict] = []
+        while any(buckets.values()):
+            for cat in CATEGORY_ORDER:
+                if buckets.get(cat):
+                    order.append(buckets[cat].pop(0))
+        size = min(8, len(order) // len(names))
+        if size < 4:
+            raise SystemExit(f"collection(s) {names}: flavour {flavor} has only {len(order)} items")
+        for n, name in enumerate(names):
+            for i in order[n * size:(n + 1) * size]:
+                i["collection"] = name
+
+
 MOUNTABLE_TAGS = {"lamp_small", "book", "decor_small", "plant_small", "candle", "food", "screen", "pillow", "throw", "plush", "kitchen_item"}
 FIELD_ORDER = ["id", "name", "family", "category", "footprint", "height", "surfaces", "rotations", "clearance",
                "colorSlots", "defaultColors", "materialOptions", "mountPoints", "tags", "themeTags", "light",
-               "rarity", "unlock", "cost", "variantOf", "asset"]
+               "rarity", "unlock", "cost", "variantOf", "subcategory", "styles", "searchTerms", "collection",
+               "addedIn", "asset"]
 
 
 def h32(s: str) -> int:
@@ -1740,21 +2515,31 @@ def ensure_free_coverage(items: list[dict]) -> None:
                 make_free(it)
 
 
+def wave_of(index: int, w1: int, w2: int) -> int:
+    return 1 if index < w1 else 2 if index < w2 else 3
+
+
 def generate() -> list[dict]:
     items: list[dict] = [ordered(copy.deepcopy(x)) for x in LEGACY]
+    meta: dict[str, tuple[str, int]] = {x["id"]: ("cozy", 1) for x in LEGACY}  # id -> (flavour, wave)
     seen_family: dict[str, int] = {}
-    for fam_key, flavor, ov in ITEMS:
+    for n, (fam_key, flavor, ov) in enumerate(ITEMS):
         idx = seen_family.get(fam_key, 0)
         seen_family[fam_key] = idx + 1
-        items.append(build_item(fam_key, flavor, ov, idx))
+        it = build_item(fam_key, flavor, ov, idx)
+        meta[it["id"]] = (flavor, wave_of(n, N_ITEMS_W1, N_ITEMS_W2))
+        items.append(it)
     ensure_free_coverage(items)
     by_id = {it["id"]: it for it in items}
-    for base_id, suffix, name, flavor, unlock in VARIANTS:
+    for n, (base_id, suffix, name, flavor, unlock) in enumerate(VARIANTS):
         base = by_id[base_id]
         if base["unlock"]["type"] not in ("free", "coins", "level"):
             raise SystemExit(f"variant base {base_id} not earnable")
-        items.append(build_variant(base, suffix, name, flavor, unlock))
-    return items
+        v = build_variant(base, suffix, name, flavor, unlock)
+        meta[v["id"]] = (meta[base_id][0], wave_of(n, N_VARIANTS_W1, N_VARIANTS_W2))
+        items.append(v)
+    annotate(items, meta)
+    return [ordered(it) for it in items]
 
 
 def check(items: list[dict]) -> list[str]:
@@ -1805,6 +2590,25 @@ def check_slot_contract(items: list[dict]) -> list[str]:
     return problems
 
 
+def check_mountable(items: list[dict]) -> list[str]:
+    """Every item that lists the "mount" surface must fit at least one mount point in the catalog."""
+    points = [(mp_["accepts"], mp_.get("maxFootprint")) for it in items for mp_ in it["mountPoints"]]
+    problems = []
+    for it in items:
+        if "mount" not in it["surfaces"]:
+            continue
+        w, d = it["footprint"]
+
+        def fits(accepts: list[str], mf: list[float] | None) -> bool:
+            if not any(t in accepts for t in it["tags"]):
+                return False
+            return mf is None or (w <= mf[0] and d <= mf[1]) or (d <= mf[0] and w <= mf[1])
+
+        if not any(fits(a, mf) for a, mf in points):
+            problems.append(f"{it['id']}: surface 'mount' but no mount point accepts its tags {it['tags']} at {w}x{d}")
+    return problems
+
+
 def dump(it: dict) -> str:
     return json.dumps(it, indent=2, ensure_ascii=False) + "\n"
 
@@ -1833,6 +2637,35 @@ def write_tags_md(items: list[dict]) -> str:
     for it in items:
         cats[it["category"]] = cats.get(it["category"], 0) + 1
     lines.append(", ".join(f"{c}: {n}" for c, n in sorted(cats.items())) + f" (total {len(items)})")
+    lines += ["", "## Subcategories (`ItemDef.subcategory`)", "",
+              "Every item has exactly one subcategory, derived from its family.", "",
+              "| Subcategory | Meaning | Families | Items |", "|---|---|---|---|"]
+    for sub, (desc, fams) in SUBCATEGORIES.items():
+        n = sum(1 for it in items if it["subcategory"] == sub)
+        lines.append(f"| `{sub}` | {desc} | {', '.join(fams)} | {n} |")
+    lines += ["", "## Styles (`ItemDef.styles`)", "",
+              "One to three browse styles per item, from its flavour plus strong theme tags (for example vintage or boho at 0.5+).", "",
+              "| Style | Meaning | Items |", "|---|---|---|"]
+    for st, desc in STYLES.items():
+        n = sum(1 for it in items if st in it["styles"])
+        lines.append(f"| `{st}` | {desc} | {n} |")
+    lines += ["", "## Search terms (`ItemDef.searchTerms`)", "",
+              "Up to 6 synonyms per item: the subcategory's synonyms, then the flavour's (\"couch\" for sofas, \"haunted\" for",
+              "spooky), minus words already in the item name.", ""]
+    colls: dict[str, list[dict]] = {}
+    for it in items:
+        if it.get("collection"):
+            colls.setdefault(it["collection"], []).append(it)
+    lines += ["## Collections (`ItemDef.collection`)", "",
+              f"{len(colls)} named sets of 4-8 items, each mixing categories in one flavour. Premium variants and items past a",
+              "flavour's sets have no collection.", "", "| Collection | Items |", "|---|---|"]
+    for name in sorted(colls):
+        lines.append(f"| {name} | {', '.join(sorted(i['id'] for i in colls[name]))} |")
+    waves: dict[int, int] = {}
+    for it in items:
+        waves[it["addedIn"]] = waves.get(it["addedIn"], 0) + 1
+    lines += ["", "## Content drops (`ItemDef.addedIn`)", "",
+              ", ".join(f"drop {w}: {n} items" for w, n in sorted(waves.items())) + "."]
     return "\n".join(lines) + "\n"
 
 
@@ -1841,6 +2674,7 @@ def main() -> int:
     items = generate()
     problems = check(items)
     problems += check_slot_contract(items)
+    problems += check_mountable(items)
     for p in problems:
         print("ERROR", p)
     if problems:

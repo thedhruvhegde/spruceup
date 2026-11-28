@@ -1,0 +1,73 @@
+{
+  "id": "harp_fantasy",
+  "name": "Enchanted Harp",
+  "family": "harp",
+  "category": "props",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "strings"
+  ],
+  "defaultColors": {
+    "frame": "#6A4C9C",
+    "strings": "#EDE3FF"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "strings": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "music": 1.0,
+    "arcane": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "music",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "magic"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "harp"
+  }
+}

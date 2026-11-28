@@ -71,6 +71,19 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp",
+    "christmas"
+  ],
+  "collection": "Snow Day",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "disco_ball"

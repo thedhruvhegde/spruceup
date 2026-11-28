@@ -112,6 +112,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "beds",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "vampire",
+    "dark"
+  ],
+  "collection": "Midnight Cathedral",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "canopy_bed"

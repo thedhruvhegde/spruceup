@@ -12,6 +12,8 @@
 	  Render.ambient(settings)                       sets game.Lighting (call on the CLIENT for the viewed room)
 	  Render.setPatternTextures({ [pattern] = { texture = "rbxassetid://..", studsPerTile = n } })
 	  Render.ANIM_TAG                                CollectionService tag on animated Lights
+	  Render.windows(room, geometry?, parent, opts?) -> Folder   (wave 3) every window opening + skylight
+	      opts = { wallThickness?: studs, out?: studs from the polygon edge to the wall centre plane }
 
 	Wave 2: wall treatments (split / ombre / accent), the 8 new patterns and
 	stencils come from the pure Decor/WallSpec: ONE SurfaceGui per wall panel
@@ -58,6 +60,7 @@ local Lighting = require(DecorFolder:WaitForChild("Lighting")) :: any
 local Pipes = require(DecorFolder:WaitForChild("Pipes")) :: any
 local Walls = require(DecorFolder:WaitForChild("Walls")) :: any
 local WallSpec = require(DecorFolder:WaitForChild("WallSpec")) :: any
+local Windows = require(DecorFolder:WaitForChild("Windows")) :: any
 
 local CollectionService = game:GetService("CollectionService")
 
@@ -914,6 +917,94 @@ function Render.ambient(settings: any)
 	LightingService.Ambient = hex3(amb.ambient, "#464650")
 	LightingService.OutdoorAmbient = hex3(amb.outdoorAmbient, "#7F7F88")
 	LightingService.Brightness = amb.brightness
+end
+
+-- ------------------------------------------------------------ windows (wave 3)
+
+local function windowPart(folder: Instance, base: CFrame, p: any, wallPaint: string): Part
+	local cf = base * CFrame.new(-p.cx, p.cy, p.cz)
+	if p.rotY then
+		cf *= CFrame.Angles(0, -math.rad(p.rotY), 0)
+	end
+	if p.rotZ then
+		cf *= CFrame.Angles(0, 0, math.rad(p.rotZ))
+	end
+	local size = Vector3.new(p.sx, p.sy, p.sz)
+	if p.shape == "disc" then
+		cf *= CFrame.Angles(0, math.rad(90), 0) -- cylinder axis (X) -> through the wall
+		size = Vector3.new(p.sz, p.sy, p.sx)
+	end
+	local color = if p.wallColored then wallPaint else (p.color or "#FFFFFF")
+	local part = newPart(folder, p.role, size, cf, hex3(color, "#FFFFFF"))
+	if p.shape == "disc" or p.shape == "rod" then
+		part.Shape = Enum.PartType.Cylinder
+	end
+	part.CastShadow = p.role ~= "glass" and p.role ~= "treatment"
+	part.CanQuery = false
+	if p.role == "glass" then
+		part.Material = enumMaterial(p.enum or "Glass", Enum.Material.Glass)
+		part.Transparency = p.transparency or 0.5
+		part.Reflectance = p.reflectance or 0
+		part:SetAttribute("GlassType", p.glass)
+	elseif p.role == "treatment" then
+		part.Material = Enum.Material.Fabric
+	end
+	return part
+end
+
+function Render.windows(room: any, geometry: any, parent: Instance, opts: any?): Folder
+	local dc, lim = decorCfg(), limits()
+	local rc = dc.render
+	local wcfg = Config.get("windows")
+	local matCfg = Config.get("materials")
+	local gu = lim.gridUnitStuds
+	local geo = resolveGeometry(room, geometry)
+	local root = rootCF(parent)
+	local o = opts or {}
+	local thick = o.wallThickness or rc.wallThickness
+	local out = o.out or (rc.wallInset + rc.wallThickness / 2)
+	local folder = replaceChild(parent, "DecorWindows", "Folder") :: Folder
+	local wallsByIndex: { [number]: any } = {}
+	for _, w in geo.walls do
+		wallsByIndex[w.index] = w
+	end
+	for _, info in Windows.slots(geo) do
+		local finish = Windows.finishFor(room, info, wcfg)
+		local op = info.opening
+		local f = Instance.new("Folder")
+		f.Name = "Window" .. info.slot
+		f:SetAttribute("WindowSlot", info.slot)
+		f:SetAttribute("WindowStyle", finish.style)
+		f.Parent = folder
+		if info.kind == "wall" then
+			local wall = wallsByIndex[info.wallIndex]
+			local base = wallCF(root, wall, gu, (op.along + op.width / 2) * gu, op.sill * gu, out)
+			local spec = Windows.spec(
+				finish,
+				{ width = op.width * gu, height = op.height * gu, sill = op.sill * gu, wallThickness = thick },
+				wcfg,
+				matCfg
+			)
+			local paint = Finishes.wallFor(room, info.wallIndex, dc.finishes).paint
+			for _, p in spec.parts do
+				windowPart(f, base, p, paint)
+			end
+		else
+			-- skylight: spec y runs along +Z, spec z (outward) is up
+			local pos = Vector3.new((op.x + op.width / 2) * gu, op.height * gu, op.z * gu)
+			local base = root * CFrame.fromMatrix(pos, Vector3.new(-1, 0, 0), Vector3.new(0, 0, 1))
+			local spec = Windows.spec(
+				finish,
+				{ width = op.width * gu, height = op.depth * gu, wallThickness = thick },
+				wcfg,
+				matCfg
+			)
+			for _, p in spec.parts do
+				windowPart(f, base, p, rc.trimColor)
+			end
+		end
+	end
+	return folder
 end
 
 return Render

@@ -1,0 +1,81 @@
+{
+  "id": "stocking_set_rustic",
+  "name": "Rustic Stocking Set",
+  "family": "stocking_set",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "hooks",
+    "stockings",
+    "cuffs"
+  ],
+  "defaultColors": {
+    "hooks": "#4A3222",
+    "stockings": "#A0703F",
+    "cuffs": "#EBDCC0"
+  },
+  "materialOptions": {
+    "hooks": [
+      "metal",
+      "wood"
+    ],
+    "stockings": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cuffs": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "holiday": 1.0,
+    "rustic": 1.0,
+    "wood": 0.7,
+    "festive": 0.6,
+    "cozy": 0.4,
+    "winter": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "banners",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "hanging",
+    "flag",
+    "banner"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "stocking_set"
+  }
+}

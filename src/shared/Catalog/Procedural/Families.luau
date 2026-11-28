@@ -174,6 +174,128 @@ F.coat_rack = { cat = "props", fp = { 1.5, 1.5 }, h = 6, surf = { "floor" }, slo
 F.umbrella_stand = { cat = "props", fp = { 1, 1 }, h = 2.5, surf = { "floor" }, slots = { { "stand", "main" }, { "umbrellas", "accent" }, { "handles", "dark" } } }
 F.magazine_rack = { cat = "props", fp = { 1.5, 1 }, h = 1.5, surf = { "floor" }, slots = { { "frame", "main" }, { "magazines", "accent" } } }
 
+-- wave 3 keys (tools/catalog/WAVE3_FAMILIES.md, slots verbatim)
+F.track_light = { cat = "lighting", fp = { 6, 1 }, h = 1, surf = { "ceiling" }, slots = { { "rail", "dark" }, { "heads", "main" }, { "bulbs", "glow" } }, light = true }
+F.spotlight = { cat = "lighting", fp = { 1.5, 1.5 }, h = 3, surf = { "floor" }, slots = { { "stand", "dark" }, { "can", "main" }, { "lens", "glow" } }, light = true }
+F.wall_washer = { cat = "lighting", fp = { 3, 0.5 }, h = 1, surf = { "wall" }, slots = { { "housing", "dark" }, { "glow", "glow" } }, light = true }
+F.fairy_curtain = { cat = "lighting", fp = { 6, 0.5 }, h = 8, surf = { "wall" }, slots = { { "wire", "dark" }, { "bulbs", "glow" } }, light = true }
+F.star_projector = { cat = "lighting", fp = { 1, 1 }, h = 1, surf = { "floor", "mount" }, slots = { { "base", "main" }, { "dome", "glow" } }, light = true }
+F.moon_lamp = { cat = "lighting", fp = { 1.5, 1.5 }, h = 2, surf = { "floor", "mount" }, slots = { { "stand", "dark" }, { "moon", "glow" } }, light = true }
+F.mushroom_lamp = { cat = "lighting", fp = { 1, 1 }, h = 1.5, surf = { "floor", "mount" }, slots = { { "stem", "light" }, { "cap", "main" }, { "spots", "glow" } }, light = true }
+F.neon_shape = { cat = "lighting", fp = { 2.5, 0.5 }, h = 2.5, surf = { "wall" }, slots = { { "backing", "dark" }, { "tube", "glow" } }, light = true }
+F.pendant_dome = { cat = "lighting", fp = { 2.5, 2.5 }, h = 2.5, surf = { "ceiling" }, slots = { { "cord", "dark" }, { "shade", "main" }, { "bulb", "glow" } }, light = true }
+F.lantern_hanging = { cat = "lighting", fp = { 1.5, 1.5 }, h = 2.5, surf = { "ceiling" }, slots = { { "chain", "dark" }, { "frame", "main" }, { "glass", "glow" } }, light = true }
+F.desk_lamp_arm = { cat = "lighting", fp = { 1.5, 1 }, h = 2.5, surf = { "floor", "mount" }, slots = { { "base", "dark" }, { "arm", "main" }, { "bulb", "glow" } }, light = true }
+F.globe_lamp = { cat = "lighting", fp = { 1.5, 1.5 }, h = 2, surf = { "floor", "mount" }, slots = { { "base", "dark" }, { "globe", "glow" } }, light = true }
+F.candle_jar = { cat = "lighting", fp = { 1, 1 }, h = 0.5, surf = { "floor", "mount" }, slots = { { "jar", "light" }, { "wax", "main" }, { "flame", "glow" } }, light = true }
+F.torch_stand = { cat = "lighting", fp = { 1.5, 1.5 }, h = 6, surf = { "floor" }, slots = { { "pole", "dark" }, { "bowl", "accent" }, { "flame", "glow" } }, light = true }
+F.led_panel = { cat = "lighting", fp = { 4, 0.5 }, h = 3, surf = { "wall" }, slots = { { "frame", "dark" }, { "panel", "glow" } }, light = true }
+F.tripod_lamp = { cat = "lighting", fp = { 2, 2 }, h = 6, surf = { "floor" }, slots = { { "legs", "dark" }, { "shade", "main" }, { "bulb", "glow" } }, light = true }
+F.tiki_torch = { cat = "lighting", fp = { 1, 1 }, h = 6, surf = { "floor" }, slots = { { "pole", "main" }, { "cup", "accent" }, { "flame", "glow" } }, light = true }
+F.rope_light = { cat = "lighting", fp = { 6, 0.5 }, h = 0.5, surf = { "floor", "wall" }, slots = { { "rope", "light" }, { "glow", "glow" } }, light = true }
+F.lightbox_sign = { cat = "lighting", fp = { 3, 0.5 }, h = 2, surf = { "wall" }, slots = { { "frame", "dark" }, { "face", "glow" }, { "letters", "main" } }, light = true }
+F.ceiling_fan = { cat = "lighting", fp = { 4, 4 }, h = 2, surf = { "ceiling" }, slots = { { "motor", "dark" }, { "blades", "main" }, { "bulb", "glow" } }, light = true }
+F.jellyfish_lamp = { cat = "lighting", fp = { 1.5, 1.5 }, h = 3, surf = { "ceiling" }, slots = { { "bell", "glow" }, { "tentacles", "soft" } }, light = true }
+F.fire_pit = { cat = "lighting", fp = { 4, 4 }, h = 1.5, surf = { "floor" }, slots = { { "ring", "dark" }, { "stones", "main" }, { "fire", "glow" } }, light = true }
+F.garden_light = { cat = "lighting", fp = { 1, 1 }, h = 1.5, surf = { "floor" }, slots = { { "post", "dark" }, { "lamp", "glow" } }, light = true }
+F.blinds_roller = { cat = "textiles", fp = { 4, 0.5 }, h = 6, surf = { "wall" }, slots = { { "roller", "dark" }, { "shade", "main" } } }
+F.blinds_venetian = { cat = "textiles", fp = { 4, 0.5 }, h = 6, surf = { "wall" }, slots = { { "rail", "dark" }, { "slats", "main" } } }
+F.curtain_cafe = { cat = "textiles", fp = { 4, 0.5 }, h = 4, surf = { "wall" }, slots = { { "rod", "dark" }, { "fabric", "main" } } }
+F.valance = { cat = "textiles", fp = { 4, 0.5 }, h = 1.5, surf = { "wall" }, slots = { { "rod", "dark" }, { "fabric", "main" }, { "trim", "accent" } } }
+F.curtain_beaded = { cat = "textiles", fp = { 3, 0.5 }, h = 7, surf = { "wall" }, slots = { { "rod", "dark" }, { "beads", "main" }, { "accent", "accent" } } }
+F.drape_swag = { cat = "textiles", fp = { 5, 0.5 }, h = 7, surf = { "wall" }, slots = { { "rod", "dark" }, { "fabric", "main" }, { "tassel", "accent" } } }
+F.shutters = { cat = "wall_decor", fp = { 4, 0.5 }, h = 6, surf = { "wall" }, slots = { { "frame", "main" }, { "louvres", "light" } } }
+F.sill_planter = { cat = "plants", fp = { 3, 1 }, h = 1.5, surf = { "floor", "mount" }, slots = { { "box", "accent" }, { "leaves", "main" }, { "blooms", "soft" } } }
+F.wall_planter = { cat = "plants", fp = { 1.5, 1 }, h = 1.5, surf = { "wall" }, slots = { { "pot", "accent" }, { "leaves", "main" } } }
+F.planter_box = { cat = "plants", fp = { 4, 1.5 }, h = 2.5, surf = { "floor" }, slots = { { "box", "accent" }, { "leaves", "main" }, { "blooms", "soft" } } }
+F.curio_shelf = { cat = "wall_decor", fp = { 3, 1 }, h = 3, surf = { "wall" }, slots = { { "frame", "main" }, { "back", "light" }, { "curios", "accent" } } }
+F.map_wall = { cat = "wall_decor", fp = { 4, 0.5 }, h = 3, surf = { "wall" }, slots = { { "frame", "dark" }, { "map", "light" }, { "ink", "main" } } }
+F.mirror_round = { cat = "wall_decor", fp = { 2.5, 0.5 }, h = 2.5, surf = { "wall" }, slots = { { "frame", "accent" }, { "glass", "light" } } }
+F.mirror_arched = { cat = "wall_decor", fp = { 2.5, 0.5 }, h = 5, surf = { "wall" }, slots = { { "frame", "accent" }, { "glass", "light" } } }
+F.mirror_sunburst = { cat = "wall_decor", fp = { 3, 0.5 }, h = 3, surf = { "wall" }, slots = { { "rays", "accent" }, { "glass", "light" } } }
+F.plate_wall = { cat = "wall_decor", fp = { 3, 0.5 }, h = 2, surf = { "wall" }, slots = { { "plates", "light" }, { "pattern", "main" } } }
+F.mask_wall = { cat = "wall_decor", fp = { 1.5, 0.5 }, h = 2, surf = { "wall" }, slots = { { "face", "main" }, { "paint", "accent" } } }
+F.pennant_banner = { cat = "wall_decor", fp = { 6, 0.5 }, h = 1.5, surf = { "wall" }, slots = { { "string", "dark" }, { "flags", "main" }, { "flags_alt", "accent" } } }
+F.clock_cuckoo = { cat = "wall_decor", fp = { 1.5, 1 }, h = 2.5, surf = { "wall" }, slots = { { "house", "main" }, { "face", "light" }, { "roof", "dark" } } }
+F.wall_hooks = { cat = "wall_decor", fp = { 3, 0.5 }, h = 1, surf = { "wall" }, slots = { { "board", "main" }, { "hooks", "accent" } } }
+F.gallery_grid = { cat = "wall_decor", fp = { 4, 0.5 }, h = 3, surf = { "wall" }, slots = { { "frames", "accent" }, { "prints", "main" }, { "mats", "light" } } }
+F.wall_sword = { cat = "wall_decor", fp = { 3, 0.5 }, h = 3, surf = { "wall" }, slots = { { "blade", "light" }, { "hilt", "accent" }, { "plaque", "dark" } } }
+F.shield_crest = { cat = "wall_decor", fp = { 2, 0.5 }, h = 2.5, surf = { "wall" }, slots = { { "shield", "main" }, { "crest", "accent" } } }
+F.corkboard = { cat = "wall_decor", fp = { 3, 0.5 }, h = 2, surf = { "wall" }, slots = { { "frame", "dark" }, { "cork", "soft" }, { "notes", "accent" } } }
+F.chalkboard = { cat = "wall_decor", fp = { 4, 0.5 }, h = 3, surf = { "wall" }, slots = { { "frame", "main" }, { "board", "dark" } } }
+F.record_display = { cat = "wall_decor", fp = { 3, 0.5 }, h = 3, surf = { "wall" }, slots = { { "records", "dark" }, { "labels", "accent" } } }
+F.macrame_hanger = { cat = "wall_decor", fp = { 2, 0.5 }, h = 4, surf = { "wall" }, slots = { { "cord", "light" }, { "beads", "accent" } } }
+F.porthole_mirror = { cat = "wall_decor", fp = { 2, 0.5 }, h = 2, surf = { "wall" }, slots = { { "rim", "accent" }, { "glass", "soft" } } }
+F.skateboard_wall = { cat = "wall_decor", fp = { 3, 0.5 }, h = 1, surf = { "wall" }, slots = { { "deck", "main" }, { "wheels", "accent" } } }
+F.stocking_set = { cat = "wall_decor", fp = { 4, 0.5 }, h = 2, surf = { "wall" }, slots = { { "hooks", "dark" }, { "stockings", "main" }, { "cuffs", "light" } } }
+F.wreath = { cat = "wall_decor", fp = { 2, 0.5 }, h = 2, surf = { "wall" }, slots = { { "ring", "main" }, { "bow", "accent" } } }
+F.clock_digital = { cat = "props", fp = { 1.5, 1 }, h = 0.75, surf = { "floor", "mount" }, slots = { { "case", "main" }, { "digits", "glow" } } }
+F.board_games = { cat = "props", fp = { 2, 1.5 }, h = 0.75, surf = { "floor", "mount" }, slots = { { "box_a", "main" }, { "box_b", "accent" }, { "box_c", "soft" } } }
+F.chess_set = { cat = "props", fp = { 1.5, 1.5 }, h = 0.75, surf = { "floor", "mount" }, slots = { { "board", "light" }, { "pieces", "dark" } } }
+F.harp = { cat = "props", fp = { 2, 1.5 }, h = 5, surf = { "floor" }, slots = { { "frame", "main" }, { "strings", "light" } } }
+F.keyboard_synth = { cat = "props", fp = { 4, 1.5 }, h = 3, surf = { "floor" }, slots = { { "stand", "dark" }, { "body", "main" }, { "keys", "light" } } }
+F.microphone_stand = { cat = "props", fp = { 1, 1 }, h = 5, surf = { "floor" }, slots = { { "stand", "dark" }, { "mic", "accent" } } }
+F.toy_train_set = { cat = "props", fp = { 4, 3 }, h = 1, surf = { "floor" }, slots = { { "track", "dark" }, { "train", "main" }, { "cars", "accent" } } }
+F.teddy_giant = { cat = "props", fp = { 2.5, 2 }, h = 4, surf = { "floor" }, slots = { { "body", "main" }, { "belly", "light" }, { "bow", "accent" } } }
+F.play_tent = { cat = "props", fp = { 4, 4 }, h = 5, surf = { "floor" }, slots = { { "frame", "dark" }, { "canvas", "main" }, { "flag", "accent" } } }
+F.ball_pit = { cat = "props", fp = { 4, 4 }, h = 1.5, surf = { "floor" }, slots = { { "tub", "main" }, { "balls", "accent" } } }
+F.laptop = { cat = "props", fp = { 1.5, 1 }, h = 1, surf = { "floor", "mount" }, slots = { { "base", "dark" }, { "screen", "glow" }, { "lid", "main" } } }
+F.game_console = { cat = "props", fp = { 1.5, 1 }, h = 0.5, surf = { "floor", "mount" }, slots = { { "console", "main" }, { "controller", "accent" }, { "light", "glow" } } }
+F.speaker_tower = { cat = "props", fp = { 1.5, 1.5 }, h = 4, surf = { "floor" }, slots = { { "cabinet", "dark" }, { "cones", "main" }, { "grille", "accent" } } }
+F.food_platter = { cat = "props", fp = { 1.5, 1 }, h = 0.75, surf = { "floor", "mount" }, slots = { { "plate", "light" }, { "food", "main" }, { "garnish", "accent" } } }
+F.fruit_bowl = { cat = "props", fp = { 1, 1 }, h = 0.75, surf = { "floor", "mount" }, slots = { { "bowl", "main" }, { "fruit", "accent" } } }
+F.tea_set = { cat = "props", fp = { 1.5, 1 }, h = 0.75, surf = { "floor", "mount" }, slots = { { "tray", "main" }, { "pot", "light" }, { "cups", "accent" } } }
+F.rubber_ducks = { cat = "props", fp = { 1, 1 }, h = 0.5, surf = { "floor", "mount" }, slots = { { "ducks", "main" }, { "beaks", "accent" } } }
+F.sports_rack = { cat = "props", fp = { 3, 1.5 }, h = 4, surf = { "floor" }, slots = { { "rack", "dark" }, { "balls", "main" }, { "bats", "accent" } } }
+F.treadmill = { cat = "props", fp = { 2.5, 5 }, h = 4, surf = { "floor" }, slots = { { "deck", "dark" }, { "frame", "main" }, { "screen", "glow" } } }
+F.sewing_machine = { cat = "props", fp = { 1.5, 1 }, h = 1, surf = { "floor", "mount" }, slots = { { "body", "main" }, { "wheel", "accent" } } }
+F.craft_cart = { cat = "props", fp = { 2, 1.5 }, h = 3, surf = { "floor" }, slots = { { "cart", "main" }, { "bins", "accent" }, { "wheels", "dark" } } }
+F.pottery_wheel = { cat = "props", fp = { 2, 2 }, h = 2.5, surf = { "floor" }, slots = { { "base", "dark" }, { "wheel", "light" }, { "clay", "main" } } }
+F.model_rocket = { cat = "props", fp = { 1, 1 }, h = 3, surf = { "floor", "mount" }, slots = { { "body", "light" }, { "fins", "main" }, { "nose", "accent" } } }
+F.snow_globe = { cat = "props", fp = { 1, 1 }, h = 1, surf = { "floor", "mount" }, slots = { { "base", "main" }, { "globe", "soft" }, { "scene", "accent" } } }
+F.scarecrow = { cat = "props", fp = { 2, 1 }, h = 6, surf = { "floor" }, slots = { { "body", "main" }, { "hat", "dark" }, { "straw", "accent" } } }
+F.egg_basket = { cat = "props", fp = { 1.5, 1.5 }, h = 1, surf = { "floor", "mount" }, slots = { { "basket", "main" }, { "eggs", "accent" } } }
+F.pet_bed = { cat = "props", fp = { 3, 2.5 }, h = 1, surf = { "floor" }, slots = { { "base", "main" }, { "cushion", "soft" } } }
+F.fish_bowl = { cat = "props", fp = { 1, 1 }, h = 1.5, surf = { "floor", "mount" }, slots = { { "bowl", "soft" }, { "fish", "accent" }, { "gravel", "light" } } }
+F.cat_tower = { cat = "props", fp = { 2.5, 2.5 }, h = 6, surf = { "floor" }, slots = { { "posts", "light" }, { "platforms", "main" }, { "toy", "accent" } } }
+F.dog_house = { cat = "props", fp = { 3, 3 }, h = 3.5, surf = { "floor" }, slots = { { "walls", "main" }, { "roof", "accent" }, { "door", "dark" } } }
+F.hamster_habitat = { cat = "props", fp = { 2.5, 1.5 }, h = 2, surf = { "floor" }, slots = { { "base", "main" }, { "cage", "light" }, { "tubes", "accent" } } }
+F.pet_bowl = { cat = "props", fp = { 1, 1 }, h = 0.5, surf = { "floor" }, slots = { { "bowl", "main" }, { "food", "accent" } } }
+F.patio_umbrella = { cat = "props", fp = { 5, 5 }, h = 8, surf = { "floor" }, slots = { { "pole", "dark" }, { "canopy", "main" }, { "fringe", "accent" } } }
+F.garden_gnome = { cat = "props", fp = { 1, 1 }, h = 2, surf = { "floor" }, slots = { { "body", "main" }, { "hat", "accent" }, { "beard", "light" } } }
+F.bird_bath = { cat = "props", fp = { 2, 2 }, h = 3, surf = { "floor" }, slots = { { "bowl", "main" }, { "pedestal", "light" } } }
+F.wind_chimes = { cat = "props", fp = { 1, 1 }, h = 2.5, surf = { "ceiling" }, slots = { { "top", "dark" }, { "tubes", "light" } } }
+F.pot_rack = { cat = "kitchen_bath", fp = { 4, 1.5 }, h = 2, surf = { "ceiling" }, slots = { { "rack", "dark" }, { "pots", "main" } } }
+F.spice_rack = { cat = "kitchen_bath", fp = { 2, 0.5 }, h = 2, surf = { "wall" }, slots = { { "shelf", "main" }, { "jars", "accent" } } }
+F.dish_rack = { cat = "kitchen_bath", fp = { 1.5, 1 }, h = 1, surf = { "floor", "mount" }, slots = { { "rack", "dark" }, { "dishes", "light" } } }
+F.towel_rack = { cat = "kitchen_bath", fp = { 2, 0.5 }, h = 3, surf = { "wall" }, slots = { { "rail", "dark" }, { "towels", "main" } } }
+F.laundry_basket = { cat = "kitchen_bath", fp = { 1.5, 1.5 }, h = 2, surf = { "floor" }, slots = { { "basket", "main" }, { "laundry", "soft" } } }
+F.bbq_grill = { cat = "kitchen_bath", fp = { 3, 2 }, h = 3.5, surf = { "floor" }, slots = { { "body", "dark" }, { "lid", "main" }, { "handles", "accent" } } }
+F.hot_tub = { cat = "kitchen_bath", fp = { 6, 6 }, h = 3, surf = { "floor" }, slots = { { "shell", "main" }, { "water", "soft" }, { "trim", "accent" } } }
+F.stairs = { cat = "structure", fp = { 3, 6 }, h = 5, surf = { "floor" }, slots = { { "treads", "main" }, { "stringers", "dark" }, { "rail", "accent" } } }
+F.half_wall = { cat = "structure", fp = { 4, 0.5 }, h = 3.5, surf = { "floor" }, slots = { { "wall", "main" }, { "cap", "light" } } }
+F.balustrade = { cat = "structure", fp = { 4, 1 }, h = 3.5, surf = { "floor" }, slots = { { "rail", "main" }, { "balusters", "light" } } }
+F.pillar_round = { cat = "structure", fp = { 1.5, 1.5 }, h = 10, surf = { "floor" }, slots = { { "base", "dark" }, { "shaft", "main" }, { "capital", "accent" } } }
+F.arch_round = { cat = "structure", fp = { 6, 1 }, h = 9, surf = { "floor" }, slots = { { "frame", "main" }, { "trim", "accent" } } }
+F.pergola = { cat = "structure", fp = { 8, 8 }, h = 9, surf = { "floor" }, slots = { { "posts", "main" }, { "slats", "dark" }, { "vines", "accent" } } }
+F.step_platform = { cat = "structure", fp = { 4, 4 }, h = 1.5, surf = { "floor" }, slots = { { "deck", "main" }, { "edge", "dark" } } }
+F.fence_picket = { cat = "structure", fp = { 4, 0.5 }, h = 3, surf = { "floor" }, slots = { { "pickets", "light" }, { "rails", "main" } } }
+F.trellis = { cat = "structure", fp = { 4, 1 }, h = 8, surf = { "floor", "wall" }, slots = { { "frame", "light" }, { "vines", "main" } } }
+F.bookshelf_builtin = { cat = "storage", fp = { 6, 1.5 }, h = 9, surf = { "floor" }, slots = { { "frame", "main" }, { "shelves", "light" }, { "books", "accent" } } }
+F.cubby_shelf = { cat = "storage", fp = { 4, 1.5 }, h = 3, surf = { "floor" }, slots = { { "frame", "main" }, { "bins", "accent" } } }
+F.locker = { cat = "storage", fp = { 2, 2 }, h = 7, surf = { "floor" }, slots = { { "body", "main" }, { "vents", "dark" } } }
+F.window_seat = { cat = "seating", fp = { 5, 2 }, h = 2, surf = { "floor" }, slots = { { "base", "main" }, { "cushion", "soft" }, { "pillows", "accent" } } }
+F.lounge_chair = { cat = "seating", fp = { 2.5, 6 }, h = 2, surf = { "floor" }, slots = { { "frame", "main" }, { "cushion", "soft" } } }
+F.deck_chair = { cat = "seating", fp = { 2.5, 3 }, h = 3, surf = { "floor" }, slots = { { "frame", "main" }, { "slats", "light" } } }
+F.daybed = { cat = "beds", fp = { 6, 3 }, h = 2.5, surf = { "floor" }, slots = { { "frame", "main" }, { "mattress", "light" }, { "bolsters", "soft" } } }
+F.loft_bed = { cat = "beds", fp = { 4, 7.5 }, h = 8, surf = { "floor" }, slots = { { "frame", "main" }, { "mattress", "light" }, { "blanket", "soft" }, { "desk", "accent" } } }
+F.console_table = { cat = "tables", fp = { 4, 1.5 }, h = 2.75, surf = { "floor" }, slots = { { "top", "main" }, { "legs", "dark" } } }
+F.nesting_tables = { cat = "tables", fp = { 2.5, 2 }, h = 2, surf = { "floor" }, slots = { { "tops", "main" }, { "legs", "dark" } } }
+F.bar_cart = { cat = "tables", fp = { 2.5, 1.5 }, h = 3, surf = { "floor" }, slots = { { "frame", "accent" }, { "trays", "main" }, { "bottles", "light" } } }
+F.picnic_table = { cat = "tables", fp = { 5, 5 }, h = 2.5, surf = { "floor" }, slots = { { "top", "main" }, { "benches", "dark" } } }
+F.rug_shape = { cat = "rugs", fp = { 5, 4 }, h = 0.1, surf = { "floor" }, slots = { { "field", "main" }, { "border", "accent" } } }
+F.rug_oval = { cat = "rugs", fp = { 6, 4 }, h = 0.1, surf = { "floor" }, slots = { { "field", "main" }, { "pattern", "accent" }, { "border", "light" } } }
+
 -- reference palette for previews and tests (the "cozy" flavor)
 local ROLE_HEX: { [string]: string } = {
 	main = "#C98B5A",
@@ -279,6 +401,130 @@ M.WAVE2 = {
 	"coat_rack",
 	"umbrella_stand",
 	"magazine_rack",
+}
+
+-- the procedural family keys introduced by tools/catalog/WAVE3_FAMILIES.md
+M.WAVE3 = {
+	"track_light",
+	"spotlight",
+	"wall_washer",
+	"fairy_curtain",
+	"star_projector",
+	"moon_lamp",
+	"mushroom_lamp",
+	"neon_shape",
+	"pendant_dome",
+	"lantern_hanging",
+	"desk_lamp_arm",
+	"globe_lamp",
+	"candle_jar",
+	"torch_stand",
+	"led_panel",
+	"tripod_lamp",
+	"tiki_torch",
+	"rope_light",
+	"lightbox_sign",
+	"ceiling_fan",
+	"jellyfish_lamp",
+	"fire_pit",
+	"garden_light",
+	"blinds_roller",
+	"blinds_venetian",
+	"curtain_cafe",
+	"valance",
+	"curtain_beaded",
+	"drape_swag",
+	"shutters",
+	"sill_planter",
+	"wall_planter",
+	"planter_box",
+	"curio_shelf",
+	"map_wall",
+	"mirror_round",
+	"mirror_arched",
+	"mirror_sunburst",
+	"plate_wall",
+	"mask_wall",
+	"pennant_banner",
+	"clock_cuckoo",
+	"wall_hooks",
+	"gallery_grid",
+	"wall_sword",
+	"shield_crest",
+	"corkboard",
+	"chalkboard",
+	"record_display",
+	"macrame_hanger",
+	"porthole_mirror",
+	"skateboard_wall",
+	"stocking_set",
+	"wreath",
+	"clock_digital",
+	"board_games",
+	"chess_set",
+	"harp",
+	"keyboard_synth",
+	"microphone_stand",
+	"toy_train_set",
+	"teddy_giant",
+	"play_tent",
+	"ball_pit",
+	"laptop",
+	"game_console",
+	"speaker_tower",
+	"food_platter",
+	"fruit_bowl",
+	"tea_set",
+	"rubber_ducks",
+	"sports_rack",
+	"treadmill",
+	"sewing_machine",
+	"craft_cart",
+	"pottery_wheel",
+	"model_rocket",
+	"snow_globe",
+	"scarecrow",
+	"egg_basket",
+	"pet_bed",
+	"fish_bowl",
+	"cat_tower",
+	"dog_house",
+	"hamster_habitat",
+	"pet_bowl",
+	"patio_umbrella",
+	"garden_gnome",
+	"bird_bath",
+	"wind_chimes",
+	"pot_rack",
+	"spice_rack",
+	"dish_rack",
+	"towel_rack",
+	"laundry_basket",
+	"bbq_grill",
+	"hot_tub",
+	"stairs",
+	"half_wall",
+	"balustrade",
+	"pillar_round",
+	"arch_round",
+	"pergola",
+	"step_platform",
+	"fence_picket",
+	"trellis",
+	"bookshelf_builtin",
+	"cubby_shelf",
+	"locker",
+	"window_seat",
+	"lounge_chair",
+	"deck_chair",
+	"daybed",
+	"loft_bed",
+	"console_table",
+	"nesting_tables",
+	"bar_cart",
+	"picnic_table",
+	"rug_shape",
+	"rug_oval",
 }
 
 function M.get(key: string): Family?

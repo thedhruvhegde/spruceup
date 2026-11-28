@@ -124,7 +124,7 @@ return function(T)
 			function()
 				local room = worstRoom()
 				local s = Codec.encode(room)
-				print(`    [codec] wave-2 worst-case room = {#s} bytes`)
+				print(`    [codec] wave-2 worst-case room = {#s} bytes ({string.sub(s, 1, 2)})`)
 				T.expect(#s < F.limits.serializedRoomMaxBytes).toBe(true)
 				local back = Codec.decode(s, F.limits)
 				local function diff(a: any, b: any, path: string)
@@ -288,7 +288,7 @@ return function(T)
 			-- hand-build the R1 form: R2 with no light, no transforms, no wall/floor extras
 			-- differs only by the per-item bit set, floor extras and canvas palette/mode
 			local s2 = Codec.encode(room)
-			T.expect(string.sub(s2, 1, 2)).toBe("R2")
+			T.expect(string.sub(s2, 1, 2) == "R3" or string.sub(s2, 1, 2) == "Z3").toBe(true)
 			local ok, decoded = Codec.tryDecode("R1" .. string.sub(s2, 3))
 			-- the R2 body is not valid R1 (extra fields): the reader must fail cleanly
 			T.expect(ok == false or type(decoded) == "table").toBe(true)

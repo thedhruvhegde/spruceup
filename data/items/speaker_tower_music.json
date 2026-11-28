@@ -1,0 +1,77 @@
+{
+  "id": "speaker_tower_music",
+  "name": "Rockin' Speaker",
+  "family": "speaker_tower",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cabinet",
+    "cones",
+    "grille"
+  ],
+  "defaultColors": {
+    "cabinet": "#3A2A22",
+    "cones": "#B5332E",
+    "grille": "#2A2A2A"
+  },
+  "materialOptions": {
+    "cabinet": [
+      "metal",
+      "wood"
+    ],
+    "cones": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "grille": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "tech": 0.4,
+    "retro": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "music",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "speaker_tower"
+  }
+}

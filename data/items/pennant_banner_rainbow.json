@@ -1,0 +1,80 @@
+{
+  "id": "pennant_banner_rainbow",
+  "name": "Rainbow Pennant Bunting",
+  "family": "pennant_banner",
+  "category": "wall_decor",
+  "footprint": [
+    6.0,
+    0.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "string",
+    "flags",
+    "flags_alt"
+  ],
+  "defaultColors": {
+    "string": "#3A3A7A",
+    "flags": "#F25C54",
+    "flags_alt": "#06D6A0"
+  },
+  "materialOptions": {
+    "string": [
+      "metal",
+      "wood"
+    ],
+    "flags": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "flags_alt": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "colorful": 1.0,
+    "festive": 0.7,
+    "kids": 0.5,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "banners",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "hanging",
+    "flag",
+    "banner",
+    "bright"
+  ],
+  "collection": "Rainbow Bright",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pennant_banner"
+  }
+}

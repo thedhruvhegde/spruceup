@@ -62,6 +62,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "scifi",
+    "modern"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "pot",
+    "future",
+    "space"
+  ],
+  "collection": "Orbital Habitat",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "terrarium"

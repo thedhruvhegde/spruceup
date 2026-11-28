@@ -1,0 +1,73 @@
+{
+  "id": "towel_rack_classic",
+  "name": "Classic Towel Rail",
+  "family": "towel_rack",
+  "category": "kitchen_bath",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rail",
+    "towels"
+  ],
+  "defaultColors": {
+    "rail": "#3D2A22",
+    "towels": "#7A2E35"
+  },
+  "materialOptions": {
+    "rail": [
+      "metal",
+      "wood"
+    ],
+    "towels": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "bath"
+  ],
+  "themeTags": {
+    "bath": 1.0,
+    "classic": 1.0,
+    "vintage": 0.5,
+    "soft": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 10
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "bath",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "towel_rack"
+  }
+}

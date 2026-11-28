@@ -59,6 +59,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tech_gaming",
+  "styles": [
+    "scifi",
+    "spooky"
+  ],
+  "searchTerms": [
+    "computer",
+    "screen",
+    "games",
+    "evil",
+    "lair"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "computer"

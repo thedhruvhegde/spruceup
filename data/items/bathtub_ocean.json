@@ -66,6 +66,19 @@
   "cost": {
     "coins": 75
   },
+  "subcategory": "bath",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa",
+    "sea",
+    "nautical"
+  ],
+  "collection": "Coral Reef",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bathtub"

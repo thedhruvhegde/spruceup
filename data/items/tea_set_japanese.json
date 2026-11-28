@@ -1,0 +1,85 @@
+{
+  "id": "tea_set_japanese",
+  "name": "Matcha Set",
+  "family": "tea_set",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 0.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "tray",
+    "pot",
+    "cups"
+  ],
+  "defaultColors": {
+    "tray": "#C9A97A",
+    "pot": "#F7F1E3",
+    "cups": "#B5423B"
+  },
+  "materialOptions": {
+    "tray": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "pot": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "cups": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "kitchen_item",
+    "decor_small"
+  ],
+  "themeTags": {
+    "japanese": 1.0,
+    "zen": 0.7,
+    "kitchen": 0.6,
+    "minimal": 0.4,
+    "classic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "food",
+  "styles": [
+    "japanese",
+    "minimal"
+  ],
+  "searchTerms": [
+    "snack",
+    "treat",
+    "food",
+    "zen",
+    "tatami"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "tea_set"
+  }
+}

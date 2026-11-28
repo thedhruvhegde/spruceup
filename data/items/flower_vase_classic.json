@@ -64,6 +64,18 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "pot"
+  ],
+  "collection": "Heirloom Parlour",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "flower_vase"

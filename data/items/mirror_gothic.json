@@ -55,6 +55,17 @@
   "cost": {
     "coins": 200
   },
+  "subcategory": "mirrors",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "looking glass",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "mirror"

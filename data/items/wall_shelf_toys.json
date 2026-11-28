@@ -74,6 +74,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "wall_shelves",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "ledge",
+    "rack",
+    "christmas",
+    "snow"
+  ],
+  "collection": "Snow Day",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "wall_shelf"

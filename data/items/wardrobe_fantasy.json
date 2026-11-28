@@ -65,6 +65,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "dressers",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "drawers",
+    "cabinet",
+    "closet",
+    "magic"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "wardrobe"

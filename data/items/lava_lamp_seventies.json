@@ -66,6 +66,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "table_lamps",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "light",
+    "night light",
+    "70s"
+  ],
+  "collection": "Groovy Pad",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "lava_lamp"

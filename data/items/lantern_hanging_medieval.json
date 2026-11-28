@@ -1,0 +1,89 @@
+{
+  "id": "lantern_hanging_medieval",
+  "name": "Iron Hanging Lantern",
+  "family": "lantern_hanging",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "chain",
+    "frame",
+    "glass"
+  ],
+  "defaultColors": {
+    "chain": "#4A4238",
+    "frame": "#8A8478",
+    "glass": "#FFAA55"
+  },
+  "materialOptions": {
+    "chain": [
+      "metal",
+      "wood"
+    ],
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "glass": [
+      "glass",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "medieval": 1.0,
+    "candlelight": 0.6,
+    "fantasy": 0.4,
+    "stone": 0.4,
+    "vintage": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFAA55",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "fantasy",
+    "classic"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp",
+    "castle",
+    "knight"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "lantern_hanging"
+  }
+}

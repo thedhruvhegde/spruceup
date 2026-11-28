@@ -53,6 +53,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "seasonal_decor",
+  "styles": [
+    "whimsical",
+    "seasonal"
+  ],
+  "searchTerms": [
+    "holiday",
+    "decoration",
+    "festive",
+    "love"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "gift"

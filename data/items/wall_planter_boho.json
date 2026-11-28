@@ -1,0 +1,73 @@
+{
+  "id": "wall_planter_boho",
+  "name": "Boho Wall Planter",
+  "family": "wall_planter",
+  "category": "plants",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#7E9A6A",
+    "leaves": "#5E9B4A"
+  },
+  "materialOptions": {
+    "pot": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "leaves": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "plants": 1.0,
+    "cozy": 0.4,
+    "nature": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "hanging_plants",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "vine",
+    "hanging",
+    "bohemian",
+    "rattan"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_planter"
+  }
+}

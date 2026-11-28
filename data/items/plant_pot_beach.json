@@ -57,6 +57,17 @@
   "cost": {
     "coins": 50
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "seaside",
+    "surf"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "plant_pot"

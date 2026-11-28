@@ -82,6 +82,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kitchen",
+  "styles": [
+    "scifi",
+    "spooky"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "appliance",
+    "cook",
+    "evil",
+    "lair"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "stove"

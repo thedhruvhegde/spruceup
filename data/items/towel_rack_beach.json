@@ -1,0 +1,75 @@
+{
+  "id": "towel_rack_beach",
+  "name": "Beachy Towel Rail",
+  "family": "towel_rack",
+  "category": "kitchen_bath",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rail",
+    "towels"
+  ],
+  "defaultColors": {
+    "rail": "#8A6B4A",
+    "towels": "#F1DDB0"
+  },
+  "materialOptions": {
+    "rail": [
+      "metal",
+      "wood"
+    ],
+    "towels": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "bath"
+  ],
+  "themeTags": {
+    "bath": 1.0,
+    "beach": 1.0,
+    "summer": 0.6,
+    "tropical": 0.4,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "bath",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Sandy Toes",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "towel_rack"
+  }
+}

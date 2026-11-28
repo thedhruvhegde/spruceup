@@ -71,6 +71,18 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "luxury",
+    "retro"
+  ],
+  "searchTerms": [
+    "light",
+    "ceiling lamp",
+    "lounge",
+    "velvet"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "pendant_cluster"

@@ -1,0 +1,77 @@
+{
+  "id": "trellis_spring",
+  "name": "Blossom Trellis",
+  "family": "trellis",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    1.0
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor",
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "vines"
+  ],
+  "defaultColors": {
+    "frame": "#FFF5F0",
+    "vines": "#F2A7B5"
+  },
+  "materialOptions": {
+    "frame": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "vines": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "plant"
+  ],
+  "themeTags": {
+    "spring": 1.0,
+    "garden": 0.9,
+    "plants": 0.6,
+    "floral": 0.5,
+    "outdoor": 0.4,
+    "pastel": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "dividers",
+  "styles": [
+    "seasonal",
+    "nature"
+  ],
+  "searchTerms": [
+    "screen",
+    "wall",
+    "partition"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "trellis"
+  }
+}

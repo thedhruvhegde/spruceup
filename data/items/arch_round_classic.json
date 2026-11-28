@@ -1,0 +1,72 @@
+{
+  "id": "arch_round_classic",
+  "name": "Classic Round Arch",
+  "family": "arch_round",
+  "category": "structure",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "trim"
+  ],
+  "defaultColors": {
+    "frame": "#7A2E35",
+    "trim": "#C9A15A"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "vintage": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "arches",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "doorway",
+    "archway"
+  ],
+  "collection": "Grand Library",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "arch_round"
+  }
+}

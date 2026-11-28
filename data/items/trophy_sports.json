@@ -52,6 +52,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "sports",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "gym",
+    "sport",
+    "fitness"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "trophy"

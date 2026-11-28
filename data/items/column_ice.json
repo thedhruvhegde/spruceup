@@ -1,0 +1,84 @@
+{
+  "id": "column_ice",
+  "name": "Ice Column",
+  "family": "column",
+  "category": "structure",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 10.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "shaft",
+    "capital"
+  ],
+  "defaultColors": {
+    "base": "#3E5C7A",
+    "shaft": "#BFE3F2",
+    "capital": "#3E5C7A"
+  },
+  "materialOptions": {
+    "base": [
+      "stone",
+      "marble",
+      "wood",
+      "plaster"
+    ],
+    "shaft": [
+      "stone",
+      "marble",
+      "wood",
+      "plaster"
+    ],
+    "capital": [
+      "stone",
+      "marble",
+      "wood",
+      "plaster"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "winter": 1.0,
+    "stone": 0.6,
+    "crystal": 0.5,
+    "glass": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 125
+  },
+  "cost": {
+    "coins": 125
+  },
+  "subcategory": "columns",
+  "styles": [
+    "seasonal",
+    "fantasy"
+  ],
+  "searchTerms": [
+    "pillar",
+    "post",
+    "frozen",
+    "frost"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "column"
+  }
+}

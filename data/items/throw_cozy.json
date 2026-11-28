@@ -50,6 +50,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "throws",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "blanket",
+    "quilt"
+  ],
+  "collection": "Rainy Sunday",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "throw"

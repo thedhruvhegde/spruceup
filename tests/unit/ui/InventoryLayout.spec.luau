@@ -1,0 +1,30 @@
+--!strict
+local Lists = require("../../../src/shared/UI/Inventory/Lists")
+
+return function(T)
+	T.describe("Inventory layout persistence", function()
+		T.it("round-trips hotbar and folders through the dense server layout", function()
+			local fav = Lists.newFavorites()
+			fav = Lists.addFavorite(fav, "sofa_round_cozy", nil, 100)
+			fav.folders[2] = { id = "x", name = "Spooky stuff", items = { "candle_cluster" } }
+			local bar = { [1] = "candle_cluster", [5] = "sofa_round_cozy" }
+			local layout = Lists.toLayout(fav, bar)
+			T.expect(#layout.hotbar).toBe(9)
+			T.expect(layout.hotbar[2]).toBe("")
+			local fav2, bar2 = Lists.fromLayout(layout)
+			assert(fav2)
+			T.expect(fav2.folders[1].id).toBe(Lists.DEFAULT_FOLDER)
+			T.expect(fav2.folders[2].name).toBe("Spooky stuff")
+			T.expect(bar2[5]).toBe("sofa_round_cozy")
+			T.expect(bar2[2]).toBe(nil)
+			T.expect(Lists.layoutKey(Lists.toLayout(fav2, bar2))).toBe(Lists.layoutKey(layout))
+		end)
+		T.it("tolerates missing or corrupt layouts", function()
+			local fav, bar = Lists.fromLayout(nil)
+			T.expect(fav).toBe(nil)
+			T.expect(next(bar)).toBe(nil)
+			local fav3 = Lists.fromLayout({ hotbar = { 1, false }, folders = { "bad" } })
+			T.expect(fav3).toBe(nil)
+		end)
+	end)
+end

@@ -1,0 +1,82 @@
+{
+  "id": "pennant_banner_valentine",
+  "name": "Sweetheart Pennant Bunting",
+  "family": "pennant_banner",
+  "category": "wall_decor",
+  "footprint": [
+    6.0,
+    0.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "string",
+    "flags",
+    "flags_alt"
+  ],
+  "defaultColors": {
+    "string": "#6B2A3A",
+    "flags": "#E86A8A",
+    "flags_alt": "#C23B5A"
+  },
+  "materialOptions": {
+    "string": [
+      "metal",
+      "wood"
+    ],
+    "flags": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "flags_alt": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "cute": 0.7,
+    "festive": 0.7,
+    "pastel": 0.6,
+    "colorful": 0.4,
+    "floral": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "banners",
+  "styles": [
+    "whimsical",
+    "seasonal"
+  ],
+  "searchTerms": [
+    "hanging",
+    "flag",
+    "banner",
+    "love"
+  ],
+  "collection": "Sweetheart",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pennant_banner"
+  }
+}

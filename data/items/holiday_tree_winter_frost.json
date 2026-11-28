@@ -77,6 +77,18 @@
     "coins": 0
   },
   "variantOf": "holiday_tree_winter",
+  "subcategory": "tall_plants",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "plant",
+    "palm",
+    "christmas",
+    "snow"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "holiday_tree"

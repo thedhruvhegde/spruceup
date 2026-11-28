@@ -81,6 +81,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "armchairs",
+  "styles": [
+    "scifi",
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "chair",
+    "recliner",
+    "seat",
+    "evil",
+    "lair"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "throne"

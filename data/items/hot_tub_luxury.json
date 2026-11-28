@@ -1,0 +1,82 @@
+{
+  "id": "hot_tub_luxury",
+  "name": "Regal Hot Tub",
+  "family": "hot_tub",
+  "category": "kitchen_bath",
+  "footprint": [
+    6.0,
+    6.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "shell",
+    "water",
+    "trim"
+  ],
+  "defaultColors": {
+    "shell": "#1F5C4B",
+    "water": "#2E7D66",
+    "trim": "#D4A93A"
+  },
+  "materialOptions": {
+    "shell": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "water": [
+      "glass"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "bath",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "bath": 1.0,
+    "luxury": 1.0,
+    "gold": 0.6,
+    "outdoor": 0.6,
+    "velvet": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "bath",
+  "styles": [
+    "luxury",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "hot_tub"
+  }
+}

@@ -109,6 +109,15 @@
     "coins": 0
   },
   "variantOf": "bed_cozy",
+  "subcategory": "beds",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bed"

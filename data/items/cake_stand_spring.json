@@ -61,6 +61,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "food",
+  "styles": [
+    "seasonal",
+    "nature"
+  ],
+  "searchTerms": [
+    "snack",
+    "treat",
+    "food"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "cake_stand"

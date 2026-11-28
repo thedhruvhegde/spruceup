@@ -55,6 +55,19 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "cushion",
+    "throw pillow",
+    "fairytale",
+    "pixie"
+  ],
+  "collection": "Toadstool Village",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "pillow"

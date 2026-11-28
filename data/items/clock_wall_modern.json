@@ -58,6 +58,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "clocks",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "time",
+    "watch"
+  ],
+  "collection": "Urban Loft",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "clock_wall"

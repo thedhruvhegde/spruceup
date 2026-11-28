@@ -1,0 +1,84 @@
+{
+  "id": "garden_light_fairy",
+  "name": "Fairy Path Light",
+  "family": "garden_light",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "post",
+    "lamp"
+  ],
+  "defaultColors": {
+    "post": "#4E6B4A",
+    "lamp": "#FFE89A"
+  },
+  "materialOptions": {
+    "post": [
+      "metal",
+      "wood"
+    ],
+    "lamp": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_floor"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "garden": 0.7,
+    "outdoor": 0.7,
+    "cute": 0.5,
+    "forest": 0.4,
+    "glow": 0.3,
+    "pastel": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE89A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "subcategory": "floor_lamps",
+  "styles": [
+    "fantasy",
+    "whimsical",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "lamp",
+    "standing lamp",
+    "fairytale",
+    "pixie"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "garden_light"
+  }
+}

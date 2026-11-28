@@ -1,0 +1,81 @@
+{
+  "id": "planter_box_desert",
+  "name": "Desert Planter Box",
+  "family": "planter_box",
+  "category": "plants",
+  "footprint": [
+    4.0,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "box",
+    "leaves",
+    "blooms"
+  ],
+  "defaultColors": {
+    "box": "#6E9B5A",
+    "leaves": "#4E8F44",
+    "blooms": "#F0D9B5"
+  },
+  "materialOptions": {
+    "box": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "leaves": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "blooms": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "plants": 1.0,
+    "summer": 0.7,
+    "garden": 0.6,
+    "rustic": 0.6,
+    "nature": 0.5,
+    "outdoor": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "subcategory": "planters",
+  "styles": [
+    "boho",
+    "rustic"
+  ],
+  "searchTerms": [
+    "window box",
+    "flower box"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "planter_box"
+  }
+}

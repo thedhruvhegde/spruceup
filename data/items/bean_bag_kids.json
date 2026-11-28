@@ -54,6 +54,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "lounge_seats",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "chill",
+    "lounger",
+    "seat",
+    "children",
+    "playroom"
+  ],
+  "collection": "Sleepover Club",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bean_bag"

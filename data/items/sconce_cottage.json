@@ -1,0 +1,90 @@
+{
+  "id": "sconce_cottage",
+  "name": "Cottage Sconce",
+  "family": "sconce",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "plate",
+    "arm",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "plate": "#6A4E3A",
+    "arm": "#7F9A6A",
+    "shade": "#FFFAF2",
+    "bulb": "#FFD9A8"
+  },
+  "materialOptions": {
+    "plate": [
+      "metal",
+      "wood"
+    ],
+    "arm": [
+      "metal"
+    ],
+    "shade": [
+      "glass",
+      "fabric",
+      "metal"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "cozy": 0.6,
+    "floral": 0.6,
+    "vintage": 0.6,
+    "garden": 0.3
+  },
+  "light": {
+    "kind": "spot",
+    "defaultColor": "#FFD9A8",
+    "defaultBrightness": 1.0,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_lights",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "light",
+    "wall lamp",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "sconce"
+  }
+}

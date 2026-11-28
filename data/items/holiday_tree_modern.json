@@ -77,6 +77,16 @@
   "cost": {
     "coins": 200
   },
+  "subcategory": "tall_plants",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "plant",
+    "palm"
+  ],
+  "collection": "Urban Loft",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "holiday_tree"

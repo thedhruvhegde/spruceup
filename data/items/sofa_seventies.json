@@ -94,6 +94,17 @@
   "cost": {
     "coins": 200
   },
+  "subcategory": "sofas",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "couch",
+    "settee",
+    "loveseat",
+    "70s"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "sofa_box"

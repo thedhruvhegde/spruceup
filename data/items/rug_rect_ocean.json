@@ -52,6 +52,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "rugs",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "carpet",
+    "runner",
+    "sea",
+    "nautical"
+  ],
+  "collection": "Coral Reef",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "rug_rect"

@@ -1,0 +1,73 @@
+{
+  "id": "shutters_rustic",
+  "name": "Rustic Shutters",
+  "family": "shutters",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "louvres"
+  ],
+  "defaultColors": {
+    "frame": "#A0703F",
+    "louvres": "#EBDCC0"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "louvres": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "rustic": 1.0,
+    "wood": 0.7,
+    "cozy": 0.4,
+    "vintage": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "shutters",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "window",
+    "louvre"
+  ],
+  "collection": "Barn Loft",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "shutters"
+  }
+}

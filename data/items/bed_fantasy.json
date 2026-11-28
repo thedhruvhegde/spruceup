@@ -107,6 +107,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "beds",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "magic"
+  ],
+  "collection": "Enchanted Keep",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bed"

@@ -52,6 +52,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "throws",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "blanket",
+    "quilt",
+    "christmas",
+    "snow"
+  ],
+  "collection": "Snow Day",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "throw"

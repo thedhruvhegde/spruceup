@@ -107,7 +107,10 @@ function Materials.ensureVariants(): number
 	return created
 end
 
-function Materials.apply(part: BasePart, choice: any)
+-- Applies material, variant, transparency and reflectance. Returns the resolved
+-- choice so callers can colour glass with MaterialMap.glassColor (wave 3: the
+-- MaterialChoice.glass look from data/materials.json "glass").
+function Materials.apply(part: BasePart, choice: any): MaterialMap.Resolved
 	if not ensured then
 		Materials.ensureVariants()
 	end
@@ -120,8 +123,19 @@ function Materials.apply(part: BasePart, choice: any)
 	end
 	local base = part:GetAttribute("BaseTransparency")
 	local baseAlpha = if type(base) == "number" then base else 0
-	part.Transparency = math.max(baseAlpha, r.transparency)
-	part.Reflectance = if r.material == "metal" then 0.08 else 0
+	if r.glass and choice and choice.glass then
+		part.Transparency = r.transparency -- an explicit glass look wins (mirror is opaque)
+	else
+		part.Transparency = math.max(baseAlpha, r.transparency)
+	end
+	if r.glass then
+		part.Reflectance = r.reflectance or 0
+		part:SetAttribute("Glass", r.glass)
+	else
+		part.Reflectance = if r.material == "metal" then 0.08 else 0
+		part:SetAttribute("Glass", nil)
+	end
+	return r
 end
 
 return Materials

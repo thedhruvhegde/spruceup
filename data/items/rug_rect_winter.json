@@ -53,6 +53,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "rugs",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "runner",
+    "christmas"
+  ],
+  "collection": "Holiday Hearth",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "rug_rect"

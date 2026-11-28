@@ -90,6 +90,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "chests",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "trunk",
+    "box",
+    "storage",
+    "sea",
+    "nautical"
+  ],
+  "collection": "Coral Reef",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "treasure_chest"

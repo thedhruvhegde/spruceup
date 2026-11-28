@@ -62,6 +62,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "clocks",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "time",
+    "watch"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "clock_tall"

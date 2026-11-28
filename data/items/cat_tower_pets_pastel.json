@@ -1,0 +1,81 @@
+{
+  "id": "cat_tower_pets_pastel",
+  "name": "Pawsome Cat Tower (Pastel)",
+  "family": "cat_tower",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "posts",
+    "platforms",
+    "toy"
+  ],
+  "defaultColors": {
+    "posts": "#FFF5FB",
+    "platforms": "#FF7EB6",
+    "toy": "#FFD166"
+  },
+  "materialOptions": {
+    "posts": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "platforms": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "toy": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pet",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "pets": 1.0,
+    "cute": 0.6,
+    "cozy": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "dreamy_bedroom"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "cat_tower_pets",
+  "subcategory": "pets",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "pet",
+    "dog"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "cat_tower"
+  }
+}

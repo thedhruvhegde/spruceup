@@ -84,6 +84,18 @@
   "cost": {
     "coins": 100
   },
+  "subcategory": "chests",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "trunk",
+    "box",
+    "storage",
+    "haunted"
+  ],
+  "collection": "Creaky Manor",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "toy_chest"

@@ -1,0 +1,73 @@
+{
+  "id": "wind_chimes_boho",
+  "name": "Boho Wind Chimes",
+  "family": "wind_chimes",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "top",
+    "tubes"
+  ],
+  "defaultColors": {
+    "top": "#5C3B28",
+    "tubes": "#F8EFE2"
+  },
+  "materialOptions": {
+    "top": [
+      "metal",
+      "wood"
+    ],
+    "tubes": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [],
+  "themeTags": {
+    "boho": 1.0,
+    "outdoor": 0.6,
+    "cozy": 0.4,
+    "zen": 0.4,
+    "music": 0.3,
+    "plants": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "outdoor",
+  "styles": [
+    "boho",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "garden",
+    "patio",
+    "yard",
+    "bohemian",
+    "rattan"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wind_chimes"
+  }
+}

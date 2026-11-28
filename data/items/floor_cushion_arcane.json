@@ -54,6 +54,18 @@
   "cost": {
     "coins": 50
   },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "pillow",
+    "throw pillow",
+    "wizard",
+    "magic"
+  ],
+  "collection": "Moonlight Library",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "floor_cushion"

@@ -1,0 +1,83 @@
+{
+  "id": "led_panel_eighties",
+  "name": "Radical LED Panel",
+  "family": "led_panel",
+  "category": "lighting",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "panel"
+  ],
+  "defaultColors": {
+    "frame": "#2A2A4A",
+    "panel": "#FF5FA8"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "panel": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "eighties": 1.0,
+    "retro": 0.8,
+    "glow": 0.6,
+    "tech": 0.6,
+    "colorful": 0.5,
+    "neon": 0.3
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#FF5FA8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_lights",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "sconce",
+    "light",
+    "wall lamp",
+    "80s",
+    "synthwave"
+  ],
+  "collection": "Arcade Weekend",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "led_panel"
+  }
+}

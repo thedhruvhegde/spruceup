@@ -1,0 +1,75 @@
+{
+  "id": "ball_pit_rainbow",
+  "name": "Rainbow Ball Pit",
+  "family": "ball_pit",
+  "category": "props",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "tub",
+    "balls"
+  ],
+  "defaultColors": {
+    "tub": "#F25C54",
+    "balls": "#06D6A0"
+  },
+  "materialOptions": {
+    "tub": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "balls": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "colorful": 1.0,
+    "kids": 0.9,
+    "toys": 0.7,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "toys",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids",
+    "bright"
+  ],
+  "collection": "Rainbow Bright",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "ball_pit"
+  }
+}

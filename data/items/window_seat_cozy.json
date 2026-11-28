@@ -1,0 +1,104 @@
+{
+  "id": "window_seat_cozy",
+  "name": "Cozy Window Seat",
+  "family": "window_seat",
+  "category": "seating",
+  "footprint": [
+    5.0,
+    2.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "cushion",
+    "pillows"
+  ],
+  "defaultColors": {
+    "base": "#C98B5A",
+    "cushion": "#E9D3B4",
+    "pillows": "#B5523B"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cushion": [
+      "fabric",
+      "leather"
+    ],
+    "pillows": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat_left",
+      "offset": [
+        -1.25,
+        1.06,
+        0.2
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    },
+    {
+      "name": "seat_right",
+      "offset": [
+        1.25,
+        1.06,
+        0.2
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "cozy": 1.0,
+    "soft": 0.6,
+    "warm": 0.5,
+    "books": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "benches",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "bench"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "window_seat"
+  }
+}

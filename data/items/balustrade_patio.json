@@ -1,0 +1,76 @@
+{
+  "id": "balustrade_patio",
+  "name": "Patio Balustrade",
+  "family": "balustrade",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    1.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rail",
+    "balusters"
+  ],
+  "defaultColors": {
+    "rail": "#4F7F6A",
+    "balusters": "#FBF7EE"
+  },
+  "materialOptions": {
+    "rail": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "balusters": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "classic": 0.5,
+    "garden": 0.5,
+    "stone": 0.4,
+    "summer": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "railings",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "rail",
+    "banister",
+    "railing",
+    "outdoor",
+    "terrace"
+  ],
+  "collection": "Rooftop Terrace",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "balustrade"
+  }
+}

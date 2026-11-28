@@ -1,0 +1,131 @@
+{
+  "id": "dresser_boho",
+  "name": "Boho Dresser",
+  "family": "dresser",
+  "category": "storage",
+  "footprint": [
+    4.0,
+    2.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "body",
+    "drawers",
+    "handles"
+  ],
+  "defaultColors": {
+    "body": "#C27A4E",
+    "drawers": "#F8EFE2",
+    "handles": "#7E9A6A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "drawers": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.0,
+        3.5,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        1.5
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.0,
+        3.5,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "tags": [
+    "storage",
+    "table_surface"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "cozy": 0.4,
+    "plants": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 12
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "dressers",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "drawers",
+    "cabinet",
+    "closet",
+    "bohemian",
+    "rattan"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "dresser"
+  }
+}

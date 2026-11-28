@@ -1,0 +1,104 @@
+{
+  "id": "curio_shelf_pirate",
+  "name": "Pirate Curio Shelf",
+  "family": "curio_shelf",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    1.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "back",
+    "curios"
+  ],
+  "defaultColors": {
+    "frame": "#7A4E2A",
+    "back": "#F0E2C0",
+    "curios": "#B8322F"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "back": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "curios": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf",
+      "offset": [
+        0,
+        3.0,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "shelf",
+    "wall_art"
+  ],
+  "themeTags": {
+    "pirate": 1.0,
+    "treasure": 0.5,
+    "vintage": 0.4,
+    "ocean": 0.3,
+    "rustic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_shelves",
+  "styles": [
+    "fantasy",
+    "coastal"
+  ],
+  "searchTerms": [
+    "ledge",
+    "rack",
+    "ship",
+    "treasure"
+  ],
+  "collection": "Pirate Cove",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "curio_shelf"
+  }
+}

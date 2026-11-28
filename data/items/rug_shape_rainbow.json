@@ -1,0 +1,74 @@
+{
+  "id": "rug_shape_rainbow",
+  "name": "Rainbow Rug",
+  "family": "rug_shape",
+  "category": "rugs",
+  "footprint": [
+    5.0,
+    4.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#F25C54",
+    "border": "#06D6A0"
+  },
+  "materialOptions": {
+    "field": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "border": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "colorful": 1.0,
+    "rug": 1.0,
+    "kids": 0.5,
+    "cute": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 50
+  },
+  "cost": {
+    "coins": 50
+  },
+  "subcategory": "round_rugs",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "bright"
+  ],
+  "collection": "Rainbow Bright",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_shape"
+  }
+}

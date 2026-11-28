@@ -1,0 +1,76 @@
+{
+  "id": "curtain_cafe_spring",
+  "name": "Blossom Café Curtain",
+  "family": "curtain_cafe",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric"
+  ],
+  "defaultColors": {
+    "rod": "#6E8B4E",
+    "fabric": "#F2A7B5"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "spring": 1.0,
+    "floral": 0.5,
+    "garden": 0.4,
+    "kitchen": 0.4,
+    "pastel": 0.4,
+    "soft": 0.3,
+    "vintage": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "seasonal",
+    "nature"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind"
+  ],
+  "collection": "Blossom Garden",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "curtain_cafe"
+  }
+}

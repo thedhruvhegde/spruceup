@@ -1,0 +1,51 @@
+{
+  "id": "haunted_greenhouse",
+  "title": "A Haunted Greenhouse",
+  "blurb": "Gnarled trees, creepy terrariums and whispering vines.",
+  "family": "spooky",
+  "requiredTags": {
+    "spooky": 1.0,
+    "plants": 0.7,
+    "gothic": 0.4
+  },
+  "bonusTags": {
+    "nature": 0.3,
+    "glass": 0.3
+  },
+  "offThemeTags": {
+    "candy": -0.5,
+    "sports": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        80,
+        130
+      ],
+      [
+        270,
+        300
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.1,
+      0.35
+    ],
+    "warmth": [
+      0.25,
+      0.6
+    ]
+  },
+  "difficulty": 3,
+  "template": "greenhouse",
+  "twists": [
+    "three_plants",
+    "go_green"
+  ]
+}

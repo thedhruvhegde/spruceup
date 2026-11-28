@@ -57,6 +57,17 @@
   "cost": {
     "coins": 200
   },
+  "subcategory": "wall_art",
+  "styles": [
+    "boho",
+    "rustic"
+  ],
+  "searchTerms": [
+    "picture",
+    "art"
+  ],
+  "collection": "Desert Sun",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "frame"

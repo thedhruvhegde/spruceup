@@ -1,0 +1,87 @@
+{
+  "id": "candle_jar_autumn",
+  "name": "Spiced Jar Candle",
+  "family": "candle_jar",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "jar",
+    "wax",
+    "flame"
+  ],
+  "defaultColors": {
+    "jar": "#F4E2C8",
+    "wax": "#C4622D",
+    "flame": "#FFAE5A"
+  },
+  "materialOptions": {
+    "jar": [
+      "glass"
+    ],
+    "wax": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "flame": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "candle",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "autumn": 1.0,
+    "candlelight": 1.0,
+    "cozy": 0.5,
+    "rustic": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "candles",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "flame",
+    "lantern"
+  ],
+  "collection": "Harvest Moon",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "candle_jar"
+  }
+}

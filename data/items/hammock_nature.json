@@ -78,6 +78,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "lounge_seats",
+  "styles": [
+    "nature",
+    "rustic"
+  ],
+  "searchTerms": [
+    "chill",
+    "lounger",
+    "seat"
+  ],
+  "collection": "Mossy Woodland",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "hammock"

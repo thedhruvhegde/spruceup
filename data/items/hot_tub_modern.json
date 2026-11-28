@@ -1,0 +1,80 @@
+{
+  "id": "hot_tub_modern",
+  "name": "Sleek Hot Tub",
+  "family": "hot_tub",
+  "category": "kitchen_bath",
+  "footprint": [
+    6.0,
+    6.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "shell",
+    "water",
+    "trim"
+  ],
+  "defaultColors": {
+    "shell": "#E8E4DE",
+    "water": "#B9B4AC",
+    "trim": "#2F6F73"
+  },
+  "materialOptions": {
+    "shell": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "water": [
+      "glass"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "bath",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "bath": 1.0,
+    "modern": 1.0,
+    "outdoor": 0.6,
+    "minimal": 0.5,
+    "luxury": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "bath",
+  "styles": [
+    "modern",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "hot_tub"
+  }
+}

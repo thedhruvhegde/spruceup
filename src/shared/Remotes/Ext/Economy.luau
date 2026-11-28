@@ -57,6 +57,24 @@ local defs: { [string]: any } = {
 		schema = Guard.struct({ itemId = Guard.id, on = Guard.boolean() }),
 		notes = "itemId must exist in the catalog. List capped (economy.json profile.maxFavourites).",
 	},
+	SaveInventoryLayout = {
+		kind = "Function",
+		direction = "ClientToServer",
+		phases = ALL_PHASES,
+		payload = '{ hotbar: {itemId|""} (9), folders: {{name, items:{itemId}}} (<=8, <=60 each) } -> OpResult',
+		rate = { capacity = 4, refillPerSecond = 0.5 },
+		schema = Guard.struct({
+			hotbar = Guard.array(Guard.string(64, "^[a-z0-9_]*$"), 9),
+			folders = Guard.array(
+				Guard.struct({
+					name = Guard.string(24),
+					items = Guard.array(Guard.id, 60),
+				}),
+				8
+			),
+		}),
+		notes = "Client debounces. Unknown item ids are dropped server-side; folder names are filtered before being shown to anyone (they never are: own-profile only).",
+	},
 	AddSwatch = {
 		kind = "Function",
 		direction = "ClientToServer",

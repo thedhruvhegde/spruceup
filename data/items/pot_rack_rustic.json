@@ -1,0 +1,72 @@
+{
+  "id": "pot_rack_rustic",
+  "name": "Rustic Pot Rack",
+  "family": "pot_rack",
+  "category": "kitchen_bath",
+  "footprint": [
+    4.0,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rack",
+    "pots"
+  ],
+  "defaultColors": {
+    "rack": "#4A3222",
+    "pots": "#A0703F"
+  },
+  "materialOptions": {
+    "rack": [
+      "metal",
+      "wood"
+    ],
+    "pots": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "appliance"
+  ],
+  "themeTags": {
+    "kitchen": 1.0,
+    "rustic": 1.0,
+    "wood": 0.7,
+    "cozy": 0.4,
+    "metal": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "kitchenware",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "coffee"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pot_rack"
+  }
+}

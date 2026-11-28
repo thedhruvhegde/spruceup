@@ -151,6 +151,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "display_cases",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "cabinet",
+    "showcase",
+    "shelf"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "trophy_case"

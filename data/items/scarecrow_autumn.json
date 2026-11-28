@@ -1,0 +1,79 @@
+{
+  "id": "scarecrow_autumn",
+  "name": "Harvest Scarecrow",
+  "family": "scarecrow",
+  "category": "props",
+  "footprint": [
+    2.0,
+    1.0
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "hat",
+    "straw"
+  ],
+  "defaultColors": {
+    "body": "#C4622D",
+    "hat": "#4E3420",
+    "straw": "#8E3B2A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "hat": [
+      "metal",
+      "wood"
+    ],
+    "straw": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "autumn": 1.0,
+    "cozy": 0.5,
+    "rustic": 0.5,
+    "halloween": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "seasonal_decor",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "holiday",
+    "decoration",
+    "festive"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "scarecrow"
+  }
+}

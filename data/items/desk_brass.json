@@ -1,0 +1,142 @@
+{
+  "id": "desk_brass",
+  "name": "Inventor's Desk",
+  "family": "desk",
+  "category": "tables",
+  "footprint": [
+    4.5,
+    2.5
+  ],
+  "height": 2.75,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "top",
+    "body",
+    "legs",
+    "handles"
+  ],
+  "defaultColors": {
+    "top": "#8A6A3A",
+    "body": "#8A6A3A",
+    "legs": "#3A2E24",
+    "handles": "#B5652E"
+  },
+  "materialOptions": {
+    "top": [
+      "wood",
+      "metal",
+      "glass",
+      "plastic"
+    ],
+    "body": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.12,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.12,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "desk"
+  ],
+  "themeTags": {
+    "study": 1.0,
+    "vintage": 0.7,
+    "gold": 0.6,
+    "industrial": 0.6,
+    "clock": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 125
+  },
+  "cost": {
+    "coins": 125
+  },
+  "subcategory": "desks",
+  "styles": [
+    "industrial",
+    "vintage"
+  ],
+  "searchTerms": [
+    "workstation",
+    "table",
+    "study",
+    "steampunk",
+    "clockwork"
+  ],
+  "collection": "Clockwork Workshop",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "desk"
+  }
+}

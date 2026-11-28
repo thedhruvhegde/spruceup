@@ -53,6 +53,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "seasonal_decor",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "holiday",
+    "decoration",
+    "festive",
+    "christmas",
+    "snow"
+  ],
+  "collection": "Snow Day",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "gift"

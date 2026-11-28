@@ -1,0 +1,80 @@
+{
+  "id": "cat_tower_pets",
+  "name": "Pawsome Cat Tower",
+  "family": "cat_tower",
+  "category": "props",
+  "footprint": [
+    2.5,
+    2.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "posts",
+    "platforms",
+    "toy"
+  ],
+  "defaultColors": {
+    "posts": "#FFF8EE",
+    "platforms": "#D9925B",
+    "toy": "#5B8FC4"
+  },
+  "materialOptions": {
+    "posts": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "platforms": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "toy": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pet",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "pets": 1.0,
+    "cute": 0.6,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pets",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "pet",
+    "dog"
+  ],
+  "collection": "Pet Paradise",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "cat_tower"
+  }
+}

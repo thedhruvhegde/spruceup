@@ -1,0 +1,83 @@
+{
+  "id": "speaker_tower_eighties",
+  "name": "Radical Speaker",
+  "family": "speaker_tower",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "cabinet",
+    "cones",
+    "grille"
+  ],
+  "defaultColors": {
+    "cabinet": "#2A2A4A",
+    "cones": "#2BC4B6",
+    "grille": "#FFDE59"
+  },
+  "materialOptions": {
+    "cabinet": [
+      "metal",
+      "wood"
+    ],
+    "cones": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "grille": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item"
+  ],
+  "themeTags": {
+    "eighties": 1.0,
+    "music": 0.8,
+    "retro": 0.8,
+    "colorful": 0.5,
+    "tech": 0.4,
+    "neon": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "music",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "80s",
+    "synthwave"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "speaker_tower"
+  }
+}

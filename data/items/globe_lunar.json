@@ -1,0 +1,74 @@
+{
+  "id": "globe_lunar",
+  "name": "Moon Globe",
+  "family": "globe",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "sphere"
+  ],
+  "defaultColors": {
+    "stand": "#1C1F38",
+    "sphere": "#3A3F6E"
+  },
+  "materialOptions": {
+    "stand": [
+      "wood",
+      "metal"
+    ],
+    "sphere": [
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "globe": 1.0,
+    "space": 0.7,
+    "glow": 0.5,
+    "study": 0.5,
+    "sleep": 0.4,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "hobby",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "hobby",
+    "craft",
+    "science",
+    "night"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "globe"
+  }
+}

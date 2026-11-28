@@ -163,6 +163,12 @@ local function now(): number
 	return Workspace:GetServerTimeNow()
 end
 
+-- placedAt is stored to the millisecond (Room/Codec keeps ms), so the live
+-- state and every encoded copy agree exactly
+local function nowMs(): number
+	return math.floor(Workspace:GetServerTimeNow() * 1000 + 0.5) / 1000
+end
+
 local function getFolder(): Folder
 	if roomsFolder == nil or roomsFolder.Parent == nil then
 		local f = Workspace:FindFirstChild("Rooms")
@@ -221,13 +227,30 @@ local function ownsFor(participant: any): (string) -> boolean
 	end
 end
 
+-- Material / wood-finish unlocks (Economy:canUseMaterial). Fails open only when
+-- the Economy service is absent (Studio without data), never on a "false" answer.
+local function materialAllowed(participant: any, choice: any): boolean
+	if choice == nil or not isPlayer(participant) then
+		return true
+	end
+	local economy = tryService("Economy")
+	if economy == nil or type(economy.canUseMaterial) ~= "function" then
+		return true
+	end
+	local ok, allowed = pcall(economy.canUseMaterial, economy, participant, choice)
+	return ok and allowed == true
+end
+
 local function depsFor(rec: Rec, actor: any?): any
 	return {
 		catalog = catalog(),
 		template = templateOf(rec),
 		limits = limits(),
 		owns = ownsFor(actor or rec.participant),
-		now = now,
+		canUseMaterial = function(choice: any): boolean
+			return materialAllowed(actor or rec.participant, choice)
+		end,
+		now = nowMs,
 	}
 end
 
@@ -245,20 +268,6 @@ local function economyCall(participant: any, method: string, ...: any)
 			end
 		end
 	end)
-end
-
--- Material / wood-finish unlocks (Economy:canUseMaterial). Fails open only when
--- the Economy service is absent (Studio without data), never on a "false" answer.
-local function materialAllowed(participant: any, choice: any): boolean
-	if choice == nil or not isPlayer(participant) then
-		return true
-	end
-	local economy = tryService("Economy")
-	if economy == nil or type(economy.canUseMaterial) ~= "function" then
-		return true
-	end
-	local ok, allowed = pcall(economy.canUseMaterial, economy, participant, choice)
-	return ok and allowed == true
 end
 
 -- Wave 2 perks (data/economy.json). Fails closed, except that "multi_select" is
@@ -1116,6 +1125,27 @@ function Room:Init()
 		end
 		return itemOp(player, function(rec)
 			return Commands.fineTransform(req, depsFor(rec, player))
+		end)
+	end)
+	Net.handle("ReplaceItem", function(player: Player, req: any)
+		local cmd: any = nil
+		return itemOp(player, function(rec)
+			cmd = Commands.replaceItem(req, depsFor(rec, player))
+			return cmd
+		end, function(_rec, res)
+			res.uids = { req.uid } -- the item keeps its uid
+			res.removed = if cmd and #cmd.removed > 0 then table.clone(cmd.removed) else nil
+			economyCall(player, "noteRecent", req.itemId)
+		end)
+	end)
+	Net.handle("CopyStyle", function(player: Player, req: any)
+		local cmd: any = nil
+		return itemOp(player, function(rec)
+			cmd = Commands.copyStyle(req, depsFor(rec, player))
+			return cmd
+		end, function(_rec, res)
+			res.uids = if cmd then table.clone(cmd.uids) else nil
+			economyCall(player, "questEvent", "item_recolored")
 		end)
 	end)
 	Net.handle("TweakLayout", function(player: Player, tweaks: any)

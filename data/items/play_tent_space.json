@@ -1,0 +1,79 @@
+{
+  "id": "play_tent_space",
+  "name": "Rocket Play Tent",
+  "family": "play_tent",
+  "category": "props",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "canvas",
+    "flag"
+  ],
+  "defaultColors": {
+    "frame": "#12162E",
+    "canvas": "#232B5A",
+    "flag": "#FFD25A"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "canvas": [
+      "fabric"
+    ],
+    "flag": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "space": 1.0,
+    "kids": 0.8,
+    "scifi": 0.6,
+    "toys": 0.6,
+    "glow": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "subcategory": "toys",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "toy",
+    "kids",
+    "galaxy",
+    "stars"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "play_tent"
+  }
+}

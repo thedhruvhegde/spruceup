@@ -1,0 +1,88 @@
+--!strict
+local F = require("../placement/Fixtures")
+local Commands = require("../../../src/shared/Room/Commands")
+local State = require("../../../src/shared/Room/State")
+local Restyle = require("../../../src/shared/Input/Restyle")
+
+return function(T)
+	local function deps(): any
+		return { catalog = F.catalog, template = F.templates.square_small, limits = F.limits }
+	end
+	local function place(room: any, id: string, x: number, z: number, o: any?): number
+		local ok, reason, uid = Commands.place(F.req(id, x, z, o), deps()).apply(room)
+		assert(ok, reason)
+		return uid :: number
+	end
+
+	T.describe("Input.Restyle", function()
+		T.it("replace keeps the spot and matching colours", function()
+			local room = F.room()
+			local a = place(room, "crate", 10, 10, { rotation = 1 })
+			room.items[a].colors.body = "#123456"
+			local cmd = Restyle.replace({ uid = a, itemId = "lamp" }, deps())
+			T.expect((cmd.apply(room))).toBe(true)
+			local it = room.items[a]
+			T.expect(it.itemId).toBe("lamp")
+			T.expect(it.cell.x).toBe(10)
+			T.expect(it.rotation).toBe(1)
+			T.expect(it.colors.body).toBe("#123456")
+			T.expect(room.lightCount).toBe(1)
+			T.expect(it.light ~= nil).toBe(true)
+			cmd.revert(room)
+			T.expect(room.items[a].itemId).toBe("crate")
+			T.expect(room.lightCount).toBe(0)
+		end)
+		T.it("replace fails atomically when the new item does not fit", function()
+			local room = F.room()
+			local a = place(room, "crate", 10, 10)
+			place(room, "crate", 14, 10)
+			local before = State.clone(room)
+			local ok = Restyle.replace({ uid = a, itemId = "sofa" }, deps()).apply(room)
+			T.expect(ok).toBe(false)
+			T.expect(State.equal(before, room)).toBe(true)
+		end)
+		T.it("replace drops mounted children without a matching mount point", function()
+			local room = F.room()
+			local sofa = place(room, "sofa", 4, 6)
+			place(room, "pillow", 0, 0, { surface = "mount", parentUid = sofa, mountPoint = "seat_left" })
+			local cmd = Restyle.replace({ uid = sofa, itemId = "desk" }, deps())
+			T.expect((cmd.apply(room))).toBe(true)
+			T.expect(room.itemCount).toBe(1)
+			cmd.revert(room)
+			T.expect(room.itemCount).toBe(2)
+		end)
+		T.it("replace rejects unknown items and no-ops", function()
+			local room = F.room()
+			local a = place(room, "crate", 10, 10)
+			T.expect(select(2, Restyle.replace({ uid = a, itemId = "nope" }, deps()).apply(room)))
+				.toBe("unknown_item")
+			T.expect(select(2, Restyle.replace({ uid = a, itemId = "crate" }, deps()).apply(room)))
+				.toBe("empty_op")
+			T.expect(select(2, Restyle.replace({ uid = 99, itemId = "lamp" }, deps()).apply(room)))
+				.toBe("unknown_uid")
+		end)
+		T.it("copyStyle copies matching slots and allowed materials", function()
+			local room = F.room()
+			local a = place(room, "crate", 2, 2)
+			local b = place(room, "crate", 10, 2)
+			local s = place(room, "sofa", 10, 20)
+			room.items[a].colors.body = "#ABCDEF"
+			room.items[a].materials.body = { material = "metal" }
+			local cmd = Restyle.copyStyle({ fromUid = a, toUids = { b, s } }, deps())
+			T.expect((cmd.apply(room))).toBe(true)
+			T.expect(room.items[b].colors.body).toBe("#ABCDEF")
+			T.expect(room.items[b].materials.body.material).toBe("metal")
+			T.expect(room.items[s].colors.body).toBe(nil) -- sofa has no body slot
+			cmd.revert(room)
+			T.expect(room.items[b].colors.body).toBe(nil)
+		end)
+		T.it("copyStyle with nothing to copy reports no_match", function()
+			local room = F.room()
+			local a = place(room, "crate", 2, 2)
+			local s = place(room, "sofa", 10, 20)
+			room.items[a].colors.body = "#ABCDEF"
+			T.expect(select(2, Restyle.copyStyle({ fromUid = a, toUids = { s } }, deps()).apply(room)))
+				.toBe("no_match")
+		end)
+	end)
+end

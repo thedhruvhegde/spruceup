@@ -64,6 +64,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "columns",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "pillar",
+    "post"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "column"

@@ -82,6 +82,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kitchen",
+  "styles": [
+    "whimsical"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "appliance",
+    "cook",
+    "cake",
+    "sweet"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "stove"

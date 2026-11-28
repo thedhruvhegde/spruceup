@@ -115,6 +115,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kitchenware",
+  "styles": [
+    "whimsical"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "coffee",
+    "rack",
+    "cake",
+    "sweet"
+  ],
+  "collection": "Sugar Bakery",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bakery_display"

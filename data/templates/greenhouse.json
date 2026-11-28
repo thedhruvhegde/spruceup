@@ -43,5 +43,24 @@
     "ceilingHeight": [18, 26],
     "maxWindows": 2,
     "doorMovable": true
-  }
+  },
+  "skylights": [
+    {
+      "x": 12,
+      "z": 12,
+      "width": 8,
+      "depth": 8,
+      "finish": {
+        "style": "skylight",
+        "glass": "clear",
+        "frameColor": "#2F4F3F"
+      }
+    },
+    {
+      "x": 28,
+      "z": 12,
+      "width": 8,
+      "depth": 8
+    }
+  ]
 }

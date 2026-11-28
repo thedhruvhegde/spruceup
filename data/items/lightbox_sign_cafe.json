@@ -1,0 +1,92 @@
+{
+  "id": "lightbox_sign_cafe",
+  "name": "Menu Lightbox",
+  "family": "lightbox_sign",
+  "category": "lighting",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "face",
+    "letters"
+  ],
+  "defaultColors": {
+    "frame": "#3B2A20",
+    "face": "#FFC98A",
+    "letters": "#8A5A3C"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "face": [
+      "neon",
+      "glass"
+    ],
+    "letters": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall",
+    "wall_art",
+    "sign"
+  ],
+  "themeTags": {
+    "coffee": 1.0,
+    "cozy": 0.5,
+    "glow": 0.5,
+    "kitchen": 0.3,
+    "retro": 0.3
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#FFC98A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "neon_signs",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "neon",
+    "sign",
+    "glow",
+    "coffee",
+    "café"
+  ],
+  "collection": "Corner Café",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "lightbox_sign"
+  }
+}

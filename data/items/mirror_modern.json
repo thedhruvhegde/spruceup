@@ -54,6 +54,14 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "mirrors",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "looking glass"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "mirror"

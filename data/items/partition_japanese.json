@@ -52,6 +52,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "dividers",
+  "styles": [
+    "japanese",
+    "minimal"
+  ],
+  "searchTerms": [
+    "wall",
+    "partition",
+    "zen",
+    "tatami"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "partition"

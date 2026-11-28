@@ -54,6 +54,18 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "sports",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "gym",
+    "sport",
+    "fitness",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "trophy"

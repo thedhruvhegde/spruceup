@@ -78,6 +78,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tall_plants",
+  "styles": [
+    "whimsical",
+    "playful"
+  ],
+  "searchTerms": [
+    "plant",
+    "palm",
+    "sweet",
+    "sugar"
+  ],
+  "collection": "Gumdrop Land",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "holiday_tree"

@@ -60,6 +60,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tall_plants",
+  "styles": [
+    "scifi",
+    "retro"
+  ],
+  "searchTerms": [
+    "tree",
+    "plant",
+    "cyberpunk",
+    "glow"
+  ],
+  "collection": "Cyber Den",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "plant_tall"

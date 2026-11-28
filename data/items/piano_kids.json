@@ -93,6 +93,18 @@
   "cost": {
     "coins": 275
   },
+  "subcategory": "music",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "piano"

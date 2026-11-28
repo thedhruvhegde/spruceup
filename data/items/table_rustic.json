@@ -106,6 +106,15 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "dining_tables",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "kitchen table"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "table"

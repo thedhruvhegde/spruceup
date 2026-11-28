@@ -54,6 +54,17 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "cushion",
+    "throw pillow",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "pillow"

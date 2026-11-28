@@ -53,6 +53,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "wall_art",
+  "styles": [
+    "scifi",
+    "spooky"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "evil",
+    "lair"
+  ],
+  "collection": "Evil Lair HQ",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "monitor_wall"

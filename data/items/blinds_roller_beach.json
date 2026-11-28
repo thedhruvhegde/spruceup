@@ -1,0 +1,75 @@
+{
+  "id": "blinds_roller_beach",
+  "name": "Beachy Roller Blind",
+  "family": "blinds_roller",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "roller",
+    "shade"
+  ],
+  "defaultColors": {
+    "roller": "#8A6B4A",
+    "shade": "#F1DDB0"
+  },
+  "materialOptions": {
+    "roller": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "summer": 0.6,
+    "minimal": 0.4,
+    "tropical": 0.4,
+    "modern": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Surf Shack",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "blinds_roller"
+  }
+}

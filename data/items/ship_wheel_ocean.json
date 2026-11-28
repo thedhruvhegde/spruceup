@@ -54,6 +54,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "wall_art",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "sea"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "ship_wheel"

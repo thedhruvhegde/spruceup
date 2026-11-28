@@ -56,6 +56,19 @@
   "cost": {
     "coins": 275
   },
+  "subcategory": "lounge_seats",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "chill",
+    "lounger",
+    "seat",
+    "galaxy",
+    "stars"
+  ],
+  "collection": "Cosmic Voyage",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bean_bag"

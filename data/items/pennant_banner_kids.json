@@ -1,0 +1,80 @@
+{
+  "id": "pennant_banner_kids",
+  "name": "Party Bunting",
+  "family": "pennant_banner",
+  "category": "wall_decor",
+  "footprint": [
+    6.0,
+    0.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "string",
+    "flags",
+    "flags_alt"
+  ],
+  "defaultColors": {
+    "string": "#2D5D7B",
+    "flags": "#F25C54",
+    "flags_alt": "#3FA7D6"
+  },
+  "materialOptions": {
+    "string": [
+      "metal",
+      "wood"
+    ],
+    "flags": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "flags_alt": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "colorful": 0.8,
+    "festive": 0.7,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "banners",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "hanging",
+    "flag",
+    "banner",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pennant_banner"
+  }
+}

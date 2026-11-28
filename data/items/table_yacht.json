@@ -106,6 +106,16 @@
   "cost": {
     "coins": 225
   },
+  "subcategory": "dining_tables",
+  "styles": [
+    "luxury",
+    "coastal"
+  ],
+  "searchTerms": [
+    "kitchen table"
+  ],
+  "collection": "Yacht Club",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "table"

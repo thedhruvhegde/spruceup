@@ -154,6 +154,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "display_cases",
+  "styles": [
+    "scifi",
+    "spooky"
+  ],
+  "searchTerms": [
+    "cabinet",
+    "showcase",
+    "shelf",
+    "evil",
+    "lair"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "trophy_case"

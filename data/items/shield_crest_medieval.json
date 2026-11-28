@@ -1,0 +1,74 @@
+{
+  "id": "shield_crest_medieval",
+  "name": "Castle Crest Shield",
+  "family": "shield_crest",
+  "category": "wall_decor",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "shield",
+    "crest"
+  ],
+  "defaultColors": {
+    "shield": "#8A8478",
+    "crest": "#7A2E35"
+  },
+  "materialOptions": {
+    "shield": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "crest": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "medieval": 1.0,
+    "fantasy": 0.4,
+    "stone": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "fantasy",
+    "classic"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "knight"
+  ],
+  "collection": "Knight's Hall",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "shield_crest"
+  }
+}

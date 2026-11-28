@@ -47,6 +47,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curios",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity",
+    "haunted",
+    "creepy"
+  ],
+  "collection": "Creaky Manor",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bones"

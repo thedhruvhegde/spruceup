@@ -1,0 +1,78 @@
+{
+  "id": "gallery_grid_art",
+  "name": "Studio Gallery Wall",
+  "family": "gallery_grid",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frames",
+    "prints",
+    "mats"
+  ],
+  "defaultColors": {
+    "frames": "#3E7CB1",
+    "prints": "#E8E2D6",
+    "mats": "#FFFFFF"
+  },
+  "materialOptions": {
+    "frames": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "prints": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "mats": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "art": 1.0,
+    "colorful": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "playful",
+    "modern"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "gallery_grid"
+  }
+}

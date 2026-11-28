@@ -1,0 +1,55 @@
+{
+  "id": "bakery_on_the_moon",
+  "title": "A Bakery on the Moon",
+  "blurb": "Crater cakes, moon lamps and low-gravity sprinkles.",
+  "family": "weird",
+  "requiredTags": {
+    "pastry": 1.0,
+    "space": 0.7,
+    "glow": 0.4
+  },
+  "bonusTags": {
+    "cute": 0.3,
+    "kitchen": 0.3
+  },
+  "offThemeTags": {
+    "rustic": -0.4,
+    "spooky": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        230,
+        260
+      ],
+      [
+        330,
+        350
+      ],
+      [
+        45,
+        60
+      ]
+    ],
+    "saturation": [
+      0.25,
+      0.7
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.4,
+      0.75
+    ],
+    "warmth": [
+      0.3,
+      0.6
+    ]
+  },
+  "difficulty": 3,
+  "template": "split_level",
+  "twists": [
+    "moon_glow",
+    "bake_sale"
+  ]
+}

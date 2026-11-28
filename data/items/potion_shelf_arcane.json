@@ -139,6 +139,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "display_cases",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "cabinet",
+    "showcase",
+    "wizard",
+    "magic"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "potion_shelf"

@@ -63,6 +63,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curios",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "sculpture_abstract"

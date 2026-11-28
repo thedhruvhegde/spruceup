@@ -81,6 +81,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "armchairs",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "chair",
+    "recliner",
+    "seat",
+    "magic"
+  ],
+  "collection": "Enchanted Keep",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "throne"

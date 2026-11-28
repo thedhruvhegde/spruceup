@@ -1,0 +1,89 @@
+{
+  "id": "candle_jar_boho",
+  "name": "Boho Jar Candle",
+  "family": "candle_jar",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "jar",
+    "wax",
+    "flame"
+  ],
+  "defaultColors": {
+    "jar": "#F8EFE2",
+    "wax": "#C27A4E",
+    "flame": "#FFC27A"
+  },
+  "materialOptions": {
+    "jar": [
+      "glass"
+    ],
+    "wax": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "flame": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "candle",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "candlelight": 1.0,
+    "cozy": 0.5,
+    "plants": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "subcategory": "candles",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "flame",
+    "lantern",
+    "bohemian",
+    "rattan"
+  ],
+  "collection": "Boho Bungalow",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "candle_jar"
+  }
+}

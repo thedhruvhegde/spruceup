@@ -1,0 +1,86 @@
+{
+  "id": "candle_jar_cozy",
+  "name": "Cozy Jar Candle",
+  "family": "candle_jar",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "jar",
+    "wax",
+    "flame"
+  ],
+  "defaultColors": {
+    "jar": "#F3E6C8",
+    "wax": "#C98B5A",
+    "flame": "#FFB25A"
+  },
+  "materialOptions": {
+    "jar": [
+      "glass"
+    ],
+    "wax": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "flame": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "candle",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "candlelight": 1.0,
+    "cozy": 1.0,
+    "soft": 0.5,
+    "warm": 0.5
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "candles",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "flame",
+    "lantern"
+  ],
+  "collection": "Rainy Sunday",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "candle_jar"
+  }
+}

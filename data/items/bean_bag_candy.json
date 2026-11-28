@@ -54,6 +54,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "lounge_seats",
+  "styles": [
+    "whimsical",
+    "playful"
+  ],
+  "searchTerms": [
+    "chill",
+    "lounger",
+    "seat",
+    "sweet",
+    "sugar"
+  ],
+  "collection": "Gumdrop Land",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bean_bag"

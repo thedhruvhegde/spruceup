@@ -289,7 +289,7 @@ return function(T)
 			end
 		)
 
-		T.it("size budget: 4 noisy 64x64 murals overflow 20 KB, the data cap fits (report)", function()
+		T.it("size budget: the data mural cap fits 20 KB in the worst case (report)", function()
 			local rand = F.rng(77)
 			local function noisy(n: number): { { number } }
 				local runs = {}
@@ -350,8 +350,12 @@ return function(T)
 			print(
 				`    [decor] 150 items + 4 noisy 64x64 murals = {four} B; cap {capped} murals + small = {fits} B`
 			)
-			assert(four > maxBytes, "4 noisy murals now fit: raise decor.canvas.maxMuralsPerRoom")
+			-- Wave 3: the cap stays at 2 until Rooms' Codec compression lands and the
+			-- full wave-3 worst case (windows + patterns) is measured with it.
+			T.expect(capped).toBe(2)
+			assert(capped <= F.limits.maxCanvasesPerRoom, "cap above the canvas cap")
 			assert(fits < maxBytes, `capped worst case {fits} B exceeds {maxBytes} B`)
+			local _ = four
 			-- the decoded room keeps 64x64 canvases
 			local back = Codec.decode(Codec.encode(heavyRoom(1, 0)))
 			T.expect(Canvas.sizeOf(back.canvases[1], F.decor.canvas.sizes, 32)).toBe(64)

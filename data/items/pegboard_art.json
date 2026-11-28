@@ -58,6 +58,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "wall_shelves",
+  "styles": [
+    "playful",
+    "modern"
+  ],
+  "searchTerms": [
+    "shelf",
+    "ledge",
+    "rack"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "pegboard"

@@ -61,6 +61,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "wall_lights",
+  "styles": [
+    "scifi",
+    "modern"
+  ],
+  "searchTerms": [
+    "sconce",
+    "light",
+    "wall lamp",
+    "future",
+    "space"
+  ],
+  "collection": "Starfleet Quarters",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "light_strip"

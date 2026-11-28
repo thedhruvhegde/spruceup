@@ -56,6 +56,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "lounge_seats",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "chill",
+    "lounger",
+    "seat",
+    "80s",
+    "synthwave"
+  ],
+  "collection": "Arcade Weekend",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bean_bag"

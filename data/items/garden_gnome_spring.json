@@ -1,0 +1,83 @@
+{
+  "id": "garden_gnome_spring",
+  "name": "Blossom Garden Gnome",
+  "family": "garden_gnome",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "hat",
+    "beard"
+  ],
+  "defaultColors": {
+    "body": "#F2A7B5",
+    "hat": "#F7D774",
+    "beard": "#FFF5F0"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "hat": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "beard": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "spring": 1.0,
+    "garden": 0.8,
+    "outdoor": 0.6,
+    "cute": 0.5,
+    "floral": 0.5,
+    "pastel": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "outdoor",
+  "styles": [
+    "seasonal",
+    "nature",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "patio",
+    "yard"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "garden_gnome"
+  }
+}

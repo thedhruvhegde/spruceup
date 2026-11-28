@@ -59,6 +59,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "banners",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "hanging",
+    "flag",
+    "banner",
+    "70s"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "tapestry"

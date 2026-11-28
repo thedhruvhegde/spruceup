@@ -61,6 +61,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "food",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "snack",
+    "treat",
+    "food",
+    "coffee"
+  ],
+  "collection": "Espresso Bar",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "cake_stand"

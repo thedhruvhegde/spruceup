@@ -1,0 +1,81 @@
+{
+  "id": "globe_lamp_lunar",
+  "name": "Moon Globe Lamp",
+  "family": "globe_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "globe"
+  ],
+  "defaultColors": {
+    "base": "#1C1F38",
+    "globe": "#FFF3C2"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "globe": [
+      "glass",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "space": 0.7,
+    "glow": 0.5,
+    "sleep": 0.4,
+    "cozy": 0.3,
+    "modern": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFF3C2",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "table_lamps",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "light",
+    "night light",
+    "night"
+  ],
+  "collection": "Moonbeam Dreams",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "globe_lamp"
+  }
+}

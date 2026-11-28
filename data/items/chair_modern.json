@@ -66,6 +66,15 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "chairs",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "seat"
+  ],
+  "collection": "Urban Loft",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "chair"

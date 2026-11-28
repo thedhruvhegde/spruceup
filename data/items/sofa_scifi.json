@@ -94,6 +94,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "sofas",
+  "styles": [
+    "scifi",
+    "modern"
+  ],
+  "searchTerms": [
+    "couch",
+    "settee",
+    "loveseat",
+    "future",
+    "space"
+  ],
+  "collection": "Starfleet Quarters",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "sofa_box"

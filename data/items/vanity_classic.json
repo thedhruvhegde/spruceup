@@ -94,6 +94,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "bath",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "spa"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "vanity"

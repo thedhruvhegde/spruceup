@@ -1,0 +1,83 @@
+{
+  "id": "pergola_spring",
+  "name": "Blossom Pergola",
+  "family": "pergola",
+  "category": "structure",
+  "footprint": [
+    8.0,
+    8.0
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "posts",
+    "slats",
+    "vines"
+  ],
+  "defaultColors": {
+    "posts": "#F2A7B5",
+    "slats": "#6E8B4E",
+    "vines": "#F7D774"
+  },
+  "materialOptions": {
+    "posts": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "slats": [
+      "metal",
+      "wood"
+    ],
+    "vines": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "spring": 1.0,
+    "garden": 0.8,
+    "floral": 0.5,
+    "pastel": 0.4,
+    "wood": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 2
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "beams",
+  "styles": [
+    "seasonal",
+    "nature",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "beam",
+    "rafter"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pergola"
+  }
+}

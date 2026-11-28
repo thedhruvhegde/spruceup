@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "notes": "Window styles, frame dimensions and treatments (Decor). Glass looks live in data/materials.json -> glass (Art) and are resolved through Catalog/MaterialMap.",
+  "styles": [
+    { "id": "classic", "name": "Classic", "cols": 2, "rows": 2 },
+    { "id": "grid", "name": "Grid", "paneStuds": 0.9, "maxCols": 5, "maxRows": 5 },
+    { "id": "arched", "name": "Arched", "archSegments": 5, "cols": 2 },
+    { "id": "round", "name": "Porthole" },
+    { "id": "bay", "name": "Bay", "depthStuds": 1.2, "depthFraction": 0.3 },
+    { "id": "french", "name": "French", "rows": 3 },
+    { "id": "stained", "name": "Stained Glass", "cols": 3, "rows": 3 },
+    { "id": "shuttered", "name": "Shuttered", "cols": 2, "rows": 2, "shutterFraction": 0.5 },
+    { "id": "slim_modern", "name": "Slim Modern", "frameScale": 0.4 },
+    { "id": "gothic", "name": "Gothic", "archSegments": 5 },
+    { "id": "skylight", "name": "Skylight", "cols": 2, "rows": 1, "ceilingOnly": true }
+  ],
+  "glassTypes": ["clear", "frosted", "tinted", "stained", "rippled", "mirror", "smoked", "rainbow"],
+  "treatments": ["none", "curtains", "blinds", "shutters", "valance"],
+  "frame": {
+    "thicknessStuds": 0.2,
+    "maxThicknessFraction": 0.15,
+    "minThicknessStuds": 0.06,
+    "mullionStuds": 0.08,
+    "leadStuds": 0.05,
+    "depthFraction": 0.8,
+    "glassDepthStuds": 0.05,
+    "sillDepthStuds": 0.35,
+    "sillHeightStuds": 0.12
+  },
+  "treatment": {
+    "overhangStuds": 0.4,
+    "rodRiseStuds": 0.3,
+    "rodDiameterStuds": 0.1,
+    "fabricDepthStuds": 0.08,
+    "gapStuds": 0.12,
+    "curtainFraction": 0.32,
+    "slatStuds": 0.35,
+    "maxSlats": 8,
+    "blindsCover": 0.6,
+    "shutterCover": 0.55,
+    "valanceFraction": 0.2
+  },
+  "stainedColors": ["#C23B6E", "#3D63DD", "#F7D046", "#2E9E5B", "#8E5BD9", "#F28C28"],
+  "defaults": {
+    "window": { "style": "classic", "glass": "clear", "frameColor": "#F2EEE6", "treatment": "none" },
+    "skylight": { "style": "skylight", "glass": "clear", "frameColor": "#F2EEE6", "treatment": "none" },
+    "treatmentColor": "#E8D8C0",
+    "tint": "#8FB8D8"
+  },
+  "maxPartsPerWindow": 40
+}

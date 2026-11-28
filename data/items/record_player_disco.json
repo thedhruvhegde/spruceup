@@ -60,6 +60,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "music",
+  "styles": [
+    "retro",
+    "vintage"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "dance",
+    "roller"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "record_player"

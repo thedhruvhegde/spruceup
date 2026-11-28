@@ -69,6 +69,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "bath",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "sink"

@@ -109,6 +109,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kitchen",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "appliance",
+    "cook"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "counter"

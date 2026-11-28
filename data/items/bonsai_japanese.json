@@ -59,6 +59,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "japanese",
+    "minimal"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "pot",
+    "tatami"
+  ],
+  "collection": "Tea House",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bonsai"

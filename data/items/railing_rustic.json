@@ -51,6 +51,15 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "railings",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "banister"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "railing"

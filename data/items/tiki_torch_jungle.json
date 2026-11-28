@@ -1,0 +1,91 @@
+{
+  "id": "tiki_torch_jungle",
+  "name": "Jungle Tiki Torch",
+  "family": "tiki_torch",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pole",
+    "cup",
+    "flame"
+  ],
+  "defaultColors": {
+    "pole": "#3F7F4A",
+    "cup": "#E8A33A",
+    "flame": "#FFE08A"
+  },
+  "materialOptions": {
+    "pole": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cup": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "flame": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_floor"
+  ],
+  "themeTags": {
+    "tropical": 1.0,
+    "fire": 0.6,
+    "plants": 0.6,
+    "nature": 0.5,
+    "outdoor": 0.5
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFB25A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "floor_lamps",
+  "styles": [
+    "nature",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "lamp",
+    "light",
+    "standing lamp",
+    "tropical",
+    "rainforest"
+  ],
+  "collection": "Jungle Canopy",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "tiki_torch"
+  }
+}

@@ -112,6 +112,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "dressers",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "drawers",
+    "cabinet",
+    "closet"
+  ],
+  "collection": "Grand Library",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "dresser"

@@ -1,0 +1,80 @@
+{
+  "id": "rope_light_patio",
+  "name": "Patio Rope Light",
+  "family": "rope_light",
+  "category": "lighting",
+  "footprint": [
+    6.0,
+    0.5
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rope",
+    "glow"
+  ],
+  "defaultColors": {
+    "rope": "#FBF7EE",
+    "glow": "#FFD98A"
+  },
+  "materialOptions": {
+    "rope": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "glow": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "glow": 0.7,
+    "garden": 0.5,
+    "summer": 0.4
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#FFD98A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_lights",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "sconce",
+    "wall lamp",
+    "outdoor",
+    "terrace"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "rope_light"
+  }
+}

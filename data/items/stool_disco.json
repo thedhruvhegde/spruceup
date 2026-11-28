@@ -54,6 +54,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "stools_poufs",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "footstool",
+    "seat",
+    "hassock",
+    "dance"
+  ],
+  "collection": "Roller Disco",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "stool"

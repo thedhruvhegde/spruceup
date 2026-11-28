@@ -51,6 +51,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "rugs",
+  "styles": [
+    "boho",
+    "rustic"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "runner"
+  ],
+  "collection": "Desert Sun",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "rug_rect"

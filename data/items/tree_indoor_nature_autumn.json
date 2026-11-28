@@ -61,6 +61,17 @@
     "coins": 0
   },
   "variantOf": "tree_indoor_nature",
+  "subcategory": "tall_plants",
+  "styles": [
+    "nature",
+    "rustic"
+  ],
+  "searchTerms": [
+    "tree",
+    "plant",
+    "palm"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "tree_indoor"

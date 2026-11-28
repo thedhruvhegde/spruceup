@@ -1,0 +1,81 @@
+{
+  "id": "pottery_wheel_desert",
+  "name": "Desert Pottery Wheel",
+  "family": "pottery_wheel",
+  "category": "props",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "wheel",
+    "clay"
+  ],
+  "defaultColors": {
+    "base": "#7A4E2E",
+    "wheel": "#FBF1E0",
+    "clay": "#D9A066"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "wheel": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "clay": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "crafts": 1.0,
+    "summer": 0.7,
+    "art": 0.6,
+    "rustic": 0.6,
+    "nature": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "hobby",
+  "styles": [
+    "boho",
+    "rustic"
+  ],
+  "searchTerms": [
+    "hobby",
+    "craft",
+    "science"
+  ],
+  "collection": "Desert Sun",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pottery_wheel"
+  }
+}

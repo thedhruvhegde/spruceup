@@ -1,0 +1,80 @@
+{
+  "id": "sports_rack_kids",
+  "name": "Playful Sports Rack",
+  "family": "sports_rack",
+  "category": "props",
+  "footprint": [
+    3.0,
+    1.5
+  ],
+  "height": 4.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rack",
+    "balls",
+    "bats"
+  ],
+  "defaultColors": {
+    "rack": "#2D5D7B",
+    "balls": "#F25C54",
+    "bats": "#3FA7D6"
+  },
+  "materialOptions": {
+    "rack": [
+      "metal",
+      "wood"
+    ],
+    "balls": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bats": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "storage"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "sports": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 200
+  },
+  "cost": {
+    "coins": 200
+  },
+  "subcategory": "sports",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "gym",
+    "fitness",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "sports_rack"
+  }
+}

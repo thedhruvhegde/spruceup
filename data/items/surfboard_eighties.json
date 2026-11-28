@@ -55,6 +55,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "sports",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "gym",
+    "sport",
+    "fitness",
+    "80s",
+    "synthwave"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "surfboard"

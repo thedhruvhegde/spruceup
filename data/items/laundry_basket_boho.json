@@ -1,0 +1,76 @@
+{
+  "id": "laundry_basket_boho",
+  "name": "Boho Laundry Basket",
+  "family": "laundry_basket",
+  "category": "kitchen_bath",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "basket",
+    "laundry"
+  ],
+  "defaultColors": {
+    "basket": "#C27A4E",
+    "laundry": "#EBD9C1"
+  },
+  "materialOptions": {
+    "basket": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "laundry": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "storage"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "bath": 0.5,
+    "cozy": 0.4,
+    "plants": 0.3,
+    "soft": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "subcategory": "bath",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa",
+    "bohemian",
+    "rattan"
+  ],
+  "collection": "Rattan Retreat",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "laundry_basket"
+  }
+}

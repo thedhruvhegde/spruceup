@@ -60,6 +60,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "wall_shelves",
+  "styles": [
+    "scifi",
+    "playful"
+  ],
+  "searchTerms": [
+    "shelf",
+    "ledge",
+    "rack",
+    "robot",
+    "droid"
+  ],
+  "collection": "Robot Workshop",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "pegboard"

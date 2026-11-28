@@ -165,6 +165,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "bookshelves",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "bookcase",
+    "shelves",
+    "library",
+    "galaxy"
+  ],
+  "collection": "Cosmic Voyage",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bookshelf"

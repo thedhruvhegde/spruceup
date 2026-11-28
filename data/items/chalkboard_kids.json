@@ -1,0 +1,73 @@
+{
+  "id": "chalkboard_kids",
+  "name": "Playful Chalkboard",
+  "family": "chalkboard",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "board"
+  ],
+  "defaultColors": {
+    "frame": "#F25C54",
+    "board": "#2D5D7B"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "board": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "colorful": 0.8,
+    "study": 0.6,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "boards",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "noticeboard",
+    "memo",
+    "children",
+    "playroom"
+  ],
+  "collection": "Playroom Pals",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "chalkboard"
+  }
+}

@@ -54,6 +54,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "seasonal_decor",
+  "styles": [
+    "seasonal",
+    "spooky"
+  ],
+  "searchTerms": [
+    "holiday",
+    "decoration",
+    "festive",
+    "pumpkin",
+    "trick or treat"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "pumpkin_stack"

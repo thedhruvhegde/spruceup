@@ -61,6 +61,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curios",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "sculpture_abstract"

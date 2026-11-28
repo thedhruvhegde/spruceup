@@ -67,6 +67,19 @@
   "cost": {
     "coins": 275
   },
+  "subcategory": "chairs",
+  "styles": [
+    "scifi",
+    "playful"
+  ],
+  "searchTerms": [
+    "seat",
+    "dining chair",
+    "robot",
+    "droid"
+  ],
+  "collection": "Robot Workshop",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "chair"

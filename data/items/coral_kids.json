@@ -54,6 +54,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "aquatic_plants",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "reef",
+    "sea",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "coral"

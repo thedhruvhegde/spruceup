@@ -1,0 +1,82 @@
+{
+  "id": "moon_lamp_kids",
+  "name": "Sleepy Moon Lamp",
+  "family": "moon_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "moon"
+  ],
+  "defaultColors": {
+    "stand": "#2D5D7B",
+    "moon": "#FFE08A"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "moon": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "colorful": 0.8,
+    "glow": 0.7,
+    "space": 0.7,
+    "cute": 0.4,
+    "sleep": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE08A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 50
+  },
+  "cost": {
+    "coins": 50
+  },
+  "subcategory": "table_lamps",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "light",
+    "night light",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "moon_lamp"
+  }
+}

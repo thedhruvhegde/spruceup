@@ -1,0 +1,71 @@
+{
+  "id": "wall_planter_modern",
+  "name": "Sleek Wall Planter",
+  "family": "wall_planter",
+  "category": "plants",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#2F6F73",
+    "leaves": "#5E9B4A"
+  },
+  "materialOptions": {
+    "pot": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "leaves": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "plants": 1.0,
+    "minimal": 0.5,
+    "nature": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "hanging_plants",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "vine",
+    "hanging"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_planter"
+  }
+}

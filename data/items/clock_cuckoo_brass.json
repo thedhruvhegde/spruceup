@@ -1,0 +1,82 @@
+{
+  "id": "clock_cuckoo_brass",
+  "name": "Clockwork Cuckoo Clock",
+  "family": "clock_cuckoo",
+  "category": "wall_decor",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "house",
+    "face",
+    "roof"
+  ],
+  "defaultColors": {
+    "house": "#8A6A3A",
+    "face": "#EFE3CC",
+    "roof": "#3A2E24"
+  },
+  "materialOptions": {
+    "house": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "face": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "roof": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "clock",
+    "wall_art"
+  ],
+  "themeTags": {
+    "clock": 1.0,
+    "vintage": 0.7,
+    "gold": 0.6,
+    "industrial": 0.6
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 100
+  },
+  "cost": {
+    "coins": 100
+  },
+  "subcategory": "clocks",
+  "styles": [
+    "industrial",
+    "vintage"
+  ],
+  "searchTerms": [
+    "time",
+    "watch",
+    "steampunk"
+  ],
+  "collection": "Clockwork Workshop",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "clock_cuckoo"
+  }
+}

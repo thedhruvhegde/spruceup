@@ -69,6 +69,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "table_lamps",
+  "styles": [
+    "minimal",
+    "modern"
+  ],
+  "searchTerms": [
+    "light",
+    "night light"
+  ],
+  "collection": "Quiet Room",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "table_lamp"

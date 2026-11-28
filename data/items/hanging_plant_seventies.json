@@ -60,6 +60,17 @@
   "cost": {
     "coins": 250
   },
+  "subcategory": "hanging_plants",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "vine",
+    "hanging",
+    "70s"
+  ],
+  "collection": "Shag Lounge",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "hanging_plant"

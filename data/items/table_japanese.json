@@ -107,6 +107,19 @@
   "cost": {
     "coins": 125
   },
+  "subcategory": "dining_tables",
+  "styles": [
+    "japanese",
+    "minimal"
+  ],
+  "searchTerms": [
+    "dining",
+    "kitchen table",
+    "zen",
+    "tatami"
+  ],
+  "collection": "Tea House",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "table"

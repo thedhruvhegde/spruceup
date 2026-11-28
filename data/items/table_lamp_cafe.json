@@ -68,6 +68,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "table_lamps",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "light",
+    "night light",
+    "coffee"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "table_lamp"

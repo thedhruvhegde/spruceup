@@ -1,0 +1,84 @@
+{
+  "id": "tripod_lamp_art",
+  "name": "Studio Tripod Lamp",
+  "family": "tripod_lamp",
+  "category": "lighting",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "legs",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "legs": "#5A4632",
+    "shade": "#E8E2D6",
+    "bulb": "#FFF0D0"
+  },
+  "materialOptions": {
+    "legs": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulb": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_floor"
+  ],
+  "themeTags": {
+    "art": 1.0,
+    "colorful": 0.4,
+    "modern": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFF0D0",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "floor_lamps",
+  "styles": [
+    "playful",
+    "modern"
+  ],
+  "searchTerms": [
+    "light",
+    "standing lamp"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "tripod_lamp"
+  }
+}

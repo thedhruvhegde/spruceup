@@ -105,28 +105,20 @@ B.swing_chair = function(k: Kit)
 	k.cylZ("stand", 0, D / 2 - 0.2, 0, H - 0.35, 0.32)
 	k.ball("stand", 0, H - 0.35, D / 2 - 0.35, 0.46)
 	k.ball("stand", 0, H - 0.35, 0, 0.4)
-	local top = math.min(H * 0.55, 3.6)
-	k.cyl("stand", 0, 0, top, H - 0.5, 0.1)
-	-- pod basket: stacked rings with a raised back
-	local bd = math.min(m * 0.78, 2.8)
-	local y0 = math.max(0.6, top - 2.4)
-	k.cyl("basket", 0, -0.1, y0, y0 + 0.25, bd * 0.6)
-	k.cyl("basket", 0, -0.1, y0 + 0.25, y0 + 0.6, bd * 0.85)
-	k.cyl("basket", 0, -0.1, y0 + 0.6, y0 + 1.0, bd)
-	k.rbox(
-		"basket",
-		-bd / 2 + 0.05,
-		y0 + 0.8,
-		0.1,
-		bd / 2 - 0.05,
-		top,
-		bd / 2 - 0.15,
-		math.min(bd / 2 - 0.1, 0.9),
-		"z"
-	)
-	k.cyl("basket", 0, -0.1, top - 0.1, top, 0.5)
-	k.cyl("cushion", 0, -0.1, y0 + 1.0, y0 + 1.25, bd * 0.85)
-	k.ball("cushion", 0, y0 + 1.55, bd * 0.18, math.min(0.9, bd * 0.4))
+	-- a big egg pod: a bowl of stacked rings, a tall rounded back and a hood
+	local bd = math.min(m * 0.9, 3.2)
+	local podTop = H - 0.9
+	local y0 = math.max(0.55, podTop - bd * 1.45)
+	k.cyl("stand", 0, 0, podTop, H - 0.5, 0.1)
+	k.cyl("basket", 0, -0.05, y0, y0 + 0.2, bd * 0.45)
+	k.cyl("basket", 0, -0.05, y0 + 0.2, y0 + 0.45, bd * 0.75)
+	k.cyl("basket", 0, -0.05, y0 + 0.45, y0 + 0.9, bd * 0.95)
+	k.rbox("basket", -bd / 2 + 0.05, y0 + 0.6, 0.0, bd / 2 - 0.05, podTop, bd / 2 - 0.1, bd / 2 - 0.1, "z")
+	k.cyl("basket", 0, 0.1, podTop - 0.25, podTop, bd * 0.55)
+	-- weave bands
+	k.cyl("basket", 0, -0.05, y0 + 0.62, y0 + 0.7, bd * 0.97)
+	k.cyl("cushion", 0, -0.05, y0 + 0.9, y0 + 1.15, bd * 0.82)
+	k.rbox("cushion", -bd * 0.3, y0 + 1.1, bd * 0.05, bd * 0.3, y0 + 1.1 + bd * 0.45, bd * 0.3, 0.25, "z")
 end
 
 B.hammock = function(k: Kit)
@@ -139,40 +131,25 @@ B.hammock = function(k: Kit)
 		k.ball("stand", x, H - 0.25, 0, 0.42)
 	end
 	k.cylX("stand", -W / 2 + 0.25, W / 2 - 0.25, 0.16, 0, 0.26)
-	-- sagging net: segments following a catenary-ish curve
-	local n = 16
-	local x0, x1 = -W / 2 + 0.55, W / 2 - 0.55
-	local hi, lo = H - 0.6, math.max(1.0, H * 0.38)
+	-- the net: a smooth sagging sheet made of overlapping depth-wise rolls
+	local x0, x1 = -W / 2 + 0.9, W / 2 - 0.9
+	local hi, lo = H - 0.9, math.max(1.0, H * 0.4)
 	local nd = math.min(D - 0.4, 2.0)
-	for i = 0, n - 1 do
-		local t0, t1 = i / n, (i + 1) / n
-		local ya = lo + (hi - lo) * (2 * t0 - 1) ^ 2
-		local yb = lo + (hi - lo) * (2 * t1 - 1) ^ 2
-		k.box(
-			"net",
-			x0 + (x1 - x0) * t0 - 0.02,
-			math.min(ya, yb) - 0.12,
-			-nd / 2,
-			x0 + (x1 - x0) * t1 + 0.02,
-			math.max(ya, yb) + 0.06,
-			nd / 2
-		)
+	local n = 22
+	for i = 0, n do
+		local t = i / n
+		local y = lo + (hi - lo) * (2 * t - 1) ^ 2
+		k.cylZ("net", -nd / 2, nd / 2, x0 + (x1 - x0) * t, y, 0.3)
 	end
+	-- spreader bars and ropes to the posts
 	for _, sx in { -1, 1 } do
-		k.cylX(
-			"net",
-			math.min(sx * (W / 2 - 0.25), sx * (W / 2 - 0.6)),
-			math.max(sx * (W / 2 - 0.25), sx * (W / 2 - 0.6)),
-			hi + 0.05,
-			0,
-			0.12
-		)
+		local xe = sx * (W / 2 - 0.9)
+		k.cylZ("stand", -nd / 2 - 0.05, nd / 2 + 0.05, xe, hi + 0.05, 0.18)
+		k.cylX("net", math.min(xe, sx * (W / 2 - 0.3)), math.max(xe, sx * (W / 2 - 0.3)), hi + 0.25, 0, 0.1)
 	end
-	local py = lo + (hi - lo) * (2 * (2.5 / 16) - 1) ^ 2
-	for _, sz in { -1, 1 } do
-		k.cylX("net", x0, x1, hi - 0.1, sz * nd / 2, 0.1)
-	end
-	k.rbox("pillow", x0 + 0.2, py + 0.05, -nd / 2 + 0.15, x0 + 1.4, py + 0.55, nd / 2 - 0.15, 0.2, "z")
+	local pt = 0.12
+	local py = lo + (hi - lo) * (2 * pt - 1) ^ 2
+	k.rbox("pillow", x0 + 0.15, py, -nd / 2 + 0.2, x0 + 1.25, py + 0.6, nd / 2 - 0.2, 0.22, "z")
 end
 
 B.villain_chair = function(k: Kit)

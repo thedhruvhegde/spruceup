@@ -1,0 +1,55 @@
+{
+  "id": "fifties_kitchen",
+  "title": "A Fifties Kitchen",
+  "blurb": "Chrome stools, a jukebox and a checkerboard floor.",
+  "family": "retro",
+  "requiredTags": {
+    "kitchen": 1.0,
+    "retro": 0.7,
+    "chrome": 0.5
+  },
+  "bonusTags": {
+    "music": 0.3,
+    "pastry": 0.3
+  },
+  "offThemeTags": {
+    "gothic": -0.5,
+    "rustic": -0.3
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        340,
+        360
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        170,
+        200
+      ]
+    ],
+    "saturation": [
+      0.35,
+      0.8
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.6,
+      0.9
+    ],
+    "warmth": [
+      0.4,
+      0.75
+    ]
+  },
+  "difficulty": 2,
+  "template": "l_shape",
+  "twists": [
+    "kitchen_crew",
+    "red_alert"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "bird_bath_classic",
+  "name": "Classic Bird Bath",
+  "family": "bird_bath",
+  "category": "props",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bowl",
+    "pedestal"
+  ],
+  "defaultColors": {
+    "bowl": "#7A2E35",
+    "pedestal": "#F5EDE0"
+  },
+  "materialOptions": {
+    "bowl": [
+      "stone",
+      "marble",
+      "metal"
+    ],
+    "pedestal": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [],
+  "themeTags": {
+    "classic": 1.0,
+    "garden": 0.9,
+    "outdoor": 0.6,
+    "vintage": 0.5,
+    "stone": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 9
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "outdoor",
+  "styles": [
+    "classic",
+    "vintage",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "garden",
+    "patio",
+    "yard"
+  ],
+  "collection": "Grand Library",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "bird_bath"
+  }
+}

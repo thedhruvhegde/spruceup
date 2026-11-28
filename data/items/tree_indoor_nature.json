@@ -59,6 +59,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tall_plants",
+  "styles": [
+    "nature",
+    "rustic"
+  ],
+  "searchTerms": [
+    "tree",
+    "plant",
+    "palm"
+  ],
+  "collection": "Mossy Woodland",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "tree_indoor"

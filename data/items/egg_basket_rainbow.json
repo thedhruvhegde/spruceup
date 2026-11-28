@@ -1,0 +1,75 @@
+{
+  "id": "egg_basket_rainbow",
+  "name": "Rainbow Egg Basket",
+  "family": "egg_basket",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "basket",
+    "eggs"
+  ],
+  "defaultColors": {
+    "basket": "#F25C54",
+    "eggs": "#06D6A0"
+  },
+  "materialOptions": {
+    "basket": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "eggs": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "colorful": 1.0,
+    "spring": 1.0,
+    "pastel": 0.6,
+    "kids": 0.5,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "seasonal_decor",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "holiday",
+    "decoration",
+    "festive",
+    "bright"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "egg_basket"
+  }
+}

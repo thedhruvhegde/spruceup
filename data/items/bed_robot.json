@@ -107,6 +107,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "beds",
+  "styles": [
+    "scifi",
+    "playful"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "robot",
+    "droid"
+  ],
+  "collection": "Robot Workshop",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bed"

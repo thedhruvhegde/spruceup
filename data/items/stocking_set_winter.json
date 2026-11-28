@@ -1,0 +1,82 @@
+{
+  "id": "stocking_set_winter",
+  "name": "Holiday Stockings",
+  "family": "stocking_set",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "hooks",
+    "stockings",
+    "cuffs"
+  ],
+  "defaultColors": {
+    "hooks": "#3B2A22",
+    "stockings": "#B8322F",
+    "cuffs": "#FFFFFF"
+  },
+  "materialOptions": {
+    "hooks": [
+      "metal",
+      "wood"
+    ],
+    "stockings": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cuffs": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "holiday": 1.0,
+    "winter": 1.0,
+    "festive": 0.6,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "banners",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "hanging",
+    "flag",
+    "banner",
+    "christmas",
+    "snow"
+  ],
+  "collection": "Holiday Hearth",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "stocking_set"
+  }
+}

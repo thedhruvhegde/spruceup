@@ -62,6 +62,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "tall_plants",
+  "styles": [
+    "seasonal",
+    "nature"
+  ],
+  "searchTerms": [
+    "tree",
+    "plant",
+    "palm"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "tree_cone"

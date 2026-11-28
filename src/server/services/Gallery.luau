@@ -478,14 +478,15 @@ local function visit(player: Player, payload: any)
 	local nameHidden = not isOwn and isHidden(code, player.UserId, "room_name")
 	local canvasHidden = not isOwn and isHidden(code, player.UserId, "canvas")
 	local encoded = rec.e
-	if canvasHidden then
-		-- strip hidden drawings server-side; never trust the client to hide them
+	if not isOwn then
+		-- Visitors never get the author's id or timing data (QA W2-02), and hidden
+		-- drawings are stripped server-side; never trust the client to hide them.
 		local c = codec()
-		local stripped = c and GalleryRules.stripCanvases(rec.e, c)
-		if stripped == nil then
+		local visitorCopy = c and GalleryRules.forVisitor(rec.e, c, canvasHidden)
+		if visitorCopy == nil then
 			return { ok = false, reason = "unavailable" }
 		end
-		encoded = stripped
+		encoded = visitorCopy
 	end
 	local okL, liked = likeKV:get(`l_{code}_{player.UserId}`)
 	return {

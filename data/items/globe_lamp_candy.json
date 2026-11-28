@@ -1,0 +1,82 @@
+{
+  "id": "globe_lamp_candy",
+  "name": "Gumdrop Globe Lamp",
+  "family": "globe_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "globe"
+  ],
+  "defaultColors": {
+    "base": "#7A4E9A",
+    "globe": "#FF9AE0"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "globe": [
+      "glass",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "candy": 1.0,
+    "colorful": 0.6,
+    "glow": 0.5,
+    "cute": 0.4,
+    "modern": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FF9AE0",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "table_lamps",
+  "styles": [
+    "whimsical",
+    "playful"
+  ],
+  "searchTerms": [
+    "light",
+    "night light",
+    "sweet",
+    "sugar"
+  ],
+  "collection": "Gumdrop Land",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "globe_lamp"
+  }
+}

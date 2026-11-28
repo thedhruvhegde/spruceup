@@ -107,6 +107,16 @@
   "cost": {
     "coins": 200
   },
+  "subcategory": "beds",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress"
+  ],
+  "collection": "Urban Loft",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bed"

@@ -1,0 +1,81 @@
+{
+  "id": "map_wall_fantasy",
+  "name": "Realm Map",
+  "family": "map_wall",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "map",
+    "ink"
+  ],
+  "defaultColors": {
+    "frame": "#3A2A55",
+    "map": "#EDE3FF",
+    "ink": "#6A4C9C"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "map": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "ink": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "arcane": 0.4,
+    "study": 0.4,
+    "globe": 0.3,
+    "vintage": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "magic",
+    "enchanted"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "map_wall"
+  }
+}

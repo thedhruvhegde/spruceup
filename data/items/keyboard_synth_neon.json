@@ -1,0 +1,85 @@
+{
+  "id": "keyboard_synth_neon",
+  "name": "Neon Keyboard",
+  "family": "keyboard_synth",
+  "category": "props",
+  "footprint": [
+    4.0,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "body",
+    "keys"
+  ],
+  "defaultColors": {
+    "stand": "#15101F",
+    "body": "#2A2140",
+    "keys": "#8C7AE6"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "keys": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "music": 1.0,
+    "neon": 1.0,
+    "glow": 0.6,
+    "scifi": 0.4,
+    "eighties": 0.3,
+    "tech": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "music",
+  "styles": [
+    "scifi",
+    "retro"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "cyberpunk",
+    "glow"
+  ],
+  "collection": "Cyber Den",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "keyboard_synth"
+  }
+}

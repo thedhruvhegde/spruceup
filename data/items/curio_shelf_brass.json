@@ -1,0 +1,101 @@
+{
+  "id": "curio_shelf_brass",
+  "name": "Clockwork Curio Shelf",
+  "family": "curio_shelf",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    1.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "back",
+    "curios"
+  ],
+  "defaultColors": {
+    "frame": "#8A6A3A",
+    "back": "#EFE3CC",
+    "curios": "#B5652E"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "back": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "curios": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf",
+      "offset": [
+        0,
+        3.0,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "shelf",
+    "wall_art"
+  ],
+  "themeTags": {
+    "vintage": 0.7,
+    "gold": 0.6,
+    "industrial": 0.6,
+    "clock": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_shelves",
+  "styles": [
+    "industrial",
+    "vintage"
+  ],
+  "searchTerms": [
+    "ledge",
+    "rack",
+    "steampunk"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "curio_shelf"
+  }
+}

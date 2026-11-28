@@ -84,6 +84,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "side_tables",
+  "styles": [
+    "luxury",
+    "retro"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand",
+    "lounge",
+    "velvet"
+  ],
+  "collection": "Velvet Jazz Club",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "table_round"

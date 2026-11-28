@@ -1,0 +1,79 @@
+{
+  "id": "curtain_lunar",
+  "name": "Midnight Curtains",
+  "family": "curtain",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric",
+    "tieback"
+  ],
+  "defaultColors": {
+    "rod": "#1C1F38",
+    "fabric": "#3A3F6E",
+    "tieback": "#F2E3A0"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "fabric"
+    ],
+    "tieback": [
+      "fabric",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "space": 0.7,
+    "glow": 0.5,
+    "soft": 0.5,
+    "sleep": 0.4,
+    "cozy": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 75
+  },
+  "cost": {
+    "coins": 75
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind",
+    "moon"
+  ],
+  "collection": "Moonbeam Dreams",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "curtain"
+  }
+}

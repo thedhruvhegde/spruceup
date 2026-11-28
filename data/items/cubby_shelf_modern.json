@@ -1,0 +1,117 @@
+{
+  "id": "cubby_shelf_modern",
+  "name": "Sleek Cubby Shelf",
+  "family": "cubby_shelf",
+  "category": "storage",
+  "footprint": [
+    4.0,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "bins"
+  ],
+  "defaultColors": {
+    "frame": "#E8E4DE",
+    "bins": "#2F6F73"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bins": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.0,
+        3.0,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        1.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.0,
+        3.0,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "storage",
+    "table_surface"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "minimal": 0.5,
+    "kids": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "bookshelves",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "bookcase",
+    "shelves",
+    "library"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "cubby_shelf"
+  }
+}

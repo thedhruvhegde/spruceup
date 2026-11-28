@@ -112,6 +112,17 @@
   "cost": {
     "coins": 100
   },
+  "subcategory": "beds",
+  "styles": [
+    "japanese",
+    "minimal"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "tatami"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "canopy_bed"

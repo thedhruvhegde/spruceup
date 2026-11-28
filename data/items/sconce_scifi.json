@@ -71,6 +71,18 @@
   "cost": {
     "coins": 200
   },
+  "subcategory": "wall_lights",
+  "styles": [
+    "scifi",
+    "modern"
+  ],
+  "searchTerms": [
+    "sconce",
+    "wall lamp",
+    "future",
+    "space"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "sconce"

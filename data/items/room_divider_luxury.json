@@ -63,6 +63,18 @@
   "cost": {
     "coins": 225
   },
+  "subcategory": "dividers",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "screen",
+    "wall",
+    "partition",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "room_divider"

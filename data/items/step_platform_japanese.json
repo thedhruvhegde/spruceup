@@ -1,0 +1,72 @@
+{
+  "id": "step_platform_japanese",
+  "name": "Zen Step Platform",
+  "family": "step_platform",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "deck",
+    "edge"
+  ],
+  "defaultColors": {
+    "deck": "#C9A97A",
+    "edge": "#3E342C"
+  },
+  "materialOptions": {
+    "deck": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "edge": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "japanese": 1.0,
+    "zen": 0.7,
+    "minimal": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "platforms_stairs",
+  "styles": [
+    "japanese",
+    "minimal"
+  ],
+  "searchTerms": [
+    "stairs",
+    "steps",
+    "stage",
+    "tatami"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "step_platform"
+  }
+}

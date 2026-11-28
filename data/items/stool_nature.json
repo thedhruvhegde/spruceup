@@ -54,6 +54,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "stools_poufs",
+  "styles": [
+    "nature",
+    "rustic"
+  ],
+  "searchTerms": [
+    "footstool",
+    "seat",
+    "hassock"
+  ],
+  "collection": "Mossy Woodland",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "stool"

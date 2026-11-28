@@ -1,0 +1,74 @@
+{
+  "id": "skateboard_wall_beach",
+  "name": "Beachy Skateboard Rack",
+  "family": "skateboard_wall",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "deck",
+    "wheels"
+  ],
+  "defaultColors": {
+    "deck": "#F1DDB0",
+    "wheels": "#F28C6B"
+  },
+  "materialOptions": {
+    "deck": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "wheels": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "sports": 0.8,
+    "summer": 0.6,
+    "tropical": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "seaside",
+    "surf"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "skateboard_wall"
+  }
+}

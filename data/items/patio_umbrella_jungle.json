@@ -1,0 +1,79 @@
+{
+  "id": "patio_umbrella_jungle",
+  "name": "Jungle Patio Umbrella",
+  "family": "patio_umbrella",
+  "category": "props",
+  "footprint": [
+    5.0,
+    5.0
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pole",
+    "canopy",
+    "fringe"
+  ],
+  "defaultColors": {
+    "pole": "#2E3A24",
+    "canopy": "#3F7F4A",
+    "fringe": "#E8A33A"
+  },
+  "materialOptions": {
+    "pole": [
+      "metal",
+      "wood"
+    ],
+    "canopy": [
+      "fabric"
+    ],
+    "fringe": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "tropical": 1.0,
+    "plants": 0.6,
+    "summer": 0.6,
+    "nature": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "outdoor",
+  "styles": [
+    "nature",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "garden",
+    "yard",
+    "tropical",
+    "rainforest"
+  ],
+  "collection": "Jungle Canopy",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "patio_umbrella"
+  }
+}

@@ -63,6 +63,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curios",
+  "styles": [
+    "scifi",
+    "modern"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity",
+    "future",
+    "space"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "sculpture_abstract"

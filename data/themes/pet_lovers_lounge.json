@@ -1,0 +1,51 @@
+{
+  "id": "pet_lovers_lounge",
+  "title": "A Pet Lover's Lounge",
+  "blurb": "A cat tower, a cozy dog bed and paw-print rugs.",
+  "family": "cozy",
+  "requiredTags": {
+    "pets": 1.0,
+    "cozy": 0.7,
+    "soft": 0.5
+  },
+  "bonusTags": {
+    "cute": 0.3,
+    "plush": 0.3
+  },
+  "offThemeTags": {
+    "gothic": -0.4,
+    "villain": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        20,
+        45
+      ],
+      [
+        200,
+        220
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.65
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.5,
+      0.85
+    ],
+    "warmth": [
+      0.55,
+      0.9
+    ]
+  },
+  "difficulty": 1,
+  "template": "square_small",
+  "twists": [
+    "pet_pals",
+    "pillow_party"
+  ]
+}

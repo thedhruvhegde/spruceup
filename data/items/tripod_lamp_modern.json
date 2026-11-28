@@ -1,0 +1,82 @@
+{
+  "id": "tripod_lamp_modern",
+  "name": "Sleek Tripod Lamp",
+  "family": "tripod_lamp",
+  "category": "lighting",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "legs",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "legs": "#2E2E33",
+    "shade": "#E8E4DE",
+    "bulb": "#FFE2B8"
+  },
+  "materialOptions": {
+    "legs": [
+      "metal",
+      "wood"
+    ],
+    "shade": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulb": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_floor"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "minimal": 0.5
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE2B8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "floor_lamps",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "light",
+    "standing lamp"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "tripod_lamp"
+  }
+}

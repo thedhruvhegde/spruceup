@@ -1,0 +1,75 @@
+{
+  "id": "stool_chrome_diner",
+  "name": "Chrome Diner Stool",
+  "family": "stool",
+  "category": "seating",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "seat",
+    "legs"
+  ],
+  "defaultColors": {
+    "seat": "#7A2E35",
+    "legs": "#3D2A22"
+  },
+  "materialOptions": {
+    "seat": [
+      "wood",
+      "leather",
+      "plastic",
+      "metal"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "chrome": 0.9,
+    "retro": 0.8,
+    "kitchen": 0.5,
+    "vintage": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "stools_poufs",
+  "styles": [
+    "classic",
+    "vintage",
+    "retro"
+  ],
+  "searchTerms": [
+    "footstool",
+    "seat",
+    "hassock"
+  ],
+  "collection": "Grand Library",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "stool"
+  }
+}

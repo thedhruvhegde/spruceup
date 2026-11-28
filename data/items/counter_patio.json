@@ -1,0 +1,127 @@
+{
+  "id": "counter_patio",
+  "name": "Outdoor Kitchen Counter",
+  "family": "counter",
+  "category": "kitchen_bath",
+  "footprint": [
+    4.0,
+    2.5
+  ],
+  "height": 3.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "base",
+    "top",
+    "handles"
+  ],
+  "defaultColors": {
+    "base": "#4F7F6A",
+    "top": "#FBF7EE",
+    "handles": "#E07A4E"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "top": [
+      "marble",
+      "stone",
+      "wood",
+      "tile"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.0,
+        3.25,
+        0
+      ],
+      "accepts": [
+        "food",
+        "kitchen_item",
+        "plant_small",
+        "decor_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        2.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.0,
+        3.25,
+        0
+      ],
+      "accepts": [
+        "food",
+        "kitchen_item",
+        "plant_small",
+        "decor_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "appliance"
+  ],
+  "themeTags": {
+    "kitchen": 1.0,
+    "outdoor": 1.0,
+    "garden": 0.5,
+    "summer": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "kitchen",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "appliance",
+    "cook",
+    "terrace"
+  ],
+  "collection": "Backyard Bash",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "counter"
+  }
+}

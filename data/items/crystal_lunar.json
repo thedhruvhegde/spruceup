@@ -1,0 +1,74 @@
+{
+  "id": "crystal_lunar",
+  "name": "Moonstone Cluster",
+  "family": "crystal",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rock",
+    "crystals"
+  ],
+  "defaultColors": {
+    "rock": "#1C1F38",
+    "crystals": "#FFF3C2"
+  },
+  "materialOptions": {
+    "rock": [
+      "stone"
+    ],
+    "crystals": [
+      "glass",
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "crystal": 1.0,
+    "space": 0.7,
+    "arcane": 0.5,
+    "glow": 0.5,
+    "sleep": 0.4,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curios",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity",
+    "night"
+  ],
+  "collection": "Moonbeam Dreams",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "crystal"
+  }
+}

@@ -57,6 +57,18 @@
   "cost": {
     "coins": 275
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "houseplant",
+    "pot",
+    "haunted",
+    "creepy"
+  ],
+  "collection": "Haunted Hollow",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "plant_pot"

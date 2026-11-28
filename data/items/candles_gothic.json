@@ -60,6 +60,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "candles",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "flame",
+    "lantern",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "candle_cluster"

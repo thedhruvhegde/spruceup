@@ -76,6 +76,21 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "bath",
+  "styles": [
+    "spooky",
+    "luxury",
+    "vintage"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa",
+    "vampire",
+    "dark"
+  ],
+  "collection": "Midnight Cathedral",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "clawfoot_tub"

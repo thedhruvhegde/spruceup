@@ -134,4 +134,28 @@ function Gallery.stripCanvases(encoded: string, codec: CodecLike): string?
 	return out
 end
 
+-- Visitor copy of a saved room: no author id, no timing data (QA W2-02),
+-- optionally without canvases. Returns nil if the room can't be re-encoded.
+function Gallery.forVisitor(encoded: string, codec: CodecLike, stripCanvases: boolean): string?
+	local okDec, room = pcall(codec.decode, encoded)
+	if not okDec or type(room) ~= "table" then
+		return nil
+	end
+	room.ownerUserId = 0
+	room.submittedAt = nil
+	for _, it in room.items or {} do
+		if type(it) == "table" then
+			it.placedAt = 0
+		end
+	end
+	if stripCanvases then
+		room.canvases = {}
+	end
+	local okEnc, out = pcall(codec.encode, room)
+	if not okEnc or type(out) ~= "string" then
+		return nil
+	end
+	return out
+end
+
 return Gallery

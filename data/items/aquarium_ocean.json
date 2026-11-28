@@ -61,6 +61,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curios",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity",
+    "sea",
+    "nautical"
+  ],
+  "collection": "Coral Reef",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "aquarium"

@@ -53,6 +53,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "sports",
+  "styles": [
+    "spooky"
+  ],
+  "searchTerms": [
+    "gym",
+    "sport",
+    "fitness",
+    "haunted",
+    "creepy"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "dumbbell"

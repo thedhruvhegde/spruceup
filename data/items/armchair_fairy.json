@@ -82,6 +82,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "armchairs",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "recliner",
+    "seat",
+    "fairytale",
+    "pixie"
+  ],
+  "collection": "Fairy Ring",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "armchair"

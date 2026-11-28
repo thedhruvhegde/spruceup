@@ -1,0 +1,81 @@
+{
+  "id": "board_games_classic",
+  "name": "Classic Board Game Stack",
+  "family": "board_games",
+  "category": "props",
+  "footprint": [
+    2.0,
+    1.5
+  ],
+  "height": 0.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "box_a",
+    "box_b",
+    "box_c"
+  ],
+  "defaultColors": {
+    "box_a": "#7A2E35",
+    "box_b": "#C9A15A",
+    "box_c": "#E8D9C0"
+  },
+  "materialOptions": {
+    "box_a": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "box_b": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "box_c": [
+      "fabric",
+      "leather"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "decor_small"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "gaming": 0.8,
+    "vintage": 0.5,
+    "toys": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "books_games",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "books",
+    "games",
+    "reading"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "board_games"
+  }
+}

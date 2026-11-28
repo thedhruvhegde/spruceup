@@ -121,6 +121,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "desks",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "workstation",
+    "table",
+    "study"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "gaming_desk"

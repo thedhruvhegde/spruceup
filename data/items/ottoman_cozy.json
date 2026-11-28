@@ -77,6 +77,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "stools_poufs",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "footstool",
+    "seat",
+    "hassock"
+  ],
+  "collection": "Rainy Sunday",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "ottoman"

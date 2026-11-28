@@ -67,6 +67,18 @@
   "cost": {
     "coins": 275
   },
+  "subcategory": "candles",
+  "styles": [
+    "seasonal",
+    "spooky"
+  ],
+  "searchTerms": [
+    "candle",
+    "flame",
+    "pumpkin",
+    "trick or treat"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "lantern"

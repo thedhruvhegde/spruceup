@@ -55,6 +55,16 @@
   "cost": {
     "coins": 200
   },
+  "subcategory": "wall_art",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "monitor_wall"

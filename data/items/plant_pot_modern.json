@@ -55,6 +55,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "houseplant",
+    "pot"
+  ],
+  "collection": "Clean Lines",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "plant_pot"

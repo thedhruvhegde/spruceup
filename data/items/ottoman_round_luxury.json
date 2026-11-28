@@ -79,6 +79,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "stools_poufs",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "footstool",
+    "seat",
+    "hassock",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "ottoman_round"

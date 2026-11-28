@@ -52,6 +52,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "rugs",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "coffee"
+  ],
+  "collection": "Corner Café",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "rug_rect"

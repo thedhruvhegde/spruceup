@@ -1,0 +1,84 @@
+{
+  "id": "flower_vase_cottage",
+  "name": "Wildflower Jar",
+  "family": "flower_vase",
+  "category": "plants",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "vase",
+    "stems",
+    "blooms"
+  ],
+  "defaultColors": {
+    "vase": "#7F9A6A",
+    "stems": "#4E8F44",
+    "blooms": "#C9A0A8"
+  },
+  "materialOptions": {
+    "vase": [
+      "glass",
+      "stone",
+      "plastic",
+      "metal"
+    ],
+    "stems": [
+      "plastic"
+    ],
+    "blooms": [
+      "fabric",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant",
+    "plant_small",
+    "decor_small"
+  ],
+  "themeTags": {
+    "floral": 1.0,
+    "cozy": 0.6,
+    "vintage": 0.6,
+    "plants": 0.5,
+    "garden": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "potted_plants",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "pot",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "collection": "Cottagecore",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "flower_vase"
+  }
+}

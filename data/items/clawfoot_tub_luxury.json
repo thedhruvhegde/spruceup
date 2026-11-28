@@ -76,6 +76,19 @@
   "cost": {
     "coins": 250
   },
+  "subcategory": "bath",
+  "styles": [
+    "luxury",
+    "vintage"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "clawfoot_tub"

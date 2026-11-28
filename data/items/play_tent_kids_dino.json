@@ -1,0 +1,79 @@
+{
+  "id": "play_tent_kids_dino",
+  "name": "Playful Play Tent (Dino)",
+  "family": "play_tent",
+  "category": "props",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 5.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "canvas",
+    "flag"
+  ],
+  "defaultColors": {
+    "frame": "#4A3A24",
+    "canvas": "#6E8B4E",
+    "flag": "#C9A15A"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "canvas": [
+      "fabric"
+    ],
+    "flag": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "colorful": 0.8,
+    "toys": 0.6,
+    "cute": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "product_pack",
+    "packKey": "dreamy_bedroom"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "play_tent_kids",
+  "subcategory": "toys",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "toy",
+    "kids",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "play_tent"
+  }
+}

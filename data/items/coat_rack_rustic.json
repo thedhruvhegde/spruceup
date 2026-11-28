@@ -62,6 +62,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curios",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "decor",
+    "ornament",
+    "oddity"
+  ],
+  "collection": "Log Cabin Lodge",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "coat_rack"

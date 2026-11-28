@@ -67,6 +67,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "candles",
+  "styles": [
+    "fantasy",
+    "coastal"
+  ],
+  "searchTerms": [
+    "candle",
+    "flame",
+    "treasure"
+  ],
+  "collection": "Pirate Cove",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "lantern"

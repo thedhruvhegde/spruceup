@@ -181,11 +181,15 @@ local function randomOp(room: any, d: any, clip: { any }): any?
 			color = pick(COLORS),
 		}, d)
 		return cmd
-	elseif roll < 97 then
+	elseif roll < 94 then
 		if clip[1] == nil then
 			return nil
 		end
 		return (Group.paste(clip[1], { cell = cellOnLevel(), rotation = rand(4) }, d))
+	elseif roll < 96 then
+		return Commands.replaceItem({ uid = u, itemId = pick(FLOOR) }, d)
+	elseif roll < 98 then
+		return Commands.copyStyle({ fromUid = u, toUids = { pick(uids), pick(uids) } }, d)
 	else
 		local tl = d.template.tweakLimits
 		return Commands.tweak(

@@ -1,0 +1,55 @@
+{
+  "id": "cottagecore_kitchen",
+  "title": "A Cottagecore Kitchen",
+  "blurb": "Gingham curtains, a plate wall and fresh bread.",
+  "family": "cozy",
+  "requiredTags": {
+    "floral": 1.0,
+    "kitchen": 0.7,
+    "vintage": 0.5
+  },
+  "bonusTags": {
+    "cozy": 0.3,
+    "garden": 0.3
+  },
+  "offThemeTags": {
+    "neon": -0.5,
+    "scifi": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        340,
+        360
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        90,
+        130
+      ]
+    ],
+    "saturation": [
+      0.15,
+      0.55
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.55,
+      0.85
+    ],
+    "warmth": [
+      0.55,
+      0.9
+    ]
+  },
+  "difficulty": 2,
+  "template": "studio_apartment",
+  "twists": [
+    "kitchen_crew",
+    "flower_power"
+  ]
+}

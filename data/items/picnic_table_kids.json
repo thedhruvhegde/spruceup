@@ -1,0 +1,124 @@
+{
+  "id": "picnic_table_kids",
+  "name": "Playful Picnic Table",
+  "family": "picnic_table",
+  "category": "tables",
+  "footprint": [
+    5.0,
+    5.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "top",
+    "benches"
+  ],
+  "defaultColors": {
+    "top": "#F25C54",
+    "benches": "#2D5D7B"
+  },
+  "materialOptions": {
+    "top": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "benches": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.25,
+        2.5,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        4.5
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.25,
+        2.5,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        4.5
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "outdoor": 0.9,
+    "colorful": 0.8,
+    "garden": 0.5,
+    "cute": 0.4,
+    "wood": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 50
+  },
+  "cost": {
+    "coins": 50
+  },
+  "subcategory": "dining_tables",
+  "styles": [
+    "playful",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "dining",
+    "kitchen table",
+    "children",
+    "playroom"
+  ],
+  "collection": "Sleepover Club",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "picnic_table"
+  }
+}

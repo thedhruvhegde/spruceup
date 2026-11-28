@@ -1,0 +1,121 @@
+{
+  "id": "picnic_table_rustic",
+  "name": "Rustic Picnic Table",
+  "family": "picnic_table",
+  "category": "tables",
+  "footprint": [
+    5.0,
+    5.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "top",
+    "benches"
+  ],
+  "defaultColors": {
+    "top": "#A0703F",
+    "benches": "#4A3222"
+  },
+  "materialOptions": {
+    "top": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "benches": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.25,
+        2.5,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        4.5
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.25,
+        2.5,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.0,
+        4.5
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "seat",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "rustic": 1.0,
+    "outdoor": 0.9,
+    "wood": 0.7,
+    "garden": 0.5,
+    "cozy": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "dining_tables",
+  "styles": [
+    "rustic",
+    "cozy",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "dining",
+    "kitchen table"
+  ],
+  "collection": "Barn Loft",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "picnic_table"
+  }
+}

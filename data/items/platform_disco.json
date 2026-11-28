@@ -55,6 +55,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "platforms_stairs",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "stairs",
+    "steps",
+    "stage",
+    "roller"
+  ],
+  "collection": "Roller Disco",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "platform"

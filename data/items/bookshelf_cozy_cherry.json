@@ -168,6 +168,16 @@
     "coins": 0
   },
   "variantOf": "bookshelf_cozy",
+  "subcategory": "bookshelves",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "bookcase",
+    "shelves",
+    "library"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bookshelf"

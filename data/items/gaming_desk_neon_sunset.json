@@ -125,6 +125,19 @@
     "coins": 0
   },
   "variantOf": "gaming_desk_neon",
+  "subcategory": "desks",
+  "styles": [
+    "scifi",
+    "retro"
+  ],
+  "searchTerms": [
+    "workstation",
+    "table",
+    "study",
+    "cyberpunk",
+    "glow"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "gaming_desk"

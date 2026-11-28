@@ -122,6 +122,19 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "desks",
+  "styles": [
+    "scifi",
+    "spooky"
+  ],
+  "searchTerms": [
+    "workstation",
+    "table",
+    "study",
+    "lair"
+  ],
+  "collection": "Evil Lair HQ",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "desk"

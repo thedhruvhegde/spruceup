@@ -57,6 +57,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kitchen",
+  "styles": [
+    "retro",
+    "vintage"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "appliance",
+    "cook",
+    "70s"
+  ],
+  "collection": "Shag Lounge",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "fridge"

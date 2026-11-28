@@ -81,6 +81,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "armchairs",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "chair",
+    "recliner",
+    "seat"
+  ],
+  "collection": "Heirloom Parlour",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "armchair"

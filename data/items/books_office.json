@@ -60,6 +60,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "books_games",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "books",
+    "games",
+    "reading"
+  ],
+  "collection": "Nine to Five",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "books"

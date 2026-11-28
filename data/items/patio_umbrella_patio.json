@@ -1,0 +1,75 @@
+{
+  "id": "patio_umbrella_patio",
+  "name": "Patio Patio Umbrella",
+  "family": "patio_umbrella",
+  "category": "props",
+  "footprint": [
+    5.0,
+    5.0
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pole",
+    "canopy",
+    "fringe"
+  ],
+  "defaultColors": {
+    "pole": "#3B3A36",
+    "canopy": "#4F7F6A",
+    "fringe": "#E07A4E"
+  },
+  "materialOptions": {
+    "pole": [
+      "metal",
+      "wood"
+    ],
+    "canopy": [
+      "fabric"
+    ],
+    "fringe": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "summer": 0.6,
+    "garden": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "outdoor",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "garden",
+    "yard",
+    "outdoor",
+    "terrace"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "patio_umbrella"
+  }
+}

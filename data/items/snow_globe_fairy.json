@@ -1,0 +1,85 @@
+{
+  "id": "snow_globe_fairy",
+  "name": "Fairy Snow Globe",
+  "family": "snow_globe",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "globe",
+    "scene"
+  ],
+  "defaultColors": {
+    "base": "#8FC9A0",
+    "globe": "#F6D6E8",
+    "scene": "#F2B84B"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "globe": [
+      "glass"
+    ],
+    "scene": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "fantasy": 1.0,
+    "winter": 0.9,
+    "cute": 0.5,
+    "holiday": 0.5,
+    "forest": 0.4,
+    "glass": 0.3,
+    "pastel": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "subcategory": "seasonal_decor",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "holiday",
+    "decoration",
+    "festive",
+    "fairytale",
+    "pixie"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "snow_globe"
+  }
+}

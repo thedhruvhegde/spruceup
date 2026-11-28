@@ -1,0 +1,74 @@
+{
+  "id": "chalkboard_cafe",
+  "name": "Café Specials Board",
+  "family": "chalkboard",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "board"
+  ],
+  "defaultColors": {
+    "frame": "#8A5A3C",
+    "board": "#3B2A20"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "board": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "coffee": 1.0,
+    "study": 0.6,
+    "cozy": 0.5,
+    "kids": 0.3,
+    "kitchen": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "boards",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "noticeboard",
+    "memo",
+    "coffee"
+  ],
+  "collection": "Corner Café",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "chalkboard"
+  }
+}

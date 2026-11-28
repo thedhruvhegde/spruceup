@@ -72,6 +72,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "floor_lamps",
+  "styles": [
+    "luxury",
+    "retro"
+  ],
+  "searchTerms": [
+    "light",
+    "standing lamp",
+    "lounge",
+    "velvet"
+  ],
+  "collection": "Velvet Jazz Club",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "floor_lamp"

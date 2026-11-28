@@ -1,0 +1,81 @@
+{
+  "id": "drape_swag_luxury",
+  "name": "Regal Swag Drapes",
+  "family": "drape_swag",
+  "category": "textiles",
+  "footprint": [
+    5.0,
+    0.5
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "fabric",
+    "tassel"
+  ],
+  "defaultColors": {
+    "rod": "#1B1E24",
+    "fabric": "#1F5C4B",
+    "tassel": "#D4A93A"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "fabric": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "tassel": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "gold": 0.6,
+    "classic": 0.4,
+    "soft": 0.4,
+    "velvet": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "window",
+    "blind",
+    "fancy",
+    "glam"
+  ],
+  "collection": "Gilded Salon",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "drape_swag"
+  }
+}

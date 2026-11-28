@@ -57,6 +57,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "stools_poufs",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "footstool",
+    "seat",
+    "hassock",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "stool"

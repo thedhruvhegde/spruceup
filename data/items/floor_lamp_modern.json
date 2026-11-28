@@ -72,6 +72,15 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "floor_lamps",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "light",
+    "standing lamp"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "floor_lamp"

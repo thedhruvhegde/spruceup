@@ -60,6 +60,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "seasonal",
+    "nature",
+    "vintage"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "curtain"

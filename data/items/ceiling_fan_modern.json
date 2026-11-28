@@ -1,0 +1,85 @@
+{
+  "id": "ceiling_fan_modern",
+  "name": "Sleek Ceiling Fan",
+  "family": "ceiling_fan",
+  "category": "lighting",
+  "footprint": [
+    4.0,
+    4.0
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "ceiling"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "motor",
+    "blades",
+    "bulb"
+  ],
+  "defaultColors": {
+    "motor": "#2E2E33",
+    "blades": "#E8E4DE",
+    "bulb": "#FFE2B8"
+  },
+  "materialOptions": {
+    "motor": [
+      "metal",
+      "wood"
+    ],
+    "blades": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulb": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_ceiling"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "minimal": 0.5,
+    "summer": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFE2B8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp"
+  ],
+  "collection": "Urban Loft",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "ceiling_fan"
+  }
+}

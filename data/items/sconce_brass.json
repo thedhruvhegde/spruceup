@@ -1,0 +1,91 @@
+{
+  "id": "sconce_brass",
+  "name": "Gearwork Sconce",
+  "family": "sconce",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "plate",
+    "arm",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "plate": "#3A2E24",
+    "arm": "#B5652E",
+    "shade": "#EFE3CC",
+    "bulb": "#FFC170"
+  },
+  "materialOptions": {
+    "plate": [
+      "metal",
+      "wood"
+    ],
+    "arm": [
+      "metal"
+    ],
+    "shade": [
+      "glass",
+      "fabric",
+      "metal"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "vintage": 0.7,
+    "gold": 0.6,
+    "industrial": 0.6,
+    "clock": 0.3
+  },
+  "light": {
+    "kind": "spot",
+    "defaultColor": "#FFC170",
+    "defaultBrightness": 1.0,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_lights",
+  "styles": [
+    "industrial",
+    "vintage"
+  ],
+  "searchTerms": [
+    "light",
+    "wall lamp",
+    "steampunk",
+    "clockwork"
+  ],
+  "collection": "Clockwork Workshop",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "sconce"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "clock_wall_brass",
+  "name": "Clockwork Wall Clock",
+  "family": "clock_wall",
+  "category": "wall_decor",
+  "footprint": [
+    1.5,
+    0.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rim",
+    "face",
+    "hands"
+  ],
+  "defaultColors": {
+    "rim": "#B5652E",
+    "face": "#EFE3CC",
+    "hands": "#3A2E24"
+  },
+  "materialOptions": {
+    "rim": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "face": [
+      "plastic",
+      "glass"
+    ],
+    "hands": [
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "clock",
+    "wall_art"
+  ],
+  "themeTags": {
+    "clock": 1.0,
+    "vintage": 0.7,
+    "gold": 0.6,
+    "industrial": 0.6
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "clocks",
+  "styles": [
+    "industrial",
+    "vintage"
+  ],
+  "searchTerms": [
+    "time",
+    "watch",
+    "steampunk"
+  ],
+  "collection": "Clockwork Workshop",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "clock_wall"
+  }
+}

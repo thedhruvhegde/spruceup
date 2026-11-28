@@ -37,7 +37,12 @@
       "offset": 3,
       "width": 8,
       "height": 8,
-      "sill": 8
+      "sill": 8,
+      "finish": {
+        "style": "round",
+        "glass": "clear",
+        "frameColor": "#6B4A2F"
+      }
     },
     {
       "kind": "window",
@@ -45,7 +50,12 @@
       "offset": 3,
       "width": 8,
       "height": 8,
-      "sill": 8
+      "sill": 8,
+      "finish": {
+        "style": "round",
+        "glass": "clear",
+        "frameColor": "#6B4A2F"
+      }
     }
   ],
   "tweakLimits": {

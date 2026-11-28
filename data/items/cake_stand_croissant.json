@@ -60,6 +60,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "food",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "snack",
+    "treat",
+    "food",
+    "coffee",
+    "café"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "cake_stand"

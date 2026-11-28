@@ -19,6 +19,21 @@ export type Resolved = {
 	variantBase: string?, -- Enum.Material name the variant is registered under
 	defaultColor: string?, -- suggested tint for this wood type
 	transparency: number,
+	glass: string?, -- resolved GlassType when material == "glass"
+	reflectance: number?, -- glass only
+	color: string?, -- glass only: fixed look colour (nil = keep the slot colour)
+	useTint: boolean?, -- glass only: tint from the slot / finish colour
+	saturate: number?, -- glass only: extra saturation for stained glass (0..1)
+}
+
+export type GlassLook = {
+	label: string?,
+	enum: string,
+	transparency: number,
+	reflectance: number,
+	color: string?,
+	useTint: boolean?,
+	saturate: number?,
 }
 
 export type Config = {
@@ -27,6 +42,8 @@ export type Config = {
 	variantPrefix: string,
 	materials: { [string]: { enum: string, label: string, transparency: number? } },
 	woods: { [string]: { label: string, baseMaterial: string, variant: string, defaultColor: string } },
+	glass: { [string]: GlassLook }?,
+	defaultGlass: string?,
 }
 
 local MaterialMap = {}
@@ -61,7 +78,55 @@ function MaterialMap.resolve(cfg: Config, choice: Types.MaterialChoice?): Resolv
 		out.variantBase = w.baseMaterial
 		out.defaultColor = w.defaultColor
 	end
+	if key == "glass" and cfg.glass then
+		local g = if choice
+				and choice.glass
+				and cfg.glass[choice.glass :: string]
+			then choice.glass :: string
+			else (cfg.defaultGlass or "clear")
+		local look = cfg.glass[g]
+		if look then
+			out.glass = g
+			out.enum = look.enum
+			out.transparency = look.transparency
+			out.reflectance = look.reflectance
+			out.color = look.color
+			out.useTint = look.useTint
+			out.saturate = look.saturate
+		end
+	end
 	return out
+end
+
+-- The glass look for a GlassType (shared by item glass and window glass, Decor
+-- reads it through here). Unknown types fall back to the default glass.
+function MaterialMap.glassLook(cfg: Config, glass: string?): GlassLook?
+	local g = cfg.glass
+	if g == nil then
+		return nil
+	end
+	return g[glass or ""] or g[cfg.defaultGlass or "clear"]
+end
+
+-- Final colour of a glass part: the look colour, or the slot / tint colour,
+-- saturated for stained glass. Pure hex maths.
+function MaterialMap.glassColor(r: Resolved, slotHex: string): string
+	if r.color and not r.useTint then
+		return r.color
+	end
+	local base = if r.useTint then slotHex else (r.color or slotHex)
+	local sat = r.saturate or 0
+	if sat <= 0 then
+		return base
+	end
+	local rr = tonumber(string.sub(base, 2, 3), 16) or 0
+	local gg = tonumber(string.sub(base, 4, 5), 16) or 0
+	local bb = tonumber(string.sub(base, 6, 7), 16) or 0
+	local mean = (rr + gg + bb) / 3
+	local function push(c: number): number
+		return math.clamp(math.round(c + (c - mean) * sat), 0, 255)
+	end
+	return string.format("#%02X%02X%02X", push(rr), push(gg), push(bb))
 end
 
 function MaterialMap.slotDefault(cfg: Config, def: Types.ItemDef, slot: string): Types.MaterialChoice

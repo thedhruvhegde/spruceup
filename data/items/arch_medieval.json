@@ -57,6 +57,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "arches",
+  "styles": [
+    "fantasy",
+    "classic"
+  ],
+  "searchTerms": [
+    "doorway",
+    "knight"
+  ],
+  "collection": "Knight's Hall",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "arch"

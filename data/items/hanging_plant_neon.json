@@ -60,6 +60,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "hanging_plants",
+  "styles": [
+    "scifi",
+    "retro"
+  ],
+  "searchTerms": [
+    "plant",
+    "vine",
+    "hanging",
+    "cyberpunk"
+  ],
+  "collection": "Neon Nights",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "hanging_plant"

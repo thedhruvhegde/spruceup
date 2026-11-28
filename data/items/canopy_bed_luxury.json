@@ -111,6 +111,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "beds",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "fancy",
+    "glam"
+  ],
+  "collection": "Velvet Penthouse",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "canopy_bed"

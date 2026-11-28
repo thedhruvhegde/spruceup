@@ -67,6 +67,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "dressers",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "drawers",
+    "cabinet",
+    "closet",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "wardrobe"

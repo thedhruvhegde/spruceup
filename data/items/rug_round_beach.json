@@ -52,6 +52,18 @@
   "cost": {
     "coins": 125
   },
+  "subcategory": "round_rugs",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Surf Shack",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "rug_round"

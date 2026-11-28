@@ -96,6 +96,11 @@ export type Profile = {
 	flair: { [string]: boolean }, -- cosmetic flair / badges / emotes
 	extraGallerySlots: number,
 	favourites: { string },
+	-- Wave 3 inventory layout. hotbar: exactly 9 entries, "" = empty slot (no
+	-- holes: DataStores can't store sparse arrays). folders: named favourite
+	-- folders, each a list of item ids.
+	hotbar: { string },
+	favouriteFolders: { { name: string, items: { string } } },
 	recents: { string },
 	swatches: { string },
 	fairJudge: FairJudgeStats,
@@ -139,6 +144,8 @@ function Schema.new(now: number): Profile
 		flair = {},
 		extraGallerySlots = 0,
 		favourites = {},
+		hotbar = { "", "", "", "", "", "", "", "", "" },
+		favouriteFolders = {},
 		recents = {},
 		swatches = {},
 		fairJudge = {

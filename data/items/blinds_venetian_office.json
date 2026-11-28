@@ -1,0 +1,68 @@
+{
+  "id": "blinds_venetian_office",
+  "name": "Office Venetian Blind",
+  "family": "blinds_venetian",
+  "category": "textiles",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rail",
+    "slats"
+  ],
+  "defaultColors": {
+    "rail": "#3A3F46",
+    "slats": "#B9C1CA"
+  },
+  "materialOptions": {
+    "rail": [
+      "metal",
+      "wood"
+    ],
+    "slats": [
+      "wood",
+      "metal",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "office": 1.0,
+    "study": 0.4,
+    "modern": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "blinds_venetian"
+  }
+}

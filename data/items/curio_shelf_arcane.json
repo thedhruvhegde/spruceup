@@ -1,0 +1,102 @@
+{
+  "id": "curio_shelf_arcane",
+  "name": "Curiosity Cabinet",
+  "family": "curio_shelf",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    1.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "back",
+    "curios"
+  ],
+  "defaultColors": {
+    "frame": "#3E4A8C",
+    "back": "#DDE6FF",
+    "curios": "#5FD3C7"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "back": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "curios": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "shelf",
+      "offset": [
+        0,
+        3.0,
+        0
+      ],
+      "accepts": [
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        1.0
+      ]
+    }
+  ],
+  "tags": [
+    "shelf",
+    "wall_art"
+  ],
+  "themeTags": {
+    "arcane": 1.0,
+    "fantasy": 0.5,
+    "vintage": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_shelves",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "shelf",
+    "ledge",
+    "rack",
+    "wizard",
+    "magic"
+  ],
+  "collection": "Moonlight Library",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "curio_shelf"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "food_platter_beach",
+  "name": "Fruit Platter",
+  "family": "food_platter",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 0.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "plate",
+    "food",
+    "garnish"
+  ],
+  "defaultColors": {
+    "plate": "#FFF8EA",
+    "food": "#F1DDB0",
+    "garnish": "#F28C6B"
+  },
+  "materialOptions": {
+    "plate": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "food": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "garnish": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "food",
+    "decor_small"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "kitchen": 0.6,
+    "summer": 0.6,
+    "tropical": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "food",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "snack",
+    "treat",
+    "food",
+    "seaside",
+    "surf"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "food_platter"
+  }
+}

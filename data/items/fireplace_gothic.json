@@ -99,6 +99,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "fireplaces",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "fire",
+    "fireplace",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "fireplace"

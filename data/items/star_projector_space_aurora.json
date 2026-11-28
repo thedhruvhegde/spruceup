@@ -1,0 +1,83 @@
+{
+  "id": "star_projector_space_aurora",
+  "name": "Galaxy Projector (Aurora)",
+  "family": "star_projector",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "dome"
+  ],
+  "defaultColors": {
+    "base": "#BFE3F2",
+    "dome": "#CFF4FF"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "dome": [
+      "glass",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "space": 1.0,
+    "glow": 0.6,
+    "scifi": 0.6,
+    "sleep": 0.4
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#CFF4FF",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "epic",
+  "unlock": {
+    "type": "gamepass",
+    "passKey": "vip"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "variantOf": "star_projector_space",
+  "subcategory": "table_lamps",
+  "styles": [
+    "scifi"
+  ],
+  "searchTerms": [
+    "lamp",
+    "light",
+    "night light",
+    "stars"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "star_projector"
+  }
+}

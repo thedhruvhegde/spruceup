@@ -56,6 +56,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "seasonal_decor",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "holiday",
+    "decoration",
+    "festive"
+  ],
+  "collection": "Harvest Moon",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "pumpkin_stack"

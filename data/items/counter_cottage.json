@@ -1,0 +1,130 @@
+{
+  "id": "counter_cottage",
+  "name": "Cottage Counter",
+  "family": "counter",
+  "category": "kitchen_bath",
+  "footprint": [
+    4.0,
+    2.5
+  ],
+  "height": 3.25,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "base",
+    "top",
+    "handles"
+  ],
+  "defaultColors": {
+    "base": "#C9A0A8",
+    "top": "#FFFAF2",
+    "handles": "#7F9A6A"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "top": [
+      "marble",
+      "stone",
+      "wood",
+      "tile"
+    ],
+    "handles": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.0,
+        3.25,
+        0
+      ],
+      "accepts": [
+        "food",
+        "kitchen_item",
+        "plant_small",
+        "decor_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        2.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.0,
+        3.25,
+        0
+      ],
+      "accepts": [
+        "food",
+        "kitchen_item",
+        "plant_small",
+        "decor_small",
+        "candle",
+        "lamp_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        2.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface",
+    "appliance"
+  ],
+  "themeTags": {
+    "kitchen": 1.0,
+    "cozy": 0.6,
+    "floral": 0.6,
+    "vintage": 0.6,
+    "garden": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "kitchen",
+  "styles": [
+    "vintage",
+    "cozy"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "appliance",
+    "cook",
+    "cottagecore",
+    "farmhouse"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "counter"
+  }
+}

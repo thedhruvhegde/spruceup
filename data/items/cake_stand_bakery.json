@@ -59,6 +59,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "food",
+  "styles": [
+    "whimsical"
+  ],
+  "searchTerms": [
+    "snack",
+    "treat",
+    "food",
+    "sweet"
+  ],
+  "collection": "Sugar Bakery",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "cake_stand"

@@ -1,0 +1,118 @@
+{
+  "id": "half_wall_castle_stone",
+  "name": "Castle Half Wall",
+  "family": "half_wall",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "wall",
+    "cap"
+  ],
+  "defaultColors": {
+    "wall": "#9A9488",
+    "cap": "#E3DCCB"
+  },
+  "materialOptions": {
+    "wall": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cap": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.0,
+        3.5,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        0.5
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.0,
+        3.5,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        1.5,
+        0.5
+      ]
+    }
+  ],
+  "tags": [
+    "structure",
+    "table_surface"
+  ],
+  "themeTags": {
+    "medieval": 0.9,
+    "stone": 0.8,
+    "fantasy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "dividers",
+  "styles": [
+    "fantasy",
+    "classic"
+  ],
+  "searchTerms": [
+    "screen",
+    "partition"
+  ],
+  "collection": "Castle Keep",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "half_wall"
+  }
+}

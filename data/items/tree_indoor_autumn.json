@@ -62,6 +62,17 @@
   "cost": {
     "coins": 50
   },
+  "subcategory": "tall_plants",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "plant",
+    "palm"
+  ],
+  "collection": "Harvest Moon",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "tree_indoor"

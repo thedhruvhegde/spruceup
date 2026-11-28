@@ -68,6 +68,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "chairs",
+  "styles": [
+    "scifi",
+    "spooky"
+  ],
+  "searchTerms": [
+    "seat",
+    "dining chair",
+    "evil",
+    "lair"
+  ],
+  "collection": "Evil Lair HQ",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "chair"

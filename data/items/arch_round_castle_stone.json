@@ -1,0 +1,75 @@
+{
+  "id": "arch_round_castle_stone",
+  "name": "Castle Round Arch",
+  "family": "arch_round",
+  "category": "structure",
+  "footprint": [
+    6.0,
+    1.0
+  ],
+  "height": 9.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "trim"
+  ],
+  "defaultColors": {
+    "frame": "#9A9488",
+    "trim": "#7A2E35"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "trim": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "medieval": 0.9,
+    "stone": 0.8,
+    "classic": 0.4,
+    "fantasy": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 250
+  },
+  "cost": {
+    "coins": 250
+  },
+  "subcategory": "arches",
+  "styles": [
+    "fantasy",
+    "classic"
+  ],
+  "searchTerms": [
+    "doorway",
+    "archway"
+  ],
+  "collection": "Castle Keep",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "arch_round"
+  }
+}

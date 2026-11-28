@@ -55,6 +55,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "wall_art",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "magic"
+  ],
+  "collection": "Enchanted Keep",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "frame"

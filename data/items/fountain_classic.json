@@ -61,6 +61,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "outdoor",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "patio",
+    "yard"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "fountain"

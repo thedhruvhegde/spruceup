@@ -1,0 +1,72 @@
+{
+  "id": "spice_rack_rustic",
+  "name": "Rustic Spice Rack",
+  "family": "spice_rack",
+  "category": "kitchen_bath",
+  "footprint": [
+    2.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "shelf",
+    "jars"
+  ],
+  "defaultColors": {
+    "shelf": "#A0703F",
+    "jars": "#6E8B4E"
+  },
+  "materialOptions": {
+    "shelf": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "jars": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "shelf"
+  ],
+  "themeTags": {
+    "kitchen": 1.0,
+    "rustic": 1.0,
+    "wood": 0.7,
+    "cozy": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "kitchenware",
+  "styles": [
+    "rustic",
+    "cozy"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "coffee"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "spice_rack"
+  }
+}

@@ -55,6 +55,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "columns",
+  "styles": [
+    "industrial"
+  ],
+  "searchTerms": [
+    "pillar",
+    "column",
+    "post"
+  ],
+  "collection": "Factory Loft",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "pipe_column"

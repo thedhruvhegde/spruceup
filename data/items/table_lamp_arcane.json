@@ -69,6 +69,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "table_lamps",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "light",
+    "night light",
+    "wizard",
+    "magic"
+  ],
+  "collection": "Moonlight Library",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "table_lamp"

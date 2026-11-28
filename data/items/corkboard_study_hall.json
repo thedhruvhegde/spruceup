@@ -1,0 +1,76 @@
+{
+  "id": "corkboard_study_hall",
+  "name": "Study Corkboard",
+  "family": "corkboard",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "cork",
+    "notes"
+  ],
+  "defaultColors": {
+    "frame": "#3A2E24",
+    "cork": "#E8DCC4",
+    "notes": "#3E6FB0"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "cork": [
+      "fabric",
+      "leather"
+    ],
+    "notes": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "study": 1.0,
+    "books": 0.4,
+    "office": 0.4,
+    "classic": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 150
+  },
+  "cost": {
+    "coins": 150
+  },
+  "subcategory": "boards",
+  "styles": [
+    "classic"
+  ],
+  "searchTerms": [
+    "noticeboard",
+    "memo"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "corkboard"
+  }
+}

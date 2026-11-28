@@ -1,0 +1,71 @@
+{
+  "id": "mirror_round_yacht",
+  "name": "Yacht Round Mirror",
+  "family": "mirror_round",
+  "category": "wall_decor",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "glass"
+  ],
+  "defaultColors": {
+    "frame": "#C9A15A",
+    "glass": "#FFFFFF"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "glass": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "mirror",
+    "wall_art"
+  ],
+  "themeTags": {
+    "mirror": 1.0,
+    "ocean": 0.8,
+    "luxury": 0.6,
+    "modern": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 11
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "mirrors",
+  "styles": [
+    "luxury",
+    "coastal"
+  ],
+  "searchTerms": [
+    "looking glass"
+  ],
+  "collection": "Yacht Club",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "mirror_round"
+  }
+}

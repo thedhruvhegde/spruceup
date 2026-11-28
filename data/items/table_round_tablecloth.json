@@ -85,6 +85,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "side_tables",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand"
+  ],
+  "collection": "Grand Library",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "table_round"

@@ -1,0 +1,83 @@
+{
+  "id": "chair_crafts",
+  "name": "Craft Stool Chair",
+  "family": "chair",
+  "category": "seating",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "seat",
+    "legs"
+  ],
+  "defaultColors": {
+    "frame": "#E0B23E",
+    "seat": "#F4E8D2",
+    "legs": "#4A4A5A"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "seat": [
+      "fabric",
+      "leather",
+      "wood",
+      "plastic"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "crafts": 1.0,
+    "art": 0.6,
+    "colorful": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "chairs",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "seat",
+    "dining chair"
+  ],
+  "collection": "Craft Corner",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "chair"
+  }
+}

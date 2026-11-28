@@ -1,0 +1,90 @@
+{
+  "id": "lightbox_sign_kids",
+  "name": "Playful Lightbox Sign",
+  "family": "lightbox_sign",
+  "category": "lighting",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "face",
+    "letters"
+  ],
+  "defaultColors": {
+    "frame": "#2D5D7B",
+    "face": "#FFE08A",
+    "letters": "#F25C54"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "face": [
+      "neon",
+      "glass"
+    ],
+    "letters": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall",
+    "wall_art",
+    "sign"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "colorful": 0.8,
+    "glow": 0.5,
+    "cute": 0.4,
+    "retro": 0.3
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#FFE08A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "neon_signs",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "neon",
+    "glow",
+    "children",
+    "playroom"
+  ],
+  "collection": "Sleepover Club",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "lightbox_sign"
+  }
+}

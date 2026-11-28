@@ -1,0 +1,71 @@
+{
+  "id": "fruit_bowl_kitchen_party",
+  "name": "Party Fruit Bowl",
+  "family": "fruit_bowl",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 0.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "bowl",
+    "fruit"
+  ],
+  "defaultColors": {
+    "bowl": "#E8875A",
+    "fruit": "#5FAF6A"
+  },
+  "materialOptions": {
+    "bowl": [
+      "glass",
+      "plastic"
+    ],
+    "fruit": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "food",
+    "decor_small"
+  ],
+  "themeTags": {
+    "kitchen": 0.8,
+    "festive": 0.4,
+    "colorful": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "food",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "snack",
+    "treat",
+    "food"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "fruit_bowl"
+  }
+}

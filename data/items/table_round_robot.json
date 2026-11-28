@@ -84,6 +84,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "side_tables",
+  "styles": [
+    "scifi",
+    "playful"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand",
+    "robot",
+    "droid"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "table_round"

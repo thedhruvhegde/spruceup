@@ -1,0 +1,83 @@
+{
+  "id": "rug_oval_luxury",
+  "name": "Regal Oval Rug",
+  "family": "rug_oval",
+  "category": "rugs",
+  "footprint": [
+    6.0,
+    4.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "pattern",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#1F5C4B",
+    "pattern": "#D4A93A",
+    "border": "#F2E6C7"
+  },
+  "materialOptions": {
+    "field": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "pattern": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "border": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "luxury": 1.0,
+    "rug": 1.0,
+    "gold": 0.6,
+    "velvet": 0.4,
+    "soft": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "rugs",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "runner",
+    "fancy",
+    "glam"
+  ],
+  "collection": "Gilded Salon",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_oval"
+  }
+}

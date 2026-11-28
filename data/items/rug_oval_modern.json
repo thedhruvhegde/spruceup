@@ -1,0 +1,81 @@
+{
+  "id": "rug_oval_modern",
+  "name": "Sleek Oval Rug",
+  "family": "rug_oval",
+  "category": "rugs",
+  "footprint": [
+    6.0,
+    4.0
+  ],
+  "height": 0.1,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "field",
+    "pattern",
+    "border"
+  ],
+  "defaultColors": {
+    "field": "#E8E4DE",
+    "pattern": "#2F6F73",
+    "border": "#F6F4F0"
+  },
+  "materialOptions": {
+    "field": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "pattern": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "border": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "rug"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "rug": 1.0,
+    "minimal": 0.5,
+    "soft": 0.3
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 12
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "rugs",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat",
+    "runner"
+  ],
+  "collection": "Urban Loft",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "rug_oval"
+  }
+}

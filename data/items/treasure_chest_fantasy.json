@@ -89,6 +89,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "chests",
+  "styles": [
+    "fantasy"
+  ],
+  "searchTerms": [
+    "trunk",
+    "box",
+    "storage",
+    "magic",
+    "enchanted"
+  ],
+  "collection": "Enchanted Keep",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "treasure_chest"

@@ -122,6 +122,20 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "desks",
+  "styles": [
+    "scifi",
+    "playful"
+  ],
+  "searchTerms": [
+    "workstation",
+    "table",
+    "study",
+    "robot",
+    "droid"
+  ],
+  "collection": "Robot Workshop",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "gaming_desk"

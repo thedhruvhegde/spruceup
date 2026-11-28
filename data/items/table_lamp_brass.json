@@ -1,0 +1,89 @@
+{
+  "id": "table_lamp_brass",
+  "name": "Edison Lamp",
+  "family": "table_lamp",
+  "category": "lighting",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "shade",
+    "bulb"
+  ],
+  "defaultColors": {
+    "base": "#8A6A3A",
+    "shade": "#EFE3CC",
+    "bulb": "#FFC170"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood",
+      "glass",
+      "stone",
+      "plastic"
+    ],
+    "shade": [
+      "fabric",
+      "glass"
+    ],
+    "bulb": [
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "vintage": 0.7,
+    "gold": 0.6,
+    "industrial": 0.6,
+    "clock": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFC170",
+    "defaultBrightness": 1.0,
+    "defaultRange": 10,
+    "castsShadows": false
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 175
+  },
+  "cost": {
+    "coins": 175
+  },
+  "subcategory": "table_lamps",
+  "styles": [
+    "industrial",
+    "vintage"
+  ],
+  "searchTerms": [
+    "light",
+    "night light",
+    "steampunk",
+    "clockwork"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "table_lamp"
+  }
+}

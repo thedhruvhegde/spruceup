@@ -67,6 +67,20 @@
   "cost": {
     "coins": 225
   },
+  "subcategory": "bath",
+  "styles": [
+    "scifi",
+    "modern"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa",
+    "future",
+    "space"
+  ],
+  "collection": "Orbital Habitat",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "shower_glass"

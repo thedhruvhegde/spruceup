@@ -66,6 +66,19 @@
   "cost": {
     "coins": 150
   },
+  "subcategory": "clocks",
+  "styles": [
+    "spooky",
+    "luxury",
+    "vintage"
+  ],
+  "searchTerms": [
+    "time",
+    "watch",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "clock_tall"

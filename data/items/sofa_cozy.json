@@ -92,6 +92,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "sofas",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "couch",
+    "settee",
+    "loveseat"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "sofa_box"

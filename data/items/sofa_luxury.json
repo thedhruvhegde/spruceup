@@ -95,6 +95,18 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "sofas",
+  "styles": [
+    "luxury"
+  ],
+  "searchTerms": [
+    "couch",
+    "settee",
+    "loveseat",
+    "fancy",
+    "glam"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "sofa_box"

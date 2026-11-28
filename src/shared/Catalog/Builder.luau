@@ -32,6 +32,7 @@ local Config = require(Shared:WaitForChild("Config"))
 local Shapes = require(script.Parent:WaitForChild("Shapes"))
 local MaterialMap = require(script.Parent:WaitForChild("MaterialMap"))
 local Materials = require(script.Parent:WaitForChild("Materials"))
+local Patterns = require(script.Parent:WaitForChild("Patterns"))
 
 local Builder = {}
 
@@ -126,6 +127,9 @@ local function makePart(p: any, small: boolean): BasePart
 	end
 	if p.emissive then
 		part:SetAttribute("Emissive", true)
+		if p.softGlow then
+			part:SetAttribute("SoftGlow", true)
+		end
 	end
 	if p.material then
 		part:SetAttribute("PartMaterial", p.material)
@@ -266,8 +270,49 @@ local function slotParts(model: Model): { BasePart }
 	return out
 end
 
+local PATTERN_FACES =
+	{ Enum.NormalId.Top, Enum.NormalId.Front, Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right }
+
+local function patternConfig(): any
+	local ok, cfg = pcall(Config.get, "patterns")
+	return if ok then cfg else nil
+end
+
+-- Slot prints (wave 3). With an uploaded print: one Texture per visible face.
+-- Without one (assetId 0): the cheap fallback from Catalog/Patterns, a tint
+-- shift of the slot colour plus attributes. Returns the colour to use.
+local function applyPattern(part: BasePart, sp: any, hex: string, cfg: any): string
+	for _, c in part:GetChildren() do
+		if c:IsA("Texture") and c.Name == "SlotPattern" then
+			c:Destroy()
+		end
+	end
+	local plan = if cfg and sp then Patterns.plan(cfg, sp, hex) else nil
+	part:SetAttribute("Pattern", if plan then plan.id else nil)
+	part:SetAttribute("PatternColor", if plan then sp.color else nil)
+	part:SetAttribute("PatternScale", if plan then plan.scale else nil)
+	if plan == nil then
+		return hex
+	end
+	if plan.mode == "texture" and plan.texture then
+		for _, face in PATTERN_FACES do
+			local t = Instance.new("Texture")
+			t.Name = "SlotPattern"
+			t.Texture = plan.texture
+			t.Face = face
+			t.StudsPerTileU = plan.studsPerTile
+			t.StudsPerTileV = plan.studsPerTile
+			t.Color3 = color(plan.color)
+			t.Parent = part
+		end
+		return hex
+	end
+	return plan.color
+end
+
 function Builder.applySlots(model: Model, def: any, placed: any?)
 	local cfg = Config.get("materials")
+	local pcfg = if placed and placed.patterns then patternConfig() else nil
 	local lightOn = Builder.isLightOn(def, placed)
 	local lightColor = if placed and placed.light
 		then placed.light.color
@@ -285,20 +330,36 @@ function Builder.applySlots(model: Model, def: any, placed: any?)
 		if part:GetAttribute("Emissive") and not lightOn and (choice :: any).material == "neon" then
 			choice = { material = "plastic" } -- unlit flames and glow tubes stop glowing
 		end
-		Materials.apply(part, choice)
+		local resolved = Materials.apply(part, choice)
 		local fixed = part:GetAttribute("FixedColor")
 		local hex = if type(fixed) == "string"
 			then fixed
 			else (placed and placed.colors and placed.colors[slot]) or def.defaultColors[slot] or NEUTRAL
-		if part:GetAttribute("Emissive") then
+		if resolved.glass and type(fixed) ~= "string" then
+			hex = MaterialMap.glassColor(resolved, hex)
+		end
+		local emissive = part:GetAttribute("Emissive")
+		if emissive then
+			part:SetAttribute("Lit", lightOn)
 			if lightOn then
-				part.Material = Enum.Material.Neon
-				part.MaterialVariant = ""
 				-- glass bulbs take the light colour; flames and styled glow keep theirs
 				if type(fixed) ~= "string" and (choice :: any).material == "glass" and lightColor then
 					hex = lightColor
 				end
+				if part:GetAttribute("SoftGlow") then
+					-- big glowing faces: a bright matte surface (Neon would blow out to white)
+					part.Material = Enum.Material.SmoothPlastic
+					part.MaterialVariant = ""
+					hex = Patterns.mix(hex, "#FFFFFF", 0.3)
+				else
+					part.Material = Enum.Material.Neon
+					part.MaterialVariant = ""
+				end
 			end
+		elseif pcfg and placed.patterns[slot] then
+			hex = applyPattern(part, placed.patterns[slot], hex, pcfg)
+		elseif part:GetAttribute("Pattern") then
+			applyPattern(part, nil, hex, nil)
 		end
 		part.Color = color(hex)
 	end

@@ -57,6 +57,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "coffee"
+  ],
+  "collection": "Corner Café",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "plant_pot"

@@ -51,6 +51,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "round_rugs",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "carpet",
+    "mat"
+  ],
+  "collection": "Harvest Moon",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "rug_round"

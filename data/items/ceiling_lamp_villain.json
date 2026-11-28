@@ -71,6 +71,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "ceiling_lights",
+  "styles": [
+    "scifi",
+    "spooky"
+  ],
+  "searchTerms": [
+    "pendant",
+    "light",
+    "ceiling lamp",
+    "evil",
+    "lair"
+  ],
+  "collection": "Evil Lair HQ",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "ceiling_lamp"

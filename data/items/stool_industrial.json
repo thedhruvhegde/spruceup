@@ -54,6 +54,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "stools_poufs",
+  "styles": [
+    "industrial"
+  ],
+  "searchTerms": [
+    "footstool",
+    "seat",
+    "hassock"
+  ],
+  "collection": "Factory Loft",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "stool"

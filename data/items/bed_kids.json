@@ -97,6 +97,18 @@
   "cost": {
     "coins": 275
   },
+  "subcategory": "beds",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "sleep",
+    "mattress",
+    "children",
+    "playroom"
+  ],
+  "collection": "Playroom Pals",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "bed"

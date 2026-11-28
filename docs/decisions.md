@@ -109,3 +109,11 @@ Friend pairs get reduced mutual vote weight (`IsFriendsWith`, cached).
 - Rojo 7.7.1 and StyLua 2.6.0 (built with the `luau` feature).
 - luau-analyze, built from source. It strictly type-checks all pure shared modules, and CI builds it too.
 - Roblox-facing files (services, controllers, renderers) are still not type-checked. That needs luau-lsp plus Roblox definitions (A-4).
+
+**D-024 — Wave 3 integration decisions** (2026-11-28, lead)
+- Glass looks have one source, `data/materials.json` "glass", used by both windows and items.
+- ReplaceItem keeps the uid.
+- Murals stay capped at 2 per room: the compressed worst case is 19.1 KB with fully random colours, and 4 murals would reach 23.2 KB.
+- Camera modes moved to Shift+1..6 with V to cycle, so plain 1..9 belong to the inventory hotbar.
+- The hotbar and favourite folders persist through `SaveInventoryLayout`, with a dense 9-slot array where "" means empty.
+- `addedIn` holds the content drop number (1, 2 or 3).

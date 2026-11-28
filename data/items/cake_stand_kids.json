@@ -62,6 +62,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "food",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "snack",
+    "treat",
+    "food",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "cake_stand"

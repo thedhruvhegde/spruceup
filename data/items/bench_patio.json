@@ -1,0 +1,91 @@
+{
+  "id": "bench_patio",
+  "name": "Garden Bench",
+  "family": "bench",
+  "category": "seating",
+  "footprint": [
+    4.5,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "seat",
+    "legs"
+  ],
+  "defaultColors": {
+    "seat": "#4F7F6A",
+    "legs": "#3B3A36"
+  },
+  "materialOptions": {
+    "seat": [
+      "wood",
+      "stone",
+      "metal"
+    ],
+    "legs": [
+      "wood",
+      "metal",
+      "stone"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.8,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "garden": 0.5,
+    "summer": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "benches",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "seat",
+    "outdoor",
+    "terrace"
+  ],
+  "collection": "Rooftop Terrace",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "bench"
+  }
+}

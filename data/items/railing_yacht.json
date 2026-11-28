@@ -51,6 +51,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "railings",
+  "styles": [
+    "luxury",
+    "coastal"
+  ],
+  "searchTerms": [
+    "banister"
+  ],
+  "collection": "Yacht Club",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "railing"

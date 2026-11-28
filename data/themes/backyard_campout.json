@@ -1,0 +1,51 @@
+{
+  "id": "backyard_campout",
+  "title": "A Backyard Campout",
+  "blurb": "A play tent, a fire pit and marshmallows.",
+  "family": "kids",
+  "requiredTags": {
+    "outdoor": 1.0,
+    "kids": 0.7,
+    "toys": 0.5
+  },
+  "bonusTags": {
+    "fire": 0.3,
+    "garden": 0.3
+  },
+  "offThemeTags": {
+    "luxury": -0.4,
+    "office": -0.5
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        90,
+        140
+      ],
+      [
+        20,
+        45
+      ]
+    ],
+    "saturation": [
+      0.35,
+      0.8
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.4,
+      0.8
+    ],
+    "warmth": [
+      0.45,
+      0.85
+    ]
+  },
+  "difficulty": 2,
+  "template": "hex_gazebo",
+  "twists": [
+    "outdoor_living",
+    "toy_box"
+  ]
+}

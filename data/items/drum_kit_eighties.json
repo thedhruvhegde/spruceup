@@ -75,6 +75,19 @@
   "cost": {
     "coins": 75
   },
+  "subcategory": "music",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "80s",
+    "synthwave"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "drum_kit"

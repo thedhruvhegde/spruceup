@@ -67,6 +67,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "side_tables",
+  "styles": [
+    "scifi",
+    "modern"
+  ],
+  "searchTerms": [
+    "end table",
+    "coffee table",
+    "nightstand",
+    "future",
+    "space"
+  ],
+  "collection": "Orbital Habitat",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "hologram_table"

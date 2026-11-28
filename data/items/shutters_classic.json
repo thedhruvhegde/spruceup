@@ -1,0 +1,71 @@
+{
+  "id": "shutters_classic",
+  "name": "Classic Shutters",
+  "family": "shutters",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 6.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "louvres"
+  ],
+  "defaultColors": {
+    "frame": "#7A2E35",
+    "louvres": "#F5EDE0"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "louvres": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "classic": 1.0,
+    "vintage": 0.5,
+    "wood": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "shutters",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "window",
+    "louvre"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "shutters"
+  }
+}

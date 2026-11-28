@@ -39,6 +39,16 @@
 	All ceiling profiles are concave, so the minimum ceiling height over any
 	rectangle is reached at one of its corners (Validate relies on this).
 
+	  skylights = { {x, z, w, d} }   (wave 3) ceiling slots for skylights, base
+	      grid units scaled like the polygon (or {x, z, width, depth, finish?});
+	      omitted = none (opt-in per template). Only flat, slanted and vaulted ceilings get
+	      ceiling slots (none for dome or open-air rooms); a slot must lie
+	      inside the floor and not over a mezzanine.
+
+	Window slots (wave 3): Geometry.windowSlots(geo) -> { {index, kind, wallIndex?, opening?, ceiling?} }
+	  wall windows wall by wall in offset order, then geo.ceilingSlots
+	  ({rect, cx, cz, height, normal}). RoomState.windows[index] finishes them.
+
 	Levels (floor placement cell.y):
 	  Geometry.levelCells(geo, y) -> { [cellKey]: true }?    nil = no such level
 	  Geometry.cellOnLevel(geo, y, x, z) -> boolean
@@ -75,6 +85,18 @@ export type Opening = {
 	width: number,
 	height: number,
 	sill: number,
+	finish: Types.WindowFinish?, -- wave 3: template default window finish
+}
+
+-- Decor's skylight shape (Decor/Windows.slots reads geo.skylights).
+export type Skylight = {
+	x: number,
+	z: number,
+	width: number,
+	depth: number,
+	height: number,
+	finish: Types.WindowFinish?,
+	normal: { x: number, y: number, z: number },
 }
 
 export type Wall = {
@@ -113,6 +135,27 @@ export type Platform = {
 
 export type Level = { height: number, kind: string, cells: { [number]: boolean } }
 
+-- Wave 3 skylight slot: a rect on the ceiling (grid units) with the ceiling
+-- height at its centre and the ceiling's downward-facing surface normal there
+-- (studs-agnostic: {x, y, z} unit vector, y < 0 for a ceiling).
+export type CeilingSlot = {
+	finish: Types.WindowFinish?,
+	rect: Rect,
+	cx: number,
+	cz: number,
+	height: number,
+	normal: { x: number, y: number, z: number },
+}
+
+-- One entry per window slot, in the order RoomState.windows is keyed by.
+export type WindowSlot = {
+	index: number,
+	kind: "wall" | "ceiling",
+	wallIndex: number?,
+	opening: Opening?,
+	ceiling: CeilingSlot?,
+}
+
 export type Vault = { axis: "x" | "z", rise: number, shape: string, min: number, max: number }
 
 export type Dome = { rise: number, cx: number, cz: number, edges: { { number } } } -- {nx, nz, d}
@@ -136,6 +179,8 @@ export type Geometry = {
 	levels: { Level },
 	levelIndex: { [number]: { [number]: boolean } },
 	stairs: { Stairs },
+	ceilingSlots: { CeilingSlot },
+	skylights: { Skylight }, -- the same slots in Decor's {x, z, width, depth, height, finish} shape
 	bounds: { minX: number, minZ: number, maxX: number, maxZ: number },
 	cells: { [number]: boolean },
 	cellCount: number,
@@ -363,6 +408,26 @@ function Geometry.wallCurved(geo: Geometry, wall: Wall): boolean
 	local c0 = if v.axis == "x" then wall.a.z else wall.a.x
 	local c1 = if v.axis == "x" then wall.b.z else wall.b.x
 	return math.abs(c0 - c1) > EPS
+end
+
+--- Every window slot in RoomState.windows order: wall windows wall by wall
+--- (by offset along the wall), then skylight (ceiling) slots. Doors are not slots.
+function Geometry.windowSlots(geo: Geometry): { WindowSlot }
+	local out: { WindowSlot } = {}
+	for _, w in geo.walls do
+		for _, o in w.openings do
+			if o.kind == "window" then
+				table.insert(
+					out,
+					{ index = #out + 1, kind = "wall" :: "wall", wallIndex = w.index, opening = o }
+				)
+			end
+		end
+	end
+	for _, c in geo.ceilingSlots do
+		table.insert(out, { index = #out + 1, kind = "ceiling" :: "ceiling", ceiling = c })
+	end
+	return out
 end
 
 function Geometry.levelCells(geo: Geometry, y: number): { [number]: boolean }?
@@ -694,6 +759,7 @@ function Geometry.build(
 			width = slot.width,
 			height = height,
 			sill = sill,
+			finish = if type(slot.finish) == "table" then table.clone(slot.finish :: any) else nil,
 		})
 		return nil
 	end
@@ -905,7 +971,82 @@ function Geometry.build(
 	end
 	local _ = windowCount
 
+	-- 9. skylight slots (flat, slanted and vaulted ceilings only)
+	local ceilingSlots: { CeilingSlot } = {}
+	if not openAir and dome == nil and template.ceiling ~= "dome" then
+		local rects: { Rect } = {}
+		local finishes: { [number]: any } = {}
+		if type(raw.skylights) == "table" then
+			for _, r in raw.skylights do
+				-- {x, z, w, d} or { x, z, width, depth, finish? }
+				local x = if type(r) == "table" then (r.x or r[1]) else nil
+				local z = if type(r) == "table" then (r.z or r[2]) else nil
+				local w = if type(r) == "table" then (r.width or r[3]) else nil
+				local d = if type(r) == "table" then (r.depth or r[4]) else nil
+				if
+					type(x) == "number"
+					and type(z) == "number"
+					and type(w) == "number"
+					and type(d) == "number"
+				then
+					table.insert(rects, {
+						x = round(x * scale),
+						z = round(z * scale),
+						w = math.max(2, round(w * scale)),
+						d = math.max(2, round(d * scale)),
+					})
+					if type(r.finish) == "table" then
+						finishes[#rects] = table.clone(r.finish)
+					end
+				end
+			end
+		end
+		local mzCells = if mezz then (mezz :: Mezzanine).cells else {}
+		for ri, r in rects do
+			local ok = r.w > 0 and r.d > 0
+			for _, k in Grid.rectCells(r) do
+				if not cells[k] or mzCells[k] then
+					ok = false -- outside the room, or above the mezzanine (no clear shaft)
+					break
+				end
+			end
+			if ok then
+				local cxr, czr = r.x + r.w / 2, r.z + r.d / 2
+				local function h(x: number, z: number): number
+					return profileAt(ceilingHeight, slant, vault, dome, x, z)
+				end
+				local e = 0.5
+				local gx = (h(cxr + e, czr) - h(cxr - e, czr)) / (2 * e)
+				local gz = (h(cxr, czr + e) - h(cxr, czr - e)) / (2 * e)
+				local len = math.sqrt(gx * gx + 1 + gz * gz)
+				table.insert(ceilingSlots, {
+					finish = finishes[ri],
+					rect = r,
+					cx = cxr,
+					cz = czr,
+					height = h(cxr, czr),
+					normal = { x = gx / len, y = -1 / len, z = gz / len },
+				})
+			end
+		end
+	end
+
+	local skylights: { Skylight } = {}
+	for _, c in ceilingSlots do
+		table.insert(skylights, {
+			x = c.rect.x,
+			z = c.rect.z,
+			width = c.rect.w,
+			depth = c.rect.d,
+			height = c.height,
+			finish = c.finish,
+			normal = c.normal,
+		})
+	end
+
 	return {
+		ceilingSlots = ceilingSlots,
+		skylights = skylights,
 		templateId = template.id,
 		size = size,
 		scale = scale,

@@ -1,0 +1,76 @@
+{
+  "id": "rubber_ducks_rainbow",
+  "name": "Rainbow Rubber Ducks",
+  "family": "rubber_ducks",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 0.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "ducks",
+    "beaks"
+  ],
+  "defaultColors": {
+    "ducks": "#F25C54",
+    "beaks": "#06D6A0"
+  },
+  "materialOptions": {
+    "ducks": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "beaks": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "decor_small"
+  ],
+  "themeTags": {
+    "colorful": 1.0,
+    "bath": 0.8,
+    "cute": 0.6,
+    "kids": 0.5,
+    "toys": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "toys",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "toy",
+    "play",
+    "kids",
+    "bright"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "rubber_ducks"
+  }
+}

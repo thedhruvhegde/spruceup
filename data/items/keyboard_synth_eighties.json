@@ -1,0 +1,84 @@
+{
+  "id": "keyboard_synth_eighties",
+  "name": "Radical Keyboard",
+  "family": "keyboard_synth",
+  "category": "props",
+  "footprint": [
+    4.0,
+    1.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "stand",
+    "body",
+    "keys"
+  ],
+  "defaultColors": {
+    "stand": "#2A2A4A",
+    "body": "#2BC4B6",
+    "keys": "#F4F0FF"
+  },
+  "materialOptions": {
+    "stand": [
+      "metal",
+      "wood"
+    ],
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "keys": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "music_item",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "eighties": 1.0,
+    "music": 1.0,
+    "retro": 0.8,
+    "colorful": 0.5,
+    "neon": 0.3,
+    "tech": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "music",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "instrument",
+    "music",
+    "band",
+    "80s",
+    "synthwave"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "keyboard_synth"
+  }
+}

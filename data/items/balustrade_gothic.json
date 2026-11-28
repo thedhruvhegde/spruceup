@@ -1,0 +1,76 @@
+{
+  "id": "balustrade_gothic",
+  "name": "Gothic Balustrade",
+  "family": "balustrade",
+  "category": "structure",
+  "footprint": [
+    4.0,
+    1.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rail",
+    "balusters"
+  ],
+  "defaultColors": {
+    "rail": "#4A1F2E",
+    "balusters": "#D9C9C1"
+  },
+  "materialOptions": {
+    "rail": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "balusters": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "structure"
+  ],
+  "themeTags": {
+    "gothic": 1.0,
+    "classic": 0.5,
+    "dark_wood": 0.5,
+    "spooky": 0.5,
+    "stone": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "railings",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "rail",
+    "banister",
+    "railing",
+    "vampire",
+    "dark"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "balustrade"
+  }
+}

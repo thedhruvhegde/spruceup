@@ -117,6 +117,18 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "kitchenware",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "coffee",
+    "rack"
+  ],
+  "collection": "Espresso Bar",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "bakery_display"

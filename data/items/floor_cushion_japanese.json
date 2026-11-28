@@ -54,6 +54,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "japanese",
+    "minimal"
+  ],
+  "searchTerms": [
+    "pillow",
+    "throw pillow",
+    "zen",
+    "tatami"
+  ],
+  "collection": "Tea House",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "floor_cushion"

@@ -73,6 +73,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "chests",
+  "styles": [
+    "industrial"
+  ],
+  "searchTerms": [
+    "trunk",
+    "box",
+    "storage"
+  ],
+  "collection": "Factory Loft",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "crate"

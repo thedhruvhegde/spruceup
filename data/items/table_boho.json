@@ -1,0 +1,124 @@
+{
+  "id": "table_boho",
+  "name": "Boho Coffee Table",
+  "family": "table",
+  "category": "tables",
+  "footprint": [
+    6.0,
+    3.5
+  ],
+  "height": 2.75,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "colorSlots": [
+    "top",
+    "legs"
+  ],
+  "defaultColors": {
+    "top": "#C27A4E",
+    "legs": "#5C3B28"
+  },
+  "materialOptions": {
+    "top": [
+      "wood",
+      "stone",
+      "glass",
+      "marble",
+      "metal"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "top_left",
+      "offset": [
+        -1.5,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        3.0
+      ]
+    },
+    {
+      "name": "top_right",
+      "offset": [
+        1.5,
+        2.75,
+        0
+      ],
+      "accepts": [
+        "lamp_small",
+        "book",
+        "decor_small",
+        "plant_small",
+        "candle",
+        "food",
+        "screen",
+        "clock_small"
+      ],
+      "maxFootprint": [
+        2.5,
+        3.0
+      ]
+    }
+  ],
+  "tags": [
+    "table_surface"
+  ],
+  "themeTags": {
+    "boho": 1.0,
+    "cozy": 0.4,
+    "plants": 0.3
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 275
+  },
+  "cost": {
+    "coins": 275
+  },
+  "subcategory": "dining_tables",
+  "styles": [
+    "boho"
+  ],
+  "searchTerms": [
+    "dining",
+    "kitchen table",
+    "bohemian",
+    "rattan"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "table"
+  }
+}

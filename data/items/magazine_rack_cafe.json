@@ -56,6 +56,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "books_games",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "books",
+    "games",
+    "reading",
+    "coffee"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "magazine_rack"

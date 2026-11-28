@@ -1,0 +1,83 @@
+{
+  "id": "pennant_banner_beach",
+  "name": "Beachy Pennant Bunting",
+  "family": "pennant_banner",
+  "category": "wall_decor",
+  "footprint": [
+    6.0,
+    0.5
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "string",
+    "flags",
+    "flags_alt"
+  ],
+  "defaultColors": {
+    "string": "#8A6B4A",
+    "flags": "#F1DDB0",
+    "flags_alt": "#F28C6B"
+  },
+  "materialOptions": {
+    "string": [
+      "metal",
+      "wood"
+    ],
+    "flags": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "flags_alt": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "beach": 1.0,
+    "festive": 0.7,
+    "summer": 0.6,
+    "colorful": 0.4,
+    "tropical": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 125
+  },
+  "cost": {
+    "coins": 125
+  },
+  "subcategory": "banners",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "hanging",
+    "flag",
+    "banner",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Sandy Toes",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pennant_banner"
+  }
+}

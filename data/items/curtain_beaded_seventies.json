@@ -1,0 +1,80 @@
+{
+  "id": "curtain_beaded_seventies",
+  "name": "Groovy Bead Curtain",
+  "family": "curtain_beaded",
+  "category": "textiles",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rod",
+    "beads",
+    "accent"
+  ],
+  "defaultColors": {
+    "rod": "#4E3420",
+    "beads": "#D9822B",
+    "accent": "#8E5A2E"
+  },
+  "materialOptions": {
+    "rod": [
+      "metal",
+      "wood"
+    ],
+    "beads": [
+      "wood",
+      "glass",
+      "plastic"
+    ],
+    "accent": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "curtain"
+  ],
+  "themeTags": {
+    "retro": 1.0,
+    "seventies": 1.0,
+    "boho": 0.6,
+    "vintage": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "retro",
+    "boho"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind",
+    "70s"
+  ],
+  "collection": "Shag Lounge",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "curtain_beaded"
+  }
+}

@@ -73,6 +73,17 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "bath",
+  "styles": [
+    "classic",
+    "vintage"
+  ],
+  "searchTerms": [
+    "bathroom",
+    "wash",
+    "spa"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "clawfoot_tub"

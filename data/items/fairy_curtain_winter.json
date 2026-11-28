@@ -1,0 +1,81 @@
+{
+  "id": "fairy_curtain_winter",
+  "name": "Icicle Light Curtain",
+  "family": "fairy_curtain",
+  "category": "lighting",
+  "footprint": [
+    6.0,
+    0.5
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "wire",
+    "bulbs"
+  ],
+  "defaultColors": {
+    "wire": "#3B2A22",
+    "bulbs": "#FFD08A"
+  },
+  "materialOptions": {
+    "wire": [
+      "metal",
+      "wood"
+    ],
+    "bulbs": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall"
+  ],
+  "themeTags": {
+    "winter": 1.0,
+    "glow": 0.8,
+    "holiday": 0.6,
+    "festive": 0.5,
+    "cozy": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#FFD08A",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "string_lights",
+  "styles": [
+    "seasonal",
+    "cozy"
+  ],
+  "searchTerms": [
+    "fairy lights",
+    "bulbs",
+    "lights",
+    "christmas",
+    "snow"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "fairy_curtain"
+  }
+}

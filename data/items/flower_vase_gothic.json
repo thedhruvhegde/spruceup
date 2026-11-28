@@ -63,6 +63,20 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "spooky",
+    "luxury"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "pot",
+    "vampire",
+    "dark"
+  ],
+  "collection": "Midnight Cathedral",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "flower_vase"

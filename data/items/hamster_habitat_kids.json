@@ -1,0 +1,81 @@
+{
+  "id": "hamster_habitat_kids",
+  "name": "Playful Hamster Habitat",
+  "family": "hamster_habitat",
+  "category": "props",
+  "footprint": [
+    2.5,
+    1.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "cage",
+    "tubes"
+  ],
+  "defaultColors": {
+    "base": "#F25C54",
+    "cage": "#FFF4E0",
+    "tubes": "#3FA7D6"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cage": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "tubes": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pet"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "pets": 1.0,
+    "colorful": 0.8,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pets",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "pet",
+    "cat",
+    "dog",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "hamster_habitat"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "stocking_set_candy",
+  "name": "Gumdrop Stocking Set",
+  "family": "stocking_set",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "hooks",
+    "stockings",
+    "cuffs"
+  ],
+  "defaultColors": {
+    "hooks": "#7A4E9A",
+    "stockings": "#FF7EB6",
+    "cuffs": "#FFF5FB"
+  },
+  "materialOptions": {
+    "hooks": [
+      "metal",
+      "wood"
+    ],
+    "stockings": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "cuffs": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "candy": 1.0,
+    "holiday": 1.0,
+    "colorful": 0.6,
+    "festive": 0.6,
+    "cute": 0.4,
+    "winter": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 75
+  },
+  "cost": {
+    "coins": 75
+  },
+  "subcategory": "banners",
+  "styles": [
+    "whimsical",
+    "playful"
+  ],
+  "searchTerms": [
+    "hanging",
+    "flag",
+    "banner",
+    "sweet",
+    "sugar"
+  ],
+  "collection": "Gumdrop Land",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "stocking_set"
+  }
+}

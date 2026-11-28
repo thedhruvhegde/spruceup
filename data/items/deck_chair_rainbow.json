@@ -1,0 +1,90 @@
+{
+  "id": "deck_chair_rainbow",
+  "name": "Rainbow Deck Chair",
+  "family": "deck_chair",
+  "category": "seating",
+  "footprint": [
+    2.5,
+    3.0
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "slats"
+  ],
+  "defaultColors": {
+    "frame": "#F25C54",
+    "slats": "#FFF8E8"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "slats": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "seat",
+      "offset": [
+        0,
+        1.5,
+        0
+      ],
+      "accepts": [
+        "pillow",
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "colorful": 1.0,
+    "outdoor": 0.7,
+    "kids": 0.5,
+    "wood": 0.5,
+    "cute": 0.4,
+    "rustic": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "chairs",
+  "styles": [
+    "playful",
+    "outdoor"
+  ],
+  "searchTerms": [
+    "seat",
+    "dining chair",
+    "bright"
+  ],
+  "collection": "Rainbow Bright",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "deck_chair"
+  }
+}

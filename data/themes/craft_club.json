@@ -1,0 +1,51 @@
+{
+  "id": "craft_club",
+  "title": "An After-School Craft Club",
+  "blurb": "Craft carts, pegboards and glitter everywhere.",
+  "family": "kids",
+  "requiredTags": {
+    "crafts": 1.0,
+    "kids": 0.7,
+    "colorful": 0.5
+  },
+  "bonusTags": {
+    "art": 0.3,
+    "toys": 0.3
+  },
+  "offThemeTags": {
+    "gothic": -0.5,
+    "spooky": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        0,
+        60
+      ],
+      [
+        190,
+        230
+      ]
+    ],
+    "saturation": [
+      0.4,
+      0.9
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.6,
+      0.9
+    ],
+    "warmth": [
+      0.4,
+      0.75
+    ]
+  },
+  "difficulty": 1,
+  "template": "studio_apartment",
+  "twists": [
+    "craft_time",
+    "wall_gallery"
+  ]
+}

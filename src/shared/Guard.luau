@@ -62,6 +62,11 @@ function Guard.string(maxLen: number, pattern: string?): Check
 		if #v > maxLen then
 			return false, `{path}: string longer than {maxLen}`
 		end
+		-- Invalid UTF-8 can't be stored in DataStores; one bad byte would poison
+		-- every later profile save (QA W2-01). Reject it at the network boundary.
+		if utf8.len(v) == nil then
+			return false, path .. ": invalid UTF-8"
+		end
 		if pattern and not string.match(v, pattern) then
 			return false, path .. ": string does not match pattern"
 		end

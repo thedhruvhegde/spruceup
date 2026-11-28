@@ -1,0 +1,72 @@
+{
+  "id": "pillow_pets",
+  "name": "Paw Pillow",
+  "family": "pillow",
+  "category": "textiles",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "fabric",
+    "trim"
+  ],
+  "defaultColors": {
+    "fabric": "#F4E1C6",
+    "trim": "#5B8FC4"
+  },
+  "materialOptions": {
+    "fabric": [
+      "fabric",
+      "leather"
+    ],
+    "trim": [
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "pillow"
+  ],
+  "themeTags": {
+    "pets": 1.0,
+    "soft": 1.0,
+    "cute": 0.6,
+    "plush": 0.4,
+    "cozy": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "pillows_cushions",
+  "styles": [
+    "whimsical",
+    "cozy"
+  ],
+  "searchTerms": [
+    "cushion",
+    "throw pillow",
+    "pet"
+  ],
+  "collection": "Pet Paradise",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "pillow"
+  }
+}

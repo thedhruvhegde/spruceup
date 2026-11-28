@@ -68,6 +68,18 @@
   "cost": {
     "coins": 125
   },
+  "subcategory": "candles",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "candle",
+    "flame",
+    "fairytale",
+    "pixie"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "lantern"

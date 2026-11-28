@@ -1,0 +1,72 @@
+{
+  "id": "locker_office",
+  "name": "Office Locker",
+  "family": "locker",
+  "category": "storage",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "vents"
+  ],
+  "defaultColors": {
+    "body": "#B9C1CA",
+    "vents": "#3A3F46"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "vents": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "storage"
+  ],
+  "themeTags": {
+    "office": 1.0,
+    "metal": 0.5,
+    "sports": 0.5,
+    "study": 0.4,
+    "modern": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "dressers",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "drawers",
+    "cabinet",
+    "closet"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "locker"
+  }
+}

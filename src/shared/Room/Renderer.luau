@@ -42,6 +42,9 @@
 	    panels, slanted ceilings, open-air rooms (no ceiling), half walls with a
 	    cap rail and roof posts, glass walls and glass ceilings, solid platforms
 	    (split level) with generic stairs and railings, mezzanines.
+	  * wave 3: Decor.Render.windows(room, geometry, model) draws every window
+	    (pcall; on failure or absence the renderer's plain glass is the
+	    fallback). room.windows is part of the ShellKey.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -136,6 +139,9 @@ local function newWedge(parent: Instance, name: string, size: Vector3, cf: CFram
 	p.Parent = parent
 	return p
 end
+
+-- false while Decor.Render.windows has filled the openings (wave 3)
+local drawWindowGlass = true
 
 local GLASS_COLOR = Color3.fromRGB(200, 228, 240)
 
@@ -236,7 +242,7 @@ local function buildWall(
 			if opening then
 				rect(x0, x1, math.max(0, fromHeight), math.min(opening.sill, hs))
 				rect(x0, x1, math.max(opening.sill + opening.height, fromHeight), hs)
-				if opening.kind == "window" and not wall.glass then
+				if opening.kind == "window" and not wall.glass and drawWindowGlass then
 					local glass = newPart(
 						folder,
 						"WindowGlass",
@@ -1028,6 +1034,16 @@ local function shellKey(room: any): string
 			`C{c.wallIndex}@{c.origin[1]},{c.origin[2]}x{c.scale}{c.hidden}:` .. table.concat(runs, " ")
 		)
 	end
+	local wins = room.windows or {}
+	local winKeys = {}
+	for k in wins do
+		table.insert(winKeys, k)
+	end
+	table.sort(winKeys)
+	for _, k in winKeys do
+		local f = wins[k]
+		table.insert(parts, `W{k}:{f.style}{f.glass}{f.frameColor}{f.tint}{f.treatment}{f.treatmentColor}`)
+	end
 	for _, p in room.pipes or {} do
 		local segs: { string } = {}
 		for _, sg in p.segments do
@@ -1057,7 +1073,22 @@ local function rebuildShell(model: Model, room: any, geo: any, opts: any)
 		end
 	end
 	local decorWalls, decorFloor = buildDecor(model, room, geo, opts)
+	-- wave 3: Decor draws every window (style, glass, treatments, skylights);
+	-- our own plain glass is only the fallback
+	local D = DecorRender()
+	local windowsOk = false
+	if D and type(D.windows) == "function" then
+		-- match our wall shell: walls run from the inner face outward by wallThicknessStuds
+		local t = limits().wallThicknessStuds or 1
+		local ok, err = pcall(D.windows, room, geo, model, { wallThickness = t, out = t / 2 })
+		windowsOk = ok
+		if not ok then
+			warn("[Room.Renderer] Decor windows failed: " .. tostring(err))
+		end
+	end
+	drawWindowGlass = not windowsOk
 	buildShell(model, room, geo, rootOf(model), decorWalls, decorFloor)
+	drawWindowGlass = true
 	model:SetAttribute("ShellKey", shellKey(room))
 end
 

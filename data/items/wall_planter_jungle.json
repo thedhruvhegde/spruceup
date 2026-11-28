@@ -1,0 +1,72 @@
+{
+  "id": "wall_planter_jungle",
+  "name": "Jungle Wall Planter",
+  "family": "wall_planter",
+  "category": "plants",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "pot",
+    "leaves"
+  ],
+  "defaultColors": {
+    "pot": "#E8A33A",
+    "leaves": "#5E9B4A"
+  },
+  "materialOptions": {
+    "pot": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "leaves": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "plant"
+  ],
+  "themeTags": {
+    "plants": 1.0,
+    "tropical": 1.0,
+    "nature": 0.5
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "hanging_plants",
+  "styles": [
+    "nature"
+  ],
+  "searchTerms": [
+    "vine",
+    "hanging",
+    "tropical",
+    "rainforest"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "wall_planter"
+  }
+}

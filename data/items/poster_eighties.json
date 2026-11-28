@@ -56,6 +56,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "wall_art",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "80s"
+  ],
+  "collection": "Synthwave",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "poster"

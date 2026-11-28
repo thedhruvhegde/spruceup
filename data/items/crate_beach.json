@@ -74,6 +74,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "chests",
+  "styles": [
+    "coastal"
+  ],
+  "searchTerms": [
+    "trunk",
+    "box",
+    "storage",
+    "seaside",
+    "surf"
+  ],
+  "collection": "Surf Shack",
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "crate"

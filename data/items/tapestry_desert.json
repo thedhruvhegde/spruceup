@@ -57,6 +57,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "banners",
+  "styles": [
+    "boho",
+    "rustic"
+  ],
+  "searchTerms": [
+    "flag",
+    "banner"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "tapestry"

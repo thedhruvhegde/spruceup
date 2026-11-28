@@ -1,0 +1,85 @@
+{
+  "id": "desk_lamp_arm_office",
+  "name": "Office Desk Lamp",
+  "family": "desk_lamp_arm",
+  "category": "lighting",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "arm",
+    "bulb"
+  ],
+  "defaultColors": {
+    "base": "#3A3F46",
+    "arm": "#B9C1CA",
+    "bulb": "#F4F8FF"
+  },
+  "materialOptions": {
+    "base": [
+      "metal",
+      "wood"
+    ],
+    "arm": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "bulb": [
+      "neon",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_small"
+  ],
+  "themeTags": {
+    "office": 1.0,
+    "study": 0.7,
+    "modern": 0.3
+  },
+  "light": {
+    "kind": "point",
+    "defaultColor": "#F4F8FF",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "table_lamps",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "light",
+    "night light"
+  ],
+  "collection": "Nine to Five",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "desk_lamp_arm"
+  }
+}

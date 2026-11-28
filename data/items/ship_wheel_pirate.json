@@ -54,6 +54,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "wall_art",
+  "styles": [
+    "fantasy",
+    "coastal"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art",
+    "ship",
+    "treasure"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "ship_wheel"

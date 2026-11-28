@@ -1,0 +1,71 @@
+{
+  "id": "dish_rack_cafe",
+  "name": "Café Dish Rack",
+  "family": "dish_rack",
+  "category": "kitchen_bath",
+  "footprint": [
+    1.5,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "rack",
+    "dishes"
+  ],
+  "defaultColors": {
+    "rack": "#3B2A20",
+    "dishes": "#F6EEE2"
+  },
+  "materialOptions": {
+    "rack": [
+      "metal",
+      "wood"
+    ],
+    "dishes": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "kitchen_item"
+  ],
+  "themeTags": {
+    "coffee": 1.0,
+    "kitchen": 0.9,
+    "cozy": 0.5
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 7
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "kitchenware",
+  "styles": [
+    "cozy",
+    "vintage"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "coffee"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "dish_rack"
+  }
+}

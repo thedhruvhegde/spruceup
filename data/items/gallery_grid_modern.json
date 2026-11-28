@@ -1,0 +1,80 @@
+{
+  "id": "gallery_grid_modern",
+  "name": "Sleek Gallery Wall",
+  "family": "gallery_grid",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frames",
+    "prints",
+    "mats"
+  ],
+  "defaultColors": {
+    "frames": "#2F6F73",
+    "prints": "#E8E4DE",
+    "mats": "#F6F4F0"
+  },
+  "materialOptions": {
+    "frames": [
+      "metal",
+      "wood",
+      "plastic"
+    ],
+    "prints": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "mats": [
+      "fabric",
+      "plastic",
+      "glass"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "art": 1.0,
+    "modern": 1.0,
+    "minimal": 0.5
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 14
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "wall_art",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "painting",
+    "picture",
+    "art"
+  ],
+  "collection": "Clean Lines",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "gallery_grid"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "chalkboard_crafts",
+  "name": "Crafty Chalkboard",
+  "family": "chalkboard",
+  "category": "wall_decor",
+  "footprint": [
+    4.0,
+    0.5
+  ],
+  "height": 3.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "board"
+  ],
+  "defaultColors": {
+    "frame": "#E0B23E",
+    "board": "#4A4A5A"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "board": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "crafts": 1.0,
+    "art": 0.6,
+    "study": 0.6,
+    "colorful": 0.4,
+    "kids": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "boards",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "noticeboard",
+    "memo"
+  ],
+  "collection": "Craft Corner",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "chalkboard"
+  }
+}

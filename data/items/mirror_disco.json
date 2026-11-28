@@ -56,6 +56,17 @@
   "cost": {
     "coins": 175
   },
+  "subcategory": "mirrors",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "looking glass",
+    "dance",
+    "roller"
+  ],
+  "collection": "Roller Disco",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "mirror"

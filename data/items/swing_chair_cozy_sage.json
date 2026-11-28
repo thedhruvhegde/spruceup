@@ -81,6 +81,16 @@
     "coins": 0
   },
   "variantOf": "swing_chair_cozy",
+  "subcategory": "lounge_seats",
+  "styles": [
+    "cozy"
+  ],
+  "searchTerms": [
+    "chill",
+    "lounger",
+    "seat"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "swing_chair"

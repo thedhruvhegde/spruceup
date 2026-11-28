@@ -1,0 +1,114 @@
+{
+  "id": "loft_bed_kids",
+  "name": "Playful Loft Bed",
+  "family": "loft_bed",
+  "category": "beds",
+  "footprint": [
+    4.0,
+    7.5
+  ],
+  "height": 8.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "mattress",
+    "blanket",
+    "desk"
+  ],
+  "defaultColors": {
+    "frame": "#F25C54",
+    "mattress": "#FFF4E0",
+    "blanket": "#FFD166",
+    "desk": "#3FA7D6"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "mattress": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "blanket": [
+      "fabric",
+      "leather"
+    ],
+    "desk": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [
+    {
+      "name": "pillow",
+      "offset": [
+        0,
+        2.0,
+        2.55
+      ],
+      "accepts": [
+        "pillow",
+        "plush"
+      ]
+    },
+    {
+      "name": "blanket",
+      "offset": [
+        0,
+        2.0,
+        -1.25
+      ],
+      "accepts": [
+        "throw",
+        "plush"
+      ]
+    }
+  ],
+  "tags": [
+    "bed",
+    "desk",
+    "focal_candidate"
+  ],
+  "themeTags": {
+    "kids": 1.0,
+    "sleep": 1.0,
+    "colorful": 0.8,
+    "study": 0.5,
+    "cute": 0.4
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "kids_beds",
+  "styles": [
+    "playful"
+  ],
+  "searchTerms": [
+    "bunk",
+    "sleep",
+    "children",
+    "playroom"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "loft_bed"
+  }
+}

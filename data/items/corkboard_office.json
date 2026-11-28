@@ -1,0 +1,75 @@
+{
+  "id": "corkboard_office",
+  "name": "Office Corkboard",
+  "family": "corkboard",
+  "category": "wall_decor",
+  "footprint": [
+    3.0,
+    0.5
+  ],
+  "height": 2.0,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "frame",
+    "cork",
+    "notes"
+  ],
+  "defaultColors": {
+    "frame": "#3A3F46",
+    "cork": "#E3E7EB",
+    "notes": "#3E6FB0"
+  },
+  "materialOptions": {
+    "frame": [
+      "metal",
+      "wood"
+    ],
+    "cork": [
+      "fabric",
+      "leather"
+    ],
+    "notes": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "wall_art"
+  ],
+  "themeTags": {
+    "office": 1.0,
+    "study": 0.6,
+    "modern": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "boards",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "noticeboard",
+    "memo"
+  ],
+  "collection": "Nine to Five",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "corkboard"
+  }
+}

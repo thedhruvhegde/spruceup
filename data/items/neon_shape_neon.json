@@ -1,0 +1,80 @@
+{
+  "id": "neon_shape_neon",
+  "name": "Neon Heart",
+  "family": "neon_shape",
+  "category": "lighting",
+  "footprint": [
+    2.5,
+    0.5
+  ],
+  "height": 2.5,
+  "surfaces": [
+    "wall"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "backing",
+    "tube"
+  ],
+  "defaultColors": {
+    "backing": "#15101F",
+    "tube": "#FF4FD8"
+  },
+  "materialOptions": {
+    "backing": [
+      "metal",
+      "wood"
+    ],
+    "tube": [
+      "neon"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "light",
+    "lamp_wall",
+    "wall_art",
+    "sign"
+  ],
+  "themeTags": {
+    "neon": 1.0,
+    "glow": 0.6,
+    "scifi": 0.4,
+    "eighties": 0.3
+  },
+  "light": {
+    "kind": "surface",
+    "defaultColor": "#FF4FD8",
+    "defaultBrightness": 1.2,
+    "defaultRange": 14,
+    "castsShadows": false
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "neon_signs",
+  "styles": [
+    "scifi",
+    "retro"
+  ],
+  "searchTerms": [
+    "sign",
+    "glow",
+    "cyberpunk"
+  ],
+  "collection": "Cyber Den",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "neon_shape"
+  }
+}

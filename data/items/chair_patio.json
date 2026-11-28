@@ -1,0 +1,86 @@
+{
+  "id": "chair_patio",
+  "name": "Bistro Chair",
+  "family": "chair",
+  "category": "seating",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 3.5,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "clearance": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "colorSlots": [
+    "frame",
+    "seat",
+    "legs"
+  ],
+  "defaultColors": {
+    "frame": "#4F7F6A",
+    "seat": "#E9DFC9",
+    "legs": "#3B3A36"
+  },
+  "materialOptions": {
+    "frame": [
+      "wood",
+      "metal",
+      "plastic"
+    ],
+    "seat": [
+      "fabric",
+      "leather",
+      "wood",
+      "plastic"
+    ],
+    "legs": [
+      "wood",
+      "metal"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "seat"
+  ],
+  "themeTags": {
+    "outdoor": 1.0,
+    "garden": 0.5,
+    "summer": 0.4
+  },
+  "rarity": "rare",
+  "unlock": {
+    "type": "level",
+    "level": 7
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "chairs",
+  "styles": [
+    "outdoor"
+  ],
+  "searchTerms": [
+    "seat",
+    "dining chair",
+    "outdoor",
+    "terrace"
+  ],
+  "collection": "Backyard Bash",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "chair"
+  }
+}

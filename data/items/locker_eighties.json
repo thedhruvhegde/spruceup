@@ -1,0 +1,77 @@
+{
+  "id": "locker_eighties",
+  "name": "Radical Locker",
+  "family": "locker",
+  "category": "storage",
+  "footprint": [
+    2.0,
+    2.0
+  ],
+  "height": 7.0,
+  "surfaces": [
+    "floor"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "body",
+    "vents"
+  ],
+  "defaultColors": {
+    "body": "#2BC4B6",
+    "vents": "#2A2A4A"
+  },
+  "materialOptions": {
+    "body": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "vents": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "storage"
+  ],
+  "themeTags": {
+    "eighties": 1.0,
+    "retro": 0.8,
+    "colorful": 0.5,
+    "metal": 0.5,
+    "sports": 0.5,
+    "neon": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "dressers",
+  "styles": [
+    "retro",
+    "playful"
+  ],
+  "searchTerms": [
+    "drawers",
+    "cabinet",
+    "closet",
+    "80s",
+    "synthwave"
+  ],
+  "collection": "Arcade Weekend",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "locker"
+  }
+}

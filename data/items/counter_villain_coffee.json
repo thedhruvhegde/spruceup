@@ -90,6 +90,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kitchen",
+  "styles": [
+    "scifi",
+    "spooky"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "appliance",
+    "cook",
+    "lair"
+  ],
+  "addedIn": 1,
   "asset": {
     "status": "procedural",
     "fallback": "counter"

@@ -63,6 +63,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "string_lights",
+  "styles": [
+    "fantasy",
+    "whimsical"
+  ],
+  "searchTerms": [
+    "fairy lights",
+    "bulbs",
+    "fairytale",
+    "pixie"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "string_lights"

@@ -80,6 +80,16 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "kitchen",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "kitchen",
+    "appliance",
+    "cook"
+  ],
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "stove"

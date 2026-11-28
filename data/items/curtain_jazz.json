@@ -57,6 +57,19 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "curtains_blinds",
+  "styles": [
+    "luxury",
+    "retro"
+  ],
+  "searchTerms": [
+    "drapes",
+    "window",
+    "blind",
+    "lounge"
+  ],
+  "collection": "Velvet Jazz Club",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "curtain"

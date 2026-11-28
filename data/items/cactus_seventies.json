@@ -62,6 +62,18 @@
   "cost": {
     "coins": 0
   },
+  "subcategory": "potted_plants",
+  "styles": [
+    "retro"
+  ],
+  "searchTerms": [
+    "plant",
+    "houseplant",
+    "pot",
+    "70s"
+  ],
+  "collection": "Groovy Pad",
+  "addedIn": 2,
   "asset": {
     "status": "procedural",
     "fallback": "cactus"

@@ -74,5 +74,28 @@
     "stickDeadzone": 0.4,
     "nudgeFirstDelay": 0.25,
     "nudgeRepeat": 0.0833
+  },
+  "snap": {
+    "wallThreshold": 3,
+    "alignThreshold": 1.5,
+    "centreThreshold": 2,
+    "mountRadius": 3,
+    "readoutRange": 40,
+    "weights": {
+      "mount": 4,
+      "wall": 3,
+      "centre": 2.5,
+      "align": 1,
+      "grid": 0
+    },
+    "gridSizesStuds": [
+      0.5,
+      1,
+      2
+    ],
+    "defaultGridStuds": 0.5,
+    "maxGuides": 4,
+    "maxReadouts": 4,
+    "autoFaceOut": true
   }
 }

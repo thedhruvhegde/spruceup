@@ -1,0 +1,51 @@
+{
+  "id": "moonlit_fairy_garden",
+  "title": "A Moonlit Fairy Garden",
+  "blurb": "Glowing mushrooms, a wishing well and fireflies.",
+  "family": "fantasy",
+  "requiredTags": {
+    "fantasy": 1.0,
+    "garden": 0.7,
+    "glow": 0.5
+  },
+  "bonusTags": {
+    "plants": 0.3,
+    "cute": 0.3
+  },
+  "offThemeTags": {
+    "office": -0.5,
+    "industrial": -0.4
+  },
+  "palette": {
+    "hueRanges": [
+      [
+        100,
+        160
+      ],
+      [
+        240,
+        280
+      ]
+    ],
+    "saturation": [
+      0.2,
+      0.6
+    ]
+  },
+  "mood": {
+    "brightness": [
+      0.25,
+      0.6
+    ],
+    "warmth": [
+      0.4,
+      0.75
+    ]
+  },
+  "difficulty": 2,
+  "template": "hex_gazebo",
+  "twists": [
+    "three_plants",
+    "sparkle_glow"
+  ]
+}

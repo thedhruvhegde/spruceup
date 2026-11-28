@@ -1,0 +1,82 @@
+{
+  "id": "snow_globe_ice",
+  "name": "Ice Snow Globe",
+  "family": "snow_globe",
+  "category": "props",
+  "footprint": [
+    1.0,
+    1.0
+  ],
+  "height": 1.0,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "base",
+    "globe",
+    "scene"
+  ],
+  "defaultColors": {
+    "base": "#BFE3F2",
+    "globe": "#EAF6FB",
+    "scene": "#7FB8E0"
+  },
+  "materialOptions": {
+    "base": [
+      "wood",
+      "metal",
+      "plastic",
+      "fabric"
+    ],
+    "globe": [
+      "glass"
+    ],
+    "scene": [
+      "metal",
+      "wood",
+      "plastic"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "decor_small"
+  ],
+  "themeTags": {
+    "winter": 1.0,
+    "crystal": 0.5,
+    "holiday": 0.5,
+    "glass": 0.4
+  },
+  "rarity": "uncommon",
+  "unlock": {
+    "type": "coins",
+    "coins": 100
+  },
+  "cost": {
+    "coins": 100
+  },
+  "subcategory": "seasonal_decor",
+  "styles": [
+    "seasonal",
+    "fantasy"
+  ],
+  "searchTerms": [
+    "holiday",
+    "decoration",
+    "festive",
+    "frozen",
+    "frost"
+  ],
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "snow_globe"
+  }
+}

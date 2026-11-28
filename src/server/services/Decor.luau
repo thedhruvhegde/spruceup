@@ -5,7 +5,7 @@
 
 	Handles SetLight, SetWallFinish, SetFloorFinish, SetAmbient, CanvasOp, PipeOp,
 	and (wave 2, Remotes/Ext/Decor) CanvasBatch, CanvasSetPalette, SetWallFinish2,
-	SetFloorFinish2, SetLightFx. Perks (mural_canvas, light_anim) come from
+	SetFloorFinish2, SetLightFx; (wave 3) SetWindowFinish, SetSlotPattern. Perks (mural_canvas, light_anim) come from
 	Economy:hasPerk inside a pcall and are passed to the pure ops as ctx.perks.
 	Net has already applied phase gate, rate limit (CanvasOp 20 burst / 10 per s)
 	and Guard schema. Every mutation goes through Room:apply(player, cmd) so it
@@ -46,6 +46,7 @@ local decor: any = nil
 local limits: any = nil
 local stamps: { [string]: any } = {}
 local catalog: any = nil
+local windowsCfg: any = nil
 
 local function getCatalog(): any
 	if catalog == nil then
@@ -93,8 +94,24 @@ function Decor:perksFor(player: Player?): { [string]: boolean }
 	return out
 end
 
+-- data/patterns.json is Art's (wave 3). Until it exists only "none" is valid.
+local patternIds: { [string]: boolean }? = nil
+local function patterns(): { [string]: boolean }
+	if patternIds == nil then
+		local ok, data = pcall(Config.get, "patterns")
+		if ok and data then
+			patternIds = Ops.patternIds(data)
+		else
+			return {} -- retried on the next call
+		end
+	end
+	return patternIds :: { [string]: boolean }
+end
+
 local function ctxFor(room: any, perks: { [string]: boolean }?): any
 	return {
+		windows = windowsCfg,
+		patterns = patterns(),
 		decor = decor,
 		limits = limits,
 		stamps = stamps,
@@ -163,6 +180,7 @@ end
 function Decor:Init()
 	decor = Config.get("decor")
 	limits = Config.get("limits")
+	windowsCfg = Config.get("windows")
 	Lighting.configure(decor, limits)
 	local errors
 	stamps, errors = Canvas.loadStamps(Config.stamps(), decor.canvas.stampMaxSize, limits.canvasPaletteSize)
@@ -212,6 +230,13 @@ function Decor:Init()
 	end)
 	Net.handle("SetLightFx", function(player: Player, p: any)
 		return run(player, "SetLightFx", p, Ops.setLightFx, "light_set")
+	end)
+	-- wave 3
+	Net.handle("SetWindowFinish", function(player: Player, p: any)
+		return run(player, "SetWindowFinish", p, Ops.setWindowFinish, nil)
+	end)
+	Net.handle("SetSlotPattern", function(player: Player, p: any)
+		return run(player, "SetSlotPattern", p, Ops.setSlotPattern, nil)
 	end)
 	Net.handle("PipeOp", function(player: Player, p: any)
 		if not materialAllowed(player, p.finish) then

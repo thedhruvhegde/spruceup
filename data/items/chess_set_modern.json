@@ -1,0 +1,74 @@
+{
+  "id": "chess_set_modern",
+  "name": "Sleek Chess Set",
+  "family": "chess_set",
+  "category": "props",
+  "footprint": [
+    1.5,
+    1.5
+  ],
+  "height": 0.75,
+  "surfaces": [
+    "floor",
+    "mount"
+  ],
+  "rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "colorSlots": [
+    "board",
+    "pieces"
+  ],
+  "defaultColors": {
+    "board": "#F6F4F0",
+    "pieces": "#2E2E33"
+  },
+  "materialOptions": {
+    "board": [
+      "fabric",
+      "plastic",
+      "glass"
+    ],
+    "pieces": [
+      "metal",
+      "wood"
+    ]
+  },
+  "mountPoints": [],
+  "tags": [
+    "toy",
+    "decor_small"
+  ],
+  "themeTags": {
+    "modern": 1.0,
+    "gaming": 0.7,
+    "minimal": 0.5,
+    "classic": 0.4,
+    "study": 0.3
+  },
+  "rarity": "common",
+  "unlock": {
+    "type": "free"
+  },
+  "cost": {
+    "coins": 0
+  },
+  "subcategory": "books_games",
+  "styles": [
+    "modern"
+  ],
+  "searchTerms": [
+    "books",
+    "games",
+    "reading"
+  ],
+  "collection": "Clean Lines",
+  "addedIn": 3,
+  "asset": {
+    "status": "procedural",
+    "fallback": "chess_set"
+  }
+}
