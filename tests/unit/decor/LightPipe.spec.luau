@@ -75,7 +75,7 @@ return function(T)
 				.toBe("not_a_light")
 			T.expect(select(2, Ops.setLightFx(room, { uid = 77, anim = "pulse" }, F.ctx(room))))
 				.toBe("no_item")
-			assert(undo)
+			assert(undo, "LightPipe:78")
 		end)
 	end)
 

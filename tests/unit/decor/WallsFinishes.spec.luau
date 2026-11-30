@@ -166,7 +166,7 @@ return function(T)
 				seen[h] = true
 			end
 			T.expect(#Finishes.pushRecent(list, "nope", cfg.recentCap)).toBe(12)
-			assert(#Finishes.palettes(cfg) >= 6)
+			assert(#Finishes.palettes(cfg) >= 6, "WallsFinishes:169")
 		end)
 	end)
 end

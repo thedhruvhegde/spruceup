@@ -210,7 +210,7 @@ return function(T)
 						assert(cover[i] == g.px[i], "mismatch at " .. i)
 					end
 				end
-				assert(#Canvas.toRects(g) <= #Canvas.toRuns(g))
+				assert(#Canvas.toRects(g) <= #Canvas.toRuns(g), "Canvas:213")
 			end
 			-- a filled square is one rect
 			local sq = Canvas.new(SIZE)

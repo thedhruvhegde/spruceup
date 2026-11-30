@@ -76,11 +76,11 @@ return function(T)
 				{ wallIndex = 2, scope = "all", finish = { paint = "#FFEEDD" } },
 				ctx
 			)
-			assert(okAll)
+			assert(okAll, "Finishes2:79")
 			for _, w in ctx.geometry.walls do
 				T.expect(room.walls[w.index].paint).toBe("#FFEEDD")
 			end
-			assert(undoAll)(room)
+			assert(undoAll, "Finishes2:83")(room)
 			T.expect(room.walls[1].paint).toBe("#123456")
 			T.expect(room.walls[3]).toBe(nil)
 			assert(Ops.setWallFinish2(room, { wallIndex = 1, finish = { accent = true } }, ctx))
@@ -129,7 +129,7 @@ return function(T)
 			T.expect(room.floor.pattern).toBe(nil)
 			T.expect(select(2, Ops.setFloorFinish2(room, { finish = { pattern = "lava" } }, ctx)))
 				.toBe("bad_pattern")
-			assert(undo)
+			assert(undo, "Finishes2:132")
 		end)
 
 		T.it("every wall pattern stays within the instance budget on a huge wall", function()

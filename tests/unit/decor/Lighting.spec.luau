@@ -65,7 +65,8 @@ return function(T)
 			T.expect(Lighting.temperatureToHex(0 / 0, stops)).toBe(Lighting.temperatureToHex(0.5, stops))
 			assert(
 				Lighting.warmthOf(Lighting.temperatureToHex(0, stops))
-					> Lighting.warmthOf(Lighting.temperatureToHex(1, stops))
+					> Lighting.warmthOf(Lighting.temperatureToHex(1, stops)),
+				"Lighting:66"
 			)
 			local t = Lighting.hexToTemperature(Lighting.temperatureToHex(0.3, stops), stops)
 			assert(math.abs(t - 0.3) <= 0.02, "inverse off: " .. t)
@@ -129,14 +130,14 @@ return function(T)
 				room({ { itemId = "lamp" }, { itemId = "lamp" }, { itemId = "lamp" } }, 21),
 				cat
 			)
-			assert(more.brightness > candles.brightness)
+			assert(more.brightness > candles.brightness, "Lighting:132")
 			-- plain map catalog also accepted; explicit cfg wins
 			local viaMap = Lighting.estimateMood(room({ { itemId = "lamp" } }, 21), { lamp = LAMP })
-			assert(viaMap.brightness > 0)
+			assert(viaMap.brightness > 0, "Lighting:135")
 			local cfg = table.clone(Lighting.moodCfg(decor, limits))
 			cfg.lightScale = 1000
 			local dim = Lighting.estimateMood(room({ { itemId = "lamp" } }, 21), cat, cfg)
-			assert(dim.brightness < viaMap.brightness)
+			assert(dim.brightness < viaMap.brightness, "Lighting:139")
 		end)
 
 		T.it("presets retint every light deterministically", function()
@@ -147,7 +148,7 @@ return function(T)
 			T.expect(neon[2]).toBe(nil)
 			local candle = Lighting.presetLights(r, "candlelit", cat, decor, limits)
 			T.expect(candle[1].color).toBe("#FF8A2B")
-			assert(candle[1].brightness < LAMP.light.defaultBrightness)
+			assert(candle[1].brightness < LAMP.light.defaultBrightness, "Lighting:150")
 			T.expect(next(Lighting.presetLights(r, "custom", cat, decor, limits))).toBe(nil)
 			for _, name in { "cozy", "bright", "moody", "neon", "candlelit" } do
 				assert(decor.lighting.presets[name], "preset data " .. name)

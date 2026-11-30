@@ -1,4 +1,4 @@
-std = "roblox+spruce"
+std = "roblox"
 
 [lints]
 shadowing = "warn"

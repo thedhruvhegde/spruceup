@@ -69,15 +69,16 @@ return function(T)
 			local alloc = allocator(100)
 			local ok, reason, pipes, riserUid = add({}, seg("straight", 5, 0, 5, { 0, 0, 1 }, 4), nil, alloc)
 			assert(ok, reason)
-			local p1 = assert(pipes)
+			local p1 = assert(pipes, "Pipes:72")
 			T.expect(#p1).toBe(1)
 			T.expect(p1[1].anchored).toBe(true)
 			local sid = p1[1].id
 			local ok2, r2, p2, elbowUid = add(p1, seg("elbow", 5, 4, 5, { 0, 0, 1 }), sid, alloc)
 			assert(ok2, r2)
-			local ok3, r3, p3 = add(assert(p2), seg("straight", 5, 4, 6, { 0, 3, 0 }, 4), sid, alloc)
+			local ok3, r3, p3 =
+				add(assert(p2, "Pipes:78"), seg("straight", 5, 4, 6, { 0, 3, 0 }, 4), sid, alloc)
 			assert(ok3, r3)
-			local s3 = assert(p3)
+			local s3 = assert(p3, "Pipes:80")
 			T.expect(#s3).toBe(1)
 			T.expect(#s3[1].segments).toBe(3)
 			assert(Pipes.isConnected(s3[1].segments))
@@ -85,9 +86,9 @@ return function(T)
 			T.expect(#p1[1].segments).toBe(1)
 
 			-- remove the elbow: run becomes its own, unanchored structure
-			local ok4, r4, p4 = Pipes.remove(s3, assert(elbowUid), BOUNDS, alloc)
+			local ok4, r4, p4 = Pipes.remove(s3, assert(elbowUid, "Pipes:88"), BOUNDS, alloc)
 			assert(ok4, r4)
-			local s4 = assert(p4)
+			local s4 = assert(p4, "Pipes:90")
 			T.expect(#s4).toBe(2)
 			local anchoredCount = 0
 			for _, st in s4 do
@@ -97,16 +98,16 @@ return function(T)
 			end
 			T.expect(anchoredCount).toBe(1)
 			T.expect(s4[1].id).toBe(sid) -- largest component keeps the id (tie: first)
-			local ok5, _, p5 = Pipes.remove(s4, assert(riserUid), BOUNDS, alloc)
-			assert(ok5)
-			T.expect(#assert(p5)).toBe(1)
+			local ok5, _, p5 = Pipes.remove(s4, assert(riserUid, "Pipes:100"), BOUNDS, alloc)
+			assert(ok5, "Pipes:101")
+			T.expect(#assert(p5, "Pipes:102")).toBe(1)
 			T.expect((Pipes.remove(s4, 9999, BOUNDS, alloc))).toBe(false)
 		end)
 
 		T.it("rejects overlap, out of bounds, bad segments and unconnected joins", function()
 			local alloc = allocator(0)
 			local _, _, pipes = add({}, seg("straight", 5, 0, 5, { 0, 0, 1 }, 4), nil, alloc)
-			local p = assert(pipes)
+			local p = assert(pipes, "Pipes:109")
 			local sid = p[1].id
 			T.expect(select(2, add(p, seg("valve", 5, 2, 5, { 0, 0, 0 }), nil, alloc))).toBe("overlap")
 			T.expect(select(2, add(p, seg("valve", 25, 2, 5, { 0, 0, 0 }), nil, alloc))).toBe("out_of_bounds")
@@ -125,8 +126,8 @@ return function(T)
 			T.expect(select(2, add(p, seg("hose", 10, 10, 10, { 0, 0, 0 }), nil, alloc))).toBe("bad_kind")
 			-- a floating piece is allowed but flagged unanchored
 			local okF, _, pf = add(p, seg("cross", 10, 10, 10, { 0, 0, 0 }), nil, alloc)
-			assert(okF)
-			local f = assert(pf)
+			assert(okF, "Pipes:128")
+			local f = assert(pf, "Pipes:129")
 			T.expect(#f).toBe(2)
 			T.expect(f[2].anchored).toBe(false)
 		end)
@@ -143,11 +144,13 @@ return function(T)
 
 			-- shelf: two uprights and a board spanning them => one structure
 			local _, _, s1 = add({}, seg("straight", 2, 0, 2, { 0, 0, 1 }, 3), nil, alloc)
-			local _, _, s2 = add(assert(s1), seg("straight", 6, 0, 2, { 0, 0, 1 }, 3), nil, alloc)
-			T.expect(#assert(s2)).toBe(2)
-			local okB, rB, s3 = add(assert(s2), seg("board", 2, 3, 2, { 0, 0, 0 }, 5), nil, alloc)
+			local _, _, s2 =
+				add(assert(s1, "Pipes:146"), seg("straight", 6, 0, 2, { 0, 0, 1 }, 3), nil, alloc)
+			T.expect(#assert(s2, "Pipes:147")).toBe(2)
+			local okB, rB, s3 =
+				add(assert(s2, "Pipes:148"), seg("board", 2, 3, 2, { 0, 0, 0 }, 5), nil, alloc)
 			assert(okB, rB)
-			T.expect(#assert(s3)).toBe(1)
+			T.expect(#assert(s3, "Pipes:150")).toBe(1)
 			T.expect(#assert(s3)[1].segments).toBe(3)
 		end)
 
@@ -163,14 +166,29 @@ return function(T)
 				small,
 				alloc
 			)
-			local okS, rS =
-				Pipes.add(assert(p1), { segment = seg("valve", 9, 9, 9, { 0, 0, 0 }) }, BOUNDS, small, alloc)
+			local okS, rS = Pipes.add(
+				assert(p1, "Pipes:167"),
+				{ segment = seg("valve", 9, 9, 9, { 0, 0, 0 }) },
+				BOUNDS,
+				small,
+				alloc
+			)
 			T.expect(okS).toBe(false)
 			T.expect(rS).toBe("structure_cap")
-			local _, _, p2 =
-				Pipes.add(assert(p1), { segment = seg("valve", 2, 1, 1, { 0, 0, 0 }) }, BOUNDS, small, alloc)
-			local okC, rC =
-				Pipes.add(assert(p2), { segment = seg("valve", 3, 1, 1, { 0, 0, 0 }) }, BOUNDS, small, alloc)
+			local _, _, p2 = Pipes.add(
+				assert(p1, "Pipes:171"),
+				{ segment = seg("valve", 2, 1, 1, { 0, 0, 0 }) },
+				BOUNDS,
+				small,
+				alloc
+			)
+			local okC, rC = Pipes.add(
+				assert(p2, "Pipes:173"),
+				{ segment = seg("valve", 3, 1, 1, { 0, 0, 0 }) },
+				BOUNDS,
+				small,
+				alloc
+			)
 			T.expect(okC).toBe(false)
 			T.expect(rC).toBe("pipe_cap")
 		end)
@@ -178,10 +196,10 @@ return function(T)
 		T.it("setFinish copies and validates target", function()
 			local alloc = allocator(0)
 			local _, _, p = add({}, seg("valve", 1, 0, 1, { 0, 0, 0 }), nil, alloc)
-			local pipes = assert(p)
+			local pipes = assert(p, "Pipes:181")
 			local ok, _, out =
 				Pipes.setFinish(pipes, pipes[1].id, { material = "wood", wood = "oak" }, "#112233", BOUNDS)
-			assert(ok)
+			assert(ok, "Pipes:184")
 			T.expect(assert(out)[1].color).toBe("#112233")
 			T.expect(pipes[1].color).toBe(cfg.defaultColor)
 			T.expect((Pipes.setFinish(pipes, 999, nil, "#000000", BOUNDS))).toBe(false)
