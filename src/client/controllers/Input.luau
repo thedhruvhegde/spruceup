@@ -237,9 +237,7 @@ local function dispatch(list: { any })
 			Input.Tap:fire(p)
 		elseif g.type == "drag" then
 			local p = v2(g.pos)
-			if g.phase == "begin" then
-				Input.PointerMoved:fire(p, true)
-			elseif g.phase == "change" then
+			if g.phase == "begin" or g.phase == "change" then
 				Input.PointerMoved:fire(p, true)
 			elseif g.phase == "end" then
 				Input.PointerUp:fire(p, true)

@@ -276,11 +276,9 @@ local function updateCutaway(camPos: Vector3)
 		local p = e.part
 		if p.Parent == nil then
 			cutDirty = true
-		elseif inside then
-			setLtm(p, 0)
-		elseif e.kind == "ceiling" then
+		elseif e.kind == "ceiling" and not inside then
 			setLtm(p, 1)
-		elseif mode == "top" then
+		elseif inside or mode == "top" then
 			setLtm(p, 0)
 		else
 			local pl = (o :: CFrame):PointToObjectSpace(p.Position)

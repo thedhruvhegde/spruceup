@@ -908,13 +908,11 @@ function WallSpec.floorDetail(finish: any, poly: { { number } }, rc: any, detail
 	local budget = Detail.budget(lc.floorParts, detail)
 	if budget <= 0 then
 		-- low detail: the textured material alone (planks / tiles keep their look)
-		if style == "planks" then
+		if style == "planks" or style == "herringbone" then
 			plan.baseColor = color
 		elseif style == "tiles" or style == "stone" then
 			plan.baseMaterial = TILE_MATERIAL[finish.material and finish.material.material or ""]
 				or (if style == "tiles" then "CeramicTiles" else "Slate")
-			plan.baseColor = color
-		elseif style == "herringbone" then
 			plan.baseColor = color
 		end
 		return plan

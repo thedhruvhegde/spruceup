@@ -99,14 +99,9 @@ function Index.build(items: any, _opts: any?): Index
 	memo = {}
 	local defs: { any } = {}
 	if type(items) == "table" then
-		if #items > 0 then
-			for _, d in items do
-				table.insert(defs, d)
-			end
-		else
-			for _, d in items do
-				table.insert(defs, d)
-			end
+		-- accepts an array or an id-keyed map
+		for _, d in items do
+			table.insert(defs, d)
 		end
 	end
 	table.sort(defs, function(a: any, b: any): boolean
