@@ -318,16 +318,16 @@ function Grid.cellInPolygon(x: number, z: number, poly: { Point }): boolean
 		local z1 = math.ceil(maxZ - SHAPE_EPS)
 		local out: { number } = {}
 		local exact = aligned(sh)
-		for x = x0, x1 - 1 do
-			for z = z0, z1 - 1 do
+		for cellX = x0, x1 - 1 do
+			for cellZ = z0, z1 - 1 do
 				if
 					exact
 					or Grid.shapesOverlap(
 						sh,
-						{ cx = x + 0.5, cz = z + 0.5, ax = 1, az = 0, hw = 0.5, hd = 0.5 }
+						{ cx = cellX + 0.5, cz = cellZ + 0.5, ax = 1, az = 0, hw = 0.5, hd = 0.5 }
 					)
 				then
-					table.insert(out, Grid.key(x, z))
+					table.insert(out, Grid.key(cellX, cellZ))
 				end
 			end
 		end

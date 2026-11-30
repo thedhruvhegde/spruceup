@@ -24,7 +24,7 @@ function ColorSwatchGrid.new(opts: any): any
 	local root = Util.create("Frame", {
 		Name = "Swatches",
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = opts.layoutOrder or 0,
 	})
@@ -43,7 +43,7 @@ function ColorSwatchGrid.new(opts: any): any
 	local grid = Util.create("Frame", {
 		Name = "Grid",
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 1,
 		Parent = root,

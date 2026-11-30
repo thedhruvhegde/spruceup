@@ -478,7 +478,7 @@ end
 local function playRays(plan: any, pos: Vector3, opts: any)
 	local n = plan.rays or 8
 	local parts: { BasePart } = {}
-	for i = 1, n do
+	for _i = 1, n do
 		local r = acquire()
 		r.Material = Enum.Material.Neon
 		r.Color = c3(plan.color or "#FFE48A")

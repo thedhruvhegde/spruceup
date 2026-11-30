@@ -99,7 +99,7 @@ function Style.header(parent: Instance, title: string, opts: any?): Frame
 	local h = Util.create("Frame", {
 		Name = "Header",
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = o.order or 0,
 	})
@@ -143,7 +143,7 @@ function Style.header(parent: Instance, title: string, opts: any?): Frame
 		Text = title,
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextTruncate = Enum.TextTruncate.AtEnd,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 1,
 		Parent = col,
@@ -156,7 +156,7 @@ function Style.header(parent: Instance, title: string, opts: any?): Frame
 			Text = o.subtitle,
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextWrapped = true,
-			Size = UDim2.new(1, 0, 0, 0),
+			Size = UDim2.fromScale(1, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
 			LayoutOrder = 2,
 			Parent = col,
@@ -212,7 +212,7 @@ function Style.card(props: any): (Frame, any)
 	local card = Util.create(if props.canvas then "CanvasGroup" else "Frame", {
 		Name = "Surface",
 		BorderSizePixel = 0,
-		Size = if props.autoY then UDim2.new(1, 0, 0, 0) else UDim2.fromScale(1, 1),
+		Size = if props.autoY then UDim2.fromScale(1, 0) else UDim2.fromScale(1, 1),
 		AutomaticSize = if props.autoY then Enum.AutomaticSize.Y else Enum.AutomaticSize.None,
 		ZIndex = 1,
 		Active = true, -- taps on the card never fall through to the 3D world
@@ -264,7 +264,7 @@ function Style.label(
 		Text = text,
 		TextWrapped = true,
 		TextXAlignment = Enum.TextXAlignment.Left,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = order or 0,
 	})

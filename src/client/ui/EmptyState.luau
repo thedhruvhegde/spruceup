@@ -21,7 +21,7 @@ function EmptyState.new(kind: string, opts: any?): Frame
 	local f = Util.create("Frame", {
 		Name = "Empty_" .. kind,
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = o.layoutOrder or 0,
 	})
@@ -48,7 +48,7 @@ function EmptyState.new(kind: string, opts: any?): Frame
 				BackgroundTransparency = 1,
 				Text = part[1],
 				TextWrapped = true,
-				Size = UDim2.new(1, 0, 0, 0),
+				Size = UDim2.fromScale(1, 0),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				LayoutOrder = 1 + i,
 				Parent = f,

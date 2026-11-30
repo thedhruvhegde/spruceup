@@ -230,13 +230,13 @@ local function buildUI()
 		Parent = card,
 	})
 	local title = Style.header(head, "Pipe kit", { icon = "pipe", order = 1 })
-	title.Size = UDim2.new(0.6, 0, 0, 0)
+	title.Size = UDim2.fromScale(0.6, 0)
 	local _ = title
 	refs.count = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
 		Text = "",
 		TextXAlignment = Enum.TextXAlignment.Right,
-		Size = UDim2.new(0.5, 0, 1, 0),
+		Size = UDim2.fromScale(0.5, 1),
 		Position = UDim2.fromScale(0.5, 0),
 		Parent = head,
 	})

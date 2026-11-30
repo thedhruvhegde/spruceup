@@ -52,7 +52,7 @@ function SearchBox.new(opts: any): any
 		AutoButtonColor = false,
 		BackgroundTransparency = 1,
 		Size = UDim2.fromOffset(h, h),
-		Position = UDim2.new(1, 0, 0, 0),
+		Position = UDim2.fromScale(1, 0),
 		AnchorPoint = Vector2.new(1, 0),
 		Visible = false,
 		SelectionImageObject = Theme.selectionRing(),

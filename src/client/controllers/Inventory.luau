@@ -1213,7 +1213,7 @@ local function chips(parent: Instance, order: number, list: { string }, tone: st
 	end
 	local f = Util.create("Frame", {
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = order,
 		Parent = parent,
@@ -1273,7 +1273,7 @@ function Inventory:openInfo(id: string)
 				local cols = Util.create("Frame", {
 					Name = "Columns",
 					BackgroundTransparency = 1,
-					Size = UDim2.new(1, 0, 0, 0),
+					Size = UDim2.fromScale(1, 0),
 					AutomaticSize = Enum.AutomaticSize.Y,
 					LayoutOrder = 1,
 					Parent = content,
@@ -1392,7 +1392,7 @@ function Inventory:openInfo(id: string)
 				b:setEnabled(afford)
 			elseif a.state == "locked" then
 				Style.label(row, `{Theme.glyph("lock")} {a.text}`, "label", "inkSoft", 1, {
-					Size = UDim2.new(1, 0, 1, 0),
+					Size = UDim2.fromScale(1, 1),
 					AutomaticSize = Enum.AutomaticSize.None,
 				})
 			else
@@ -1436,8 +1436,8 @@ function Inventory:openInfo(id: string)
 				end,
 			})
 			-- more from this collection
-			local more = Query.collection(catalog(), def.collection, id)
-			if #more > 0 then
+			local sameCollection = Query.collection(catalog(), def.collection, id)
+			if #sameCollection > 0 then
 				Style.label(details, `More from {def.collection}`, "label", "ink", 7)
 				local strip = Util.create("ScrollingFrame", {
 					BackgroundTransparency = 1,
@@ -1452,7 +1452,7 @@ function Inventory:openInfo(id: string)
 					Parent = details,
 				})
 				Util.list(Enum.FillDirection.Horizontal, 6).Parent = strip
-				for i, d in more do
+				for i, d in sameCollection do
 					local b = Util.create("TextButton", {
 						Text = "",
 						AutoButtonColor = false,
@@ -1634,7 +1634,7 @@ local function buildHotbar()
 		Name = "Hotbar",
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
-		Size = UDim2.new(0, 9 * 50, 0, 52),
+		Size = UDim2.fromOffset(9 * 50, 52),
 		CanvasSize = UDim2.new(),
 		AutomaticCanvasSize = Enum.AutomaticSize.X,
 		ScrollingDirection = Enum.ScrollingDirection.X,
@@ -1762,7 +1762,7 @@ function Inventory:mount(view: Instance, sheet: GuiObject?)
 	local tools = Util.create("Frame", {
 		BackgroundTransparency = 1,
 		Size = UDim2.new(0, 3 * 52, 1, 0),
-		Position = UDim2.new(1, 0, 0, 0),
+		Position = UDim2.fromScale(1, 0),
 		AnchorPoint = Vector2.new(1, 0),
 		Parent = top,
 	})

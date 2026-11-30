@@ -394,7 +394,7 @@ end
 local function lockedNote(parent: Instance, g: any, order: number)
 	local f = Util.create("Frame", {
 		Name = "Locked_" .. g.id,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = order,
 		Parent = parent,
@@ -477,7 +477,7 @@ local function renderFine()
 	local readout = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
 		Size = UDim2.fromOffset(44, 44),
-		Position = UDim2.new(0.5, 0, 0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.5),
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Text = "",
 		Parent = pad,
@@ -599,7 +599,6 @@ local function layout()
 		return
 	end
 	local bp = Root.breakpoint()
-	local cam = workspace.CurrentCamera
 	local size = Root.safeSize()
 	local scr = {
 		w = size.X,
@@ -792,7 +791,7 @@ local function buildUI()
 	local body = Util.create("Frame", {
 		Name = "Body",
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 1,
 		Parent = fc,

@@ -22,7 +22,7 @@ function Toggle.new(opts: any): any
 		AutoButtonColor = false,
 		BackgroundTransparency = 1,
 		-- grows with a wrapped label (big text, long translations); never below a tap target
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = opts.layoutOrder or 0,
 		SelectionImageObject = Theme.selectionRing(),
@@ -51,7 +51,7 @@ function Toggle.new(opts: any): any
 	Theme.text(state, "caption", "inkSoft")
 	local track = Util.create("Frame", {
 		Size = UDim2.fromOffset(52, 30),
-		Position = UDim2.new(1, 0, 0.5, 0),
+		Position = UDim2.fromScale(1, 0.5),
 		AnchorPoint = Vector2.new(1, 0.5),
 		Parent = row,
 	})

@@ -393,7 +393,7 @@ local function openReport()
 			local function row(order: number, options: { { string } }, key: string)
 				local r = Util.create("Frame", {
 					BackgroundTransparency = 1,
-					Size = UDim2.new(1, 0, 0, 0),
+					Size = UDim2.fromScale(1, 0),
 					AutomaticSize = Enum.AutomaticSize.Y,
 					LayoutOrder = order,
 					Parent = content,
@@ -470,7 +470,7 @@ local function react(kind: string)
 		BackgroundTransparency = 1,
 		Text = Theme.glyph(kind),
 		Size = UDim2.fromOffset(48, 48),
-		Position = UDim2.new(0.5 + (math.random() - 0.5) * 0.4, 0, 0.6, 0),
+		Position = UDim2.fromScale(0.5 + (math.random() - 0.5) * 0.4, 0.6),
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Parent = Root.layer("Overlay"),
 	})
@@ -718,7 +718,7 @@ local function build()
 
 	local top = Util.create("Frame", {
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 1,
 		Parent = card,
@@ -737,7 +737,7 @@ local function build()
 		Text = "",
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextTruncate = Enum.TextTruncate.AtEnd,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 1,
 		Parent = titles,
@@ -748,7 +748,7 @@ local function build()
 		Text = "",
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextTruncate = Enum.TextTruncate.AtEnd,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 2,
 		Parent = titles,
@@ -761,12 +761,12 @@ local function build()
 		parent = top,
 		onActivated = openReport,
 	})
-	refs.report.instance.Position = UDim2.new(1, 0, 0, 0)
+	refs.report.instance.Position = UDim2.fromScale(1, 0)
 	refs.report.instance.AnchorPoint = Vector2.new(1, 0)
 
 	local badges = Util.create("Frame", {
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 2,
 		Parent = card,
@@ -803,7 +803,7 @@ local function build()
 	-- secret challenge strip (variant "secret")
 	local secret = Util.create("Frame", {
 		Name = "Secret",
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 3,
 		Visible = false,

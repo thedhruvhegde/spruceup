@@ -101,7 +101,7 @@ function Modal.open(opts: any): any
 			Text = "✕",
 			AutoButtonColor = false,
 			Size = UDim2.fromOffset(tap, tap),
-			Position = UDim2.new(1, 0, 0, 0),
+			Position = UDim2.fromScale(1, 0),
 			AnchorPoint = Vector2.new(1, 0),
 			SelectionImageObject = Theme.selectionRing(),
 			Parent = header,
@@ -194,7 +194,7 @@ function Modal.open(opts: any): any
 			Text = opts.body,
 			TextWrapped = true,
 			TextXAlignment = Enum.TextXAlignment.Left,
-			Size = UDim2.new(1, 0, 0, 0),
+			Size = UDim2.fromScale(1, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
 			LayoutOrder = 1,
 			Parent = content,
@@ -204,7 +204,7 @@ function Modal.open(opts: any): any
 	if opts.build then
 		local holder = Util.create("Frame", {
 			BackgroundTransparency = 1,
-			Size = UDim2.new(1, 0, 0, 0),
+			Size = UDim2.fromScale(1, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
 			LayoutOrder = 2,
 			Parent = content,

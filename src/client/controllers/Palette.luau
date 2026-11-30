@@ -874,7 +874,7 @@ function Palette:showContext(uid: number?)
 			self:showContext(nil)
 		end,
 	})
-	done.instance.Position = UDim2.new(1, 0, 0, 0)
+	done.instance.Position = UDim2.fromScale(1, 0)
 	done.instance.AnchorPoint = Vector2.new(1, 0)
 
 	-- actions: the floating selection toolbar already offers them; only
@@ -1031,8 +1031,8 @@ function Palette:showContext(uid: number?)
 				end)
 			end
 			local ids = { "none" }
-			for _, p in prints do
-				table.insert(ids, p.id)
+			for _, printDef in prints do
+				table.insert(ids, printDef.id)
 			end
 			add(choiceRow(view, 10, ids, pr.id, function(id)
 				pr.id = id
@@ -2041,7 +2041,7 @@ local function buildMoodView()
 		BackgroundTransparency = 1,
 		Text = "Tip: pick a placed lamp to change its colour and brightness.",
 		TextWrapped = true,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 4,
 		Parent = view,
@@ -2318,13 +2318,11 @@ local function sheetHeight(snap: string): number
 	if snap == "peek" then
 		return headerH
 	elseif snap == "full" then
-		local cam = workspace.CurrentCamera
 		local h = Root.safeSize().Y
 		local frac = (tokens().inventory and tokens().inventory.sheetFull) or 0.88
 		return math.max(sheetHeight("half"), math.floor(h * frac) - tokens().layout.hudTopHeight)
 	end
 	-- half: tall enough for the inventory toolbar, tabs and two full rows of cards
-	local cam = workspace.CurrentCamera
 	local vh = Root.safeSize().Y
 	local inv = tokens().inventory
 	if inv and inv.sheet then
@@ -2354,7 +2352,7 @@ function Palette:layout()
 		-- second row in side-dock layouts so they never overlap)
 		local inv = tokens().inventory
 		local top = tokens().layout.hudTopHeight + (if inv and inv.sheet then inv.sheet.sideTop else 60)
-		local size = if state.collapsed then UDim2.new(0, w, 0, headerH) else UDim2.new(0, w, 1, -(top + 8))
+		local size = if state.collapsed then UDim2.fromOffset(w, headerH) else UDim2.new(0, w, 1, -(top + 8))
 		Anim.tween(frame, "normal", { Size = size })
 		frame.Position = UDim2.new(1, -8, 1, -8)
 		frame.AnchorPoint = Vector2.new(1, 1)
@@ -2626,7 +2624,7 @@ local function buildShell()
 			Palette:setSnap(if cur == "peek" then "half" elseif cur == "half" then "full" else "peek")
 		end,
 	})
-	refs.collapse.instance.Position = UDim2.new(0, 0, 0.5, 0)
+	refs.collapse.instance.Position = UDim2.fromScale(0, 0.5)
 	refs.collapse.instance.AnchorPoint = Vector2.new(0, 0.5)
 
 	-- bottom-sheet grabber: drag the header, release snaps to the nearest point

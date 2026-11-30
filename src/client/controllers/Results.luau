@@ -50,7 +50,7 @@ local function label(
 		Text = text,
 		TextWrapped = true,
 		TextXAlignment = align or Enum.TextXAlignment.Left,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = order,
 		Parent = parent,
@@ -70,7 +70,7 @@ local chipRow: (Instance, number, any, number) -> Frame
 local function buildPodium(parent: Instance, entries: { any })
 	local row = Util.create("Frame", {
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 2,
 		Parent = parent,
@@ -146,7 +146,7 @@ function chipRow(parent: Instance, place: number, b: any, order: number): Frame
 	local row = Util.create("Frame", {
 		Name = "Chips" .. place,
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = order,
 		Parent = parent,
@@ -261,7 +261,7 @@ local function render()
 	elseif #entries > 0 then
 		local holder = Util.create("Frame", {
 			BackgroundTransparency = 1,
-			Size = UDim2.new(1, 0, 0, 0),
+			Size = UDim2.fromScale(1, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
 			LayoutOrder = 2,
 			Parent = body,

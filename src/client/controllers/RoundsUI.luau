@@ -258,7 +258,7 @@ local function reveal(kind: string, card: any, onTucked: () -> ())
 	Cues.play("reveal")
 	local reduced = Theme.reducedMotion()
 	if not reduced then
-		holder.Position = UDim2.new(0.5, 0, 1.4, 0)
+		holder.Position = UDim2.fromScale(0.5, 1.4)
 		Anim.tween(holder, "slow", { Position = UDim2.fromScale(0.5, 0.5) }, Enum.EasingStyle.Back)
 	end
 	local flipAt = if reduced then 0 else Anim.duration("slow") + 0.2
@@ -349,7 +349,7 @@ local function standingsRow(parent: Instance, r: any, delta: number?, order: num
 		Text = `{arrow}   {r.total} pts`,
 		TextXAlignment = Enum.TextXAlignment.Right,
 		Size = UDim2.fromOffset(120, 40),
-		Position = UDim2.new(1, 0, 0, 0),
+		Position = UDim2.fromScale(1, 0),
 		AnchorPoint = Vector2.new(1, 0),
 		Parent = f,
 	})
@@ -380,7 +380,7 @@ local function podium(parent: Instance, ranked: { any })
 	for i, p in Standings.podium(ranked, Theme.tokens.rounds.podiumOrder) do
 		local col = Util.create("Frame", {
 			BackgroundTransparency = 1,
-			Size = UDim2.new(0.31, 0, 1, 0),
+			Size = UDim2.fromScale(0.31, 1),
 			LayoutOrder = i,
 			Parent = row,
 		})
@@ -422,7 +422,7 @@ local function podium(parent: Instance, ranked: { any })
 		Theme.text(pts, "caption", "ink")
 		if not Theme.reducedMotion() then
 			local target = block.Size
-			block.Size = UDim2.new(1, 0, 0, 0)
+			block.Size = UDim2.fromScale(1, 0)
 			task.delay(0.15 * i, function()
 				Anim.tween(block, "slow", { Size = target }, Enum.EasingStyle.Back)
 			end)
@@ -452,7 +452,7 @@ local function showStandings(payload: any)
 			end
 			local list = Util.create("Frame", {
 				BackgroundTransparency = 1,
-				Size = UDim2.new(1, 0, 0, 0),
+				Size = UDim2.fromScale(1, 0),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				LayoutOrder = 3,
 				Parent = content,
@@ -656,7 +656,7 @@ local function buildStrip()
 	local strip = Util.create("Frame", {
 		Name = "RoundStrip",
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		Visible = false,
 		SelectionGroup = true,

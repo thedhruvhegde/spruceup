@@ -80,8 +80,8 @@ local function placeLane(): Frame
 	local gutterRight = Theme.tap() + 16
 	local laneW = math.max(160, free - 16 - gutterRight)
 	local laneTop = math.max(Theme.tokens.layout.hudTopHeight + 12, Root.hudBottom() + 8)
-	h.Position = UDim2.new(0, 16 + laneW / 2, 0, laneTop)
-	h.Size = UDim2.new(0, laneW, 0, 0)
+	h.Position = UDim2.fromOffset(16 + laneW / 2, laneTop)
+	h.Size = UDim2.fromOffset(laneW, 0)
 	local avail = safe.Y - (Root.bottomReserve or 0) - laneTop - 8
 	local function stackH(): number
 		local total = 0
@@ -146,7 +146,7 @@ function Toast.show(text: string, kind: string?, seconds: number?): Frame?
 	counter += 1
 	local f = Util.create("Frame", {
 		Name = "Toast",
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = counter,
 		BackgroundTransparency = 0,

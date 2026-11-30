@@ -896,9 +896,7 @@ function InstanceMT.__newindex(self: any, k: any, v: any)
 		end
 		return
 	end
-	if rawget(self, "__destroyed") and k ~= "Name" then
-		-- Roblox allows property writes on destroyed instances; nothing to do
-	end
+	-- Roblox allows property writes on destroyed instances; nothing special to do
 	local p = info and info.props[k]
 	if p == nil then
 		if rawget(self, "__generic") or info == nil then
@@ -1465,7 +1463,7 @@ BASE_CM.RemoteFunction = {
 		)
 		error("RobloxStub: InvokeClient is not supported (and unsafe on the server)", 2)
 	end,
-	InvokeServer = function(self: any)
+	InvokeServer = function(_self: any)
 		error("InvokeServer can only be called from the client", 2)
 	end,
 }
@@ -1497,7 +1495,7 @@ BASE_CM.TextChannel = {
 		M._setParent(src, self)
 		return src, true
 	end,
-	SendAsync = function(self: any) end,
+	SendAsync = function(_self: any) end,
 	DisplaySystemMessage = function() end,
 }
 EV.Player =
@@ -2169,7 +2167,13 @@ function World:_initMemoryStore()
 			data[key] = { value = enc, sortKey = newSort, expires = w.now + expiration }
 			return jsonDecode(enc)
 		end
-		function api.GetRangeAsync(_s: any, direction: any, count: number, lower: any?, upper: any?): { any }
+		function api.GetRangeAsync(
+			_s: any,
+			direction: any,
+			count: number,
+			_lower: any?,
+			_upper: any?
+		): { any }
 			if nativeTypeof(direction) ~= "EnumItem" or direction.EnumType ~= REnum.SortDirection then
 				error("GetRangeAsync: direction must be Enum.SortDirection", 2)
 			end
@@ -2614,28 +2618,28 @@ function World:_initMisc()
 		end,
 	}
 	w.CM.Tween = {
-		Play = function(self: any)
-			local info = rawget(self, "__tweenInfo")
-			rawget(self, "__props").PlaybackState = REnum.PlaybackState.Playing
+		Play = function(tween: any)
+			local info = rawget(tween, "__tweenInfo")
+			rawget(tween, "__props").PlaybackState = REnum.PlaybackState.Playing
 			w:delay(info and info.Time or 0.25, function()
-				if rawget(self, "__cancelled") then
+				if rawget(tween, "__cancelled") then
 					return
 				end
-				local target = rawget(self, "__target")
-				for k, v in rawget(self, "__goal") do
+				local target = rawget(tween, "__target")
+				for k, v in rawget(tween, "__goal") do
 					pcall(function()
 						target[k] = v
 					end)
 				end
-				rawget(self, "__props").PlaybackState = REnum.PlaybackState.Completed
-				w:_fire(InstanceMT.__index(self, "Completed"), REnum.PlaybackState.Completed)
+				rawget(tween, "__props").PlaybackState = REnum.PlaybackState.Completed
+				w:_fire(InstanceMT.__index(tween, "Completed"), REnum.PlaybackState.Completed)
 			end)
 		end,
-		Cancel = function(self: any)
-			rawset(self, "__cancelled", true)
+		Cancel = function(tween: any)
+			rawset(tween, "__cancelled", true)
 		end,
-		Pause = function(self: any)
-			rawset(self, "__cancelled", true)
+		Pause = function(tween: any)
+			rawset(tween, "__cancelled", true)
 		end,
 	}
 	EV.Tween = { "Completed" }
@@ -2999,10 +3003,7 @@ function World:_env(scriptInst: any): any
 	end
 	-- Lune copies `environment` into a fresh table on top of its globals, so
 	-- the environment must be flat (no __index fallbacks).
-	local env = {}
-	for k, v in w._shared do
-		env[k] = v
-	end
+	local env = table.clone(w._shared)
 	env.script = scriptInst
 	env.getfenv = function(_l: any?)
 		return env

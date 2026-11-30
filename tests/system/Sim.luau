@@ -1007,7 +1007,7 @@ function Sim:checkReceipts()
 	-- applied but not yet acknowledged counts once too: Roblox's retry will see
 	-- "duplicate" and grant nothing more).
 	local users = {}
-	for pid, rec in w.market.receipts do
+	for _pid, rec in w.market.receipts do
 		local u = users[rec.info.PlayerId] or {}
 		users[rec.info.PlayerId] = u
 		table.insert(u, rec)

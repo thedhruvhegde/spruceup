@@ -1044,14 +1044,14 @@ function Geometry.build(
 				local e = 0.5
 				local gx = (h(cxr + e, czr) - h(cxr - e, czr)) / (2 * e)
 				local gz = (h(cxr, czr + e) - h(cxr, czr - e)) / (2 * e)
-				local len = math.sqrt(gx * gx + 1 + gz * gz)
+				local gradLen = math.sqrt(gx * gx + 1 + gz * gz)
 				table.insert(ceilingSlots, {
 					finish = finishes[ri],
 					rect = r,
 					cx = cxr,
 					cz = czr,
 					height = h(cxr, czr),
-					normal = { x = gx / len, y = -1 / len, z = gz / len },
+					normal = { x = gx / gradLen, y = -1 / gradLen, z = gz / gradLen },
 				})
 			end
 		end

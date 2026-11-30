@@ -59,7 +59,10 @@ return function(T)
 		T.it("notice texts are friendly sentences without leftover placeholders after filling", function()
 			for code, text in ui.notices do
 				T.expect(type(text)).toBe("string")
-				local filled = Format.template(text, { 5, coins = 50, day = 3, key = "Neon lights" })
+				-- positional {1} plus named placeholders in one argument table
+				local args: { [any]: any } = { coins = 50, day = 3, key = "Neon lights" }
+				args[1] = 5
+				local filled = Format.template(text, args)
 				T.expect(string.find(filled, "{", 1, true)).toBe(nil)
 				T.expect(#filled > 0).toBe(true)
 				local _ = code

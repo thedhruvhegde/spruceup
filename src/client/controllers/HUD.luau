@@ -138,7 +138,7 @@ local function showPreview(b: any)
 				local g = Util.create("TextLabel", {
 					Text = Theme.glyph(row.glyph),
 					Size = UDim2.fromOffset(28, 28),
-					Position = UDim2.new(0, 0, 0.5, 0),
+					Position = UDim2.fromScale(0, 0.5),
 					AnchorPoint = Vector2.new(0, 0.5),
 					Parent = r,
 				})
@@ -159,7 +159,7 @@ local function showPreview(b: any)
 					BackgroundTransparency = 1,
 					Text = `{pips}  {ThemeExplain.LEVEL_WORDS[row.level]}`,
 					TextXAlignment = Enum.TextXAlignment.Right,
-					Size = UDim2.new(0.5, 0, 1, 0),
+					Size = UDim2.fromScale(0.5, 1),
 					Position = UDim2.fromScale(0.5, 0),
 					Parent = r,
 				})
@@ -176,7 +176,7 @@ local function showPreview(b: any)
 					Text = table.concat(parts, "   "),
 					TextWrapped = true,
 					TextXAlignment = Enum.TextXAlignment.Left,
-					Size = UDim2.new(1, 0, 0, 0),
+					Size = UDim2.fromScale(1, 0),
 					AutomaticSize = Enum.AutomaticSize.Y,
 					LayoutOrder = 10,
 					Parent = content,
@@ -188,7 +188,7 @@ local function showPreview(b: any)
 				Text = "Tip: " .. ThemeExplain.nextTip(b),
 				TextWrapped = true,
 				TextXAlignment = Enum.TextXAlignment.Left,
-				Size = UDim2.new(1, 0, 0, 0),
+				Size = UDim2.fromScale(1, 0),
 				AutomaticSize = Enum.AutomaticSize.Y,
 				LayoutOrder = 11,
 				Parent = content,
@@ -271,7 +271,7 @@ local function build()
 		Name = "Row1",
 		BackgroundTransparency = 1,
 		-- grows when the prompt card grows (1.5x text): nothing below overlaps it
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 1,
 		Parent = bar,
@@ -300,7 +300,7 @@ local function build()
 	refs.phase = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
 		TextXAlignment = Enum.TextXAlignment.Left,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 1,
 		Text = "",
@@ -311,7 +311,7 @@ local function build()
 		BackgroundTransparency = 1,
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextTruncate = Enum.TextTruncate.AtEnd,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 2,
 		Text = "",
@@ -339,7 +339,7 @@ local function build()
 	local row2 = Util.create("Frame", {
 		Name = "Row2",
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 2,
 		Parent = bar,
@@ -388,7 +388,7 @@ local function build()
 				build = function(content: Frame, close: () -> ())
 					local grid = Util.create("Frame", {
 						BackgroundTransparency = 1,
-						Size = UDim2.new(1, 0, 0, 0),
+						Size = UDim2.fromScale(1, 0),
 						AutomaticSize = Enum.AutomaticSize.Y,
 						Parent = content,
 					})
@@ -466,7 +466,7 @@ function HUD:placeStrip(frame: GuiObject, inChipRow: boolean): boolean
 		frame.Parent = refs.bar
 		frame.LayoutOrder = 5
 		frame.AutomaticSize = Enum.AutomaticSize.Y
-		frame.Size = UDim2.new(1, 0, 0, 0)
+		frame.Size = UDim2.fromScale(1, 0)
 		HUD:fitRows()
 	end
 	HUD.RowsChanged:fire()

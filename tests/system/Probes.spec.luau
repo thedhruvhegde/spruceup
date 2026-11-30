@@ -6,8 +6,6 @@
 ]]
 local Roblox = require("../stubs/Roblox")
 
-local STORE = "SpruceUpProfiles_v1"
-
 local function world(seed: number, patch: any?): any
 	local w = Roblox.new({ seed = seed, dataPatch = patch })
 	w:boot()

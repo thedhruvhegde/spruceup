@@ -409,8 +409,8 @@ end
 
 -- Public: force a room detail level ("low"|"med"|"high"), or nil to follow
 -- the quality tier again. Used by photo mode (always "high").
-function Build:setRoomDetail(level: string?)
-	detailOverride = level
+function Build:setRoomDetail(detailLevel: string?)
+	detailOverride = detailLevel
 	if localModel and room then
 		local ok = pcall(Renderer.setModelDetail, localModel, room, roomDetail())
 		if not ok then
@@ -984,14 +984,14 @@ local function isRugDef(def: any): boolean
 end
 
 -- Floor / ceiling footprints of the other items on the same layer (grid units).
-local function layerRects(surface: string, level: number, ignore: number?): ({ any }, { any })
+local function layerRects(surface: string, layerY: number, ignore: number?): ({ any }, { any })
 	local others, rugs = {}, {}
 	if room == nil then
 		return others, rugs
 	end
 	local u = limits().gridUnitStuds
 	for uid, it in room.items do
-		if uid ~= ignore and it.surface == surface and (surface ~= "floor" or it.cell.y == level) then
+		if uid ~= ignore and it.surface == surface and (surface ~= "floor" or it.cell.y == layerY) then
 			local def = catalog():get(it.itemId)
 			if def then
 				local w, d = Grid.footprint(def.footprint, it.rotation, u)
@@ -1013,14 +1013,14 @@ local function snapSpot(
 	gz: number,
 	def: any,
 	surface: string,
-	level: number
+	layerY: number
 ): (number, number, number)
 	local u = limits().gridUnitStuds
 	local rot = ghostRotation
 	local w, d = Grid.footprint(def.footprint, rot, u)
 	local fw, fd = Grid.footprint(def.footprint, 0, u)
 	local geo = geometry()
-	local others, rugs = layerRects(surface, level, if mode == "moving" then selectedUid else nil)
+	local others, rugs = layerRects(surface, layerY, if mode == "moving" then selectedUid else nil)
 	local rug = isRugDef(def)
 	local res = Snap.solve({
 		centre = { x = gx, z = gz },
@@ -1335,13 +1335,13 @@ local function placementFrom(localPos: Vector3, localNormal: Vector3?, hit: Inst
 	end
 	-- 4. floor, or the mezzanine when the pointer is on it
 	if has(def.surfaces, "floor") then
-		local level = 0
+		local floorY = 0
 		local mz = geo.mezzanine
 		if mz and gy >= mz.height - 1 and Geometry.cellInMezzanine(geo, math.floor(gx), math.floor(gz)) then
-			level = mz.height
+			floorY = mz.height
 		end
-		local sx, sz, srot = snapSpot(gx, gz, def, "floor", level)
-		return { surface = "floor", cell = { x = sx, y = level, z = sz }, rotation = srot }
+		local sx, sz, srot = snapSpot(gx, gz, def, "floor", floorY)
+		return { surface = "floor", cell = { x = sx, y = floorY, z = sz }, rotation = srot }
 	end
 	return nil
 end

@@ -40,10 +40,10 @@ local Modal = require(UI:WaitForChild("Modal")) :: any
 local Toast = require(UI:WaitForChild("Toast")) :: any
 local SafeNet = require(UI:WaitForChild("SafeNet")) :: any
 local Style = require(UI:WaitForChild("Style")) :: any
-local Icon = require(UI:WaitForChild("Icon")) :: any
+local _Icon = require(UI:WaitForChild("Icon")) :: any
 local SearchBox = require(UI:WaitForChild("SearchBox")) :: any
 local EmptyState = require(UI:WaitForChild("EmptyState")) :: any
-local Root = require(UI:WaitForChild("Root")) :: any
+local _Root = require(UI:WaitForChild("Root")) :: any
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config")) :: any

@@ -116,9 +116,9 @@ local function start()
 		if bp.paletteDock == "side" then
 			free = safe.X - (bp.paletteSize + 16)
 		end
-		refs.card.Size = UDim2.new(0, math.min(420, free - 32), 0, 0)
+		refs.card.Size = UDim2.fromOffset(math.min(420, free - 32), 0)
 		refs.card.Position =
-			UDim2.new(0, free / 2, 0, math.max(Theme.tokens.layout.hudTopHeight + 64, Root.hudBottom() + 8))
+			UDim2.fromOffset(free / 2, math.max(Theme.tokens.layout.hudTopHeight + 64, Root.hudBottom() + 8))
 	end
 	refs.card.Visible = true
 	refs.card.GroupTransparency = 1
@@ -173,7 +173,7 @@ local function build()
 		BackgroundTransparency = 1,
 		Text = "",
 		TextXAlignment = Enum.TextXAlignment.Left,
-		Size = UDim2.new(0.4, 0, 0.5, 0),
+		Size = UDim2.fromScale(0.4, 0.5),
 		Parent = head,
 	})
 	Theme.text(refs.stepLabel, "caption", "inkSoft")
@@ -181,7 +181,7 @@ local function build()
 		BackgroundTransparency = 1,
 		Text = "",
 		TextXAlignment = Enum.TextXAlignment.Left,
-		Size = UDim2.new(0.4, 0, 0.5, 0),
+		Size = UDim2.fromScale(0.4, 0.5),
 		Position = UDim2.fromScale(0, 0.5),
 		Parent = head,
 	})
@@ -208,14 +208,14 @@ local function build()
 			end
 		end,
 	})
-	skip.instance.Position = UDim2.new(1, 0, 0, 0)
+	skip.instance.Position = UDim2.fromScale(1, 0)
 	skip.instance.AnchorPoint = Vector2.new(1, 0)
 	refs.text = Util.create("TextLabel", {
 		BackgroundTransparency = 1,
 		Text = "",
 		TextWrapped = true,
 		TextXAlignment = Enum.TextXAlignment.Left,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 2,
 		Parent = card,

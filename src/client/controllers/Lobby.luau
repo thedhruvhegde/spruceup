@@ -90,7 +90,7 @@ local function showVote(list: any, keepChoice: boolean?)
 			Text = "",
 			AutoButtonColor = false,
 			-- height follows the text: a 2-line title never runs into the blurb
-			Size = if portrait then UDim2.new(1, 0, 0, 0) else UDim2.new(1 / #list, -8, 0, 0),
+			Size = if portrait then UDim2.fromScale(1, 0) else UDim2.new(1 / #list, -8, 0, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
 			LayoutOrder = i,
 			SelectionImageObject = Theme.selectionRing(),
@@ -105,7 +105,7 @@ local function showVote(list: any, keepChoice: boolean?)
 		local body = Util.create("Frame", {
 			Name = "Content",
 			BackgroundTransparency = 1,
-			Size = UDim2.new(1, 0, 0, 0),
+			Size = UDim2.fromScale(1, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
 			Parent = btn,
 		})
@@ -127,7 +127,7 @@ local function showVote(list: any, keepChoice: boolean?)
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextYAlignment = Enum.TextYAlignment.Top,
 			TextWrapped = true,
-			Size = UDim2.new(1, 0, 0, 0),
+			Size = UDim2.fromScale(1, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
 			LayoutOrder = 2,
 			Parent = body,
@@ -136,7 +136,7 @@ local function showVote(list: any, keepChoice: boolean?)
 		local check = Util.create("TextLabel", {
 			Text = Theme.glyph("good"),
 			Size = UDim2.fromOffset(28, 28),
-			Position = UDim2.new(1, 0, 0, 0),
+			Position = UDim2.fromScale(1, 0),
 			AnchorPoint = Vector2.new(1, 0),
 			Visible = false,
 			Parent = btn,
@@ -335,7 +335,7 @@ local function build()
 	local cards = Util.create("Frame", {
 		Name = "Cards",
 		BackgroundTransparency = 1,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 1,
 		SelectionGroup = true,
@@ -403,7 +403,7 @@ local function build()
 			BackgroundTransparency = 1,
 			Text = "",
 			TextWrapped = true,
-			Size = UDim2.new(1, 0, 0, 0),
+			Size = UDim2.fromScale(1, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
 			LayoutOrder = order,
 			Parent = brief,
@@ -417,7 +417,7 @@ local function build()
 	refs.bMood = wrapLabel(4, "body", "ink")
 	local rulesCard = Util.create("Frame", {
 		Name = "Rules",
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = 5,
 		Visible = false,
@@ -447,7 +447,7 @@ local function build()
 		BackgroundTransparency = 1,
 		Text = "" .. Theme.tokens.notices.spectating,
 		TextWrapped = true,
-		Size = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromScale(1, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		Parent = banner,
 	})

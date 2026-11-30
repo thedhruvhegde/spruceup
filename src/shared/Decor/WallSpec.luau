@@ -361,8 +361,8 @@ function WallSpec.stencil(
 	for _, c in stamp.cells do
 		g.px[c[2] * n + c[1] + 1] = 1
 	end
-	local motif = Canvas.toRects(g)
-	if #motif == 0 or budget <= 0 then
+	local stampRects = Canvas.toRects(g)
+	if #stampRects == 0 or budget <= 0 then
 		return {}
 	end
 	local pu, pv = (stamp.w + spacing) * pixel, (stamp.h + spacing) * pixel
@@ -370,13 +370,13 @@ function WallSpec.stencil(
 		return math.max(1, math.floor(W / pu)), math.max(1, math.floor(H / pv))
 	end
 	local nx, ny = reps()
-	while nx * ny * #motif > budget and (nx > 1 or ny > 1) do
+	while nx * ny * #stampRects > budget and (nx > 1 or ny > 1) do
 		pu *= 1.25
 		pv *= 1.25
 		nx, ny = reps()
 	end
 	local out: { Shape } = {}
-	if nx * ny * #motif > budget then
+	if nx * ny * #stampRects > budget then
 		return out
 	end
 	local mw, mh = stamp.w * pixel, stamp.h * pixel
@@ -386,7 +386,7 @@ function WallSpec.stencil(
 			local ox = gx + i * pu + (pu - mw) / 2
 			local oy = gy + j * pv + (pv - mh) / 2 + (if i % 2 == 1 then pv * 0.5 else 0)
 			if oy + mh <= H + 1e-6 then
-				for _, r in motif do
+				for _, r in stampRects do
 					rect(
 						out,
 						"rect",

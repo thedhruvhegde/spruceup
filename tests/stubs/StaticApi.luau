@@ -128,9 +128,8 @@ function StaticApi.scan(root: string?): { any }
 					if svc == "Lighting" or svc == "Workspace" or svc == "SoundService" then
 						local info = Roblox.classInfo(svc)
 						local p = info and info.props[prop]
-						if info and p == nil and not CALLBACKS[prop] then
-							-- may be a child instance; only report known non-scriptables below
-						elseif p and (p.Scriptability == "None" or p.Scriptability == "Read") then
+						-- an unknown member may be a child instance; only report known non-scriptables
+						if p and (p.Scriptability == "None" or p.Scriptability == "Read") then
 							add(
 								file,
 								lineNo,

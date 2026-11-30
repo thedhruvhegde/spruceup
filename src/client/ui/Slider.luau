@@ -41,7 +41,7 @@ function Slider.new(opts: any): any
 		BackgroundTransparency = 1,
 		Text = opts.label or "",
 		TextXAlignment = Enum.TextXAlignment.Left,
-		Size = UDim2.new(0.65, 0, 1, 0),
+		Size = UDim2.fromScale(0.65, 1),
 		Parent = top,
 	})
 	Theme.text(label, "body", "ink")
@@ -49,7 +49,7 @@ function Slider.new(opts: any): any
 		BackgroundTransparency = 1,
 		Text = fmt(value),
 		TextXAlignment = Enum.TextXAlignment.Right,
-		Size = UDim2.new(0.35, 0, 1, 0),
+		Size = UDim2.fromScale(0.35, 1),
 		Position = UDim2.fromScale(0.65, 0),
 		Parent = top,
 	})
@@ -83,7 +83,7 @@ function Slider.new(opts: any): any
 		Name = "Track",
 		BorderSizePixel = 0,
 		Size = UDim2.new(1, -(tap * 2 + 28), 0, 8),
-		Position = UDim2.new(0.5, 0, 0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.5),
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Active = true,
 		Parent = row,

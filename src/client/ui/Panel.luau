@@ -64,7 +64,7 @@ function Panel.new(opts: any): any
 				Text = "✕",
 				AutoButtonColor = false,
 				Size = UDim2.fromOffset(headerH, headerH),
-				Position = UDim2.new(1, 0, 0, 0),
+				Position = UDim2.fromScale(1, 0),
 				AnchorPoint = Vector2.new(1, 0),
 				SelectionImageObject = Theme.selectionRing(),
 				Parent = header,

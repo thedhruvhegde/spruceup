@@ -112,7 +112,6 @@ end
 
 local function screen(): any
 	local bp = Root.breakpoint()
-	local cam = workspace.CurrentCamera
 	local size = Root.safeSize()
 	local palette = paletteExtent(bp)
 	return {

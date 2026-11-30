@@ -1083,13 +1083,13 @@ local function levelEdges(
 	for i = 1, #poly do
 		local a, b = poly[i], poly[(i % #poly) + 1]
 		local mx, mz = (a.x + b.x) / 2, (a.z + b.z) / 2
-		local onWall = false
+		local edgeOnWall = false
 		for _, w in geo.walls do
 			if Grid.onSegment(mx, mz, w.a, w.b) then
-				onWall = true
+				edgeOnWall = true
 			end
 		end
-		if not onWall then
+		if not edgeOnWall then
 			local p0, p1 = v(a.x * u, top, a.z * u), v(b.x * u, top, b.z * u)
 			beam(
 				ctx,

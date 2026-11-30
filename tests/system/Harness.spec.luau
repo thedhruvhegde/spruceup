@@ -117,7 +117,10 @@ return function(T: any)
 					ds:SetAsync("k", { name = "\xff" })
 				end)).toBe(false)
 				T.expect(try(function()
-					ds:SetAsync("k", { 1, 2, x = 3 })
+					-- deliberately mixed (array part + string key): built in two steps
+					local mixed: { [any]: any } = { 1, 2 }
+					mixed.x = 3
+					ds:SetAsync("k", mixed)
 				end)).toBe(false)
 				T.expect(try(function()
 					ds:SetAsync(string.rep("k", 51), 1)
@@ -136,7 +139,9 @@ return function(T: any)
 
 		T.it("remote wire rules: metatables/functions dropped, mixed tables lose string keys", function()
 			local w = Roblox.new({ seed = 5 })
-			local v = Roblox.wireCopy(w, { 1, 2, x = 3 }, "S->C test")
+			local mixed: { [any]: any } = { 1, 2 }
+			mixed.x = 3
+			local v = Roblox.wireCopy(w, mixed, "S->C test")
 			T.expect(v.x).toBe(nil)
 			local f = Roblox.wireCopy(w, { a = function() end, [5] = true }, "S->C test")
 			T.expect(f.a).toBe(nil)

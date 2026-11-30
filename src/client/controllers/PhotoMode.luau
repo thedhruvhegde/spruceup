@@ -431,7 +431,7 @@ local function build()
 		Text = "",
 		Size = UDim2.fromOffset(0, 30),
 		AutomaticSize = Enum.AutomaticSize.X,
-		Position = UDim2.new(0.5, 0, 1, 0),
+		Position = UDim2.fromScale(0.5, 1),
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Parent = frame,
 	})

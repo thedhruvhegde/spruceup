@@ -42,7 +42,7 @@ function IconButton.new(opts: any): any
 		AutoButtonColor = false,
 		Text = "",
 		Size = UDim2.fromOffset(size, size),
-		Position = UDim2.new(0.5, 0, 0, 0),
+		Position = UDim2.fromScale(0.5, 0),
 		AnchorPoint = Vector2.new(0.5, 0),
 		Selectable = true,
 		SelectionImageObject = Theme.selectionRing(),
